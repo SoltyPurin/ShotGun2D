@@ -7,12 +7,16 @@ public class EnemyMove : MonoBehaviour
     //実装確定している敵：ゆっくり近づいてくる敵と弾を撃ってくる敵
     //みんな移動速度は遅め、弾を撃ってくる敵は、プレイヤーと一定の距離感を維持しようとする。
 
-    private GameObject _playerObject = default; //プレイヤーのオブジェクト用の変数
+    //変数はインスペクターから書き換えるためあえて子オブジェクトでは記述しない
+
+    protected GameObject _playerObject = default; //プレイヤーのオブジェクト用の変数
     private readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
-
+    [Header("移動速度")]
     [SerializeField]protected float _moveSpeed = 5;//移動速度
-
+    [Header("吹き飛ばす値")]
     [SerializeField] protected float _knockBackValue = 1;//吹き飛ぶ値
+    [Header("プレイヤーと取る距離")]
+    [SerializeField] protected float _keepDistance = 0;//プレイヤーと取る距離
     public float KnockBackValue
     {
         get { return _knockBackValue; }//ノックバック値を参照できるようにする
@@ -28,7 +32,7 @@ public class EnemyMove : MonoBehaviour
         Moving();//移動のメソッド呼び出し
     }
 
-    private void Moving()
+    public virtual void Moving()
     {
         //プレイヤーの座標から自分の座標を引くことで方向を取得
         Vector2 direction = (_playerObject.transform.position - transform.position).normalized;

@@ -4,8 +4,4 @@ using UnityEngine;
 
 public class SlowEnemyMove : EnemyMove
 {
-    private void Moving()
-    {
-
-    }
 }
