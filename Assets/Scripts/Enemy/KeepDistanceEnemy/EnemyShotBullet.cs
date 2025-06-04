@@ -25,7 +25,7 @@ public class EnemyShotBullet : MonoBehaviour
     {
         if (_canMove)
         {
-            transform.position += new Vector3(_direction.x, _direction.y, 0f) * _moveSpeed * Time.fixedDeltaTime;
+            transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
             _lifetime += Time.fixedDeltaTime;
             if(_lifetime >= _bulletLifeLimitTime)
             {

@@ -396,11 +396,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 5
   _knockBackValue: 1
-  _keepDistance: 5
-  _reStartDistance: 0
+  _keepDistance: 6
+  _reStartDistance: 10
+  _leaveDistance: 2
+  _leaveStopDistance: 5
   _timeUntilNextShot: 2
-  _enemyShotBullet: {fileID: 0}
-  _bulletObject: {fileID: 0}
+  _bulletObject: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
 --- !u!212 &449914427
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -462,7 +463,7 @@ Transform:
   m_GameObject: {fileID: 449914424}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.4377007, y: 1.515083, z: 0}
+  m_LocalPosition: {x: 7.89, y: 4.15, z: 0}
   m_LocalScale: {x: 1.7248, y: 1.7248, z: 1.7248}
   m_ConstrainProportionsScale: 0
   m_Children: []
