@@ -22,6 +22,6 @@ public class EnemyMove : MonoBehaviour
 
     private void Moving()
     {
-
+        //ˆÚ“®ˆ—‚ğ‘‚­
     }
 }
