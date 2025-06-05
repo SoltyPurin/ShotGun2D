@@ -17,6 +17,7 @@ public class EnemyMove : MonoBehaviour
     [SerializeField] protected float _knockBackValue = 1;//吹き飛ぶ値
     [Header("プレイヤーと取る距離")]
     [SerializeField] protected float _keepDistance = 0;//プレイヤーと取る距離
+
     public float KnockBackValue
     {
         get { return _knockBackValue; }//ノックバック値を参照できるようにする
@@ -39,4 +40,5 @@ public class EnemyMove : MonoBehaviour
         //移動方向に速度と時間を掛けて移動させる
         transform.position += (Vector3)direction * _moveSpeed * Time.fixedDeltaTime;
     }
+
 }

@@ -20,8 +20,7 @@ public class PlayerKnockBack : MonoBehaviour
 
     private bool _isInputLeftStick = false; //左スティックを入力してるかどうか
 
-    private readonly string ENEMYTAG = "Enemy";
-    private readonly string ENEMYBULLETTAG = "EnemyBullet";
+
     public bool IsInputLeftStick
     {
         set { _isInputLeftStick = value; }
@@ -31,7 +30,7 @@ public class PlayerKnockBack : MonoBehaviour
     {
         //現在見てる方向と逆の方向を出す
         _minusDiretion = (direction * -1).normalized;
-        //チャージ時間の3乗を求める
+        //チャージ時間の乗を求める
         _powValue = Mathf.Pow(chargeTime, 4.5f);
         //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
         _force = Mathf.Lerp(1, _powValue, 0.5f);
@@ -41,6 +40,8 @@ public class PlayerKnockBack : MonoBehaviour
         //_rigidbody.AddForce(knockbackDirection * force,ForceMode2D.Impulse);
         //吹っ飛びが遅いためフワフワに見える
     }
+
+
     private void FixedUpdate()
     {
         if (!_isKnockBacking)
@@ -50,31 +51,6 @@ public class PlayerKnockBack : MonoBehaviour
         KnockBacking();
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag(ENEMYTAG))
-        {
-            Rigidbody2D rigidBody = collision.rigidbody;
-            float magnitude = rigidBody.velocity.magnitude;
-            _minusDiretion = (this.transform.position - collision.transform.position ).normalized;
-            //チャージ時間の3乗を求める
-            _powValue = Mathf.Pow(magnitude, 4.5f);
-            //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
-            _force = Mathf.Lerp(1, _powValue, 0.5f);
-            _isKnockBacking = true;
-        }
-        if (collision.gameObject.CompareTag(ENEMYBULLETTAG))
-        {
-            EnemyShotBullet bullet = collision.gameObject.GetComponent<EnemyShotBullet>();
-            float magnitude = bullet.GetCurrentSpeed();
-            _minusDiretion = (this.transform.position - collision.transform.position).normalized;
-            _powValue = Mathf.Pow(magnitude, 1.5f);
-            //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
-            _force = Mathf.Lerp(1, _powValue, 0.5f);
-            _isKnockBacking = true;
-            Destroy(collision.gameObject);
-        }
-    }
 
     private void KnockBacking()
     {
@@ -104,6 +80,7 @@ public class PlayerKnockBack : MonoBehaviour
                 else
                 {
                     _isKnockBacking = false;
+
                 }
                 break;
         }

@@ -15,8 +15,6 @@ public class EnemyShotBullet : MonoBehaviour
 
     private float _lifetime = 0.0f;
 
-    private Vector2 _lastVelocity;
-
     //ƒvƒŒƒCƒ„[‚Ì‚¢‚é•ûŒü‚É”ò‚Î‚·‚½‚ß‚É‰ñ“]‚³‚¹‚é
     public void DirectionSetting(Vector2 bulletDirection)
     {
@@ -28,7 +26,6 @@ public class EnemyShotBullet : MonoBehaviour
         if (_canMove)
         {
             transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
-            _lastVelocity = _direction * _moveSpeed; // Žè“®‚Å•ÛŽ
             _lifetime += Time.fixedDeltaTime;
             if(_lifetime >= _bulletLifeLimitTime)
             {
@@ -37,8 +34,4 @@ public class EnemyShotBullet : MonoBehaviour
         }
     }
 
-    public float GetCurrentSpeed()
-    {
-        return _lastVelocity.magnitude;
-    }
 }
