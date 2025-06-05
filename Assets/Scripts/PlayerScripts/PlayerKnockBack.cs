@@ -10,20 +10,28 @@ public class PlayerKnockBack : MonoBehaviour
     [Header("スクリプトを設定")]
     [SerializeField] private PlayerMove _playerMove = default;
 
-    private bool _isKnockBacking = false;
+    private bool _isKnockBacking = false; //ノックバック中か
 
-    private Vector3 _minusDiretion = default;
+    private Vector3 _minusDiretion = default; //見てる方向とは逆方向を入れる
 
-    private float _powValue = default;
+    private float _powValue = default; //チャージ時間の乗数を入れる
 
-    private float _force = default;
+    private float _force = default; //線形補正した値を入れる
+
+    private bool _isInputLeftStick = false; //左スティックを入力してるかどうか
+
+    private readonly string ENEMYTAG = "Enemy";
+    public bool IsInputLeftStick
+    {
+        set { _isInputLeftStick = value; }
+    }
 
     public void SetDirection(Vector3 direction,float chargeTime)
     {
         //現在見てる方向と逆の方向を出す
         _minusDiretion = (direction * -1).normalized;
         //チャージ時間の3乗を求める
-        _powValue = Mathf.Pow(chargeTime, 4);
+        _powValue = Mathf.Pow(chargeTime, 4.5f);
         //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
         _force = Mathf.Lerp(1, _powValue, 0.5f);
 
@@ -32,7 +40,6 @@ public class PlayerKnockBack : MonoBehaviour
         //_rigidbody.AddForce(knockbackDirection * force,ForceMode2D.Impulse);
         //吹っ飛びが遅いためフワフワに見える
     }
-
     private void FixedUpdate()
     {
         if (!_isKnockBacking)
@@ -42,15 +49,52 @@ public class PlayerKnockBack : MonoBehaviour
         KnockBacking();
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag(ENEMYTAG))
+        {
+            Rigidbody2D rigidBody = collision.rigidbody;
+            float magnitude = rigidBody.velocity.magnitude * 3;
+            _minusDiretion = (this.transform.position - collision.transform.position * -1).normalized;
+            //チャージ時間の3乗を求める
+            _powValue = Mathf.Pow(magnitude, 4.5f);
+            //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
+            _force = Mathf.Lerp(1, _powValue, 0.5f);
+            _isKnockBacking = true;
+
+        }
+    }
+
     private void KnockBacking()
     {
         //見てる方向と反対方向に力を加える
 
         transform.position += _minusDiretion * _force * Time.fixedDeltaTime;
-        if(_force >= 0)
+        switch (_isInputLeftStick)
         {
-            _force -= 0.1f;
+            case true:
+                if (_force >= 0)
+                {
+                    _force -= 0.2f;
+                }
+                else
+                {
+                    _isKnockBacking = false;
+                }
 
+                break;
+
+            case false:
+                if (_force >= 0)
+                {
+                    _force -= 0.1f;
+
+                }
+                else
+                {
+                    _isKnockBacking = false;
+                }
+                break;
         }
     }
 

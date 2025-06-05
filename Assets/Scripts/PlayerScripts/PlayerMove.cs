@@ -10,7 +10,7 @@ public class PlayerMove : MonoBehaviour
     [Header("rigidBody取得")]
     [SerializeField] private Rigidbody2D _rigidbody = default;
 
-
+    [SerializeField] private PlayerKnockBack _playerKnockBack = default;
     private void Start()
     {
         if(Gamepad.current == null)//コントローラーがない場合はリターン
@@ -23,7 +23,6 @@ public class PlayerMove : MonoBehaviour
     private void FixedUpdate()
     {
         Move();//移動のメソッド呼び出し
-
     }
 
     private void Move()
@@ -34,6 +33,9 @@ public class PlayerMove : MonoBehaviour
         Vector3 moveDirection = new Vector3(input.x, input.y, 0f);
         ////ベロシティを移動方向*スピードで直接変更
         _rigidbody.velocity = moveDirection * _playerMoveSpeed;
-
+        if(input.x !=0 || input.y != 0)
+        {
+            _playerKnockBack.IsInputLeftStick = true;
+        }
     }
 }
