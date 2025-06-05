@@ -6,9 +6,14 @@ public class PlayerShot : MonoBehaviour
     [SerializeField] private BulletPool _bulletPool = default;
     [SerializeField] private PlayerAiming _playerAiming = default;
     [SerializeField] private PlayerKnockBack _knockBackScriput = default;
+    [SerializeField] private PlayerMove _playerMoveScript = default;
     [Header("プレイヤーのオブジェクト登録")]
     [SerializeField] private GameObject _playerObject;
     private float _chargeTime = 0.0f;//チャージしてる時間
+    public float ChargeValue
+    {
+        get { return _chargeTime; }
+    }
     private bool _isCharge = false;//チャージしてるかどうか
     private bool _isPlus = true;//銃弾の出る方向を変えるbool
     private const int ONESHOTBULLET = 10;//一回の射撃で出る銃弾の数
@@ -29,9 +34,8 @@ public class PlayerShot : MonoBehaviour
         {
             Shot(_chargeTime);//撃つスクリプトにチャージ時間を渡す
             _isCharge = false;//チャージしてる判定を切る
-            _chargeTime = 0;//チャージ時間をリセット
             //ノックバックのスクリプトに現在向いてる方向を渡す
-            _knockBackScriput.KnockBack(_playerAiming.Direction);
+            _knockBackScriput.SetDirection(_playerAiming.Direction,_chargeTime);
         }
     }
 
@@ -44,5 +48,11 @@ public class PlayerShot : MonoBehaviour
             _bulletPool.ActiveBullet(_playerAiming.Direction, _playerObject.transform.position,chargeTime,_isPlus);
             _isPlus = !_isPlus;//飛ぶ方向を変えるboolを反対にする
         }
+        Invoke("ChageTimeReset", 0.5f);
+    }
+
+    private void ChageTimeReset()
+    {
+        _chargeTime = 0;//チャージ時間をリセット
     }
 }
