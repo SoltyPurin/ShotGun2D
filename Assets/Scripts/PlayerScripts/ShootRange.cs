@@ -7,11 +7,22 @@ public class ShootRange : MonoBehaviour
     [SerializeField] private int _segments = 60;
     [SerializeField] private float _angle = 90;
 
+    private float _maxAngle = 5;
+
+    public float MaxAngle
+    {
+        get { return _maxAngle; }
+    }
+
+    private float _chargeTime = 0f;
+
     //LookRotationで棒から扇状に
     public void ShotgunHitCheck(float chargeTime)
     {
-        float radius = Mathf.Lerp(10f, 3f, chargeTime);
-        float maxAngle = Mathf.Lerp(10f, 90f, chargeTime);
+        _chargeTime = chargeTime;
+        float t = Mathf.Clamp01(chargeTime / 2f);
+        float radius = Mathf.Lerp(10f, 3f, t);
+        float maxAngle = Mathf.Lerp(5f, 90f, t);
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius);
 
@@ -27,4 +38,46 @@ public class ShootRange : MonoBehaviour
             }
         }
     }
+
+    private void OnDrawGizmos()
+    {
+
+        // プレイヤーの位置（このスクリプトがアタッチされてるオブジェクト）
+        Vector3 origin = transform.position;
+
+        // プレイヤーの向き
+        Vector3 forward = transform.right; // 方向は場合によって変更
+        float t = Mathf.Clamp01(_chargeTime / 2f);
+        float radius = Mathf.Lerp(10f, 3f, t);       // radius = 射程距離
+        float maxAngle = Mathf.Lerp(5f, 90f, t);     // maxAngle = 横方向の広がり
+
+        int segments = 30; // 扇形を何分割するか（多いほど滑らか）
+
+        Gizmos.color = new Color(1, 0, 0, 0.4f); // 赤、透明
+
+        Vector3 prevPoint = origin;
+
+        for (int i = 0; i <= segments; i++)
+        {
+            float angle = -maxAngle / 2 + (maxAngle / segments) * i;
+            Quaternion rot = Quaternion.AngleAxis(angle, Vector3.forward);
+            Vector3 dir = rot * forward;
+            Vector3 point = origin + dir.normalized * radius;
+
+            // 線を描く
+            if (i > 0)
+            {
+                Gizmos.DrawLine(prevPoint, point);
+            }
+
+            prevPoint = point;
+        }
+
+        // 中心から両端にも線を引く
+        Vector3 left = Quaternion.Euler(0, 0, -maxAngle / 2) * forward * radius;
+        Vector3 right = Quaternion.Euler(0, 0, maxAngle / 2) * forward * radius;
+        Gizmos.DrawLine(origin, origin + left);
+        Gizmos.DrawLine(origin, origin + right);
+    }
+
 }
