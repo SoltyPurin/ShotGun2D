@@ -9,6 +9,7 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField] private PlayerMove _playerMoveScript = default;
     [SerializeField] private ShootRange _fan = default;
     [SerializeField] private ShootShape _shape = default;
+    [SerializeField] private ControllerVibelation _vibe = default;
     [Header("プレイヤーのオブジェクト登録")]
     [SerializeField] private GameObject _playerObject;
     private float _chargeTime = 0.0f;//チャージしてる時間
@@ -17,8 +18,7 @@ public class InputPlayerShot : MonoBehaviour
         get { return _chargeTime; }
     }
     private bool _isCharge = false;//チャージしてるかどうか
-    private bool _isPlus = true;//銃弾の出る方向を変えるbool
-    private const int ONESHOTBULLET = 10;//一回の射撃で出る銃弾の数
+    private bool _isDecChargeTime = false; //チャージを減算中かどうか
     private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
 
     //はじく理由付けが弱いのでそこらへんを考える
@@ -27,7 +27,7 @@ public class InputPlayerShot : MonoBehaviour
     {
         //入力はUpdateで管理する
         //撃つボタンを押してるとき
-        if (Input.GetButton(FIREBUTTONNAME))
+        if (Input.GetButton(FIREBUTTONNAME) && !_isDecChargeTime)
         {
             _chargeTime += Time.deltaTime;//チャージ時間に加算
             //チャージ時間は最大2秒なのでその中に収まるようにする
@@ -42,9 +42,25 @@ public class InputPlayerShot : MonoBehaviour
             //ノックバックのスクリプトに現在向いてる方向を渡す
             _knockBackScriput.SetDirection(_playerAiming.Direction,_chargeTime);
             _fan.ShotgunHitCheck(_chargeTime);
-            _chargeTime = 0;//チャージ時間をリセット
-
         }
     }
 
+    private void FixedUpdate()
+    {
+        if (_chargeTime >= 0 && !_isCharge)
+        {
+            ChargeTimeDecrease();
+            _isDecChargeTime = true;
+            _vibe.ViblationPortocol(_chargeTime);
+        }
+        else
+        {
+            _isDecChargeTime = false;
+        }
+    }
+
+    private void ChargeTimeDecrease()
+    {
+        _chargeTime -= Time.fixedDeltaTime;
+    }
 }
