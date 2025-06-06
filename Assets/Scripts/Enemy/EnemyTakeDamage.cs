@@ -5,9 +5,16 @@ using UnityEngine;
 public class EnemyTakeDamage : MonoBehaviour
 {
     [Header("その敵のHP")]
-    [SerializeField] private float _enemyHP = 10;
-    public virtual void TakeDamege(float damage)
+    [SerializeField] private int _enemyHP = 1000;
+    public virtual void TakeDamege(float chargeTime)
     {
-        _enemyHP -= damage;
+        float damage = chargeTime * 499;
+        _enemyHP = (_enemyHP - (int)damage);
+        Debug.Log("ダメージは"+(int)damage);
+        Debug.Log("残りHP" + _enemyHP);
+        if(_enemyHP<= 0)
+        {
+            Destroy(this.gameObject);
+        }
     }
 }

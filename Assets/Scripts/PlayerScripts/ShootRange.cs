@@ -16,7 +16,6 @@ public class ShootRange : MonoBehaviour
 
     private float _chargeTime = 0f;
 
-    //LookRotationで棒から扇状に
     public void ShotgunHitCheck(float chargeTime)
     {
         _chargeTime = chargeTime;
@@ -35,10 +34,11 @@ public class ShootRange : MonoBehaviour
             {
                 GameObject hitObject = hit.gameObject;
                 EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+                EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
                 if(knockback != null)
                 {
                     knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-
+                    takeDamage.TakeDamege(chargeTime);
                 }
             }
         }

@@ -378,6 +378,7 @@ GameObject:
   - component: {fileID: 449914430}
   - component: {fileID: 449914429}
   - component: {fileID: 449914431}
+  - component: {fileID: 449914432}
   m_Layer: 6
   m_Name: KeepDistance
   m_TagString: Enemy
@@ -558,6 +559,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 449914426}
+--- !u!114 &449914432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449914424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aded7758251f6ff4ab6ac2b4e07538c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyHP: 1000
 --- !u!1 &517677524
 GameObject:
   m_ObjectHideFlags: 0
@@ -940,6 +954,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerObject: {fileID: 1038184957}
+  _shape: {fileID: 2061775929}
 --- !u!50 &1038184963
 Rigidbody2D:
   serializedVersion: 4
@@ -1327,6 +1342,8 @@ GameObject:
   - component: {fileID: 1638775324}
   - component: {fileID: 1638775329}
   - component: {fileID: 1638775330}
+  - component: {fileID: 1638775332}
+  - component: {fileID: 1638775331}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -1502,6 +1519,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 1638775329}
+--- !u!114 &1638775331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1638775323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aded7758251f6ff4ab6ac2b4e07538c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyHP: 1000
+--- !u!114 &1638775332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1638775323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aded7758251f6ff4ab6ac2b4e07538c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyHP: 1000
 --- !u!1 &1682098742
 GameObject:
   m_ObjectHideFlags: 0

@@ -17,6 +17,8 @@ public class InputPlayerShot : MonoBehaviour
         get { return _chargeTime; }
     }
     private bool _isCharge = false;//チャージしてるかどうか
+    private bool _isPlus = true;//銃弾の出る方向を変えるbool
+    private const int ONESHOTBULLET = 10;//一回の射撃で出る銃弾の数
     private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
 
     //はじく理由付けが弱いのでそこらへんを考える
@@ -31,7 +33,6 @@ public class InputPlayerShot : MonoBehaviour
             //チャージ時間は最大2秒なのでその中に収まるようにする
             _chargeTime = Mathf.Clamp(_chargeTime, 0, 2);
             _isCharge = true;//チャージしてる判定にする
-            //当たり判定の表示を作る
             _shape.FanShape(_playerAiming.Direction, _chargeTime);
         }
         //撃つボタンを離して、なおかつ現在チャージ中であれば実行
@@ -40,9 +41,9 @@ public class InputPlayerShot : MonoBehaviour
             _isCharge = false;//チャージしてる判定を切る
             //ノックバックのスクリプトに現在向いてる方向を渡す
             _knockBackScriput.SetDirection(_playerAiming.Direction,_chargeTime);
-            //範囲内の敵のチェックを行う
             _fan.ShotgunHitCheck(_chargeTime);
             _chargeTime = 0;//チャージ時間をリセット
+
         }
     }
 

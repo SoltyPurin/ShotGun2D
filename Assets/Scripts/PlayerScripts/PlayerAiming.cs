@@ -14,6 +14,8 @@ public class PlayerAiming : MonoBehaviour
     private const float RAYDISTANCE = 5f;
     //方向を代入する変数
     private Vector3 _direction = default;
+    [Header("撃ってないときの向いてる方向表示")]
+    [SerializeField] private ShootShape _shape = default;
 
     public Vector3 Direction
     {
@@ -50,18 +52,7 @@ public class PlayerAiming : MonoBehaviour
             _playerObject.transform.rotation = rotation;
             //方向変数に右スティックの入力値を正規化して代入
             _direction = new Vector3(_rightStickInput.x, _rightStickInput.y,0).normalized;
-            //Rayを描くために現在のポジションを変数に代入
-            Vector3 initPos = _playerObject.transform.position;
-            if(Physics.Raycast(initPos, _direction, out RaycastHit hit, RAYDISTANCE))
-            {
-                Debug.DrawRay(initPos, _direction, Color.red);
-            }
-            else
-            {
-                Debug.DrawRay(initPos, _direction, Color.green);
-
-            }
-
+            _shape.NotShootTimeDirection = _direction;
         }
     }
 }
