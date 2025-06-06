@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.InputSystem;
 public class InputPlayerShot : MonoBehaviour
 {
     [Header("スクリプト登録")]
@@ -27,7 +27,10 @@ public class InputPlayerShot : MonoBehaviour
     {
         //入力はUpdateで管理する
         //撃つボタンを押してるとき
-        if (Input.GetButton(FIREBUTTONNAME) && !_isDecChargeTime)
+        float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
+        bool isrightTriggerInput = rightTriggerValue >= 0.9f;
+        bool canShooting =  (isrightTriggerInput|| Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime;
+        if (canShooting)
         {
             _chargeTime += Time.deltaTime;//チャージ時間に加算
             //チャージ時間は最大2秒なのでその中に収まるようにする
@@ -36,7 +39,7 @@ public class InputPlayerShot : MonoBehaviour
             _shape.FanShape(_playerAiming.Direction, _chargeTime);
         }
         //撃つボタンを離して、なおかつ現在チャージ中であれば実行
-        else if(!Input.GetButton("Fire") && _isCharge)
+        else if(!canShooting && _isCharge)
         {
             _isCharge = false;//チャージしてる判定を切る
             //ノックバックのスクリプトに現在向いてる方向を渡す
@@ -61,6 +64,6 @@ public class InputPlayerShot : MonoBehaviour
 
     private void ChargeTimeDecrease()
     {
-        _chargeTime -= Time.fixedDeltaTime;
+        _chargeTime -= Time.fixedDeltaTime * 1.5f;
     }
 }

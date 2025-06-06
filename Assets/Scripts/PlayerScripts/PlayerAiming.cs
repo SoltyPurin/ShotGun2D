@@ -42,7 +42,7 @@ public class PlayerAiming : MonoBehaviour
     {
         //右スティックの値を代入
         _rightStickInput = _gamePad.rightStick.ReadValue();
-        if (_rightStickInput.sqrMagnitude > 0.01f) // ゼロチェック（小さい揺れ無視）
+        if (_rightStickInput.sqrMagnitude > 0.04f) // ゼロチェック（小さい揺れ無視）
         {
             //右スティックのベクトルを角度に変換する
             float angle = Mathf.Atan2(_rightStickInput.y, _rightStickInput.x) * Mathf.Rad2Deg;
