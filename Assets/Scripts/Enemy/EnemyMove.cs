@@ -18,6 +18,11 @@ public class EnemyMove : MonoBehaviour
     [Header("プレイヤーと取る距離")]
     [SerializeField] protected float _keepDistance = 0;//プレイヤーと取る距離
 
+    private bool _isKnockBacking = false;
+    public bool IsKnockBacking
+    {
+        set { _isKnockBacking = value; }
+    }
     public float KnockBackValue
     {
         get { return _knockBackValue; }//ノックバック値を参照できるようにする
@@ -30,6 +35,10 @@ public class EnemyMove : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_isKnockBacking)
+        {
+            return;
+        }
         Moving();//移動のメソッド呼び出し
     }
 

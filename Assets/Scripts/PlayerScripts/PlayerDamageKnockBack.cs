@@ -7,12 +7,12 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private Vector2 _contactNormal = default;
 
     [Header("吹き飛ぶ力")]
-    [SerializeField] private float _force = 5;
-    private float _originForce = default;
+    [SerializeField] private float _force = 5; 
+    private float _originForce = default;//吹き飛ぶ力を保存する
 
-    private bool _isKnockBacking = false;
+    private bool _isKnockBacking = false; //ノックバック中かを確認する
 
-    private readonly string ENEMYBULLETTAGNAME = "EnemyBullet";
+    private readonly string ENEMYBULLETTAGNAME = "EnemyBullet";//敵のタグの名前
 
     private void Start()
     {

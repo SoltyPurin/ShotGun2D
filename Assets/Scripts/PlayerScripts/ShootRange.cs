@@ -33,8 +33,13 @@ public class ShootRange : MonoBehaviour
             float angle = Vector2.Angle(forward, directionToTarget);
             if (angle <= maxAngle / 2)
             {
-                Debug.Log(hit);
-                // ヒット処理（例：ダメージを与えるなど）
+                GameObject hitObject = hit.gameObject;
+                EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+                if(knockback != null)
+                {
+                    knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+
+                }
             }
         }
     }

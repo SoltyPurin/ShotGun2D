@@ -9,7 +9,7 @@ public class ChargeGage : MonoBehaviour
     [SerializeField] private Slider _slider = default;
 
     [Header("スクリプトを設定")]
-    [SerializeField] private PlayerShot _playerShot = default;
+    [SerializeField] private InputPlayerShot _playerShot = default;
 
     private void FixedUpdate()
     {
