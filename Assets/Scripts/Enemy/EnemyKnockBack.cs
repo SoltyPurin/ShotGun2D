@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class EnemyKnockBack : MonoBehaviour
 {
-    [SerializeField] private EnemyMove _enemyMove = default;
-    private bool _canKnockBack = false;
-    private float _powValue = default;
-    private float _force = default;
-    private Vector2 _blowAwayDirection = default;
+    [SerializeField] protected EnemyMove _enemyMove = default;
+    protected bool _canKnockBack = false;
+    protected float _powValue = default;
+    protected float _force = default;
+    protected Vector2 _blowAwayDirection = default;
     public void SetDirectionAndForce(Vector2 playerPos,float chargeTime)
     {
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
@@ -32,8 +32,9 @@ public class EnemyKnockBack : MonoBehaviour
         KnockBackMethod();
     }
 
-    private void KnockBackMethod()
+    public virtual void KnockBackMethod()
     {
+        Debug.Log("‚«”ò‚Ñ");
         transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
         _enemyMove.IsKnockBacking = true;
         if (_force >= 0)

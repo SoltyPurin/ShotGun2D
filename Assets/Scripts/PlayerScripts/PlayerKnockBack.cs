@@ -31,13 +31,12 @@ public class PlayerKnockBack : MonoBehaviour
         //現在見てる方向と逆の方向を出す
         _minusDiretion = (direction * -1).normalized;
         //チャージ時間の乗を求める
-        _powValue = Mathf.Pow(chargeTime, 4.5f);
+        _powValue = Mathf.Pow(chargeTime, 5f);
         //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
-        _force = Mathf.Lerp(1, _powValue, 0.5f);
+        _force = Mathf.Lerp(3, _powValue, 0.5f);
 
         _isKnockBacking = true;
         //見てる方向と反対方向に力を加える
-        //_rigidbody.AddForce(knockbackDirection * force,ForceMode2D.Impulse);
         //吹っ飛びが遅いためフワフワに見える
     }
 
@@ -62,7 +61,7 @@ public class PlayerKnockBack : MonoBehaviour
             case true:
                 if (_force >= 0)
                 {
-                    _force -= 0.2f;
+                    _force -= 0.5f;
                 }
                 else
                 {
@@ -74,7 +73,7 @@ public class PlayerKnockBack : MonoBehaviour
             case false:
                 if (_force >= 0)
                 {
-                    _force -= 0.1f;
+                    _force -= 0.2f;
 
                 }
                 else
