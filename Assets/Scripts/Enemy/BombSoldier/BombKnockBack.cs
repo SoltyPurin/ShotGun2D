@@ -12,7 +12,6 @@ public class BombKnockBack : EnemyKnockBack
         transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
         _enemyMove.IsKnockBacking = true;
         _bombProtocol.IsBlowing = true;
-        Debug.Log("”š’e‚«”ò‚Ñ");
 
         if (_force >= 0)
         {
@@ -22,7 +21,6 @@ public class BombKnockBack : EnemyKnockBack
         {
             _enemyMove.IsKnockBacking = false;
             _bombProtocol.IsBlowing = false;
-            Debug.Log("‚È‚ñ‚à‚È‚¢");
         }
 
     }
