@@ -33,14 +33,32 @@ public class ShootRange : MonoBehaviour
             if (angle <= maxAngle / 2)
             {
                 GameObject hitObject = hit.gameObject;
-                EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
-                EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
-                if(knockback != null)
+                if (!hitObject.CompareTag("Armor"))
                 {
-                    knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-                    takeDamage.SetTakeDamege(chargeTime);
+                    NormalHitObject(hitObject,chargeTime);
+                }
+                else 
+                {
+                    ArmorHitObject(hitObject,chargeTime);
                 }
             }
+        }
+    }
+    private void ArmorHitObject(GameObject hitObject, float chargeTime)
+    {
+        ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
+        Vector2 direction = hitObject.transform.position - transform.position.normalized;
+        armorKnockback.SetDirectionAndForce(direction, chargeTime);
+    }
+
+    private void NormalHitObject(GameObject hitObject,float chargeTime)
+    {
+        EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+        EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
+        if (knockback != null)
+        {
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            takeDamage.SetTakeDamege(chargeTime);
         }
     }
 

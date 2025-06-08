@@ -1,0 +1,30 @@
+using NUnit.Framework.Api;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ArmorTakeDamage : EnemyTakeDamage
+{
+    [Header("ガードしてるかの判断用にスクリプト設定")]
+    [SerializeField] private ArmorKnockBack _armorKnockbackScript = default;
+    [Header("ガードしたときに食らうダメージの乗算用数字")]
+    [SerializeField] private float _guardMultiplier = 250;
+    private float _damage = 0;
+    public override void SetTakeDamege(float chargeTime)
+    {
+        if (_armorKnockbackScript.IsFromFlont)
+        {
+            _damage = chargeTime * _guardMultiplier;
+        }
+        else
+        {
+            _damage = chargeTime * _damageMultiplier;
+        }
+        _enemyHP = (_enemyHP - (int)_damage);
+        if (_enemyHP <= 0)
+        {
+            StartCoroutine(DeathProtocol(chargeTime));
+        }
+
+    }
+}

@@ -9,7 +9,7 @@ public class EnemyKnockBack : MonoBehaviour
     protected float _powValue = default;
     protected float _force = default;
     protected Vector2 _blowAwayDirection = default;
-    public void SetDirectionAndForce(Vector2 playerPos,float chargeTime)
+    public virtual void SetDirectionAndForce(Vector2 playerPos,float chargeTime)
     {
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
         //ƒ`ƒƒ[ƒWŠÔ‚Ìæ‚ğ‹‚ß‚é

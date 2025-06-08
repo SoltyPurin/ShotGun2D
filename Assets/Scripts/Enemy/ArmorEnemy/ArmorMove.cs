@@ -10,7 +10,7 @@ public class ArmorMove : EnemyMove
     public override void Moving()
     {
         _initRotateTime += Time.fixedDeltaTime;
-        Vector2 direction = (_playerObject.transform.position - transform.position);
+        Vector2 direction = (_playerObject.transform.position - transform.position).normalized;
         if (_initRotateTime >= _changeRotationTime)
         {
             //プレイヤーの座標から自分の座標を引くことで方向を取得

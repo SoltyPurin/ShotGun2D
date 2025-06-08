@@ -32,7 +32,7 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
-    private IEnumerator DeathProtocol(float chargeTime)
+    public IEnumerator DeathProtocol(float chargeTime)
     {
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         yield return new WaitForSeconds(timeLeftUntilDeath);
