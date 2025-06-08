@@ -29,7 +29,7 @@ public class BombProtocol : MonoBehaviour
             {
                 Vector3 direction = (this.transform.position - collision.transform.position).normalized;
                 knockback.SetDirection(direction, _bombPower);
-                _takeDamage.SetTakeDamege(_bombEnemyPower);
+                _takeDamage.PlayerCollision();
             }
         }
 

@@ -17,6 +17,10 @@ public class BombTakeDamage : EnemyTakeDamage
         {
             Destroy(this.gameObject);
         }
+    }
 
+    public void PlayerCollision()
+    {
+        Destroy(this.gameObject);
     }
 }
