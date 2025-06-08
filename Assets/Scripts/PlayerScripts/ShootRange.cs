@@ -38,7 +38,7 @@ public class ShootRange : MonoBehaviour
                 if(knockback != null)
                 {
                     knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-                    takeDamage.TakeDamege(chargeTime);
+                    takeDamage.SetTakeDamege(chargeTime);
                 }
             }
         }

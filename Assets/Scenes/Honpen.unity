@@ -385,7 +385,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &449914426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -572,6 +572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 1000
+  _timeLeftUntilDeath: 1
 --- !u!1 &517677524
 GameObject:
   m_ObjectHideFlags: 0
@@ -1013,6 +1014,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _bombPower: 2
   _bombEnemyPower: 5
+  _takeDamage: {fileID: 0}
 --- !u!114 &865035284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1040,6 +1042,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 2000
+  _timeLeftUntilDeath: 1
   _bombProtocol: {fileID: 865035283}
 --- !u!1 &1038184957
 GameObject:
@@ -1573,7 +1576,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!61 &1638775324
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1755,6 +1758,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 1000
+  _timeLeftUntilDeath: 2
 --- !u!1 &1682098742
 GameObject:
   m_ObjectHideFlags: 0

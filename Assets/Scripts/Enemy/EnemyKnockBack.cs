@@ -34,7 +34,6 @@ public class EnemyKnockBack : MonoBehaviour
 
     public virtual void KnockBackMethod()
     {
-        Debug.Log("‚«”ò‚Ñ");
         transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
         _enemyMove.IsKnockBacking = true;
         if (_force >= 0)
