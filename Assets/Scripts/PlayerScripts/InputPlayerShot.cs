@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,6 +25,7 @@ public class InputPlayerShot : MonoBehaviour
     private bool _isCharge = false;//チャージしてるかどうか
     private bool _isDecChargeTime = false; //チャージを減算中かどうか
     private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
+    private bool _hasShotUltimate = false; //ウルトを発動可能か
 
     //はじく理由付けが弱いのでそこらへんを考える
 
@@ -58,15 +60,30 @@ public class InputPlayerShot : MonoBehaviour
             case PlayerState.Ultimate:
                 _shape.UltShape(_playerAiming.Direction);
                 canShooting = (isrightTriggerInput || Input.GetButtonDown(FIREBUTTONNAME));
-                if (canShooting)
+
+                if (canShooting && !_hasShotUltimate)
                 {
-                    _vibe.StartCoroutine(_vibe.UltVibeProtocol());
-                    _ultShot.UltimateShotProtocol();
-                    _coinKeep.ReduceCoin();
+                    _hasShotUltimate = true;
+                    StartCoroutine(UltProtocolWithDelay());
+                }
+
+                // 入力を離したらリセットして再発動を可能に
+                if (!isrightTriggerInput && !Input.GetButton(FIREBUTTONNAME))
+                {
+                    _hasShotUltimate = false;
                 }
                 break;
-
         }
+    }
+
+    private IEnumerator UltProtocolWithDelay()
+    {
+        _vibe.StartCoroutine(_vibe.UltVibeProtocol());
+        _ultShot.UltimateShotProtocol();
+        yield return new WaitForSeconds(2.0f);
+        Debug.Log("コイン減少");
+        _coinKeep.UseUltimate();
+
     }
 
     private void FixedUpdate()

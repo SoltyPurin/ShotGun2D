@@ -9,7 +9,6 @@ public class UltimateShot : MonoBehaviour
     [SerializeField] private PlayerStateManager _stateManager = default;
     public void UltimateShotProtocol()
     {
-        _coinKeep.UseUltimate();
         float radius = 12f;       // 射程固定
         float maxAngle = 45f;     // 前方45度以内だけ
         float force = 2.5f;        // 高威力（吹き飛ばし力）

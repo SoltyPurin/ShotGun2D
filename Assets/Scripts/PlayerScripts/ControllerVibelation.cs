@@ -24,11 +24,12 @@ public class ControllerVibelation : MonoBehaviour
 
     public IEnumerator UltVibeProtocol()
     {
+        yield return null; // 1ÉtÉåÅ[ÉÄÇæÇØë“Ç¡ÇƒÇ©ÇÁ
         _gamepad.SetMotorSpeeds(1f,1f);
-        yield return new WaitForSeconds(1f);
-        _gamepad.SetMotorSpeeds(1, 0.5f);
+        yield return new WaitForSeconds(0.1f);
+        _gamepad.SetMotorSpeeds(1, 0f);
         yield return new WaitForSeconds(0.5f);
-        _gamepad.SetMotorSpeeds(0.5f, 1);
+        _gamepad.SetMotorSpeeds(0f, 1);
         yield return new WaitForSeconds(0.5f);
         _gamepad.SetMotorSpeeds(0.3f, 0.3f);
         yield return new WaitForSeconds(0.9f);

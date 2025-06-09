@@ -16,12 +16,13 @@ public class CoinKeep : MonoBehaviour
         get { return _totalGetCoins; }
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
             _usefulCoinCount += 5;
         }
+        Debug.Log(_usefulCoinCount);
     }
     public void AdditionCoin()
     {
@@ -36,6 +37,7 @@ public class CoinKeep : MonoBehaviour
 
     public void UseUltimate()
     {
+
         _usefulCoinCount -= NEEDUSEULTIMATECOIN;
         if(_usefulCoinCount < NEEDUSEULTIMATECOIN)
         {
