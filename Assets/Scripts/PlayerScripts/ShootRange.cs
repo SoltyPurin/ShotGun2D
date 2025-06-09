@@ -3,6 +3,7 @@
 public class ShootRange : MonoBehaviour
 {
     [SerializeField] private PlayerAiming _playerAiming = default;
+    [SerializeField] private PlayerStateManager _stateManager = default;
 
     [SerializeField] private int _segments = 60;
     [SerializeField] private float _angle = 90;
@@ -48,8 +49,8 @@ public class ShootRange : MonoBehaviour
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
         ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
-        armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-        armorTakeDamage.SetTakeDamege(chargeTime);
+        armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime,PlayerState.Normal);
+        armorTakeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
     }
 
     private void NormalHitObject(GameObject hitObject,float chargeTime)
@@ -59,7 +60,7 @@ public class ShootRange : MonoBehaviour
         if (knockback != null)
         {
             knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-            takeDamage.SetTakeDamege(chargeTime);
+            takeDamage.SetTakeDamege(chargeTime,_stateManager.PlayerState);
         }
     }
 

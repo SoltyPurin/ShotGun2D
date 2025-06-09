@@ -12,10 +12,12 @@ public class BombTakeDamage : EnemyTakeDamage
     {
         if (_hasExploted) return;
         float damage = chargeTime * _explosionMultiplier;
+        Debug.Log("”š”­ƒ_ƒ[ƒW‚Í" + damage);
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
             _bombProtocol.BombCircleCheck();
+            _coinKeep.AdditionCoin();
             Destroy(this.gameObject);
             _hasExploted = true;
         }
@@ -28,6 +30,7 @@ public class BombTakeDamage : EnemyTakeDamage
 
     public void NormalDeath()
     {
+        _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
 }

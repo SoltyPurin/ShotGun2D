@@ -5,11 +5,14 @@ using UnityEngine;
 public class UltimateShot : MonoBehaviour
 {
     [SerializeField] PlayerAiming _playerAiming = default;
+    [SerializeField] private CoinKeep _coinKeep = default;
+    [SerializeField] private PlayerStateManager _stateManager = default;
     public void UltimateShotProtocol()
     {
-        float t = Mathf.Clamp01(2 / 2f);
-        float radius = Mathf.Lerp(10f, 3f, t);
-        float maxAngle = Mathf.Lerp(5f, 90f, t);
+        _coinKeep.UseUltimate();
+        float radius = 12f;       // 射程固定
+        float maxAngle = 45f;     // 前方45度以内だけ
+        float force = 2.5f;        // 高威力（吹き飛ばし力）
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius);
 
@@ -23,33 +26,33 @@ public class UltimateShot : MonoBehaviour
                 GameObject hitObject = hit.gameObject;
                 if (!hitObject.CompareTag("Armor"))
                 {
-                    NormalHitObject(hitObject, 10);
+                    NormalHitObject(hitObject, force);
                 }
                 else
                 {
-                    ArmorHitObject(hitObject, 10);
+                    ArmorHitObject(hitObject, force);
                 }
             }
         }
     }
 
-    private void NormalHitObject(GameObject hitObject, float chargeTime)
+    private void NormalHitObject(GameObject hitObject, float force)
     {
         EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
         EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-            takeDamage.SetTakeDamege(chargeTime);
+            knockback.SetDirectionAndForce((Vector2)transform.position, force);
+            takeDamage.SetTakeDamege(force, PlayerState.Ultimate);
         }
     }
 
-    private void ArmorHitObject(GameObject hitObject, float chargeTime)
+    private void ArmorHitObject(GameObject hitObject, float force)
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
         ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
-        armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-        armorTakeDamage.SetTakeDamege(chargeTime);
+        armorKnockback.SetDirectionAndForce((Vector2)transform.position, force,PlayerState.Ultimate);
+        armorTakeDamage.SetTakeDamege(force, _stateManager.PlayerState);
     }
 
 

@@ -8,8 +8,12 @@ public class ArmorTakeDamage : EnemyTakeDamage
     [SerializeField] private float _guardMultiplier = 250;
     private float _guardMinDamage = 100;
     private float _damage = 0;
-    public override void SetTakeDamege(float chargeTime)
+    public override void SetTakeDamege(float chargeTime,PlayerState state)
     {
+        if(state == PlayerState.Ultimate)
+        {
+            StartCoroutine(DeathProtocol(2));
+        }
         bool isGuard = _armorKnockbackScript.IsFromFlont;
         if (isGuard) 
         {

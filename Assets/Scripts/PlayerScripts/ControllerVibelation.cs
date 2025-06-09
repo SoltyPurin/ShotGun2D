@@ -21,6 +21,19 @@ public class ControllerVibelation : MonoBehaviour
         _vibeValue = chargeTime / 2;
         _gamepad.SetMotorSpeeds(_vibeValue, _vibeValue);
     }
+
+    public IEnumerator UltVibeProtocol()
+    {
+        _gamepad.SetMotorSpeeds(1f,1f);
+        yield return new WaitForSeconds(1f);
+        _gamepad.SetMotorSpeeds(1, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        _gamepad.SetMotorSpeeds(0.5f, 1);
+        yield return new WaitForSeconds(0.5f);
+        _gamepad.SetMotorSpeeds(0.3f, 0.3f);
+        yield return new WaitForSeconds(0.9f);
+        _gamepad.SetMotorSpeeds(0, 0);
+    }
     /// <summary>
     /// コントローラーのレバブルの左右を決める
     /// </summary>

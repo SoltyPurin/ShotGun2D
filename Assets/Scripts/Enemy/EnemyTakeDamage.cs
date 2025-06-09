@@ -14,7 +14,7 @@ public class EnemyTakeDamage : MonoBehaviour
     [Header("€‚Ê‚Ü‚Å‚ÌŠÔ‚ğ’²®‚·‚é’l")]
     [SerializeField] protected float _deathTimeMultiplier = 2.5f;
     private GameObject _playerObject = default;
-    private CoinKeep _coinKeep = default;
+    protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
 
     private void Start()
@@ -22,14 +22,25 @@ public class EnemyTakeDamage : MonoBehaviour
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
     }
-    public virtual void SetTakeDamege(float chargeTime)
+    public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {
-        float damage = chargeTime * _damageMultiplier;
-        damage = Mathf.Max(damage, _minDamage);
-        _enemyHP = (_enemyHP - (int)damage);
-        if (_enemyHP<= 0)
+        if(state == PlayerState.Ultimate)
         {
-            StartCoroutine(DeathProtocol(chargeTime));
+            Debug.Log("‘¦€");
+            float delayInSeconds = 1.0f;
+            float fakeCharge = delayInSeconds * _deathTimeMultiplier;
+            StartCoroutine(DeathProtocol(fakeCharge));
+        }
+        else
+        {
+            float damage = chargeTime * _damageMultiplier;
+            damage = Mathf.Max(damage, _minDamage);
+            _enemyHP = (_enemyHP - (int)damage);
+            if (_enemyHP <= 0)
+            {
+                StartCoroutine(DeathProtocol(chargeTime));
+            }
+
         }
     }
 

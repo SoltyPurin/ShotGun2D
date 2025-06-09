@@ -56,9 +56,11 @@ public class InputPlayerShot : MonoBehaviour
                 break;
 
             case PlayerState.Ultimate:
-                canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));
+                _shape.UltShape(_playerAiming.Direction);
+                canShooting = (isrightTriggerInput || Input.GetButtonDown(FIREBUTTONNAME));
                 if (canShooting)
                 {
+                    _vibe.StartCoroutine(_vibe.UltVibeProtocol());
                     _ultShot.UltimateShotProtocol();
                     _coinKeep.ReduceCoin();
                 }
@@ -69,6 +71,10 @@ public class InputPlayerShot : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_stateManager.PlayerState != PlayerState.Normal)
+        {
+            return; // ウルト中など、チャージを扱わないときは何もしない
+        }
         if (_chargeTime >= 0 && !_isCharge)
         {
             ChargeTimeDecrease();
