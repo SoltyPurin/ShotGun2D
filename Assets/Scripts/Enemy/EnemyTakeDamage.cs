@@ -13,6 +13,15 @@ public class EnemyTakeDamage : MonoBehaviour
     [SerializeField] protected int _explosionMultiplier = 1000;
     [Header("éÄÇ Ç‹Ç≈ÇÃéûä‘Çí≤êÆÇ∑ÇÈíl")]
     [SerializeField] protected float _deathTimeMultiplier = 2.5f;
+    private GameObject _playerObject = default;
+    private CoinKeep _coinKeep = default;
+    private readonly string PLAYERTAGNAME = "Player";
+
+    private void Start()
+    {
+        _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
+        _coinKeep = _playerObject.GetComponent<CoinKeep>();
+    }
     public virtual void SetTakeDamege(float chargeTime)
     {
         float damage = chargeTime * _damageMultiplier;
@@ -38,6 +47,7 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         yield return new WaitForSeconds(timeLeftUntilDeath);
+        _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
 
     }

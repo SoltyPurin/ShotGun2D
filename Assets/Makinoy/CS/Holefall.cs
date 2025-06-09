@@ -2,20 +2,15 @@ using UnityEngine;
 
 public class Holefall : MonoBehaviour
 {
-    Animator _animator;
-    GameObject _parent;
-    private void Start()
-    {
-        _parent = gameObject.transform.parent.gameObject;
-        _animator = _parent.GetComponent<Animator>();
-    }
-
+    [SerializeField]private Animator _animator;
+    [SerializeField] private CoinKeep _coinKeep = default;
+    private readonly string HOLETAGNAME = "Hole";
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Hole")
+        if (collision.gameObject.tag == HOLETAGNAME)
         {
             _animator.SetBool("_fallOut",true);
+            _coinKeep.ReduceCoin();
         }
-
     }
 }

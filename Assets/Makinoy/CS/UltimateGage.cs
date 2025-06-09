@@ -1,7 +1,7 @@
 
 using UnityEngine;
 
-public class MustOfDie : MonoBehaviour
+public class UltimateGage : MonoBehaviour
 {
     [SerializeField] private GameObject _player;
     [SerializeField] private GameObject _gage;
@@ -10,7 +10,7 @@ public class MustOfDie : MonoBehaviour
 
     void Update()//必殺技の使用可能ストック
     {
-        _gageCount = _player.GetComponent<CoinKeep>()._usefulCoinCount;
+        _gageCount = _player.GetComponent<CoinKeep>().UsefullCoin;
         if (_gageCount >= 5)
         {
             _gage.SetActive(true);
