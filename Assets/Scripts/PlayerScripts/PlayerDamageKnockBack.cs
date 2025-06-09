@@ -5,7 +5,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private Vector2 _contactNormal = default;
 
     [Header("吹き飛ぶ力")]
-    [SerializeField] private float _force = 10; 
+    [SerializeField] private float _force = 10;
+    [SerializeField, Header("レバブルのスクリプト")] private ControllerVibelation _viblration = default;
     private float _originForce = default;//吹き飛ぶ力を保存する
 
     private bool _isKnockBacking = false; //ノックバック中かを確認する
@@ -20,12 +21,18 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         _contactNormal = collision.contacts[0].normal;
         _isKnockBacking = true;
+        _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         if (collision.gameObject.CompareTag(ENEMYBULLETTAGNAME))
         {
             Destroy(collision.gameObject);
         }
     }
 
+    /// <summary>
+    /// 爆発でノックバックするスクリプト
+    /// </summary>
+    /// <param name="direction">吹き飛ぶ方向</param>
+    /// <param name="power">吹き飛ぶ力</param>
     public void SetDirection(Vector3 direction, float power)
     {
         //チャージ時間の乗を求める
