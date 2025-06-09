@@ -7,7 +7,6 @@ public class ArmorTakeDamage : EnemyTakeDamage
     [Header("ガードしたときに食らうダメージの乗算用数字")]
     [SerializeField] private float _guardMultiplier = 250;
     private float _guardMinDamage = 100;
-    private float _minDamage = 200;
     private float _damage = 0;
     public override void SetTakeDamege(float chargeTime)
     {
@@ -23,9 +22,6 @@ public class ArmorTakeDamage : EnemyTakeDamage
             _damage = Mathf.Max(_damage, _minDamage);
         }
         _enemyHP = (_enemyHP - (int)_damage);
-        Debug.Log("ダメージは" + _damage);
-
-        Debug.Log("残りHP" + _enemyHP);
 
         if (_enemyHP <= 0)
         {

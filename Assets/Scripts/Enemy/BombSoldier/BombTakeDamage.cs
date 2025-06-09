@@ -15,11 +15,18 @@ public class BombTakeDamage : EnemyTakeDamage
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
+            _bombProtocol.BombCircleCheck();
             Destroy(this.gameObject);
+            _hasExploted = true;
         }
     }
 
     public void PlayerCollision()
+    {
+        Destroy(this.gameObject);
+    }
+
+    public void NormalDeath()
     {
         Destroy(this.gameObject);
     }

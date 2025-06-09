@@ -8,7 +8,7 @@ public class EnemyTakeDamage : MonoBehaviour
     [Header("チャージ時間に乗算する数値")]
     [SerializeField] protected int _damageMultiplier = 499;
     [Header("ノーチャージでも与えられる最低ダメージ")]
-    [SerializeField] private int _minDamage = 200;
+    [SerializeField] protected int _minDamage = 200;
     [Header("爆発に乗算する値")]
     [SerializeField] protected int _explosionMultiplier = 1000;
     [Header("死ぬまでの時間を調整する値")]
