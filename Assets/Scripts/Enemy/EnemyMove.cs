@@ -13,8 +13,6 @@ public class EnemyMove : MonoBehaviour
     protected private readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
     [Header("移動速度")]
     [SerializeField]protected float _moveSpeed = 5;//移動速度
-    [Header("吹き飛ばす値")]
-    [SerializeField] protected float _knockBackValue = 1;//吹き飛ぶ値
     [Header("プレイヤーと取る距離")]
     [SerializeField] protected float _keepDistance = 0;//プレイヤーと取る距離
 
@@ -22,10 +20,6 @@ public class EnemyMove : MonoBehaviour
     public bool IsKnockBacking
     {
         set { _isKnockBacking = value; }
-    }
-    public float KnockBackValue
-    {
-        get { return _knockBackValue; }//ノックバック値を参照できるようにする
     }
 
     private void Start()

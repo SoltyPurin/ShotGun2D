@@ -1,0 +1,26 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class BombTakeDamage : EnemyTakeDamage
+{
+    [Header("”š”­ƒvƒƒgƒRƒ‹İ’è")]
+    [SerializeField] private BombProtocol _bombProtocol = default;
+    private bool _hasExploted = false;
+
+    public override void SetExplosionDamgage(float chargeTime)
+    {
+        if (_hasExploted) return;
+        float damage = chargeTime * _explosionMultiplier;
+        _enemyHP = (_enemyHP - (int)damage);
+        if (_enemyHP <= 0)
+        {
+            Destroy(this.gameObject);
+        }
+    }
+
+    public void PlayerCollision()
+    {
+        Destroy(this.gameObject);
+    }
+}
