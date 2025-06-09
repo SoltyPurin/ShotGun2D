@@ -23,11 +23,9 @@ public class WaveObj : MonoBehaviour
 
     public void PopAnim()
     {
-        if(_animator == null)
+        if(_animator != null)
         {
-            return;
+            _animator.SetTrigger("Pop");
         }
-
-        _animator.SetTrigger("Pop");
     }
 }

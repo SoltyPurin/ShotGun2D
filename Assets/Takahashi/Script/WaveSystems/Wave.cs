@@ -3,33 +3,50 @@ using UnityEngine;
 
 /// <summary>
 /// 1つのウェーブに出現するオブジェクトを管理するクラスで、オブジェクトと出現タイミングを設定できる。
-/// 終端に無を設定し時間を長めに取ると次ウェーブまでのインターバルに利用できる。
-/// 使う際には空オブジェクトにこれをアタッチし、子オブジェクトに敵を配置する。
+/// 使う際には空オブジェクトにこれをアタッチし、子オブジェクトに敵を配置、その敵をリストに追加しよう。
 /// </summary>
 public class Wave : MonoBehaviour
 {
+    #region structs
+    [System.Serializable]
+    private struct GimmickData
+    {
+        public int _generateFrame; //ギミックが出現するまでの時間
+        public WaveGimmick _waveGimmick; //WaveGimmickを継承したギミックを設定
+    }
+
     [System.Serializable]
     private struct ObjData
     {
         public int _generateFrame; //オブジェクトが出現するまでの時間
         public WaveObj _waveObj; //WaveObjを継承した敵を設定
     }
+    #endregion
 
-    [SerializeField, Header("オブジェクトの格納場所")]
+    [SerializeField, Header("ギミックの格納場所")]
+    private List<GimmickData> _gimmickList;
+
+    [SerializeField, Header("敵の格納場所")]
     private List<ObjData> _objList;
 
+    //その他変数
+    private int _nowGimmick = 0;
     private int _nowObj = 0;
-    private int _frame = 0;
+    private int _gimmickFrame = 0;
+    private int _objFrame = 0;
+    private bool _gimmickSet = false;
     private bool _waveEnd = false;
 
     private void Start()
     {
+        _gimmickFrame = 0;
+        _objFrame = 0;
         ObjSetFalse();
     }
 
     private void FixedUpdate()
     {
-        ObjSetTrue();
+        GimmickSetTrue();
     }
 
     /// <summary>
@@ -37,6 +54,14 @@ public class Wave : MonoBehaviour
     /// </summary>
     private void ObjSetFalse()
     {
+        for(int i = 0; i < _gimmickList.Count; i++)
+        {
+            if (_gimmickList[i]._waveGimmick)
+            {
+                _gimmickList[i]._waveGimmick.gameObject.SetActive(false);
+            }
+        }
+
         for(int i = 0; i < _objList.Count; i++)
         {
             if (_objList[i]._waveObj)
@@ -47,7 +72,39 @@ public class Wave : MonoBehaviour
     }
 
     /// <summary>
-    /// オブジェクトの有効化用メソッド
+    /// ギミックの有効化用メソッド
+    /// </summary>
+    private void GimmickSetTrue()
+    {
+        //ギミックが無い、もしくは有効化完了したら敵の有効化へ
+        if(_gimmickList.Count <= 0 || _gimmickSet)
+        {
+            ObjSetTrue();
+            return;
+        }
+
+        _gimmickFrame++;
+
+        //generateFrame分時間が経ったら有効化して次へ
+        while(_gimmickFrame >= _gimmickList[_nowGimmick]._generateFrame)
+        {
+            if (_gimmickList[_nowGimmick]._waveGimmick != null)
+            {
+                _gimmickList[_nowGimmick]._waveGimmick.gameObject.SetActive(true);
+                _gimmickList[_nowGimmick]._waveGimmick.GimmickPopAnm();
+            }
+
+            NextGimmick();
+
+            if (_gimmickSet)
+            {
+                break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 敵の有効化用メソッド
     /// </summary>
     private void ObjSetTrue()
     {
@@ -57,12 +114,12 @@ public class Wave : MonoBehaviour
             return;
         }
 
-        _frame++;
+        _objFrame++;
 
         //generateFrame以上の時間が経ったらオブジェクトを有効化
-        while(_frame >= _objList[_nowObj]._generateFrame)
+        while(_objFrame >= _objList[_nowObj]._generateFrame)
         {
-            if (_objList[_nowObj]._waveObj)
+            if (_objList[_nowObj]._waveObj != null)
             {
                 _objList[_nowObj]._waveObj.gameObject.SetActive(true);
                 _objList[_nowObj]._waveObj.PopAnim();
@@ -78,6 +135,23 @@ public class Wave : MonoBehaviour
     }
 
     /// <summary>
+    /// 次有効化するギミックの位置に遷移するメソッド
+    /// </summary>
+    private void NextGimmick()
+    {
+        if(_nowGimmick < (_gimmickList.Count - 1))
+        {
+            _nowGimmick++;
+            _gimmickFrame = 0;
+        }
+        else
+        {
+            _gimmickSet = true;
+        }
+
+    }
+
+    /// <summary>
     /// 次に有効化するオブジェクトの位置に遷移するメソッド
     /// </summary>
     private void NextObj()
@@ -86,7 +160,7 @@ public class Wave : MonoBehaviour
         if(_nowObj < (_objList.Count - 1))
         {
             ++_nowObj;
-            _frame = 0;
+            _objFrame = 0;
         }
         else
         {
