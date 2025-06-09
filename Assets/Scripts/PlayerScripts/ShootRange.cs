@@ -47,8 +47,9 @@ public class ShootRange : MonoBehaviour
     private void ArmorHitObject(GameObject hitObject, float chargeTime)
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
-        Vector2 direction = hitObject.transform.position - transform.position.normalized;
-        armorKnockback.SetDirectionAndForce(direction, chargeTime);
+        ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
+        armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+        armorTakeDamage.SetTakeDamege(chargeTime);
     }
 
     private void NormalHitObject(GameObject hitObject,float chargeTime)

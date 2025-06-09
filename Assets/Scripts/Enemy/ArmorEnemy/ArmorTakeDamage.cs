@@ -1,6 +1,3 @@
-using NUnit.Framework.Api;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ArmorTakeDamage : EnemyTakeDamage
@@ -12,7 +9,8 @@ public class ArmorTakeDamage : EnemyTakeDamage
     private float _damage = 0;
     public override void SetTakeDamege(float chargeTime)
     {
-        if (_armorKnockbackScript.IsFromFlont)
+        bool isGuard = _armorKnockbackScript.IsFromFlont;
+        if (isGuard) 
         {
             _damage = chargeTime * _guardMultiplier;
         }
@@ -20,7 +18,9 @@ public class ArmorTakeDamage : EnemyTakeDamage
         {
             _damage = chargeTime * _damageMultiplier;
         }
+        Debug.Log("ダメージは" + _damage);
         _enemyHP = (_enemyHP - (int)_damage);
+        Debug.Log("残りHP" + _enemyHP);
         if (_enemyHP <= 0)
         {
             StartCoroutine(DeathProtocol(chargeTime));
