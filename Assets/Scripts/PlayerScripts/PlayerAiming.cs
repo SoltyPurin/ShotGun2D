@@ -35,7 +35,13 @@ public class PlayerAiming : MonoBehaviour
 
     private void FixedUpdate()
     {
+    }
+
+    private void Update()
+    {
         Aiming(); //エイムのメソッド呼び出し
+
+
     }
 
     private void Aiming()
@@ -47,9 +53,10 @@ public class PlayerAiming : MonoBehaviour
             //右スティックのベクトルを角度に変換する
             float angle = Mathf.Atan2(_rightStickInput.y, _rightStickInput.x) * Mathf.Rad2Deg;
             //オイラー角をクオータニオンに変換する
-            Quaternion rotation = Quaternion.Euler(0, 0, angle);
-            //プレイヤーを回転させる
-            _playerObject.transform.rotation = rotation;
+            Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
+            //Lerpで線形補正を行い滑らかに回転させる
+            _playerObject.transform.rotation = Quaternion.Lerp(_playerObject.transform.rotation, targetRotation, 0.2f);
+
             //方向変数に右スティックの入力値を正規化して代入
             _direction = new Vector3(_rightStickInput.x, _rightStickInput.y,0).normalized;
             _shape.NotShootTimeDirection = _direction;
