@@ -6,7 +6,7 @@ using UnityEngine;
 /// </summary>
 public class TestEnemyControll : WaveObj
 {
-    [SerializeField]
+    [SerializeField, Header("死ぬまでのカウントダウン")]
     private int _debugCount = 0;
 
     private int _count = 0;

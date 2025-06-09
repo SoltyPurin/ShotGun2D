@@ -65,6 +65,7 @@ public class Wave : MonoBehaviour
             if (_objList[_nowObj]._waveObj)
             {
                 _objList[_nowObj]._waveObj.gameObject.SetActive(true);
+                _objList[_nowObj]._waveObj.PopAnim();
             }
 
             NextObj();
