@@ -3,7 +3,8 @@ using UnityEngine;
 public enum PlayerState
 {
     Normal,
-    Ultimate
+    Ultimate,
+    Fall
 }
 
 
@@ -23,5 +24,10 @@ public class PlayerStateManager : MonoBehaviour
     public void NormalState()
     {
         _playerState = PlayerState.Normal;
+    }
+
+    public void FallState()
+    {
+        _playerState = PlayerState.Fall;
     }
 }

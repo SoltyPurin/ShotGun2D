@@ -11,6 +11,8 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private Rigidbody2D _rigidbody = default;
 
     [SerializeField] private PlayerKnockBack _playerKnockBack = default;
+
+    [SerializeField] private PlayerStateManager _playerStateManger = default;
     private void Start()
     {
         if(Gamepad.current == null)//コントローラーがない場合はリターン
@@ -22,6 +24,10 @@ public class PlayerMove : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if(_playerStateManger.PlayerState == PlayerState.Fall)
+        {
+            return ; //落下中は操作不可能にするため早期リターン
+        }
         Move();//移動のメソッド呼び出し
     }
 

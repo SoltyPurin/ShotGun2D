@@ -73,6 +73,9 @@ public class InputPlayerShot : MonoBehaviour
                     _hasShotUltimate = false;
                 }
                 break;
+
+                case PlayerState.Fall:
+                break;
         }
     }
 

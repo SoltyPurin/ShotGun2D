@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4720408322028762268}
   - component: {fileID: 8330095353081276629}
   - component: {fileID: 1317789038031260260}
+  - component: {fileID: -1308328185706996907}
   m_Layer: 6
   m_Name: KeepDistance
   m_TagString: Enemy
@@ -211,3 +212,25 @@ MonoBehaviour:
   _minDamage: 200
   _explosionMultiplier: 1000
   _deathTimeMultiplier: 2.5
+--- !u!95 &-1308328185706996907
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3912225342752675877}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0d8ac7f931040f049bc2ea16e0a7ddd1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

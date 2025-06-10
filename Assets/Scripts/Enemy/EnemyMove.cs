@@ -22,6 +22,12 @@ public class EnemyMove : MonoBehaviour
         set { _isKnockBacking = value; }
     }
 
+    private bool _isFalling = false;
+    public bool IsFalling
+    {
+        set { _isFalling = value; }
+    }
+
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
@@ -29,7 +35,7 @@ public class EnemyMove : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_isKnockBacking)
+        if (_isKnockBacking || _isFalling) //ノックバック中または落下中は移動しないようにする
         {
             return;
         }

@@ -44,6 +44,14 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
+    public void FallDamage()
+    {
+        Debug.Log("Ž€–S");
+        _enemyHP -= _enemyHP;
+        _coinKeep.AdditionCoin();
+        Destroy(this.gameObject);
+    }
+
     public virtual void SetExplosionDamgage(float chargeTime)
     {
         float damage = chargeTime * _explosionMultiplier;
