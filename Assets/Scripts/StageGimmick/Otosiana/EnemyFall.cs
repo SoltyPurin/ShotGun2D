@@ -22,8 +22,10 @@ public class EnemyFall : MonoBehaviour
     {
         EnemyTakeDamage takeDamage = collisionObject.GetComponent<EnemyTakeDamage>();
         EnemyMove enemyMove = collisionObject.GetComponent<EnemyMove>();
+        Animator enemyAnimator = collisionObject.GetComponent<Animator>();
+        enemyAnimator.enabled = true;
         yield return new WaitForSeconds(ANIMATIONPLAYTIME);
         takeDamage.FallDamage();
-        enemyMove.IsFalling = true;
+        enemyMove.EnemyState = EnemyState.fall;
     }
 }

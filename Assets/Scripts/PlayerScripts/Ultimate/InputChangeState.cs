@@ -39,6 +39,5 @@ public class InputChangeState : MonoBehaviour
             }
         }
 
-        Debug.Log($"状態: {_stateManager.PlayerState} / ウルトアクティブ: {_ultimateActive}");
     }
 }
