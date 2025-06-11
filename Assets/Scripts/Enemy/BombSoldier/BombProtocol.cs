@@ -28,7 +28,7 @@ public class BombProtocol : MonoBehaviour
             if (knockback != null)
             {
                 Vector3 direction = (this.transform.position - collision.transform.position).normalized;
-                knockback.SetDirection(direction, _bombPower);
+                knockback.SetDirection(direction, _bombPower,this.gameObject);
                 _takeDamage.PlayerCollision();
             }
         }

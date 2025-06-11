@@ -40,7 +40,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// </summary>
     /// <param name="direction">吹き飛ぶ方向</param>
     /// <param name="power">吹き飛ぶ力</param>
-    public void SetDirection(Vector3 direction, float power)
+    public void SetDirection(Vector3 direction, float power,GameObject collision)
     {
         //チャージ時間の乗を求める
         float powValue = Mathf.Pow(power, 5f);
@@ -48,6 +48,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _force = Mathf.Lerp(3, powValue, 0.5f);
         _contactNormal = direction ;
         _isKnockBacking = true;
+        _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         //見てる方向と反対方向に力を加える
         //吹っ飛びが遅いためフワフワに見える
     }
