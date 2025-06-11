@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2960472435948528550}
   - component: {fileID: 8792405174799497697}
   - component: {fileID: 1838601135015593080}
+  - component: {fileID: 2523317582143897786}
   - component: {fileID: 837886951013589237}
   - component: {fileID: -3779005088622481927}
   m_Layer: 6
@@ -129,7 +130,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41a0654721ec0a245b0f8668e2dd0f72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _avoidanceTime: 6
   _moveSpeed: 3
   _keepDistance: 0
 --- !u!114 &8792405174799497697
@@ -163,6 +163,19 @@ MonoBehaviour:
   _explosionMultiplier: 1000
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 2960472435948528550}
+--- !u!114 &2523317582143897786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569938734499806257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 0}
 --- !u!95 &837886951013589237
 Animator:
   serializedVersion: 7
@@ -171,7 +184,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 569938734499806257}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 0d8ac7f931040f049bc2ea16e0a7ddd1, type: 2}
   m_CullingMode: 0
