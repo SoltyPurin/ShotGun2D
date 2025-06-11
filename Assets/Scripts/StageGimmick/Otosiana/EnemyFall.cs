@@ -6,26 +6,25 @@ public class EnemyFall : MonoBehaviour
 {
     private readonly string PLAYERTAGNAME = "Player";
     private readonly string ENEMYBULLETNAME = "EnemyBullet";
-    private const float ANIMATIONPLAYTIME = 2;
-    private void OnTriggerEnter2D(Collider2D collision)
+
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        bool cantFallObject = collision.CompareTag(ENEMYBULLETNAME) || collision.CompareTag(PLAYERTAGNAME);
+        bool cantFallObject = collision.gameObject.CompareTag(ENEMYBULLETNAME) || collision.gameObject.CompareTag(PLAYERTAGNAME);
         if (!cantFallObject)
         {
-            Animator animator = collision.GetComponent<Animator>();
-            animator.SetBool("_fallOut", true);
-            StartCoroutine(FallMethod(collision.gameObject));
+            EnemyKnockBack enKnockback = collision.gameObject.GetComponent<EnemyKnockBack>();
+            if (enKnockback.CanKnockBack)
+            {
+                collision.gameObject.transform.position = this.transform.position;
+                Animator animator = collision.gameObject.GetComponent<Animator>();
+                animator.enabled = true;
+                animator.SetBool("_fallOut", true);
+                EnemyTakeDamage takeDamage = collision.gameObject.GetComponent<EnemyTakeDamage>();
+                takeDamage.FallDamage();
+            }
+
         }
+
     }
 
-    private IEnumerator FallMethod(GameObject collisionObject)
-    {
-        EnemyTakeDamage takeDamage = collisionObject.GetComponent<EnemyTakeDamage>();
-        EnemyMove enemyMove = collisionObject.GetComponent<EnemyMove>();
-        Animator enemyAnimator = collisionObject.GetComponent<Animator>();
-        enemyAnimator.enabled = true;
-        yield return new WaitForSeconds(ANIMATIONPLAYTIME);
-        takeDamage.FallDamage();
-        enemyMove.EnemyState = EnemyState.fall;
-    }
 }

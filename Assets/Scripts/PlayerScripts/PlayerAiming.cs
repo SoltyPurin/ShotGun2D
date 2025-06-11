@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class PlayerAiming : MonoBehaviour
 {
+    [SerializeField, Header("減算中かどうかを取得する")]
+    private InputPlayerShot _inputShot = default;
     //右スティックの入力値を代入するための変数
     private Vector2 _rightStickInput;
     //ゲームパッドの変数
@@ -36,8 +38,12 @@ public class PlayerAiming : MonoBehaviour
 
     private void Update()
     {
+        if (_inputShot.IsDecChargeTime)
+        {
+            return; //チャージ減算中はエイムがうごかないようにする
+        }
         Aiming(); //エイムのメソッド呼び出し
-
+        //反動がある間はエイムが動かないようにする
 
     }
 

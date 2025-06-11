@@ -100,7 +100,6 @@ GameObject:
   - component: {fileID: 7799647451314056872}
   - component: {fileID: 74246073663758343}
   - component: {fileID: 7656891554408899559}
-  - component: {fileID: 6018952223799685004}
   - component: {fileID: 3971810067849012142}
   - component: {fileID: 24212004473057896}
   m_Layer: 0
@@ -191,7 +190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _avoidanceTime: 4
-  _moveSpeed: 1.1
+  _moveSpeed: 5
   _keepDistance: 0
 --- !u!114 &5564647564669622009
 MonoBehaviour:
@@ -224,6 +223,7 @@ MonoBehaviour:
   _minDamage: 200
   _explosionMultiplier: 1000
   _deathTimeMultiplier: 2.5
+  _enemyMove: {fileID: 7068965306413463037}
   _armorKnockbackScript: {fileID: 5564647564669622009}
   _guardMultiplier: 250
 --- !u!58 &7799647451314056872
@@ -311,20 +311,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6018952223799685004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5726445688539157005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 422351bc25542ee4ebc6088e729c8c40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _rayDistance: 5
-  _enemyMove: {fileID: 7068965306413463037}
 --- !u!114 &3971810067849012142
 MonoBehaviour:
   m_ObjectHideFlags: 0

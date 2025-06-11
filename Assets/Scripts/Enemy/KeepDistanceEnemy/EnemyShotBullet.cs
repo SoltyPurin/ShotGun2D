@@ -15,6 +15,9 @@ public class EnemyShotBullet : MonoBehaviour
 
     private float _lifetime = 0.0f;
 
+    [SerializeField, Header("e’e‚Ì‚Á”ò‚Ñ")]
+    private float _bulletBlowAway = 2f;
+
     //ƒvƒŒƒCƒ„[‚Ì‚¢‚é•ûŒü‚É”ò‚Î‚·‚½‚ß‚É‰ñ“]‚³‚¹‚é
     public void DirectionSetting(Vector2 bulletDirection)
     {
@@ -31,6 +34,16 @@ public class EnemyShotBullet : MonoBehaviour
             {
                 Destroy(this.gameObject);
             }
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            PlayerDamageKnockBack damageKnockBack = collision.GetComponent<PlayerDamageKnockBack>();
+            damageKnockBack.SetDirection(_direction , _bulletBlowAway,this.gameObject);
+            Destroy(this.gameObject);
         }
     }
 
