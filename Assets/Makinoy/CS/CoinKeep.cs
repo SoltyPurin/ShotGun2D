@@ -22,6 +22,7 @@ public class CoinKeep : MonoBehaviour
         {
             _usefulCoinCount += 5;
         }
+        Debug.Log(_usefulCoinCount);
     }
     public void AdditionCoin()
     {
@@ -31,7 +32,10 @@ public class CoinKeep : MonoBehaviour
 
     public void ReduceCoin()
     {
-        _usefulCoinCount--;
+        if (_usefulCoinCount > 0)
+        {
+            _usefulCoinCount--;
+        }
     }
 
     public void UseUltimate()

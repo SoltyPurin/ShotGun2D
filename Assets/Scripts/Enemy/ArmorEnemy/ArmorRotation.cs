@@ -31,6 +31,5 @@ public class ArmorRotation : MonoBehaviour
             transform.rotation = Quaternion.Euler(0, 0, angle-90);
             _initRotateTime = 0;
         }
-        Debug.Log(transform.eulerAngles);
     }
 }
