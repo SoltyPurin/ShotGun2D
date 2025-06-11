@@ -8,6 +8,11 @@ public class EnemyRayCast : MonoBehaviour
     [SerializeField, Header("ˆÚ“®ƒXƒNƒŠƒvƒg“o˜^")] private EnemyMove _enemyMove = default;
     private GameObject _playerObject = default;
     private readonly string PLAYERTAGNAME = "Player";
+    private GameObject _fallHole = default;
+    public GameObject FallHole
+    {
+        get { return _fallHole; }
+    }
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
@@ -30,17 +35,8 @@ public class EnemyRayCast : MonoBehaviour
 
             if (hit.collider != null)
             {
-                _enemyMove.EnemyState = EnemyState.avoidance;
+                _fallHole = hit.collider.gameObject;
             }
         }
-        //if (hit)
-        //{
-        //    _enemyMove.EnemyState = EnemyState.avoidance;
-        //    Debug.DrawRay(transform.position, direction, Color.green);
-        //}
-        //else
-        //{
-        //    Debug.DrawRay(transform.position, direction, Color.red);
-        //}
     }
 }

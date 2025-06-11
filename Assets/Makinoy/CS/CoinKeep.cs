@@ -22,7 +22,6 @@ public class CoinKeep : MonoBehaviour
         {
             _usefulCoinCount += 5;
         }
-        Debug.Log(_usefulCoinCount);
     }
     public void AdditionCoin()
     {

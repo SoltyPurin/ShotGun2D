@@ -13,6 +13,8 @@ public class EnemyTakeDamage : MonoBehaviour
     [SerializeField] protected int _explosionMultiplier = 1000;
     [Header("死ぬまでの時間を調整する値")]
     [SerializeField] protected float _deathTimeMultiplier = 2.5f;
+    [SerializeField, Header("ステート切り替えのためのスクリプト")]
+    private EnemyMove _enemyMove = default;
     private GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
@@ -26,7 +28,6 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         if(state == PlayerState.Ultimate)
         {
-            Debug.Log("即死");
             float delayInSeconds = 1.0f;
             float fakeCharge = delayInSeconds * _deathTimeMultiplier;
             StartCoroutine(DeathProtocol(fakeCharge));
@@ -46,12 +47,17 @@ public class EnemyTakeDamage : MonoBehaviour
 
     public void FallDamage()
     {
-        Debug.Log("死亡");
+        Debug.Log("落下死");
+        _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
         _coinKeep.AdditionCoin();
+        StartCoroutine(FallDeathProtocol());
+    }
+    private IEnumerator FallDeathProtocol()
+    {
+        yield return new WaitForSeconds(2);
         Destroy(this.gameObject);
     }
-
     public virtual void SetExplosionDamgage(float chargeTime)
     {
         float damage = chargeTime * _explosionMultiplier;
