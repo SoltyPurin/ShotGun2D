@@ -53,8 +53,9 @@ public class BombProtocol : MonoBehaviour
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = Vector2.right;
             float angle = Vector2.Angle(forward, directionToTarget);
-
                 GameObject hitObject = hit.gameObject;
+            if (!hit.gameObject.CompareTag("Bomb"))
+                {
                 EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
                 EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
                 if (knockback != null)
@@ -62,6 +63,13 @@ public class BombProtocol : MonoBehaviour
                     knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
                     takeDamage.SetExplosionDamgage(_bombEnemyPower);
                 }
+            }
+            else
+            {
+                BombTakeDamage bombTakedamage = hitObject.GetComponent<BombTakeDamage>();
+                bombTakedamage.NormalDeath();
+
+            }
         }
     }
 

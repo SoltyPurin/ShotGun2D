@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 8593066497417634403}
   - component: {fileID: 9142123520600165846}
   - component: {fileID: 6344472134872110802}
+  - component: {fileID: 53707849217583288}
+  - component: {fileID: 3227001246406509966}
   m_Layer: 0
   m_Name: BomSoldier
   m_TagString: Bomb
@@ -102,6 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f50909076818c64a86345cb78ea7800, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 53707849217583288}
+  _avoidanceTime: 5
   _moveSpeed: 0.9
   _keepDistance: 0
 --- !u!114 &5916467773157300713
@@ -145,7 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 2000
-  _damageMultiplier: 499
+  _damageMultiplier: 500
+  _minDamage: 200
   _explosionMultiplier: 1000
   _deathTimeMultiplier: 1.5
   _bombProtocol: {fileID: 5916467773157300713}
@@ -212,3 +217,39 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!95 &53707849217583288
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 752533314310443174}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0d8ac7f931040f049bc2ea16e0a7ddd1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3227001246406509966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 752533314310443174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422351bc25542ee4ebc6088e729c8c40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rayDistance: 5
+  _enemyMove: {fileID: 3029569047668965814}

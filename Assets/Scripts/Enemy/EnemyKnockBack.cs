@@ -35,14 +35,14 @@ public class EnemyKnockBack : MonoBehaviour
     public virtual void KnockBackMethod()
     {
         transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
-        _enemyMove.IsKnockBacking = true;
+        _enemyMove.EnemyState = EnemyState.knockback;
         if (_force >= 0)
         {
             _force -= 0.5f;
         }
         else
         {
-            _enemyMove.IsKnockBacking = false;
+            _enemyMove.EnemyState = EnemyState.move;
         }
     }
 }
