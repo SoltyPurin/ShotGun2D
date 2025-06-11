@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.ExceptionServices;
 using UnityEngine;
 
 /// <summary>
@@ -12,9 +13,27 @@ public class WaveManager : MonoBehaviour
     [SerializeField, Min(0), Header("ウェーブの番号")]
     private int _waveIndex = 0;
 
+    [SerializeField, Header("BGM管理システム")]
+    private BGMControl_Ver2 _bgmControll = default;
+
+    [SerializeField, Header("UI管理システム")]
+    private WaveUIManager _uiManager = default;
+
+    [SerializeField, Header("遷移にかかる時間")]
+    private float _transitionInterval = 3.0f;
+    [SerializeField]
+    private float _bossTransitionInterval = 5.0f;
+
     private  List<Wave> _cloneList = new List<Wave>();
     private int _cloneIndex = 0;
+    private float _transitionTimer = 0.0f;
     private bool _listEnd = false;
+    private bool _canTransition = true;
+
+    private const float CUT_ON_TIME = 1.0f;
+    private const float CUT_ON_VALUE = 1000f;
+    private const float CUT_OFF_TIME = 3.0f;
+    private const float FADE_OUT_TIME = 3.0f;
 
     #region シングルトン化
     [HideInInspector]
@@ -35,13 +54,21 @@ public class WaveManager : MonoBehaviour
 
     private void Start()
     {
+        _transitionTimer = 0.0f;
         _cloneList.Clear();
         StartWave(_cloneIndex);
     }
 
     private void FixedUpdate()
     {
-        WaveDelete();
+        if(_canTransition)
+        {
+            WaveDelete();
+        }
+        else
+        {
+            WaveTransition();
+        }
     }
 
     /// <summary>
@@ -50,6 +77,23 @@ public class WaveManager : MonoBehaviour
     /// <param name="index">index番目のウェーブを複製しcloneListに格納する。</param>
     private void StartWave(int index)
     {
+        int waveCount = index + 1;
+        if (_waveList[index]._waveType == Wave.WaveType.Boss)
+        {
+            _uiManager.TextChange("BOSS");
+            _uiManager.HiddenText();
+            _bgmControll.BGM_Start(1);
+        }
+        else
+        {
+            _uiManager.TextChange("Wave " + waveCount);
+            _uiManager.HiddenText();
+
+            if (index == 0)
+            {
+                _bgmControll.BGM_Start(0);
+            }
+        }
         _cloneList.Add((Wave)Instantiate(_waveList[index]));
     }
 
@@ -90,11 +134,13 @@ public class WaveManager : MonoBehaviour
         {
             _waveIndex++;
             _cloneIndex++;
-            StartWave(_waveIndex);
+            _canTransition = false;
+            //StartWave(_waveIndex);
         }
         //残っていないなら終了
         else
         {
+            
             _listEnd = true;
         }
     }
@@ -106,5 +152,51 @@ public class WaveManager : MonoBehaviour
     public bool IsEnd()
     {
         return _listEnd;
+    }
+
+    private void WaveTransition()
+    {
+        if(_waveList[_waveIndex]._waveType == Wave.WaveType.Boss)
+        {
+            if(_transitionTimer <= 0)
+            {
+                Debug.Log("BOSS");
+                _uiManager.PopText("WAVE CLEAR");
+                _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
+            }
+            else if(_transitionTimer >= _bossTransitionInterval)
+            {
+                _transitionTimer = 0;
+                _bgmControll.BGMFade_In(0, _bgmControll._bgmVolume);
+                StartWave(_waveIndex);
+                _canTransition = true;
+            }
+
+            if (!_canTransition)
+            {
+                _transitionTimer += Time.deltaTime;
+            }
+        }
+        else
+        {
+            if (_transitionTimer <= 0)
+            {
+                Debug.Log("Normal");
+                _uiManager.PopText("WAVE CLEAR");
+                _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
+            }
+            else if (_transitionTimer >= _transitionInterval)
+            {
+                _transitionTimer = 0;
+                _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
+                StartWave(_waveIndex);
+                _canTransition = true;
+            }
+
+            if(!_canTransition)
+            {
+                _transitionTimer += Time.deltaTime;
+            }  
+        }
     }
 }

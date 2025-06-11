@@ -23,6 +23,15 @@ public class Wave : MonoBehaviour
     }
     #endregion
 
+    public enum WaveType
+    {
+        Normal,
+        Boss,
+    }
+
+    [Header("ウェーブの属性")]
+    public WaveType _waveType = WaveType.Normal;
+
     [SerializeField, Header("ギミックの格納場所")]
     private List<GimmickData> _gimmickList;
 
