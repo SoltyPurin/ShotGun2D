@@ -77,7 +77,9 @@ public class WaveManager : MonoBehaviour
     /// <param name="index">index番目のウェーブを複製しcloneListに格納する。</param>
     private void StartWave(int index)
     {
+        //ウェーブタイプによって挙動を変える
         int waveCount = index + 1;
+        //ボスウェーブだった場合、BOSSと表示しBGMを変える。
         if (_waveList[index]._waveType == Wave.WaveType.Boss)
         {
             _uiManager.TextChange("BOSS");
@@ -85,10 +87,12 @@ public class WaveManager : MonoBehaviour
             _bgmControll.BGM_Start(1);
         }
         else
+        //普通のウェーブだった場合、現在ウェーブ数を表示する。
         {
             _uiManager.TextChange("Wave " + waveCount);
             _uiManager.HiddenText();
 
+            //初回だった場合BGMを流すよ
             if (index == 0)
             {
                 _bgmControll.BGM_Start(0);
@@ -139,8 +143,7 @@ public class WaveManager : MonoBehaviour
         }
         //残っていないなら終了
         else
-        {
-            
+        {           
             _listEnd = true;
         }
     }
@@ -154,10 +157,15 @@ public class WaveManager : MonoBehaviour
         return _listEnd;
     }
 
+    /// <summary>
+    /// ウェーブ遷移時の演出を管理するメソッド
+    /// </summary>
     private void WaveTransition()
     {
+        //ウェーブタイプによって演出を変える。
         if(_waveList[_waveIndex]._waveType == Wave.WaveType.Boss)
         {
+            //ウェーブタイプがBOSSの場合、今流れているBGMをフェードアウトさせる。
             if(_transitionTimer <= 0)
             {
                 Debug.Log("BOSS");
