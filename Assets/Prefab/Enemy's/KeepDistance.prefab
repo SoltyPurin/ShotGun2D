@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 1317789038031260260}
   - component: {fileID: -1308328185706996907}
   - component: {fileID: 6659634164539953498}
+  - component: {fileID: 5959004368379718139}
   m_Layer: 6
   m_Name: KeepDistance
   m_TagString: Enemy
@@ -34,7 +35,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 7.89, y: 4.15, z: 0}
-  m_LocalScale: {x: 1.7248, y: 1.7248, z: 1.7248}
+  m_LocalScale: {x: 1.7248, y: 1.7248, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -103,7 +104,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d98a63b3c5d26c14ead8920c8cfb2839, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _animator: {fileID: 837886951013589237, guid: a23d84eb7780a4348b3bc3bea669043a, type: 3}
   _avoidanceTime: 3
   _moveSpeed: 5
   _keepDistance: 10
@@ -251,3 +251,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rayDistance: 5
   _enemyMove: {fileID: 8668640236582595253}
+--- !u!114 &5959004368379718139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3912225342752675877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 0}

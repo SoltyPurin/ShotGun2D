@@ -68,8 +68,6 @@ public class BGMControl_Ver2 : MonoBehaviour
 
         //初期化
         lpFilter.cutoffFrequency = 22000f; // 初期値
-
-        audioSource.clip = null;
     }
 
     void Update()

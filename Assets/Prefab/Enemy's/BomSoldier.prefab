@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6344472134872110802}
   - component: {fileID: 53707849217583288}
   - component: {fileID: 3227001246406509966}
+  - component: {fileID: 7717788053088981200}
   m_Layer: 0
   m_Name: BomSoldier
   m_TagString: Bomb
@@ -104,7 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f50909076818c64a86345cb78ea7800, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _animator: {fileID: 53707849217583288}
   _avoidanceTime: 5
   _moveSpeed: 0.9
   _keepDistance: 0
@@ -253,3 +253,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rayDistance: 5
   _enemyMove: {fileID: 3029569047668965814}
+--- !u!114 &7717788053088981200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 752533314310443174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 0}
