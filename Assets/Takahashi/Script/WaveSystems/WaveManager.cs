@@ -13,11 +13,12 @@ public class WaveManager : MonoBehaviour
     [SerializeField, Min(0), Header("ウェーブの番号")]
     private int _waveIndex = 0;
 
-    [SerializeField, Header("BGM管理システム")]
+    [SerializeField]
     private BGMControl_Ver2 _bgmControll = default;
-
-    [SerializeField, Header("UI管理システム")]
+    [SerializeField]
     private WaveUIManager _uiManager = default;
+    [SerializeField]
+    private ScoreManager _scoreManager = default;
 
     [SerializeField, Header("遷移にかかる時間")]
     private float _transitionInterval = 3.0f;
@@ -173,6 +174,7 @@ public class WaveManager : MonoBehaviour
                 Debug.Log("BOSS");
                 _uiManager.PopText("WAVE CLEAR");
                 _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
+                _scoreManager.TextAlpha(true);
             }
             else if(_transitionTimer >= _bossTransitionInterval)
             {
@@ -180,6 +182,7 @@ public class WaveManager : MonoBehaviour
                 _bgmControll.BGMFade_In(0, _bgmControll._bgmVolume);
                 StartWave(_waveIndex);
                 _canTransition = true;
+                _scoreManager.TextAlpha(false);
             }
 
             if (!_canTransition)
@@ -194,6 +197,7 @@ public class WaveManager : MonoBehaviour
                 Debug.Log("Normal");
                 _uiManager.PopText("WAVE CLEAR");
                 _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
+                _scoreManager.TextAlpha(true);
             }
             else if (_transitionTimer >= _transitionInterval)
             {
@@ -201,6 +205,7 @@ public class WaveManager : MonoBehaviour
                 _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
                 StartWave(_waveIndex);
                 _canTransition = true;
+                _scoreManager.TextAlpha(false);
             }
 
             if(!_canTransition)

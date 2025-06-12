@@ -1336,6 +1336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _waveManager: {fileID: 631236313}
   _timeText: {fileID: 1709144137}
+  _textAlpha: 0.2
   _scoreTimer: 0
 --- !u!4 &1127214590
 Transform:
@@ -1346,7 +1347,7 @@ Transform:
   m_GameObject: {fileID: 1127214588}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.547142, y: 2.5267613, z: 2.9120333}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1533,7 +1534,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 0:00
+  m_Text: 00:00
 --- !u!222 &1709144138
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1777,6 +1778,10 @@ PrefabInstance:
       propertyPath: _bgmControll
       value: 
       objectReference: {fileID: 669278631}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1127214589}
     - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_Name
       value: WaveManager
@@ -1800,15 +1805,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4043804157435823461, guid: 194ca10c546db1343b318d43b72e4ed6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.3819666
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4043804157435823461, guid: 194ca10c546db1343b318d43b72e4ed6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.07746017
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4043804157435823461, guid: 194ca10c546db1343b318d43b72e4ed6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.206523
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4043804157435823461, guid: 194ca10c546db1343b318d43b72e4ed6, type: 3}
       propertyPath: m_LocalRotation.w
