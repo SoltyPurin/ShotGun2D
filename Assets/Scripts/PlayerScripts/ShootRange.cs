@@ -8,12 +8,14 @@ public class ShootRange : MonoBehaviour
     [SerializeField] private int _segments = 60;
     [SerializeField] private float _angle = 90;
 
-    private float _maxAngle = 5;
 
-    public float MaxAngle
+    [SerializeField,Header("最大射程")]
+    private int _maxRadius = 15;
+    public int MaxRadius
     {
-        get { return _maxAngle; }
+        get { return _maxRadius; }
     }
+ 
 
     private float _chargeTime = 0f;
 
@@ -21,8 +23,8 @@ public class ShootRange : MonoBehaviour
     {
         _chargeTime = chargeTime;
         float t = Mathf.Clamp01(chargeTime / 2f);
-        float radius = Mathf.Lerp(10f, 3f, t);
-        float maxAngle = Mathf.Lerp(5f, 90f, t);
+        float radius = Mathf.Lerp(_maxRadius, 3f, t); //最大距離
+        float maxAngle = Mathf.Lerp(5f, 90f, t); //最大角
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius);
 
@@ -73,7 +75,7 @@ public class ShootRange : MonoBehaviour
         // プレイヤーの向き
         Vector3 forward = transform.right; // 方向は場合によって変更
         float t = Mathf.Clamp01(_chargeTime / 2f);
-        float radius = Mathf.Lerp(10f, 3f, t);       // radius = 射程距離
+        float radius = Mathf.Lerp(_maxRadius, 3f, t);       // radius = 射程距離
         float maxAngle = Mathf.Lerp(5f, 90f, t);     // maxAngle = 横方向の広がり
 
         int segments = 30; // 扇形を何分割するか（多いほど滑らか）

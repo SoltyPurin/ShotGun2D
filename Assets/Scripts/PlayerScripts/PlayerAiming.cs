@@ -38,10 +38,7 @@ public class PlayerAiming : MonoBehaviour
 
     private void Update()
     {
-        if (_inputShot.IsDecChargeTime)
-        {
-            return; //チャージ減算中はエイムがうごかないようにする
-        }
+
         Aiming(); //エイムのメソッド呼び出し
         //反動がある間はエイムが動かないようにする
 
