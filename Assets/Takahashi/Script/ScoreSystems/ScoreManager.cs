@@ -1,11 +1,15 @@
 using Palmmedia.ReportGenerator.Core.Reporting.Builders;
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UI;
+
 
 public class ScoreManager : MonoBehaviour
 {
     [SerializeField, Header("取得系")]
     private WaveManager _waveManager = default;
+    [SerializeField]
+    private CoinKeep _coinKeep = default;
     [SerializeField]
     private Text _timeText = default;
 
@@ -56,6 +60,7 @@ public class ScoreManager : MonoBehaviour
     /// </summary>
     private void TimerChange()
     {
+        //ウェーブ遷移中でない、もしくはウェーブが終わっていない間は時間を計測しテキストを変更
         if (_waveManager._canTransition || _waveManager._listEnd)
         {
             _scoreTimer += Time.deltaTime;

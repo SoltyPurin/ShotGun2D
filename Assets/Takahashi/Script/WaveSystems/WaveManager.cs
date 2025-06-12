@@ -13,12 +13,14 @@ public class WaveManager : MonoBehaviour
     [SerializeField, Min(0), Header("ウェーブの番号")]
     private int _waveIndex = 0;
 
-    [SerializeField]
+    [SerializeField, Header("取得系")]
     private BGMControl_Ver2 _bgmControll = default;
     [SerializeField]
     private WaveUIManager _uiManager = default;
     [SerializeField]
     private ScoreManager _scoreManager = default;
+    [SerializeField]
+    private EndManager _endManager = default;
 
     [SerializeField, Header("遷移にかかる時間")]
     private float _transitionInterval = 3.0f;

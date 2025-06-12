@@ -8,6 +8,8 @@ public class WaveUIManager : MonoBehaviour
 
     [SerializeField, Header("テキストのアニメータ")]
     private Animator _animator = default;
+    [SerializeField, Header("フェードのアニメータ")]
+    private Animator _fadeAnimator = default;
     public void PopText(string text)
     {
         _waveText.text = text;
@@ -22,5 +24,10 @@ public class WaveUIManager : MonoBehaviour
     public void HiddenText()
     {
         _animator.SetTrigger("Hidden");
+    }
+
+    public void FadeInImage()
+    {
+        _fadeAnimator.SetTrigger("FadeIn");
     }
 }
