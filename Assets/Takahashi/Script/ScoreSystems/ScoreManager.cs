@@ -1,15 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ScoreManager : MonoBehaviour
 {
     [SerializeField, Header("Žæ“¾Œn")]
     private WaveManager _waveManager = default;
+    [SerializeField]
+    private Text _timeText = default;
 
     [HideInInspector]
     public float _scoreTimer = 0;
+
+    private const int SCORE_MULTIPLE = 30;
 
     #region ƒVƒ“ƒOƒ‹ƒgƒ“‰»
     [HideInInspector]
@@ -39,5 +41,12 @@ public class ScoreManager : MonoBehaviour
         {
             _scoreTimer += Time.deltaTime;
         }
+    }
+
+    public float ScoreCalculation()
+    {
+        float score = Mathf.FloorToInt(_scoreTimer);
+        score *= SCORE_MULTIPLE;
+        return score;
     }
 }
