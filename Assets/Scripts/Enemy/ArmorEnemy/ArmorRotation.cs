@@ -10,7 +10,6 @@ public class ArmorRotation : MonoBehaviour
     private float _initRotateTime = 0; //その方向のまま経過した時間
     [SerializeField] private Animator _animator = default;
 
-
     private void Start()
     {
         _playerObject = GameObject.FindWithTag("Player");
@@ -27,6 +26,7 @@ public class ArmorRotation : MonoBehaviour
         if (_initRotateTime >= _changeRotationTime)
         {
             //プレイヤーの座標から自分の座標を引くことで方向を取得
+            //ラジアン角を求めて、それを度に変換
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, angle-90);
             _initRotateTime = 0;

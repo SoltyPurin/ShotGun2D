@@ -15,9 +15,6 @@ public class EnemyTakeDamage : MonoBehaviour
     [SerializeField] protected float _deathTimeMultiplier = 2.5f;
     [SerializeField, Header("ステート切り替えのためのスクリプト")]
     private EnemyMove _enemyMove = default;
-    [SerializeField, Header("Hpバーを登録")]
-    private GameObject _hpSliderPrefab = default;
-    private EnemyDamageUI _damageUI = default;
 
     private GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
@@ -27,8 +24,6 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
-        _damageUI = _hpSliderPrefab.GetComponent<EnemyDamageUI>();
-        _damageUI.Initialize( _enemyHP);
     }
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {
@@ -36,7 +31,6 @@ public class EnemyTakeDamage : MonoBehaviour
         {
             float delayInSeconds = 1.0f;
             float fakeCharge = delayInSeconds * _deathTimeMultiplier;
-            _damageUI.UpdateHP(0);
             StartCoroutine(DeathProtocol(fakeCharge));
         }
         else
@@ -44,7 +38,6 @@ public class EnemyTakeDamage : MonoBehaviour
             float damage = chargeTime * _damageMultiplier;
             damage = Mathf.Max(damage, _minDamage);
             _enemyHP = (_enemyHP - (int)damage);
-            _damageUI.UpdateHP(_enemyHP);
             if (_enemyHP <= 0)
             {
                 StartCoroutine(DeathProtocol(chargeTime));
@@ -57,7 +50,6 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
-        _damageUI.UpdateHP(_enemyHP);
         _coinKeep.AdditionCoin();
         StartCoroutine(FallDeathProtocol());
     }

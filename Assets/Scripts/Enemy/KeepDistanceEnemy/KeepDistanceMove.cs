@@ -30,8 +30,6 @@ public class KeepDistanceMove : EnemyMove
     [Header("銃弾のオブジェクト")]
     [SerializeField] private GameObject _bulletObject = default;
 
-    private Vector2 _direction = default;
-
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入

@@ -20,6 +20,8 @@ public class BombProtocol : MonoBehaviour
 
     private readonly string ENEMYTAGNAME = "Enemy";
 
+    private bool _alreadyBomb = true;
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag(PLAYERTAGNAME))
@@ -37,6 +39,7 @@ public class BombProtocol : MonoBehaviour
         if (canBomb)
         {
             BombCircleCheck();
+            _takeDamage.NormalDeath();
         }
     }
 
@@ -50,6 +53,7 @@ public class BombProtocol : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
+            if (hit.gameObject == this.gameObject) continue;
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = Vector2.right;
             float angle = Vector2.Angle(forward, directionToTarget);
@@ -71,6 +75,7 @@ public class BombProtocol : MonoBehaviour
 
             }
         }
+    
     }
 
 
