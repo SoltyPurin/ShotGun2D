@@ -70,7 +70,6 @@ public class EndManager : MonoBehaviour
             case EndState.SceneTransition:
                 SceneTransition();
                 break;
-
         }
     }
 

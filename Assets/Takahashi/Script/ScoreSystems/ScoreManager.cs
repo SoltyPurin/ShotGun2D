@@ -61,7 +61,7 @@ public class ScoreManager : MonoBehaviour
     private void TimerChange()
     {
         //ウェーブ遷移中でない、もしくはウェーブが終わっていない間は時間を計測しテキストを変更
-        if (_waveManager._canTransition || _waveManager._listEnd)
+        if (_waveManager._canTransition && !_waveManager._listEnd)
         {
             _scoreTimer += Time.deltaTime;
             _second = _scoreTimer;
@@ -104,7 +104,6 @@ public class ScoreManager : MonoBehaviour
     public float ScoreCalculation()
     {
         float score = Mathf.FloorToInt(_scoreTimer);
-        score *= SCORE_MULTIPLE;
         return score;
     }
 }
