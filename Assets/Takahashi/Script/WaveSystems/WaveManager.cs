@@ -27,8 +27,10 @@ public class WaveManager : MonoBehaviour
     private  List<Wave> _cloneList = new List<Wave>();
     private int _cloneIndex = 0;
     private float _transitionTimer = 0.0f;
-    private bool _listEnd = false;
-    private bool _canTransition = true;
+    [HideInInspector]
+    public bool _listEnd = false;
+    [HideInInspector]
+    public bool _canTransition = true;
 
     private const float CUT_ON_TIME = 1.0f;
     private const float CUT_ON_VALUE = 1000f;
