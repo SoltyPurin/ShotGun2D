@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 533079403553513740}
   - component: {fileID: 6833205233771196606}
   - component: {fileID: 7246022500936838286}
+  - component: {fileID: 8825939710140213099}
   m_Layer: 6
   m_Name: LockOn
   m_TagString: Enemy
@@ -263,6 +264,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.8
+--- !u!114 &8825939710140213099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428458490724627595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 533079403553513740}
 --- !u!1 &3433351414838211553
 GameObject:
   m_ObjectHideFlags: 0
