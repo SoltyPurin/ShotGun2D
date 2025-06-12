@@ -8,6 +8,7 @@ public class UltimateShot : MonoBehaviour
     [SerializeField] private CoinKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private HitStop _hitStop = default;
+    [SerializeField] private ScreenVibration _shake = default;
 
     private int _hitEnemyCount = 0;
     public void UltimateShotProtocol()
@@ -49,6 +50,8 @@ public class UltimateShot : MonoBehaviour
             knockback.SetDirectionAndForce((Vector2)transform.position, force);
             takeDamage.SetTakeDamege(force, PlayerState.Ultimate);
             _hitStop.HitStopMethod();
+            _shake.CanShake = true;
+            StartCoroutine(ShakeStop());
         }
     }
 
@@ -59,8 +62,15 @@ public class UltimateShot : MonoBehaviour
         armorKnockback.SetDirectionAndForce((Vector2)transform.position, force,PlayerState.Ultimate);
         armorTakeDamage.SetTakeDamege(force, _stateManager.PlayerState);
         _hitStop.HitStopMethod();
+        _shake.CanShake = true;
+        StartCoroutine(ShakeStop());
     }
 
+    private IEnumerator ShakeStop()
+    {
+        yield return new WaitForSecondsRealtime(1f);
+        _shake.CanShake = false;
+    }
 
     private void OnDrawGizmos()
     {
