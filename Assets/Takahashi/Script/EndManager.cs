@@ -1,23 +1,35 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 public class EndManager : MonoBehaviour
 {
+    public enum EndState
+    {
+        Normal,
+        FadeOut,
+        SceneTransition,
+    }
+
     [SerializeField, Header("取得系")]
     private ScoreManager _scoreManager = default;
     [SerializeField]
     private WaveUIManager _waveUIManager = default;
+    [SerializeField]
+    private BGMControl_Ver2 _bgmControll = default;
 
     [SerializeField, Header("シーン遷移にかかる時間")]
     private float _transitionTime = 5.0f;
+    private float _sceneTransitionTime = 3.0f;
 
     [HideInInspector]
     public float _score = 0;
     [HideInInspector]
+    public EndState _state = EndState.Normal;
+    [HideInInspector]
     public bool _transition = false;
 
     private float _timer = 0;
+    private bool _sceneLoadTransition = false;
 
     #region シングルトン化
     [HideInInspector]
@@ -46,9 +58,19 @@ public class EndManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_transition)
+        switch (_state)
         {
-            SceneTransition();
+            case EndState.Normal:
+                break;
+
+            case EndState.FadeOut:
+                GameFadeOut();
+                break;
+
+            case EndState.SceneTransition:
+                SceneTransition();
+                break;
+
         }
     }
 
@@ -58,7 +80,7 @@ public class EndManager : MonoBehaviour
         SceneManager.LoadScene("ResultScene");
     }
 
-    private void SceneTransition()
+    private void GameFadeOut()
     {
         if(_timer <= 0)
         {
@@ -66,7 +88,23 @@ public class EndManager : MonoBehaviour
         }
         else if(_timer >= _transitionTime)
         {
+            _timer = 0;
             _waveUIManager.FadeInImage();
+            _bgmControll.BGMFade_Out(1, 0);
+            _state = EndState.SceneTransition;
+            return;
+        }
+
+        _timer += Time.deltaTime;
+    }
+
+    private void SceneTransition()
+    {
+        if(_timer >= _sceneTransitionTime)
+        {
+            _timer = 0;
+            FinishStage();
+            return;
         }
 
         _timer += Time.deltaTime;

@@ -150,6 +150,7 @@ public class WaveManager : MonoBehaviour
         else
         {           
             _listEnd = true;
+            _endManager._state = EndManager.EndState.FadeOut;
         }
     }
 
