@@ -7,7 +7,7 @@ public class EnemyDamageUI : MonoBehaviour
 
     private void Awake()
     {
-        
+        _hpSlider = GetComponentInChildren<Slider>();
     }
     public void Initialize( float maxHP)
     {
