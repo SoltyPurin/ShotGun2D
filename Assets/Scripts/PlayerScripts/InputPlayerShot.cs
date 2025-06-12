@@ -24,10 +24,6 @@ public class InputPlayerShot : MonoBehaviour
     }
     private bool _isCharge = false;//チャージしてるかどうか
     private bool _isDecChargeTime = false; //チャージを減算中かどうか
-    public bool IsDecChargeTime
-    {
-        get { return _isDecChargeTime; }
-    }
     private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
     private bool _hasShotUltimate = false; //ウルトを発動可能か
 
@@ -58,6 +54,7 @@ public class InputPlayerShot : MonoBehaviour
                                       //ノックバックのスクリプトに現在向いてる方向を渡す
                     _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
                     _fan.ShotgunHitCheck(_chargeTime);
+                    _vibe.ViblationPortocol(_chargeTime);//レバブルの命令を実行
                 }
                 break;
 
@@ -68,6 +65,10 @@ public class InputPlayerShot : MonoBehaviour
                 if (canShooting && !_hasShotUltimate)
                 {
                     _hasShotUltimate = true;
+                    //_vibe.StartCoroutine(_vibe.UltVibeProtocol());
+                    //_ultShot.UltimateShotProtocol();
+                    Debug.Log("コイン減少");
+                    //_coinKeep.UseUltimate();
                     StartCoroutine(UltProtocolWithDelay());
                 }
 
@@ -103,7 +104,6 @@ public class InputPlayerShot : MonoBehaviour
         {
             ChargeTimeDecrease();
             _isDecChargeTime = true; //チャージ減算中のboolをtrueに
-            _vibe.ViblationPortocol(_chargeTime);//レバブルの命令を実行
         }
         else
         {

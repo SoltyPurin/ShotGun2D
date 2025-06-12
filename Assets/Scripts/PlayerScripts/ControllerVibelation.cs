@@ -20,6 +20,12 @@ public class ControllerVibelation : MonoBehaviour
     {
         _vibeValue = chargeTime / 2;
         _gamepad.SetMotorSpeeds(_vibeValue, _vibeValue);
+        StartCoroutine(ViblationStop());
+    }
+    private IEnumerator ViblationStop()
+    {
+        yield return new WaitForSeconds(0.3f);
+        _gamepad.SetMotorSpeeds(0, 0);
     }
 
     public IEnumerator UltVibeProtocol()
