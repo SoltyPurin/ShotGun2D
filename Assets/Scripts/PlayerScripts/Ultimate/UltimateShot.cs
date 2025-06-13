@@ -65,7 +65,6 @@ public class UltimateShot : MonoBehaviour
         _shake.CanShake = true;
         StartCoroutine(ShakeStop());
     }
-
     private IEnumerator ShakeStop()
     {
         yield return new WaitForSecondsRealtime(1f);
