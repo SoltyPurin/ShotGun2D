@@ -52,7 +52,7 @@ public class ShootShape : MonoBehaviour
         _lenderer.startWidth = 0.1f;//線の幅
         _lenderer.endWidth = 0.1f;//線の幅
         float radius = 20;       // 射程固定
-        float maxAngle = 90f;     // 前方45度以内だけ
+        float maxAngle = 90f;     // 前方90度以内だけ
         float width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
 
 
