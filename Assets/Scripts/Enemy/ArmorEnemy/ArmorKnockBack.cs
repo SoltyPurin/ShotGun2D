@@ -30,12 +30,10 @@ public class ArmorKnockBack : EnemyKnockBack
         _canKnockBack = true;
         if (_isFromFlont && state == PlayerState.Normal)
         {
-            Debug.Log("ガード");
             _force = _guardKnockbackForce;
         }
         else
         {
-            Debug.Log("ガード不可");
             _powValue = Mathf.Pow(chargeTime, 5f);
             //最低3からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
             _force = Mathf.Lerp(3, _powValue, 0.5f);

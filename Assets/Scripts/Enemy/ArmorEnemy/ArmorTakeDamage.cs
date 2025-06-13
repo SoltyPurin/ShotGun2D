@@ -12,7 +12,9 @@ public class ArmorTakeDamage : EnemyTakeDamage
     {
         if(state == PlayerState.Ultimate)
         {
+            _hpUI.UpdateHP(0);
             StartCoroutine(DeathProtocol(2));
+            return;
         }
         bool isGuard = _armorKnockbackScript.IsFromFlont;
         if (isGuard) 
@@ -26,7 +28,7 @@ public class ArmorTakeDamage : EnemyTakeDamage
             _damage = Mathf.Max(_damage, _minDamage);
         }
         _enemyHP = (_enemyHP - (int)_damage);
-
+        _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
             StartCoroutine(DeathProtocol(chargeTime));

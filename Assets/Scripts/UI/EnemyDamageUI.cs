@@ -3,12 +3,9 @@ using UnityEngine.UI;
 
 public class EnemyDamageUI : MonoBehaviour
 {
-    private Slider _hpSlider;
+    [SerializeField]private Slider _hpSlider;
 
-    private void Awake()
-    {
-        
-    }
+
     public void Initialize( float maxHP)
     {
         _hpSlider.maxValue = maxHP;
@@ -17,6 +14,7 @@ public class EnemyDamageUI : MonoBehaviour
 
     public void UpdateHP(float currentHP)
     {
+        Debug.Log(currentHP);
         _hpSlider.value = currentHP;
     }
 
