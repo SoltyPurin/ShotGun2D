@@ -18,10 +18,7 @@ public class ArmorKnockBack : EnemyKnockBack
     }
     private Transform _childrenTransform = default;
 
-    private void Start()
-    {
-        
-    }
+
     public void SetDirectionAndForce(Vector2 playerPos, float chargeTime,PlayerState state)
     {
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;

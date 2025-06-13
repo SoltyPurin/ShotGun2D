@@ -456,6 +456,7 @@ GameObject:
   - component: {fileID: 3850299806450979148}
   - component: {fileID: 8221167519092937002}
   - component: {fileID: 4880730532220461509}
+  - component: {fileID: -3324266740595732419}
   m_Layer: 6
   m_Name: Bomb
   m_TagString: Enemy
@@ -535,7 +536,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 1500
-  _damageMultiplier: 499
+  _damageMultiplier: 399
   _minDamage: 200
   _explosionMultiplier: 1000
   _deathTimeMultiplier: 2.5
@@ -640,6 +641,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-3324266740595732419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6723045133313410545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcab6997c6189f344879b8cf5c2bd82c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyKnockBack: {fileID: 208877806785472482}
+  _takeDamage: {fileID: 3565197300611989663}
 --- !u!1 &7070194606821526591
 GameObject:
   m_ObjectHideFlags: 0

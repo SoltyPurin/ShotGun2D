@@ -20,6 +20,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.gameObject.CompareTag("Rock"))
+        {
+            return;
+        }
         if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
         {
             transform.SetParent(collision.gameObject.transform);
