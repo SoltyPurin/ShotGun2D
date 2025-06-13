@@ -17,6 +17,9 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField] private PlayerStateManager _stateManager = default;
     [Header("プレイヤーのオブジェクト登録")]
     [SerializeField] private GameObject _playerObject;
+    [SerializeField,Header("ウルトのパーティクル登録")] 
+    private ParticleSystem _genesis = default;
+
     private float _chargeTime = 0.0f;//チャージしてる時間
     public float ChargeValue
     {
@@ -64,6 +67,7 @@ public class InputPlayerShot : MonoBehaviour
 
                 if (canShooting && !_hasShotUltimate)
                 {
+                    _genesis.Play();
                     _hasShotUltimate = true;
                     //_vibe.StartCoroutine(_vibe.UltVibeProtocol());
                     //_ultShot.UltimateShotProtocol();

@@ -9,28 +9,29 @@ public class BombKnockBack : EnemyKnockBack
 
     public override void KnockBackMethod()
     {
+        Debug.Log(_enemyMove.EnemyState);
+
         if (_enemyMove.EnemyState != EnemyState.fall)
         {
 
             if (_force >= 0)
             {
                 _enemyMove.EnemyState = EnemyState.knockback;
+                _bombProtocol.IsBlowing = true;
                 _force -= 0.5f;
             }
             else
             {
-
+                _bombProtocol.IsBlowing = false;
                 _enemyMove.EnemyState = EnemyState.move;
             }
-            _bombProtocol.IsBlowing = false;
         }
         else
         {
             _force =0f;
-
+            _bombProtocol.IsBlowing = false;
         }
         transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
-        _bombProtocol.IsBlowing = true;
 
     }
 }
