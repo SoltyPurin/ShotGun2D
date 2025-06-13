@@ -15,6 +15,10 @@ public class SummonEnemy : MonoBehaviour
 
     private float _popTimer = 0;//タイマー
 
+    private void Start()
+    {
+        _popTimer = _enemyPopTime-5;
+    }
     private void Update()
     {
         _popTimer += Time.deltaTime;
@@ -43,7 +47,6 @@ public class SummonEnemy : MonoBehaviour
             transform.position.y - _enemyPopPos,
             transform.position.z);
         Instantiate(_enemyList[index2], enemy3Pos, Quaternion.identity);
-
 
         _popTimer = 0;
     }//敵生成

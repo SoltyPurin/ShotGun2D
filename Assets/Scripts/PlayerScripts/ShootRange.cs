@@ -36,16 +36,26 @@ public class ShootRange : MonoBehaviour
             if (angle <= maxAngle / 2)
             {
                 GameObject hitObject = hit.gameObject;
-                if (!hitObject.CompareTag("Armor"))
+                if (hitObject.CompareTag("Armor"))
                 {
-                    NormalHitObject(hitObject,chargeTime);
+                    ArmorHitObject(hitObject, chargeTime);
+                }
+                else if (hitObject.CompareTag("Boss"))
+                {
+                    BossHitObject(hitObject, chargeTime);
                 }
                 else 
                 {
-                    ArmorHitObject(hitObject,chargeTime);
+                    NormalHitObject(hitObject, chargeTime);
                 }
             }
         }
+    }
+
+    private void BossHitObject(GameObject hitObject, float chargeTime)
+    {
+        BossHP bossHP = hitObject.GetComponent<BossHP>();
+        bossHP.SetTakeDamege(chargeTime, _stateManager.PlayerState);
     }
     private void ArmorHitObject(GameObject hitObject, float chargeTime)
     {

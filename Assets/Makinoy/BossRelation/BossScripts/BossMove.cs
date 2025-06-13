@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BossMove : MonoBehaviour
 {
-    private enum BossState
+    public enum BossState
     {
         Stop,//次の行動を思考
         Approach,//プレイヤーに接近
@@ -18,6 +18,7 @@ public class BossMove : MonoBehaviour
     private Vector2 _direction = default;
     private Vector2 _direction2 = default;
     private Vector2 _direction3 = default;
+    private Vector2 _direction4 = default;
     private Animator _bossAnimator;
 
     [Header("ボスが接近を行う距離")]
@@ -156,6 +157,7 @@ public class BossMove : MonoBehaviour
            playerObject.transform.position.y - _lange,
            playerObject.transform.position.z);
         _direction3 = (downPosition - transform.position).normalized;
+
 
         //さっき取ってきたスクリプトにdirectionの情報を渡してメソッドを実行
         scriptOfBullet.DirectionSetting(_direction);
