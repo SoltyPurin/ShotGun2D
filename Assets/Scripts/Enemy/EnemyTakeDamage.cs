@@ -79,6 +79,11 @@ public class EnemyTakeDamage : MonoBehaviour
         yield return new WaitForSeconds(timeLeftUntilDeath);
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
+    }
 
+    public IEnumerator ContactStoneDeath()
+    {
+        yield return new WaitForSeconds(1);
+        Destroy(this.gameObject);
     }
 }

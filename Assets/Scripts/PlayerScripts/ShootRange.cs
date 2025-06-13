@@ -36,16 +36,25 @@ public class ShootRange : MonoBehaviour
             if (angle <= maxAngle / 2)
             {
                 GameObject hitObject = hit.gameObject;
-                if (!hitObject.CompareTag("Armor"))
+                if (hitObject.CompareTag("Stone"))
                 {
-                    NormalHitObject(hitObject,chargeTime);
+                    StoneBlowAway(hitObject,chargeTime);
+                }
+                else if (hitObject.CompareTag("Armor"))
+                {
+                    ArmorHitObject(hitObject, chargeTime);
                 }
                 else 
                 {
-                    ArmorHitObject(hitObject,chargeTime);
+                    NormalHitObject(hitObject, chargeTime);
                 }
             }
         }
+    }
+    private void StoneBlowAway(GameObject hitObject, float chargeTime)
+    {
+        SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
+        stoneBlowAway.SetDirectionAndForce((Vector2)transform.position,chargeTime);
     }
     private void ArmorHitObject(GameObject hitObject, float chargeTime)
     {

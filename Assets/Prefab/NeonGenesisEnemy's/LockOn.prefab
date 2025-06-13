@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 6833205233771196606}
   - component: {fileID: 7246022500936838286}
   - component: {fileID: 8825939710140213099}
+  - component: {fileID: 4558977079088594961}
   m_Layer: 6
   m_Name: LockOn
   m_TagString: Enemy
@@ -278,6 +279,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 533079403553513740}
+--- !u!114 &4558977079088594961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428458490724627595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcab6997c6189f344879b8cf5c2bd82c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyKnockBack: {fileID: 2240716646400701488}
+  _takeDamage: {fileID: 8111382701704596291}
 --- !u!1 &3433351414838211553
 GameObject:
   m_ObjectHideFlags: 0
