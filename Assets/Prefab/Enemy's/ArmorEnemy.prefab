@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3022846594015752663}
   - component: {fileID: 6686708558296528192}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,10 @@ GameObject:
   - component: {fileID: 169988319861427346}
   - component: {fileID: 7799647451314056872}
   - component: {fileID: 74246073663758343}
-  m_Layer: 0
+  - component: {fileID: 7656891554408899559}
+  - component: {fileID: 3971810067849012142}
+  - component: {fileID: 24212004473057896}
+  m_Layer: 6
   m_Name: ArmorEnemy
   m_TagString: Armor
   m_Icon: {fileID: 0}
@@ -162,7 +165,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_Sprite: {fileID: -2135585597343286014, guid: 5aa8b770bc43046bc8d993d0d5b7f4a5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -186,9 +189,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1acd235f6449594498d6cfaca36a6d49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 1.1
+  _moveSpeed: 5
   _keepDistance: 0
-  _changeRotationTime: 2
 --- !u!114 &5564647564669622009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215,10 +217,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13985f9bd8475db45a6973f7393c0954, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyHP: 1000
+  _enemyHP: 2000
   _damageMultiplier: 499
+  _minDamage: 200
   _explosionMultiplier: 1000
   _deathTimeMultiplier: 2.5
+  _enemyMove: {fileID: 7068965306413463037}
   _armorKnockbackScript: {fileID: 5564647564669622009}
   _guardMultiplier: 250
 --- !u!58 &7799647451314056872
@@ -283,4 +287,53 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
+--- !u!95 &7656891554408899559
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5726445688539157005}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0d8ac7f931040f049bc2ea16e0a7ddd1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3971810067849012142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5726445688539157005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4de99e017a7a0a146a3826d5c81348dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _changeRotationTime: 2
+  _animator: {fileID: 7656891554408899559}
+--- !u!114 &24212004473057896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5726445688539157005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 7656891554408899559}

@@ -2,37 +2,50 @@ using UnityEngine;
 
 public class CoinKeep : MonoBehaviour
 {
-
-    public int _usefulCoinCount = 0;
-    private int _getCoinCount = 0;
-    private int _needToSpecial = 5;
-    private bool _usefulSpecial = false;
-    private GameObject _getNameItem;
-
+    [SerializeField] private PlayerStateManager _stateManager = default;
+    [SerializeField] private InputChangeState _changeState = default;
+    private const int NEEDUSEULTIMATECOIN = 5; //必殺技を使うのに必要なコインの枚数
+    private int _usefulCoinCount = 0;
+    public int UsefullCoin
+    {
+        get { return _usefulCoinCount; }  //使用可能なコイン
+    }
+    private int _totalGetCoins = 0; //ここまで入手した全コイン
+    public int TotalGetCoins
+    {
+        get { return _totalGetCoins; }
+    }
 
     private void Update()
     {
-        if(_usefulCoinCount >= _needToSpecial)
+        if (Input.GetKeyDown(KeyCode.R))
         {
-            _usefulSpecial=true;
+            _usefulCoinCount += 5;
         }
-        
-        if (_usefulSpecial && Input.GetKeyDown(KeyCode.H))//必殺技使用
+        Debug.Log(_usefulCoinCount);
+    }
+    public void AdditionCoin()
+    {
+        _totalGetCoins++;
+        _usefulCoinCount++;
+    }
+
+    public void ReduceCoin()
+    {
+        if (_usefulCoinCount > 0)
         {
-            _usefulCoinCount -= _needToSpecial;
-            print(_usefulCoinCount);
+            _usefulCoinCount--;
         }
     }
-    private void OnTriggerEnter2D(Collider2D collision)//コイン取得
+
+    public void UseUltimate()
     {
-        _getNameItem = collision.gameObject;
-        if (_getNameItem.name == "_coin")
+
+        _usefulCoinCount -= NEEDUSEULTIMATECOIN;
+        if(_usefulCoinCount < NEEDUSEULTIMATECOIN)
         {
-            _getCoinCount++;
-            _usefulCoinCount++;
-            collision.gameObject.SetActive(false);
-            print(_getCoinCount);
-            print(_usefulCoinCount);
+            _stateManager.NormalState();
+            _changeState.UltimateActive = false;
         }
     }
 }

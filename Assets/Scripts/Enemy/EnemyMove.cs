@@ -2,6 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum EnemyState
+{
+    move,
+    fall,
+    knockback
+}
+
 public class EnemyMove : MonoBehaviour
 {
     //実装確定している敵：ゆっくり近づいてくる敵と弾を撃ってくる敵
@@ -15,11 +22,17 @@ public class EnemyMove : MonoBehaviour
     [SerializeField]protected float _moveSpeed = 5;//移動速度
     [Header("プレイヤーと取る距離")]
     [SerializeField] protected float _keepDistance = 0;//プレイヤーと取る距離
-
-    private bool _isKnockBacking = false;
-    public bool IsKnockBacking
+    private bool _cantMove = false;
+    private EnemyState _enemyState = EnemyState.move;
+    protected Vector2 _direction = default;
+    public Vector2 Direction
     {
-        set { _isKnockBacking = value; }
+        get { return _direction; }
+    }
+    public EnemyState EnemyState
+    {
+        get { return _enemyState; }
+        set { _enemyState = value; }
     }
 
     private void Start()
@@ -29,7 +42,8 @@ public class EnemyMove : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_isKnockBacking)
+        _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
+        if (_cantMove) //ノックバック中または落下中は移動しないようにする
         {
             return;
         }
@@ -39,9 +53,8 @@ public class EnemyMove : MonoBehaviour
     public virtual void Moving()
     {
         //プレイヤーの座標から自分の座標を引くことで方向を取得
-        Vector2 direction = (_playerObject.transform.position - transform.position).normalized;
+        _direction = (_playerObject.transform.position - transform.position).normalized;
         //移動方向に速度と時間を掛けて移動させる
-        transform.position += (Vector3)direction * _moveSpeed * Time.fixedDeltaTime;
+        transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
     }
-
 }

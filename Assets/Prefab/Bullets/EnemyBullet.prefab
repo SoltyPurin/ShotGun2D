@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9187477706998016580}
   - component: {fileID: -7422285588415394232}
   - component: {fileID: 120311363237338188}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: EnemyBullet
   m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
@@ -101,6 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 4
   _bulletLifeLimitTime: 3
+  _bulletBlowAway: 2
 --- !u!58 &-7422285588415394232
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -131,7 +132,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

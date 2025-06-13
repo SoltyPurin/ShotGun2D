@@ -20,6 +20,8 @@ public class BombProtocol : MonoBehaviour
 
     private readonly string ENEMYTAGNAME = "Enemy";
 
+    private bool _alreadyBomb = true;
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag(PLAYERTAGNAME))
@@ -28,7 +30,7 @@ public class BombProtocol : MonoBehaviour
             if (knockback != null)
             {
                 Vector3 direction = (this.transform.position - collision.transform.position).normalized;
-                knockback.SetDirection(direction, _bombPower);
+                knockback.SetDirection(direction, _bombPower,this.gameObject);
                 _takeDamage.PlayerCollision();
             }
         }
@@ -37,6 +39,7 @@ public class BombProtocol : MonoBehaviour
         if (canBomb)
         {
             BombCircleCheck();
+            _takeDamage.NormalDeath();
         }
     }
 
@@ -50,11 +53,13 @@ public class BombProtocol : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
+            if (hit.gameObject == this.gameObject) continue;
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = Vector2.right;
             float angle = Vector2.Angle(forward, directionToTarget);
-
                 GameObject hitObject = hit.gameObject;
+            if (!hit.gameObject.CompareTag("Bomb"))
+                {
                 EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
                 EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
                 if (knockback != null)
@@ -62,7 +67,15 @@ public class BombProtocol : MonoBehaviour
                     knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
                     takeDamage.SetExplosionDamgage(_bombEnemyPower);
                 }
+            }
+            else
+            {
+                BombTakeDamage bombTakedamage = hitObject.GetComponent<BombTakeDamage>();
+                bombTakedamage.NormalDeath();
+
+            }
         }
+    
     }
 
 

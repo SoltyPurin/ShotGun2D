@@ -6,6 +6,10 @@ public class EnemyKnockBack : MonoBehaviour
 {
     [SerializeField] protected EnemyMove _enemyMove = default;
     protected bool _canKnockBack = false;
+    public bool CanKnockBack
+    {
+        get { return _canKnockBack; }
+    }
     protected float _powValue = default;
     protected float _force = default;
     protected Vector2 _blowAwayDirection = default;
@@ -34,15 +38,27 @@ public class EnemyKnockBack : MonoBehaviour
 
     public virtual void KnockBackMethod()
     {
-        transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
-        _enemyMove.IsKnockBacking = true;
-        if (_force >= 0)
+        if(_enemyMove.EnemyState != EnemyState.fall)
         {
-            _force -= 0.5f;
+            if (_force >= 0)
+            {
+                _force -= 0.5f;
+                _enemyMove.EnemyState = EnemyState.knockback;
+            }
+            else
+            {
+                {
+                    _canKnockBack = false;
+                    _enemyMove.EnemyState = EnemyState.move;
+                }
+            }
         }
         else
         {
-            _enemyMove.IsKnockBacking = false;
+            _force=0;
+
         }
+        transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
+
     }
 }

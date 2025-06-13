@@ -6,21 +6,29 @@ public class ArmorTakeDamage : EnemyTakeDamage
     [SerializeField] private ArmorKnockBack _armorKnockbackScript = default;
     [Header("ガードしたときに食らうダメージの乗算用数字")]
     [SerializeField] private float _guardMultiplier = 250;
+    private float _guardMinDamage = 100;
     private float _damage = 0;
-    public override void SetTakeDamege(float chargeTime)
+    public override void SetTakeDamege(float chargeTime,PlayerState state)
     {
+        if(state == PlayerState.Ultimate)
+        {
+            _hpUI.UpdateHP(0);
+            StartCoroutine(DeathProtocol(2));
+            return;
+        }
         bool isGuard = _armorKnockbackScript.IsFromFlont;
         if (isGuard) 
         {
             _damage = chargeTime * _guardMultiplier;
+            _damage = Mathf.Max(_damage, _guardMinDamage);
         }
         else
         {
             _damage = chargeTime * _damageMultiplier;
+            _damage = Mathf.Max(_damage, _minDamage);
         }
-        Debug.Log("ダメージは" + _damage);
         _enemyHP = (_enemyHP - (int)_damage);
-        Debug.Log("残りHP" + _enemyHP);
+        _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
             StartCoroutine(DeathProtocol(chargeTime));

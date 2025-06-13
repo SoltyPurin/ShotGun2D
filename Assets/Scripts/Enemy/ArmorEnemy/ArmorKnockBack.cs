@@ -6,22 +6,30 @@ public class ArmorKnockBack : EnemyKnockBack
 {
     [Header("どれくらいの角度を正面とするか")]
     [SerializeField] private float _flont = 30;
+    [SerializeField, Header("回転体のオブジェクト")]
+    private GameObject _rotateChildren = default;
     private float _guardKnockbackForce = 8; //ガードしたときにforceに代入する値
     private float _angle = default;
     private bool _isFromFlont = false;
+    private readonly string PLAYERTAGNAME = "Player";
     public bool IsFromFlont
     {
         get { return _isFromFlont; }
     }
-    public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime)
+    private Transform _childrenTransform = default;
+
+    private void Start()
+    {
+        
+    }
+    public void SetDirectionAndForce(Vector2 playerPos, float chargeTime,PlayerState state)
     {
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
-        _angle = Vector2.Angle((playerPos - (Vector2)this.transform.position), transform.up.normalized);
+        _angle = Vector2.Angle((playerPos - (Vector2)this.transform.position), _rotateChildren.transform.up.normalized);
         _isFromFlont = _angle <_flont;
         _canKnockBack = true;
-        if (_isFromFlont)
+        if (_isFromFlont && state == PlayerState.Normal)
         {
-            Debug.Log("ガード");
             _force = _guardKnockbackForce;
         }
         else
