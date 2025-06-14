@@ -11,6 +11,7 @@ public enum PlayerState
 public class PlayerStateManager : MonoBehaviour
 {
     private PlayerState _playerState = PlayerState.Normal;
+
     public PlayerState PlayerState
     {
         get { return _playerState; }

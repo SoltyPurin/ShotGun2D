@@ -16,11 +16,21 @@ public class BombProtocol : MonoBehaviour
     [Header("敵がプレイヤーに接触した際に死ぬ用のスクリプト")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
 
+    private PlayTheBombEffect _playTheBombEffect = default;
+
+    private SEManager _playeTheSEManager = default;
+
     private readonly string PLAYERTAGNAME = "Player";
 
     private readonly string ENEMYTAGNAME = "Enemy";
 
-    private bool _alreadyBomb = true;
+    private void Start()
+    {
+        GameObject effectManager = GameObject.FindWithTag("EffectManager");
+        _playTheBombEffect = effectManager.GetComponent<PlayTheBombEffect>();
+        GameObject seManager = GameObject.FindWithTag("SEManager");
+        _playeTheSEManager = seManager.GetComponent<SEManager>();
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -32,6 +42,8 @@ public class BombProtocol : MonoBehaviour
                 Vector3 direction = (this.transform.position - collision.transform.position).normalized;
                 knockback.SetDirection(direction, _bombPower,this.gameObject);
                 _takeDamage.PlayerCollision();
+                _playTheBombEffect.BombEffect(transform.position);
+                _playeTheSEManager.PlayBombSound();
             }
         }
 
@@ -40,6 +52,8 @@ public class BombProtocol : MonoBehaviour
         {
             BombCircleCheck();
             _takeDamage.NormalDeath();
+            _playTheBombEffect.BombEffect(transform.position);
+            _playeTheSEManager.PlayBombSound();
         }
     }
 

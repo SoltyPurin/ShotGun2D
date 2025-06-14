@@ -16,8 +16,12 @@ public class ArmorKnockBack : EnemyKnockBack
     {
         get { return _isFromFlont; }
     }
-    private Transform _childrenTransform = default;
-
+    private SEManager _seManager = default;
+    private void Start()
+    {
+        GameObject seManagerObject = GameObject.FindWithTag("SEManager");
+        _seManager = seManagerObject.GetComponent<SEManager>();
+    }
 
     public void SetDirectionAndForce(Vector2 playerPos, float chargeTime,PlayerState state)
     {
@@ -28,6 +32,7 @@ public class ArmorKnockBack : EnemyKnockBack
         if (_isFromFlont && state == PlayerState.Normal)
         {
             _force = _guardKnockbackForce;
+            _seManager.PlayGuardSound();
         }
         else
         {

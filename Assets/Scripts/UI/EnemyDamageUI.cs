@@ -14,7 +14,6 @@ public class EnemyDamageUI : MonoBehaviour
 
     public void UpdateHP(float currentHP)
     {
-        Debug.Log(currentHP);
         _hpSlider.value = currentHP;
     }
 
