@@ -189,7 +189,6 @@ public class WaveManager : MonoBehaviour
         {
             if (_transitionTimer <= 0)
             {
-                Debug.Log("Normal");
                 _uiManager.PopText("WAVE CLEAR");
                 _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
             }
