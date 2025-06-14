@@ -30,12 +30,17 @@ public class KeepDistanceMove : EnemyMove
     [Header("銃弾のオブジェクト")]
     [SerializeField] private GameObject _bulletObject = default;
 
+    private SEManager _seManager = default;
+
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
 
         //最初にプレイヤーの方向を計算してみる
         _direction = (_playerObject.transform.position - transform.position).normalized;
+
+        GameObject seManagerObject = GameObject.FindWithTag("SEManager");
+        _seManager = seManagerObject.GetComponent<SEManager>();
 
     }
     public override void Moving()
@@ -72,6 +77,8 @@ public class KeepDistanceMove : EnemyMove
                     _direction = (_playerObject.transform.position - transform.position).normalized;
                     //さっき取ってきたスクリプトにdirectionの情報を渡してメソッドを実行
                     scriptOfBullet.DirectionSetting(_direction);
+                    //射撃音再生
+                    _seManager.PlayEnemyShotSound();
                     //止まってる時間をリセット
                     _stoppingTime = 0.0f;
                 }

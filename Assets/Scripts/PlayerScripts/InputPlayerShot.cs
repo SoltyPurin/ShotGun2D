@@ -30,6 +30,10 @@ public class InputPlayerShot : MonoBehaviour
     }
     private bool _isCharge = false;//チャージしてるかどうか
     private bool _isDecChargeTime = false; //チャージを減算中かどうか
+    public bool IsDecCharge
+    {
+        get { return _isDecChargeTime; }
+    }
     private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
     private bool _hasShotUltimate = false; //ウルトを発動可能か
 

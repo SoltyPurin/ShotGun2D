@@ -10,6 +10,8 @@ public class SEManager : MonoBehaviour
     private AudioClip _bombSE = default;
     [SerializeField, Header("ÉKÅ[Éhâπ")]
     private AudioClip _guardSE = default;
+    [SerializeField,Header("ìGÇÃéÀåÇâπ")]
+    private AudioClip _enemyShotSE = default;
 
     public void PlayBombSound()
     {
@@ -19,5 +21,10 @@ public class SEManager : MonoBehaviour
     public void PlayGuardSound()
     {
         _audioSource.PlayOneShot(_guardSE);
+    }
+
+    public void PlayEnemyShotSound()
+    {
+        _audioSource.PlayOneShot(_enemyShotSE);
     }
 }
