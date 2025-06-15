@@ -52,8 +52,12 @@ MonoBehaviour:
   _waveIndex: 0
   _bgmControll: {fileID: 0}
   _uiManager: {fileID: 551427727874668516}
+  _scoreManager: {fileID: 0}
+  _endManager: {fileID: 0}
   _transitionInterval: 4
   _bossTransitionInterval: 4
+  _listEnd: 0
+  _canTransition: 1
 --- !u!114 &551427727874668516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,3 +72,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _waveText: {fileID: 0}
   _animator: {fileID: 0}
+  _fadeAnimator: {fileID: 0}
