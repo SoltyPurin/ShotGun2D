@@ -83,10 +83,6 @@ public class InputPlayerShot : MonoBehaviour
                     _genesis.Play();
                     _ultMuzzleFlash.SetActive(true);
                     _hasShotUltimate = true;
-                    //_vibe.StartCoroutine(_vibe.UltVibeProtocol());
-                    //_ultShot.UltimateShotProtocol();
-                    Debug.Log("ÉRÉCÉìå∏è≠");
-                    //_coinKeep.UseUltimate();
                     StartCoroutine(UltProtocolWithDelay());
                 }
 

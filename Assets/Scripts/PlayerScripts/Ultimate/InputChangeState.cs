@@ -4,7 +4,7 @@ public class InputChangeState : MonoBehaviour
 {
     [SerializeField] private CoinKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _stateManager = default;
-    private const int NEEDUSEULTIMATECOIN = 5; //必殺技を使うのに必要なコインの枚数
+    private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
     private bool _canUseUltimate = false; //ウルトを使用可能か
     private readonly string USEULTIMATEBUTTON = "Ultimate";
     private bool _ultimateActive = false;

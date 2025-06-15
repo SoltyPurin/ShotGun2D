@@ -29,6 +29,7 @@ public class TutorialManger : MonoBehaviour
     private readonly string DECOYENEMYTAGNAME = "Decoy";
     private readonly string ENEMYTAGNAME = "Enemy";
     private bool _hasFoundChargeEnemy = false; // 一度でも敵を見つけたか？
+    private bool _hasFoundUltEnemy = false; // 一度でもウルトをぶち込まれる敵を見つけたか
     private void Start()
     {
         if(Gamepad.current != null)
@@ -102,10 +103,13 @@ public class TutorialManger : MonoBehaviour
                 break;
 
             case TutorialState.Ultimate:
-                GameObject enemy = GameObject.FindWithTag(ENEMYTAGNAME);
-                if ((enemy == null))
+                GameObject ultEnemy = GameObject.FindWithTag(ENEMYTAGNAME);
+                if (ultEnemy != null)
                 {
-                    _state = TutorialState.End;
+                    _hasFoundUltEnemy = true;
+                }else if (_hasFoundUltEnemy)
+                {
+                    _state= TutorialState.End;
                 }
                 break;
         }
