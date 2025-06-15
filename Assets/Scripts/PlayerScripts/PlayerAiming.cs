@@ -32,9 +32,6 @@ public class PlayerAiming : MonoBehaviour
     }
 
 
-    private void FixedUpdate()
-    {
-    }
 
     private void Update()
     {

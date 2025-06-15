@@ -4,7 +4,8 @@ public class CoinKeep : MonoBehaviour
 {
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private InputChangeState _changeState = default;
-    private const int NEEDUSEULTIMATECOIN = 5; //必殺技を使うのに必要なコインの枚数
+    [SerializeField] private TutorialManger _tutorialManager = default;
+    private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
     private int _usefulCoinCount = 0;
     public int UsefullCoin
     {
@@ -20,9 +21,13 @@ public class CoinKeep : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
-            _usefulCoinCount += 5;
+            _usefulCoinCount += NEEDUSEULTIMATECOIN;
         }
         Debug.Log(_usefulCoinCount);
+        if(_tutorialManager.State == TutorialState.Ultimate)
+        {
+            _usefulCoinCount = NEEDUSEULTIMATECOIN;
+        }
     }
     public void AdditionCoin()
     {
