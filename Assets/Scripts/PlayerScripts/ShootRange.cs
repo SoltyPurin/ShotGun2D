@@ -43,6 +43,13 @@ public class ShootRange : MonoBehaviour
                 else if (hitObject.CompareTag("Armor"))
                 {
                     ArmorHitObject(hitObject, chargeTime);
+                if (hitObject.CompareTag("Armor"))
+                {
+                    ArmorHitObject(hitObject, chargeTime);
+                }
+                else if (hitObject.CompareTag("Boss"))
+                {
+                    BossHitObject(hitObject, chargeTime);
                 }
                 else 
                 {
@@ -55,6 +62,11 @@ public class ShootRange : MonoBehaviour
     {
         SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
         stoneBlowAway.SetDirectionAndForce((Vector2)transform.position,chargeTime);
+
+    private void BossHitObject(GameObject hitObject, float chargeTime)
+    {
+        BossHP bossHP = hitObject.GetComponent<BossHP>();
+        bossHP.SetTakeDamege(chargeTime, _stateManager.PlayerState);
     }
     private void ArmorHitObject(GameObject hitObject, float chargeTime)
     {
