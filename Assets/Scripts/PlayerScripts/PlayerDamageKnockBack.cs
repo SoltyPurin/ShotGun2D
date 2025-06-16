@@ -53,15 +53,27 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <param name="power">吹き飛ぶ力</param>
     public void SetDirection(Vector3 direction, float power,GameObject collision)
     {
-        //チャージ時間の乗を求める
-        float powValue = Mathf.Pow(power, 5f);
-        //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
-        _force = Mathf.Lerp(3, powValue, 0.5f);
-        _contactNormal = direction ;
-        _isKnockBacking = true;
-        _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
-        //見てる方向と反対方向に力を加える
-        //吹っ飛びが遅いためフワフワに見える
+        //ノックバック中でなければ処理
+        if(_playerState.PlayerState != PlayerState.KnockBack)
+        {
+            //チャージ時間の乗を求める
+            float powValue = Mathf.Pow(power, 5f);
+            //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
+            _force = Mathf.Lerp(3, powValue, 0.5f);
+            _contactNormal = direction;
+            _isKnockBacking = true;
+            _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            //見てる方向と反対方向に力を加える
+            //吹っ飛びが遅いためフワフワに見える
+        }
+        else
+        {
+            _force = 1;
+            Vector2 randomOffset = Random.insideUnitCircle.normalized * 0.2f;
+            Vector2 newDirection = ((Vector2)direction + randomOffset).normalized;
+            _contactNormal = newDirection;
+        }
+        
     }
 
 
