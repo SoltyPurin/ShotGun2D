@@ -21,6 +21,9 @@ public class EndManager : MonoBehaviour
     private float _transitionTime = 5.0f;
     private float _sceneTransitionTime = 3.0f;
 
+    [SerializeField, Header("Ÿ‚É‘JˆÚ‚·‚éƒV[ƒ“")]
+    private string _nextScene = default;
+
     [HideInInspector]
     public float _score = 0;
     [HideInInspector]
@@ -76,7 +79,10 @@ public class EndManager : MonoBehaviour
     public void FinishStage()
     {
         _score = _scoreManager.ScoreCalculation();
-        SceneManager.LoadScene("ResultScene");
+        if (_nextScene != null)
+        {
+            SceneManager.LoadScene(_nextScene);
+        }
     }
 
     private void GameFadeOut()
