@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySpawnAnim : MonoBehaviour
@@ -52,8 +50,6 @@ public class EnemySpawnAnim : MonoBehaviour
                 sr.enabled = false;
             }
         }
-
-        StartAnim();
     }
 
     private void FixedUpdate()
@@ -86,6 +82,7 @@ public class EnemySpawnAnim : MonoBehaviour
             _enemySprite.SetTrigger("Spawn");
             _timer = 0.0f;
             _state = AnimState.EnemySpawn;
+            Debug.Log("NoticeEnd");
             return;
         }
 
@@ -101,6 +98,7 @@ public class EnemySpawnAnim : MonoBehaviour
             _spriteCanvas.enabled = true;
             _timer = 0.0f;
             _state = AnimState.Wait;
+            Debug.Log("ColliderOn");
             return;
         }
 
