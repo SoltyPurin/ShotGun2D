@@ -14,7 +14,8 @@ public class ChargeAnimation : MonoBehaviour
     private bool _isCharging = false;   
     private void Update()
     {
-        if (Input.GetButtonDown(FIREBUTTONNAME))
+        bool canPlayinganimation = Input.GetButtonDown(FIREBUTTONNAME) && !_inputPlayerShot.IsDecCharge;
+        if (canPlayinganimation)
         {
             _animator.SetTrigger("Charge");
             _isCharging = true;

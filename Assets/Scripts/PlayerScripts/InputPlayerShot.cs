@@ -88,11 +88,6 @@ public class InputPlayerShot : MonoBehaviour
                     _bulletPool.ActiveUltBullet(_playerAiming.Direction, this.transform.position);
                 }
 
-                // 入力を離したらリセットして再発動を可能に
-                if (!isrightTriggerInput && !Input.GetButton(FIREBUTTONNAME))
-                {
-                    _hasShotUltimate = false;
-                }
                 break;
 
                 case PlayerState.Fall:
@@ -105,6 +100,7 @@ public class InputPlayerShot : MonoBehaviour
         _vibe.StartCoroutine(_vibe.UltVibeProtocol());
         _ultShot.UltimateShotProtocol();
         yield return new WaitForSeconds(2.0f);
+        _hasShotUltimate = false;
         _coinKeep.UseUltimate();
 
     }
