@@ -3,31 +3,45 @@ using UnityEngine.InputSystem;
 
 public class PlayerMove : MonoBehaviour
 {
-    [Header("ˆÚ“®‘¬“x‚ğ‰º‚°‚é‚½‚ß‚É¬”“_‚ğæZ")]
-    [SerializeField] private float _playerMoveSpeedMultipler = 0.3f;
-    private Gamepad _gamePad;//ƒRƒ“ƒgƒ[ƒ‰[‚Ì•Ï”
+    [Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç§»å‹•é€Ÿåº¦")]
+    [SerializeField] private float _playerMoveSpeed = 0.3f;
+    private Gamepad _gamePad;//ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼å–å¾—
 
+    [Header("rigidBodyå–å¾—")]
+    [SerializeField] private Rigidbody2D _rigidbody = default;
+
+    [SerializeField] private PlayerKnockBack _playerKnockBack = default;
+
+    [SerializeField] private PlayerStateManager _playerStateManger = default;
     private void Start()
     {
-        if(Gamepad.current == null)//‘ŠúƒŠƒ^[ƒ“
+        if(Gamepad.current == null)//ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ãŒãªã„å ´åˆã¯ãƒªã‚¿ãƒ¼ãƒ³
         {
             return;
         }
-        _gamePad = Gamepad.current;//•Ï”‚É‘ã“ü
+        _gamePad = Gamepad.current;//ç¾åœ¨ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚’ä»£å…¥
     }
 
     private void FixedUpdate()
     {
-        Move();//ˆÚ“®ƒƒ\ƒbƒh‚ğŒÄ‚Ño‚·
+        if(_playerStateManger.PlayerState == PlayerState.Fall)
+        {
+            return ; //è½ä¸‹ä¸­ã¯æ“ä½œä¸å¯èƒ½ã«ã™ã‚‹ãŸã‚æ—©æœŸãƒªã‚¿ãƒ¼ãƒ³
+        }
+        Move();//ç§»å‹•ã®ãƒ¡ã‚½ãƒƒãƒ‰å‘¼ã³å‡ºã—
     }
 
     private void Move()
     {
-        //¶ƒXƒeƒBƒbƒN‚Ì“ü—Í’l‚ğ‘ã“ü
+        //å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯å–å¾—
         Vector2 input = _gamePad.leftStick.ReadValue();
-        //ˆÚ“®•ûŒü‚Éæ‚Ù‚Ç‚Ì“ü—Í’l‚ğ‘ã“ü
+        //Vector3å‹ã«å¤‰æ›
         Vector3 moveDirection = new Vector3(input.x, input.y, 0f);
-        //ˆÚ“®•ûŒü‚É‘¬“x§ŒÀ‚ğæZ‚µ‚ÄŠÔ‚ğæZ‚·‚é
-        transform.position += moveDirection * _playerMoveSpeedMultipler * Time.fixedDeltaTime;
+        ////ãƒ™ãƒ­ã‚·ãƒ†ã‚£ã‚’ç§»å‹•æ–¹å‘*ã‚¹ãƒ”ãƒ¼ãƒ‰ã§ç›´æ¥å¤‰æ›´
+        _rigidbody.velocity = moveDirection * _playerMoveSpeed;
+        if(input.x !=0 || input.y != 0)
+        {
+            _playerKnockBack.IsInputLeftStick = true;
+        }
     }
 }

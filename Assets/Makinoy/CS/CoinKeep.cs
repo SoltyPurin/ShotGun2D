@@ -1,0 +1,56 @@
+using UnityEngine;
+
+public class CoinKeep : MonoBehaviour
+{
+    [SerializeField] private PlayerStateManager _stateManager = default;
+    [SerializeField] private InputChangeState _changeState = default;
+    [SerializeField] private TutorialManger _tutorialManager = default;
+    private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
+    private int _usefulCoinCount = 0;
+    public int UsefullCoin
+    {
+        get { return _usefulCoinCount; }  //使用可能なコイン
+    }
+    private int _totalGetCoins = 0; //ここまで入手した全コイン
+    public int TotalGetCoins
+    {
+        get { return _totalGetCoins; }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            _usefulCoinCount += NEEDUSEULTIMATECOIN;
+        }
+        Debug.Log(_usefulCoinCount);
+        if(_tutorialManager.State == TutorialState.Ultimate)
+        {
+            _usefulCoinCount = NEEDUSEULTIMATECOIN;
+        }
+    }
+    public void AdditionCoin()
+    {
+        _totalGetCoins++;
+        _usefulCoinCount++;
+    }
+
+    public void ReduceCoin()
+    {
+        if (_usefulCoinCount > 0)
+        {
+            _usefulCoinCount--;
+        }
+    }
+
+    public void UseUltimate()
+    {
+
+        _usefulCoinCount -= NEEDUSEULTIMATECOIN;
+        if(_usefulCoinCount < NEEDUSEULTIMATECOIN)
+        {
+            _stateManager.NormalState();
+            _changeState.UltimateActive = false;
+        }
+    }
+}

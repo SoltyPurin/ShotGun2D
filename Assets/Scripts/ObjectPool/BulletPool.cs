@@ -40,10 +40,6 @@ public class BulletPool : MonoBehaviour
                 }
                 break;
             }
-            else
-            {
-                return;
-            }
         }
     }
 

@@ -1,0 +1,75 @@
+using UnityEngine;
+
+public class PlayerDamageKnockBack : MonoBehaviour
+{
+    private Vector2 _contactNormal = default;
+
+    [Header("吹き飛ぶ力")]
+    [SerializeField] private float _force = 10;
+    [SerializeField, Header("レバブルのスクリプト")] private ControllerVibelation _viblration = default;
+    private float _originForce = default;//吹き飛ぶ力を保存する
+
+    private bool _isKnockBacking = false; //ノックバック中かを確認する
+
+    private readonly string ENEMYBULLETTAGNAME = "EnemyBullet";//敵のタグの名前
+    private readonly string FALLHOLETAGNAME = "Hole";
+
+    private void Start()
+    {
+        _originForce = _force;
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Rock"))
+        {
+            return;
+        }
+        if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
+        {
+            transform.SetParent(collision.gameObject.transform);
+            transform.localPosition = new Vector3(0, 0, 0);
+            return;
+        }
+        _contactNormal = collision.contacts[0].normal;
+        _isKnockBacking = true;
+        _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+        if (collision.gameObject.CompareTag(ENEMYBULLETTAGNAME))
+        {
+            Destroy(collision.gameObject);
+        }
+    }
+
+    /// <summary>
+    /// 爆発でノックバックするスクリプト
+    /// </summary>
+    /// <param name="direction">吹き飛ぶ方向</param>
+    /// <param name="power">吹き飛ぶ力</param>
+    public void SetDirection(Vector3 direction, float power,GameObject collision)
+    {
+        //チャージ時間の乗を求める
+        float powValue = Mathf.Pow(power, 5f);
+        //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
+        _force = Mathf.Lerp(3, powValue, 0.5f);
+        _contactNormal = direction ;
+        _isKnockBacking = true;
+        _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+        //見てる方向と反対方向に力を加える
+        //吹っ飛びが遅いためフワフワに見える
+    }
+
+
+    private void FixedUpdate()
+    {
+        if (_isKnockBacking)
+        {
+            transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
+
+            _force -= 0.5f;
+            if(_force <= 0)
+            {
+                _force = _originForce;
+                _isKnockBacking = false;
+            }
+        }
+    }
+}
