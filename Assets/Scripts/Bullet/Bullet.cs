@@ -51,7 +51,7 @@ public class Bullet : MonoBehaviour
         transform.position += direction * _moveSpeed * Time.deltaTime;
         //経過時間を加算
         _disableTimer += Time.deltaTime;
-        if(_disableTimer >= _chargeTime)//ここのチャージタイムは上で述べた新たな変数を代入する
+        if(_disableTimer >= 2.001-_chargeTime)//ここのチャージタイムは上で述べた新たな変数を代入する
         {
             _bulletObject.SetActive(false);//銃弾のオブジェクトを非アクティブ化する
             _canMove = false;//移動許可を取り消す

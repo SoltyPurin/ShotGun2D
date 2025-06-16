@@ -14,10 +14,10 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField] private UltimateShot _ultShot = default;
     [SerializeField] private CoinKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _stateManager = default;
+    [SerializeField] private BulletPool _bulletPool = default;
     [Header("プレイヤーのオブジェクト登録")]
     [SerializeField] private GameObject _playerObject;
-    [SerializeField,Header("ウルトのパーティクル登録")] 
-    private ParticleSystem _genesis = default;
+
     [SerializeField, Header("マズルフラッシュのスクリプト登録")]
     private MuzzleFlash _muzzleFlashAnimation = default;
     [SerializeField, Header("ウルトのマズルフラッシュ")]
@@ -43,6 +43,7 @@ public class InputPlayerShot : MonoBehaviour
     {
         get { return _isPushShootButton; }
     }
+    private bool _isPlus = false;
 
     //はじく理由付けが弱いのでそこらへんを考える
 
@@ -78,6 +79,7 @@ public class InputPlayerShot : MonoBehaviour
                     _vibe.ViblationPortocol(_chargeTime);//レバブルの命令を実行
                     _muzzleFlashAnimation.PlayTheMuzzleFlash();
                     _bulletShape.BulletShapeMethod(_playerAiming.Direction, _chargeTime);
+                    _bulletPool.ActiveBullet(_playerAiming.Direction, this.transform.position,_chargeTime);
                 }
                 break;
 
@@ -87,7 +89,6 @@ public class InputPlayerShot : MonoBehaviour
 
                 if (_isPushShootButton && !_hasShotUltimate)
                 {
-                    _genesis.Play();
                     _ultMuzzleFlash.SetActive(true);
                     _hasShotUltimate = true;
                     StartCoroutine(UltProtocolWithDelay());
