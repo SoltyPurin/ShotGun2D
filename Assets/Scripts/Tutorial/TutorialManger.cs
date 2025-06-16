@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
+using System.Collections.Generic;
 
 public enum TutorialState
 {
@@ -23,9 +25,6 @@ public class TutorialManger : MonoBehaviour
     private bool _isInputLeftStick = false; 
     private float _rightStickInputTime = default;
     private bool _isInputRightStick = false;
-    private float _rbInputTime = default;
-    private bool _isPushLB = false;
-    private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
     private readonly string DECOYENEMYTAGNAME = "Decoy";
     private readonly string ENEMYTAGNAME = "Enemy";
     private bool _hasFoundChargeEnemy = false; // 一度でも敵を見つけたか？
@@ -39,16 +38,16 @@ public class TutorialManger : MonoBehaviour
     }
     private void Update()
     {
+        Debug.Log(_state);
+
         if (_gamepad == null)
         {
             return;
         }
         switch (_state)
         {
-
             case TutorialState.Shoot:
                 GameObject shootdecoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
-                Debug.Log(shootdecoy.name);
                 if (_gamepad.rightStick.ReadValue() != Vector2.zero)
                 {
                     _isInputRightStick = true;
