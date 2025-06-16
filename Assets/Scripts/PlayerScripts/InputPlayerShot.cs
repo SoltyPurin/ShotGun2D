@@ -20,8 +20,6 @@ public class InputPlayerShot : MonoBehaviour
 
     [SerializeField, Header("マズルフラッシュのスクリプト登録")]
     private MuzzleFlash _muzzleFlashAnimation = default;
-    [SerializeField, Header("ウルトのマズルフラッシュ")]
-    private GameObject _ultMuzzleFlash = default;
 
     private float _chargeTime = 0.0f;//チャージしてる時間
     public float ChargeValue

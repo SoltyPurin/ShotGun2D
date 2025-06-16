@@ -8,7 +8,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField] private float _force = 10;
     [SerializeField, Header("レバブルのスクリプト")] private ControllerVibelation _viblration = default;
     private float _originForce = default;//吹き飛ぶ力を保存する
-
+    [SerializeField, Header("コインのスクリプト登録")]
+    private CoinKeep _coinKeep = default;
     private bool _isKnockBacking = false; //ノックバック中かを確認する
 
     private readonly string ENEMYBULLETTAGNAME = "EnemyBullet";//敵のタグの名前
@@ -28,13 +29,16 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             transform.SetParent(collision.gameObject.transform);
             transform.localPosition = new Vector3(0, 0, 0);
+            _coinKeep.ReduceCoin();
             return;
         }
         _contactNormal = collision.contacts[0].normal;
+        _coinKeep.ReduceCoin();
         _isKnockBacking = true;
         _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         if (collision.gameObject.CompareTag(ENEMYBULLETTAGNAME))
         {
+            _coinKeep.ReduceCoin();
             Destroy(collision.gameObject);
         }
     }
