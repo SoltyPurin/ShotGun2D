@@ -5,7 +5,7 @@ public class WaveGimmickSpawn : MonoBehaviour
     public enum GimmickState
     {
         Wait,
-        SpawnNotice,
+        Notice,
         GimmickSpawn,
     }
 
@@ -26,14 +26,12 @@ public class WaveGimmickSpawn : MonoBehaviour
     private float _colliderOnTime = 0.55f;
 
     private float _timer = 0.0f;
-    [SerializeField]
     private GimmickState _state = GimmickState.Wait;
 
     private void Start()
     {
         _timer = 0.0f;
         _spawnCollider.enabled = false;
-        _state = GimmickState.Wait;
         foreach (SpriteRenderer sr in _spriteRenderers)
         {
             if (sr != null)
@@ -50,16 +48,13 @@ public class WaveGimmickSpawn : MonoBehaviour
         {
             case GimmickState.Wait:
                 break;
-            case GimmickState.SpawnNotice:
+            case GimmickState.Notice:
                 NoticeTimer();
                 break;
             case GimmickState.GimmickSpawn:
                 ColliderOn();
                 break;
         }
-
-        Debug.Log(_state);
-        Debug.Log(_timer);
     }
 
     private void NoticeTimer()
@@ -98,7 +93,7 @@ public class WaveGimmickSpawn : MonoBehaviour
 
     public void StartSpawn()
     {
-        _state = GimmickState.SpawnNotice;
         _spawnPoint.SetTrigger("Spawn");
+        _state = GimmickState.Notice;
     }
 }
