@@ -36,11 +36,16 @@ public class InputPlayerShot : MonoBehaviour
     }
     private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
     private bool _hasShotUltimate = false; //ウルトを発動可能か
+    public bool HasShotUltimate
+    {
+        get { return _hasShotUltimate; }
+    }
     private bool _isPushShootButton = false; 
-    public bool IsPushShootButton
+    public bool IsPushShotButton
     {
         get { return _isPushShootButton; }
     }
+
 
     //はじく理由付けが弱いのでそこらへんを考える
 
