@@ -3,6 +3,7 @@ using UnityEngine;
 public enum PlayerState
 {
     Normal,
+    KnockBack,
     Ultimate,
     Fall
 }
@@ -30,5 +31,10 @@ public class PlayerStateManager : MonoBehaviour
     public void FallState()
     {
         _playerState = PlayerState.Fall;
+    }
+
+    public void KnockBackingState()
+    {
+        _playerState = PlayerState.KnockBack;
     }
 }

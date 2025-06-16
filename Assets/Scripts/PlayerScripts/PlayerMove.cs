@@ -24,7 +24,9 @@ public class PlayerMove : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(_playerStateManger.PlayerState == PlayerState.Fall)
+        bool isStateFall = _playerStateManger.PlayerState == PlayerState.Fall;
+        bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
+        if (isStateFall || isStateKnockBack)
         {
             return ; //落下中は操作不可能にするため早期リターン
         }

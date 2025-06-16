@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public enum TutorialState
 {
-    Move,
     Shoot,
+    Move,
     Charge,
     Ultimate,
     End
@@ -12,7 +12,7 @@ public enum TutorialState
 
 public class TutorialManger : MonoBehaviour
 {
-    private TutorialState _state = TutorialState.Move;
+    private TutorialState _state = TutorialState.Shoot;
     public TutorialState State
     {
         get { return _state; }
@@ -46,6 +46,30 @@ public class TutorialManger : MonoBehaviour
         switch (_state)
         {
 
+            case TutorialState.Shoot:
+                GameObject shootdecoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
+                Debug.Log(shootdecoy.name);
+                if (_gamepad.rightStick.ReadValue() != Vector2.zero)
+                {
+                    _isInputRightStick = true;
+                }
+                else
+                {
+                    _isInputRightStick = false;
+                }
+                if (_isInputRightStick)
+                {
+                    _rightStickInputTime += Time.deltaTime;
+                }
+
+                if (_rightStickInputTime > INPUTLIMITTIME)
+                {
+                    _state = TutorialState.Move;
+                    Destroy(shootdecoy.gameObject);
+                }
+                break;
+
+
             case TutorialState.Move:
                 GameObject decoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
                 if (_gamepad.leftStick.ReadValue() != Vector2.zero)
@@ -62,33 +86,11 @@ public class TutorialManger : MonoBehaviour
                 }
                 if(_leftStickInputTime > INPUTLIMITTIME)
                 {
-                    _state = TutorialState.Shoot;     
+                    _state = TutorialState.Charge;     
                     Destroy(decoy.gameObject);
                 }
                 break;
 
-            case TutorialState.Shoot:
-                GameObject shootdecoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
-                Debug.Log(shootdecoy.name);
-                if (_gamepad.rightStick.ReadValue() != Vector2.zero)
-                {
-                    _isInputRightStick= true;
-                }
-                else
-                {
-                    _isInputRightStick = false;
-                }
-                if (_isInputRightStick)
-                {
-                    _rightStickInputTime += Time.deltaTime;
-                }
-
-                if(_rightStickInputTime > INPUTLIMITTIME)
-                {
-                    _state = TutorialState.Charge;
-                    Destroy(shootdecoy.gameObject);
-                }
-                break;
 
             case TutorialState.Charge:
                 GameObject chargeEnemy = GameObject.FindWithTag(ENEMYTAGNAME);
