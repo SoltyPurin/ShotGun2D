@@ -8,18 +8,18 @@ public class ChargeAnimation : MonoBehaviour
     private InputPlayerShot _inputPlayerShot = default;
     [SerializeField, Header("アニメーターを登録")]
     private Animator _animator = default;
-    private readonly string FIREBUTTONNAME = "Fire";
     private float _chargeTime = 0;  
     private bool _isChargeMax = false;
     private bool _isCharging = false;   
     private void Update()
     {
-        bool canPlayinganimation = Input.GetButtonDown(FIREBUTTONNAME) && !_inputPlayerShot.IsDecCharge;
+        bool canPlayinganimation = _inputPlayerShot.IsPushShotButton && !_inputPlayerShot.IsDecCharge && !_inputPlayerShot.HasShotUltimate && !_isCharging;
+        Debug.Log(canPlayinganimation);
         if (canPlayinganimation)
         {
             _animator.SetTrigger("Charge");
             _isCharging = true;
-        }else if (Input.GetButtonUp(FIREBUTTONNAME))
+        }else if(!_inputPlayerShot.IsPushShotButton)
         {
             _animator.SetTrigger("Wait");
             _isCharging = false;
