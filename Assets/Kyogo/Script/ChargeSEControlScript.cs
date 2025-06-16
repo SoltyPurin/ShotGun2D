@@ -42,7 +42,7 @@ public class ChargeSEControlScript : MonoBehaviour
         //         audioSource.loop = false;
         //         audioSource.Play();
         // }
-        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecChargeTime)
+        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge)
         {
             audioSource.clip = audioClips[0];
             audioSource.loop = false;
@@ -50,7 +50,7 @@ public class ChargeSEControlScript : MonoBehaviour
         }
 
         
-        if (charge_wait && !canShooting && !_inputPlayerShot.IsDecChargeTime)
+        if (charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge)
         {
             audioSource.Stop();
             //Debug.Log("発射！");
