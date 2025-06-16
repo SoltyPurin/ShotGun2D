@@ -665,11 +665,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6071499069396584530, guid: e5a38c6b9268b3f44855c861363a6c1c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -43.9
+      value: 10.8
       objectReference: {fileID: 0}
     - target: {fileID: 6071499069396584530, guid: e5a38c6b9268b3f44855c861363a6c1c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 22.4
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 6071499069396584530, guid: e5a38c6b9268b3f44855c861363a6c1c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -921,7 +921,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1273002028091038238}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85de9455678aea844b9ed55d88059685, type: 3}
   m_Name: 
@@ -1022,8 +1022,8 @@ Transform:
   m_GameObject: {fileID: 1273002028091038238}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.24, y: -4.23, z: 0}
-  m_LocalScale: {x: 0.42244068, y: 0.42244068, z: 0.42244068}
+  m_LocalPosition: {x: 11.0062, y: -3.2946, z: 0}
+  m_LocalScale: {x: 0.75411457, y: 0.75411457, z: 0.75411457}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -6502,12 +6502,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06406e26251977e449047a4b2e1a574f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _bossAnimator: {fileID: 0}
   _needApproachDistance: 6
   _jumpAttackDistance: 5
   _bulletObject: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _fallAttackArea: {fileID: 1586100487}
   _shotCoolTime: 1
-  _moveSpeed: 6
+  _moveSpeed: 5
   _lange: 4
 --- !u!114 &8669325811462770865
 MonoBehaviour:

@@ -18,8 +18,7 @@ public class BossMove : MonoBehaviour
     private Vector2 _direction = default;
     private Vector2 _direction2 = default;
     private Vector2 _direction3 = default;
-    private Vector2 _direction4 = default;
-    private Animator _bossAnimator;
+    public Animator _bossAnimator;
 
     [Header("ボスが接近を行う距離")]
     [SerializeField] private float _needApproachDistance = 7;
@@ -106,7 +105,12 @@ public class BossMove : MonoBehaviour
 
             case BossState.JumpAtack:
 
-                JumpAtackToPlayer();
+                if (!_fallAttackArea.activeSelf)//当たり判定のポジション設定
+                {
+                    _fallAttackArea.transform.position = new Vector2(transform.position.x,
+                        transform.position.y - 4);
+                }
+                _bossAnimator.SetTrigger("_isFall");
 
                 break;//近距離攻撃
 
@@ -167,16 +171,9 @@ public class BossMove : MonoBehaviour
         _shotCoolTimer = 0;
     }
 
-    private void JumpAtackToPlayer()
+    public void JumpAtackToPlayer()
     {
-        if (!_fallAttackArea.activeSelf)//当たり判定のポジション設定
-        {
-            _fallAttackArea.transform.position = new Vector2(transform.position.x,
-                transform.position.y - 1);
-        }
-
         _fallAttackArea.SetActive(true);
-        _bossAnimator.SetTrigger("_isFall");
     }
 
 }
