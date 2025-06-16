@@ -35,6 +35,8 @@ public class BulletPool : MonoBehaviour
 
                 if (bullet.TryGetComponent(out Bullet bulletScript))
                 {
+                    bullet.GetComponent<SpriteRenderer>().color = Color.white;
+                    bullet.GetComponent<TrailRenderer>().startColor = Color.white;
                     bulletScript.ChargeTime = chargeValue;
                     Vector3 modifiedDir = _culcbulletDirection.CulcDirection(direction, chargeValue, _isPlus);
                     _isPlus = !_isPlus;
@@ -44,29 +46,9 @@ public class BulletPool : MonoBehaviour
                 activated++;
             }
         }
-        ////foreach文で銃弾をアクティブ化して飛ばす
-        //foreach (GameObject bullet in _bulletPool)
-        //{
-        //    //アクティブじゃなければ実行
-        //    if (!bullet.activeInHierarchy)
-        //    {
-        //        bullet.transform.position = transform.position; // 発射位置をプレイヤーの場所にする
-        //        bullet.SetActive(true);//アクティブにする
-
-        //        //銃弾についてるスクリプトを取得できたら
-        //        if (bullet.TryGetComponent(out Bullet bulletScript))
-        //        {
-        //            //方向計算スクリプトに情報を渡す
-        //            direction = _culcbulletDirection.CulcDirection(direction, chargeValue, _isPlus);
-        //            _isPlus = !_isPlus;
-        //            bulletScript.Init(direction,position); // 向きをセット
-        //        }
-        //        break;
-        //    }
-        //}
     }
 
-    public void ActiveUltBullet(Vector3 direction, Vector3 position, float chargeValue)
+    public void ActiveUltBullet(Vector3 direction, Vector3 position)
     {
         int bulletCount = 100;
         int activated = 0;
@@ -80,8 +62,9 @@ public class BulletPool : MonoBehaviour
 
                 if (bullet.TryGetComponent(out Bullet bulletScript))
                 {
-                    bulletScript.ChargeTime = chargeValue;
-                    Vector3 modifiedDir = _culcbulletDirection.CulcDirection(direction, chargeValue, _isPlus);
+                    bullet.GetComponent<SpriteRenderer>().color = new Color32(0, 255, 187, 1);
+                    bullet.GetComponent<TrailRenderer>().startColor = new Color32(0, 255, 187, 1);
+                    Vector3 modifiedDir = _culcbulletDirection.CulcDirection(direction, 2, _isPlus);
                     _isPlus = !_isPlus;
                     bulletScript.Init(modifiedDir, position);
                 }

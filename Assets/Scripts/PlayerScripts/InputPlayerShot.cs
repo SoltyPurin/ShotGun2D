@@ -22,8 +22,6 @@ public class InputPlayerShot : MonoBehaviour
     private MuzzleFlash _muzzleFlashAnimation = default;
     [SerializeField, Header("ウルトのマズルフラッシュ")]
     private GameObject _ultMuzzleFlash = default;
-    [SerializeField,Header("弾の軌跡描写スクリプト")]
-    private BulletShape _bulletShape = default;
 
     private float _chargeTime = 0.0f;//チャージしてる時間
     public float ChargeValue
@@ -43,14 +41,10 @@ public class InputPlayerShot : MonoBehaviour
     {
         get { return _isPushShootButton; }
     }
-    private bool _isPlus = false;
 
     //はじく理由付けが弱いのでそこらへんを考える
 
-    private void Start()
-    {
-        _ultMuzzleFlash.SetActive(false);
-    }
+
     private void Update()
     {
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
@@ -78,7 +72,6 @@ public class InputPlayerShot : MonoBehaviour
                     _fan.ShotgunHitCheck(_chargeTime);
                     _vibe.ViblationPortocol(_chargeTime);//レバブルの命令を実行
                     _muzzleFlashAnimation.PlayTheMuzzleFlash();
-                    _bulletShape.BulletShapeMethod(_playerAiming.Direction, _chargeTime);
                     _bulletPool.ActiveBullet(_playerAiming.Direction, this.transform.position,_chargeTime);
                 }
                 break;
@@ -89,9 +82,10 @@ public class InputPlayerShot : MonoBehaviour
 
                 if (_isPushShootButton && !_hasShotUltimate)
                 {
-                    _ultMuzzleFlash.SetActive(true);
                     _hasShotUltimate = true;
                     StartCoroutine(UltProtocolWithDelay());
+                    _muzzleFlashAnimation.PlayTheUltFlash();
+                    _bulletPool.ActiveUltBullet(_playerAiming.Direction, this.transform.position);
                 }
 
                 // 入力を離したらリセットして再発動を可能に
@@ -111,8 +105,6 @@ public class InputPlayerShot : MonoBehaviour
         _vibe.StartCoroutine(_vibe.UltVibeProtocol());
         _ultShot.UltimateShotProtocol();
         yield return new WaitForSeconds(2.0f);
-        _ultMuzzleFlash.SetActive(false);
-        Debug.Log("コイン減少");
         _coinKeep.UseUltimate();
 
     }
