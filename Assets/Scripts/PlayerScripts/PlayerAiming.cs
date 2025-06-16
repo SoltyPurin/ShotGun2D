@@ -12,14 +12,15 @@ public class PlayerAiming : MonoBehaviour
     [SerializeField] private GameObject _playerObject = default;
     //•ûŒü‚ğ‘ã“ü‚·‚é•Ï”
     private Vector3 _direction = default;
-    [Header("Œ‚‚Á‚Ä‚È‚¢‚Æ‚«‚ÌŒü‚¢‚Ä‚é•ûŒü•\¦")]
-    [SerializeField] private ShootShape _shape = default;
-    private Vector3 _prevDirection = default;
 
     public Vector3 Direction
     {
         get { return _direction; } //direction‚ğæ“¾‚Å‚«‚é‚æ‚¤‚É‚·‚é
     }
+    [Header("Œ‚‚Á‚Ä‚È‚¢‚Æ‚«‚ÌŒü‚¢‚Ä‚é•ûŒü•\¦")]
+    [SerializeField] private ShootShape _shape = default;
+    private Vector3 _prevDirection = default;
+
 
     private void Awake()
     {
