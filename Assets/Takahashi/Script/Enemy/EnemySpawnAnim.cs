@@ -78,8 +78,7 @@ public class EnemySpawnAnim : MonoBehaviour
                     sr.enabled = true;
                 }
             }
-            _spawnPoint.SetTrigger("Wait");
-            _enemySprite.SetTrigger("Spawn");
+            PopAnim();
             _timer = 0.0f;
             _state = AnimState.EnemySpawn;
             return;
@@ -107,5 +106,11 @@ public class EnemySpawnAnim : MonoBehaviour
     {
         _spawnPoint.SetTrigger("Spawn");
         _state = AnimState.SpawnNotice;
+    }
+
+    private void PopAnim()
+    {
+        _spawnPoint.SetTrigger("Wait");
+        _enemySprite.SetTrigger("Spawn");
     }
 }

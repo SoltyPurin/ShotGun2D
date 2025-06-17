@@ -172,6 +172,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EffectManager
       objectReference: {fileID: 0}
+    - target: {fileID: 7665118214480138258, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -689,11 +693,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
---- !u!95 &1092739622 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 8421091829361925440, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
-  m_PrefabInstance: {fileID: 1092739621}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1092739623 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2869669794157357533, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
@@ -809,6 +808,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1319539118}
     - target: {fileID: 9023249199071913800, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
+      propertyPath: _dontDestroy
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9023249199071913800, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1631373685}
@@ -900,6 +903,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b72730079e2960948ae20fede7ff6c32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!95 &1323331073 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 9094225067898515333, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+  m_PrefabInstance: {fileID: 1092739621}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1543887983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1048,6 +1056,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f190adade0f5424448406ba7fcd031ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1672094823 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3564409035106840012, guid: 89094cf29f2e1564fa26328927776558, type: 3}
+  m_PrefabInstance: {fileID: 2030031718}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed75116975c0e8247a18a57cb776ce2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1709537288
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1188,7 +1207,7 @@ PrefabInstance:
     - target: {fileID: 6446555401162115745, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _tutorialManager
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1672094823}
     - target: {fileID: 6839498717324275558, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _shake
       value: 
@@ -1314,7 +1333,7 @@ PrefabInstance:
     - target: {fileID: 551427727874668516, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _fadeAnimator
       value: 
-      objectReference: {fileID: 1092739622}
+      objectReference: {fileID: 1323331073}
     - target: {fileID: 2463156472759330181, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1369,7 +1388,7 @@ PrefabInstance:
       objectReference: {fileID: 1631373685}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _transitionInterval
-      value: 2
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _waveList.Array.size
@@ -1394,6 +1413,10 @@ PrefabInstance:
     - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_Name
       value: WaveManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1433,7 +1456,6 @@ SceneRoots:
   - {fileID: 1205788263}
   - {fileID: 1631373684}
   - {fileID: 2133045949}
-  - {fileID: 2030031718}
   - {fileID: 1709537288}
   - {fileID: 1092739621}
   - {fileID: 657308999}
@@ -1442,3 +1464,4 @@ SceneRoots:
   - {fileID: 1001161723}
   - {fileID: 867546776}
   - {fileID: 1826182051}
+  - {fileID: 2030031718}

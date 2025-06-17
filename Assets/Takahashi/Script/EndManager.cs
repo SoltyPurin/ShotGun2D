@@ -85,7 +85,7 @@ public class EndManager : MonoBehaviour
     public void FinishStage()
     {
         _score = _scoreManager.ScoreCalculation();
-        if (_nextScene != null)
+        if (_nextScene != "")
         {
             SceneManager.LoadScene(_nextScene);
         }
@@ -100,7 +100,7 @@ public class EndManager : MonoBehaviour
         else if(_timer >= _transitionTime)
         {
             _timer = 0;
-            _waveUIManager.FadeInImage();
+            _waveUIManager.FadeOutImage();
             _bgmControll.BGMFade_Out(1, 0);
             _state = EndState.SceneTransition;
             return;
