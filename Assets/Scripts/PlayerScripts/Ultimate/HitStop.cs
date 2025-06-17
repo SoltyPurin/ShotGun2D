@@ -4,8 +4,11 @@ using UnityEngine;
 
 public class HitStop : MonoBehaviour
 {
-    private float _hitStopTimeScale = 0.1f;
-    private float _returnTimeScaleTime = 0.5f;
+    //必殺技の時に視覚的にもっとわかりやすく
+    //例、SF6のSA打つときのようにキャラクターに
+    //この極端に短い停止時間の中に効果音を入れる
+    private float _hitStopTimeScale = 0.0f;
+    private float _returnTimeScaleTime = 0.1f;
     private float _hitStopMultiplier = 0.1f;
     public void HitStopMethod()
     {

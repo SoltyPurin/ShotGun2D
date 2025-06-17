@@ -10,6 +10,12 @@ public class UltimateShot : MonoBehaviour
     [SerializeField] private HitStop _hitStop = default;
     [SerializeField] private ScreenVibration _shake = default;
 
+    private bool _isHit = false;
+    public bool IsHit
+    {
+        get { return _isHit; }
+    }
+
     private int _hitEnemyCount = 0;
     public void UltimateShotProtocol()
     {
@@ -35,7 +41,11 @@ public class UltimateShot : MonoBehaviour
                 {
                     ArmorHitObject(hitObject, force);
                 }
-                Debug.Log(hitObject.name);
+                _isHit = true;
+            }
+            else
+            {
+                _isHit= false;
             }
         }
     }
