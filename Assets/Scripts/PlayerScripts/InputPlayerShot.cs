@@ -14,14 +14,12 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField] private UltimateShot _ultShot = default;
     [SerializeField] private CoinKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _stateManager = default;
+    [SerializeField] private BulletPool _bulletPool = default;
     [Header("プレイヤーのオブジェクト登録")]
     [SerializeField] private GameObject _playerObject;
-    [SerializeField,Header("ウルトのパーティクル登録")] 
-    private ParticleSystem _genesis = default;
-    [SerializeField, Header("マズルフラッシュ登録")]
-    private GameObject _muzzleFlashObject = default;
-    [SerializeField, Header("ウルトのマズルフラッシュ")]
-    private GameObject _ultMuzzleFlash = default;
+
+    [SerializeField, Header("マズルフラッシュのスクリプト登録")]
+    private MuzzleFlash _muzzleFlashAnimation = default;
 
     private float _chargeTime = 0.0f;//チャージしてる時間
     public float ChargeValue
@@ -36,14 +34,20 @@ public class InputPlayerShot : MonoBehaviour
     }
     private readonly string FIREBUTTONNAME = "Fire";//撃つボタンの名前
     private bool _hasShotUltimate = false; //ウルトを発動可能か
+    public bool HasShotUltimate
+    {
+        get { return _hasShotUltimate; }
+    }
+    private bool _isPushShootButton = false; 
+    public bool IsPushShotButton
+    {
+        get { return _isPushShootButton; }
+    }
+
 
     //はじく理由付けが弱いのでそこらへんを考える
 
-    private void Start()
-    {
-        _muzzleFlashObject.SetActive(false);
-        _ultMuzzleFlash.SetActive(false);
-    }
+
     private void Update()
     {
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
@@ -53,8 +57,8 @@ public class InputPlayerShot : MonoBehaviour
             case PlayerState.Normal:
                 //入力はUpdateで管理する
                 //撃つボタンを押してるとき
-                bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime;
-                if (canShooting)
+                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime;
+                if (_isPushShootButton)
                 {
                     _chargeTime += Time.deltaTime;//チャージ時間に加算
                                                   //チャージ時間は最大2秒なのでその中に収まるようにする
@@ -63,34 +67,30 @@ public class InputPlayerShot : MonoBehaviour
                     _shape.FanShape(_playerAiming.Direction, _chargeTime);
                 }
                 //撃つボタンを離して、なおかつ現在チャージ中であれば実行
-                else if (!canShooting && _isCharge)
+                else if (!_isPushShootButton && _isCharge)
                 {
                     _isCharge = false;//チャージしてる判定を切る
                                       //ノックバックのスクリプトに現在向いてる方向を渡す
                     _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
                     _fan.ShotgunHitCheck(_chargeTime);
                     _vibe.ViblationPortocol(_chargeTime);//レバブルの命令を実行
-                    _muzzleFlashObject.SetActive(true);
+                    _muzzleFlashAnimation.PlayTheMuzzleFlash();
+                    _bulletPool.ActiveBullet(_playerAiming.Direction, this.transform.position,_chargeTime);
                 }
                 break;
 
             case PlayerState.Ultimate:
                 _shape.UltShape(_playerAiming.Direction);
-                canShooting = (isrightTriggerInput || Input.GetButtonDown(FIREBUTTONNAME));
+                _isPushShootButton = (isrightTriggerInput || Input.GetButtonDown(FIREBUTTONNAME));
 
-                if (canShooting && !_hasShotUltimate)
+                if (_isPushShootButton && !_hasShotUltimate)
                 {
-                    _genesis.Play();
-                    _ultMuzzleFlash.SetActive(true);
                     _hasShotUltimate = true;
                     StartCoroutine(UltProtocolWithDelay());
+                    _muzzleFlashAnimation.PlayTheUltFlash();
+                    _bulletPool.ActiveUltBullet(_playerAiming.Direction, this.transform.position);
                 }
 
-                // 入力を離したらリセットして再発動を可能に
-                if (!isrightTriggerInput && !Input.GetButton(FIREBUTTONNAME))
-                {
-                    _hasShotUltimate = false;
-                }
                 break;
 
                 case PlayerState.Fall:
@@ -103,8 +103,7 @@ public class InputPlayerShot : MonoBehaviour
         _vibe.StartCoroutine(_vibe.UltVibeProtocol());
         _ultShot.UltimateShotProtocol();
         yield return new WaitForSeconds(2.0f);
-        _ultMuzzleFlash.SetActive(false);
-        Debug.Log("コイン減少");
+        _hasShotUltimate = false;
         _coinKeep.UseUltimate();
 
     }
@@ -119,7 +118,6 @@ public class InputPlayerShot : MonoBehaviour
         {
             ChargeTimeDecrease();
             _isDecChargeTime = true; //チャージ減算中のboolをtrueに
-            _muzzleFlashObject.SetActive(false);
         }
         else
         {
