@@ -148,8 +148,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: b9e2c460896da4342865b2fdafadeed9, type: 3}
-  m_PlayOnAwake: 1
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -246,15 +246,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81646d7063c69a34c8c540634be2c2fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 814637490563433868}
-  boss: {fileID: 448943682853504043}
-  SEList:
+  PlayerObj: {fileID: 814637490563433868}
+  audioClips:
   - {fileID: 8300000, guid: b9e2c460896da4342865b2fdafadeed9, type: 3}
-  - {fileID: 8300000, guid: 1bf5c8bc3b8f8f2439a2ecfbec6fe968, type: 3}
-  - {fileID: 8300000, guid: b338f421850402d44b7bdce359365b04, type: 3}
   - {fileID: 8300000, guid: 17b280d5b092aee43adb0db4ecbd914f, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: b338f421850402d44b7bdce359365b04, type: 3}
+  - {fileID: 8300000, guid: 1bf5c8bc3b8f8f2439a2ecfbec6fe968, type: 3}
+  audioSource: {fileID: 489577452}
+  Shotgun_Shot_Large: 0.7
+  Shotgun_Shot_Medium: 0.3
+  _inputPlayerShot: {fileID: 5479195913425718295}
 --- !u!4 &489577454
 Transform:
   m_ObjectHideFlags: 0
@@ -1072,6 +1073,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 276295653671760408, guid: 19a2910a90861e344885e9199b0b3b58, type: 3}
+      propertyPath: '_enemyList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3912225342752675877, guid: a34d0cf241d8800499d94143c30c7583, type: 3}
+    - target: {fileID: 276295653671760408, guid: 19a2910a90861e344885e9199b0b3b58, type: 3}
+      propertyPath: '_enemyList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 569938734499806257, guid: a23d84eb7780a4348b3bc3bea669043a, type: 3}
+    - target: {fileID: 276295653671760408, guid: 19a2910a90861e344885e9199b0b3b58, type: 3}
+      propertyPath: '_enemyList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 5726445688539157005, guid: e152d1b982d14564a9d25faab48d5ac4, type: 3}
     - target: {fileID: 1878622241338974533, guid: 19a2910a90861e344885e9199b0b3b58, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.0062
@@ -1125,11 +1138,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 19a2910a90861e344885e9199b0b3b58, type: 3}
---- !u!1 &448943682853504043 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7148967980222021536, guid: 19a2910a90861e344885e9199b0b3b58, type: 3}
-  m_PrefabInstance: {fileID: 448943682853504042}
-  m_PrefabAsset: {fileID: 0}
 --- !u!58 &456322915661485589
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1256,6 +1264,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stateManager: {fileID: 1152657883794986624}
   _changeState: {fileID: 5981710832074561285}
+  _tutorialManager: {fileID: 0}
 --- !u!114 &2927503847866904115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1421,7 +1430,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6191493be553714ba89dae92e8f22a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bulletPool: {fileID: 0}
   _playerAiming: {fileID: 2525046191283848316}
   _knockBackScriput: {fileID: 7994744419886921825}
   _playerMoveScript: {fileID: 7470874266802600962}
@@ -1431,8 +1439,10 @@ MonoBehaviour:
   _ultShot: {fileID: 9018554783233072661}
   _coinKeep: {fileID: 2569400205275519378}
   _stateManager: {fileID: 1152657883794986624}
+  _bulletPool: {fileID: 0}
   _playerObject: {fileID: 814637490563433868}
-  _genesis: {fileID: 5524733224627240550}
+  _muzzleFlashAnimation: {fileID: 0}
+  _ultMuzzleFlash: {fileID: 0}
 --- !u!212 &5517686296897356364
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -6224,7 +6234,7 @@ MonoBehaviour:
   _stateManager: {fileID: 1152657883794986624}
   _segments: 60
   _angle: 90
-  _maxRadius: 20
+  _maxRange: 15
 --- !u!4 &5831546001649332105
 Transform:
   m_ObjectHideFlags: 0
