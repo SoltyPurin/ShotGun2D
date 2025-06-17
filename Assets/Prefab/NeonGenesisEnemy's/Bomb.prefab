@@ -427,7 +427,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300020, guid: 309ac3eb4cc441349b63128366ca98b6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -507,7 +507,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 642175ceda051fa428c1ebb084a01b70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bombPower: 2.3
+  _bombPower: 1
   _takeDamage: {fileID: 3565197300611989663}
 --- !u!114 &7708850559361919543
 MonoBehaviour:
@@ -555,7 +555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _animator: {fileID: 4880730532220461509}
+  _enemySpawnAnim: {fileID: 0}
 --- !u!50 &3850299806450979148
 Rigidbody2D:
   serializedVersion: 4

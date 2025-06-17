@@ -72,6 +72,7 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     private IEnumerator FallDeathProtocol()
     {
+        _playeTheSEManager.PlayDropSound();
         yield return new WaitForSeconds(2);
         Destroy(this.gameObject);
     }
