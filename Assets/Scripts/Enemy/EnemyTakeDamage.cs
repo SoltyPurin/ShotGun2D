@@ -4,24 +4,33 @@ using UnityEngine;
 
 public class EnemyTakeDamage : MonoBehaviour
 {
-    [SerializeField, Header("‚»‚Ì“G‚ÌHP")] protected int _enemyHP = 1000;
-    [Header("ƒ`ƒƒ[ƒWŠÔ‚ÉæZ‚·‚é”’l")]
+    [SerializeField, Header("ï¿½ï¿½ï¿½Ì“Gï¿½ï¿½HP")] protected int _enemyHP = 1000;
+    [Header("ï¿½`ï¿½ï¿½ï¿½[ï¿½Wï¿½ï¿½ï¿½Ô‚Éï¿½Zï¿½ï¿½ï¿½é”ï¿½l")]
     [SerializeField] protected int _damageMultiplier = 499;
-    [Header("ƒm[ƒ`ƒƒ[ƒW‚Å‚à—^‚¦‚ç‚ê‚éÅ’áƒ_ƒ[ƒW")]
+    [Header("ï¿½mï¿½[ï¿½`ï¿½ï¿½ï¿½[ï¿½Wï¿½Å‚ï¿½ï¿½^ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å’ï¿½_ï¿½ï¿½ï¿½[ï¿½W")]
     [SerializeField] protected int _minDamage = 200;
-    [Header("”š”­‚ÉæZ‚·‚é’l")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ï¿½Éï¿½Zï¿½ï¿½ï¿½ï¿½l")]
     [SerializeField] protected int _explosionMultiplier = 1000;
-    [Header("€‚Ê‚Ü‚Å‚ÌŠÔ‚ğ’²®‚·‚é’l")]
+    [Header("ï¿½ï¿½ï¿½Ê‚Ü‚Å‚Ìï¿½ï¿½Ô‚ğ’²ï¿½ï¿½ï¿½ï¿½ï¿½l")]
     [SerializeField] protected float _deathTimeMultiplier = 2.5f;
-    [SerializeField, Header("ƒXƒe[ƒgØ‚è‘Ö‚¦‚Ì‚½‚ß‚ÌƒXƒNƒŠƒvƒg")]
+    [SerializeField, Header("ï¿½Xï¿½eï¿½[ï¿½gï¿½Ø‚ï¿½Ö‚ï¿½ï¿½Ì‚ï¿½ï¿½ß‚ÌƒXï¿½Nï¿½ï¿½ï¿½vï¿½g")]
     private EnemyMove _enemyMove = default;
-    [SerializeField, Header("HP‚ÌƒLƒƒƒ“ƒoƒX‚ÌƒXƒNƒŠƒvƒg‚ğ“o˜^")]
+    [SerializeField, Header("HPï¿½ÌƒLï¿½ï¿½ï¿½ï¿½ï¿½oï¿½Xï¿½ÌƒXï¿½Nï¿½ï¿½ï¿½vï¿½gï¿½ï¿½oï¿½^")]
     protected EnemyDamageUI _hpUI = default;
 
     private GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
 
+    private bool _bombDeath = false;//çˆ†å¼¾ã§æ­»ã‚“ã ã‹ã‚’ç¢ºèª
+    public int get_EnemyHP
+    {
+        get { return _enemyHP; }
+    }
+    public bool get_BombDeath
+    {
+        get { return _bombDeath; }
+    }
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
@@ -69,6 +78,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
+            _bombDeath = true;
             StartCoroutine(DeathProtocol(chargeTime));
         }
     }

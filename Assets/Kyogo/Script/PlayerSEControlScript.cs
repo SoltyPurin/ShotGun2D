@@ -36,7 +36,6 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioSource audioSource;
     [SerializeField]
     private AudioSource audioSource_Walk;
-
     [SerializeField, Header("発射音区分下限値")]//SmallはMedium以下の全てなのでなし
     float Shotgun_Shot_Large;
     [SerializeField]
@@ -165,8 +164,7 @@ public class PlayerSEControlScript : MonoBehaviour
             walkingTimer = 0f;
         }
     }
-
-
+    
     //敵にあたったときの管理--------------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
