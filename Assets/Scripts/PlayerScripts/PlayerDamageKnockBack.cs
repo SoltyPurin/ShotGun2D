@@ -77,6 +77,16 @@ public class PlayerDamageKnockBack : MonoBehaviour
     }
 
 
+    public void Fall()
+    {
+        _force = 0;
+    }
+
+    public void ResetForce()
+    {
+        _force = 2f;
+    }
+
     private void FixedUpdate()
     {
         if (_isKnockBacking)
