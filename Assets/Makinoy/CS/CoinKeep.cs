@@ -23,7 +23,6 @@ public class CoinKeep : MonoBehaviour
         {
             _usefulCoinCount += NEEDUSEULTIMATECOIN;
         }
-        Debug.Log(_usefulCoinCount);
         if(_tutorialManager.State == TutorialState.Ultimate)
         {
             _usefulCoinCount = NEEDUSEULTIMATECOIN;
