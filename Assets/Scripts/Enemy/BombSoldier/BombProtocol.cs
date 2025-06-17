@@ -76,10 +76,14 @@ public class BombProtocol : MonoBehaviour
                 {
                 EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
                 EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
-                if (knockback != null)
+                if (takeDamage != null)
                 {
                     knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
                     takeDamage.SetExplosionDamgage(_bombEnemyPower);
+                }
+                else
+                {
+                    knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
                 }
             }
             else

@@ -19,9 +19,10 @@ public class EnemyFall : MonoBehaviour
     private void FallMethod(GameObject collision)
     {
         EnemyKnockBack enKnockback = collision.gameObject.GetComponent<EnemyKnockBack>();
-        enKnockback.Fall();
         if (enKnockback.CanKnockBack)
         {
+            Debug.Log(collision.name);
+            enKnockback.Fall();
             collision.gameObject.transform.position = this.gameObject.transform.position;
             Animator animator = collision.gameObject.GetComponent<Animator>();
             animator.enabled = true;
