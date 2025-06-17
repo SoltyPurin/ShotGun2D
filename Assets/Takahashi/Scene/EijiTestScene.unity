@@ -296,6 +296,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3772184609149216414, guid: cc37fb13609584f4f8aa447ad947dbb8, type: 3}
+      propertyPath: m_Volume
+      value: 0.42
+      objectReference: {fileID: 0}
     - target: {fileID: 6144212316483944192, guid: cc37fb13609584f4f8aa447ad947dbb8, type: 3}
       propertyPath: m_Name
       value: SEManager
@@ -597,11 +601,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed75116975c0e8247a18a57cb776ce2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &2064655911 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3559912458870279776, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
-  m_PrefabInstance: {fileID: 5832048851115528466}
-  m_PrefabAsset: {fileID: 0}
 --- !u!95 &2129397981 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 1341120890146899067, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
@@ -698,26 +697,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3829073892390048950, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.92387956
-      objectReference: {fileID: 0}
-    - target: {fileID: 3829073892390048950, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3829073892390048950, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3829073892390048950, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.38268343
-      objectReference: {fileID: 0}
-    - target: {fileID: 3829073892390048950, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -45
-      objectReference: {fileID: 0}
     - target: {fileID: 4318610886862094182, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1030,10 +1009,6 @@ PrefabInstance:
       propertyPath: _flashObject
       value: 
       objectReference: {fileID: 569343858}
-    - target: {fileID: 2513017829254523427, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
-      propertyPath: _playerObject
-      value: 
-      objectReference: {fileID: 2064655911}
     - target: {fileID: 2513017829254523427, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _ultAnitamtor
       value: 
