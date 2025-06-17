@@ -4,16 +4,16 @@ using UnityEngine;
 
 public class BombProtocol : MonoBehaviour
 {
-    private bool _isBlowing = false;    //������ђ�������
+    private bool _isBlowing = false;    //吹っ飛んでるかを判断
     public bool IsBlowing
     {
-        set { _isBlowing = value; } //�m�b�N�o�b�N�̃X�N���v�g���炢����
+        set { _isBlowing = value; } //BombKnockBackから書き換える
     }
 
-    [Header("�������Ƀv���C���[�𐁂���΂���")]
+    [Header("爆発の力")]
     [SerializeField] private float _bombPower = 5f;
     private float _bombEnemyPower = 2f;
-    [Header("�G���v���C���[�ɐڐG�����ۂɎ��ʗp�̃X�N���v�g")]
+    [Header("ダメージ処理を行うスクリプト")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
 
     private PlayTheBombEffect _playTheBombEffect = default;
