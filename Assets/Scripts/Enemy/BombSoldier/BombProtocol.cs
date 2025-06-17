@@ -4,16 +4,16 @@ using UnityEngine;
 
 public class BombProtocol : MonoBehaviour
 {
-    private bool _isBlowing = false;    //‚«”ò‚Ñ’†‚©”»’è
+    private bool _isBlowing = false;    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ’ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public bool IsBlowing
     {
-        set { _isBlowing = value; } //ƒmƒbƒNƒoƒbƒN‚ÌƒXƒNƒŠƒvƒg‚©‚ç‚¢‚¶‚é
+        set { _isBlowing = value; } //ï¿½mï¿½bï¿½Nï¿½oï¿½bï¿½Nï¿½ÌƒXï¿½Nï¿½ï¿½ï¿½vï¿½gï¿½ï¿½ï¿½ç‚¢ï¿½ï¿½ï¿½ï¿½
     }
 
-    [Header("”š”­‚ÉƒvƒŒƒCƒ„[‚ğ‚«”ò‚Î‚·—Í")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Éƒvï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ğ‚ï¿½ï¿½ï¿½Î‚ï¿½ï¿½ï¿½")]
     [SerializeField] private float _bombPower = 5f;
     private float _bombEnemyPower = 2f;
-    [Header("“G‚ªƒvƒŒƒCƒ„[‚ÉÚG‚µ‚½Û‚É€‚Ê—p‚ÌƒXƒNƒŠƒvƒg")]
+    [Header("ï¿½Gï¿½ï¿½ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ÉÚGï¿½ï¿½ï¿½ï¿½ï¿½Û‚Éï¿½ï¿½Ê—pï¿½ÌƒXï¿½Nï¿½ï¿½ï¿½vï¿½g")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
 
     private PlayTheBombEffect _playTheBombEffect = default;
