@@ -38,7 +38,10 @@ public class EnemyTakeDamage : MonoBehaviour
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playeTheSEManager = seManager.GetComponent<SEManager>();
-        _hpUI.Initialize(_enemyHP);
+        if(_hpUI != null)
+        {
+            _hpUI.Initialize(_enemyHP);
+        }
     }
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {

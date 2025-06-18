@@ -34,6 +34,11 @@ public class WaveManager : MonoBehaviour
     public bool _listEnd = false;
     [HideInInspector]
     public bool _canTransition = true;
+    private bool _isBossWave = false;
+    public bool IsBossWave
+    {
+        get { return _isBossWave; }
+    }
 
     private const float CUT_ON_TIME = 1.0f;
     private const float CUT_ON_VALUE = 1000f;
@@ -87,6 +92,7 @@ public class WaveManager : MonoBehaviour
         //ボスウェーブだった場合、BOSSと表示しBGMを変える。
         if (_waveList[index]._waveType == Wave.WaveType.Boss)
         {
+            _isBossWave = true;
             _uiManager.TextChange("BOSS");
             _uiManager.HiddenText();
             _bgmControll.BGM_Start(1);

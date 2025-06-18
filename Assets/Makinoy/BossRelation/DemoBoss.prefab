@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 1421441889693445010}
   - component: {fileID: 3680665806554550912}
   - component: {fileID: 916260718531529083}
+  - component: {fileID: 2094779466183014322}
+  - component: {fileID: -3389523141678357643}
   m_Layer: 0
   m_Name: DemoBoss
   m_TagString: Boss
@@ -104,9 +106,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _bombEnemy: {fileID: 752533314310443174, guid: 86ccfc53adb8d014ebc7f4fb07d4607e, type: 3}
   _enemyList:
-  - {fileID: 5726445688539157005, guid: e152d1b982d14564a9d25faab48d5ac4, type: 3}
-  - {fileID: 3912225342752675877, guid: a34d0cf241d8800499d94143c30c7583, type: 3}
-  - {fileID: 569938734499806257, guid: a23d84eb7780a4348b3bc3bea669043a, type: 3}
+  - {fileID: 3288336096731529523, guid: 8c576324a2d8dad4696765c69d7c75cf, type: 3}
+  - {fileID: 6475060805928063372, guid: 937520ba7fa6acb45bb35c6833671480, type: 3}
+  - {fileID: 7256754549358920131, guid: ff4a2ca87682717429a58049636dc4bc, type: 3}
   _enemyPopTime: 30
   _enemyPopPos: 7
 --- !u!114 &6257717174331341632
@@ -121,13 +123,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06406e26251977e449047a4b2e1a574f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bossAnimator: {fileID: 0}
+  _moveSpeed: 2
+  _keepDistance: 0
+  _bossAnimator: {fileID: 1421441889693445010}
   _needApproachDistance: 6
   _jumpAttackDistance: 5
   _bulletObject: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _fallAttackArea: {fileID: 0}
   _shotCoolTime: 1
-  _moveSpeed: 5
   _lange: 4
 --- !u!114 &3409397384386653467
 MonoBehaviour:
@@ -141,11 +144,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee7d7f4dbae72e14cbf3efd3a171a8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyHP: 8000
+  _enemyHP: 10000
   _damageMultiplier: 499
-  _minDamage: 200
-  _explosionMultiplier: 1500
-  _ultMultiplier: 1500
+  _minDamage: 100
+  _explosionMultiplier: 500
+  _ultMultiplier: 1000
   _deathTimeMultiplier: 2.5
 --- !u!95 &1421441889693445010
 Animator:
@@ -233,3 +236,29 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 7.0910373, y: 7.0910373}
   m_Direction: 0
+--- !u!114 &2094779466183014322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7148967980222021536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16791523663a1304abc5c08865a0a9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyMove: {fileID: 6257717174331341632}
+--- !u!114 &-3389523141678357643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7148967980222021536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemySpawnAnim: {fileID: 0}
