@@ -16,8 +16,8 @@ GameObject:
   - component: {fileID: 1421441889693445010}
   - component: {fileID: 3680665806554550912}
   - component: {fileID: 916260718531529083}
-  - component: {fileID: 2094779466183014322}
   - component: {fileID: -3389523141678357643}
+  - component: {fileID: 6255776673777683572}
   m_Layer: 0
   m_Name: DemoBoss
   m_TagString: Boss
@@ -148,8 +148,9 @@ MonoBehaviour:
   _damageMultiplier: 499
   _minDamage: 100
   _explosionMultiplier: 500
-  _ultMultiplier: 1000
   _deathTimeMultiplier: 2.5
+  _enemyMove: {fileID: 0}
+  _hpUI: {fileID: 0}
 --- !u!95 &1421441889693445010
 Animator:
   serializedVersion: 7
@@ -236,19 +237,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 7.0910373, y: 7.0910373}
   m_Direction: 0
---- !u!114 &2094779466183014322
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7148967980222021536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16791523663a1304abc5c08865a0a9bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemyMove: {fileID: 6257717174331341632}
 --- !u!114 &-3389523141678357643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,3 +250,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemySpawnAnim: {fileID: 0}
+--- !u!114 &6255776673777683572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7148967980222021536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1e1365c95c720d438b6bd9f95d5e04b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyMove: {fileID: 6257717174331341632}

@@ -24,6 +24,8 @@ public class BombProtocol : MonoBehaviour
 
     private readonly string ENEMYTAGNAME = "Enemy";
 
+    private readonly string BOSSTAGNAME = "Boss";
+
     private void Start()
     {
         GameObject effectManager = GameObject.FindWithTag("EffectManager");
@@ -48,7 +50,7 @@ public class BombProtocol : MonoBehaviour
             }
         }
 
-        bool canBomb = _isBlowing && collision.gameObject.CompareTag(ENEMYTAGNAME);
+        bool canBomb = _isBlowing && (collision.gameObject.CompareTag(ENEMYTAGNAME) || collision.gameObject.CompareTag(BOSSTAGNAME));
         if (canBomb)
         {
             BombCircleCheck();
@@ -60,7 +62,6 @@ public class BombProtocol : MonoBehaviour
 
     public void BombCircleCheck()
     {
-        Debug.Log("爆発");
         float t = Mathf.Clamp01(_bombEnemyPower / 2f);
         float radius = Mathf.Lerp(10f, 3f, t);
         float maxAngle = Mathf.Lerp(5f, 90f, t);
@@ -70,12 +71,18 @@ public class BombProtocol : MonoBehaviour
         foreach (Collider2D hit in hits)
         {
             if (hit.gameObject == this.gameObject) continue;
+            Debug.Log(hit.gameObject.name);
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = Vector2.right;
             float angle = Vector2.Angle(forward, directionToTarget);
                 GameObject hitObject = hit.gameObject;
-            if (!hit.gameObject.CompareTag("Bomb"))
-                {
+            if (hit.gameObject.CompareTag("Bomb"))
+            {
+                BombTakeDamage bombTakedamage = hitObject.GetComponent<BombTakeDamage>();
+                bombTakedamage.NormalDeath();
+            }
+            else
+            {
                 EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
                 EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
                 if (takeDamage != null)
@@ -83,16 +90,11 @@ public class BombProtocol : MonoBehaviour
                     knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
                     takeDamage.SetExplosionDamgage(_bombEnemyPower);
                 }
-                else if(knockback != null)
+                else if (knockback != null)
                 {
                     knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
 
                 }
-            }
-            else
-            {
-                BombTakeDamage bombTakedamage = hitObject.GetComponent<BombTakeDamage>();
-                bombTakedamage.NormalDeath();
 
             }
         }
