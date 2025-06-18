@@ -18,31 +18,11 @@ public class DirectionArrow : MonoBehaviour
     {
         transform.position = _playerObject.transform.position;
         _direction = (FindNearEnemy("Enemy", "Armor") - transform.position).normalized;
-        _enemyPosition = (FindNearEnemy("Enemy", "Armor"));
-        float atanDirection = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0, 0, atanDirection );
+            _enemyPosition = (FindNearEnemy("Enemy", "Armor"));
+            float atanDirection = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, atanDirection);
     }
 
-    private GameObject FindNearObject(string tagName, string armorTag)
-    {
-        List<GameObject> enemyList = new List<GameObject>();
-        enemyList.AddRange(GameObject.FindGameObjectsWithTag(tagName));
-        enemyList.AddRange(GameObject.FindGameObjectsWithTag(armorTag));
-        GameObject nearest = null;
-        float minDistance = float.MaxValue;
-        foreach (GameObject enemy in enemyList)
-        {
-            float dist = Vector3.Distance(transform.position, enemy.transform.position);
-            if (dist < minDistance)
-            {
-                minDistance = dist;
-                nearest = enemy;
-            }
-        }
-
-        return nearest;
-
-    }
 
     private Vector3 FindNearEnemy(string tagName,string armorTag)
     {
@@ -60,7 +40,13 @@ public class DirectionArrow : MonoBehaviour
                 nearest = enemy;
             }
         }
-
-        return nearest.transform.position;
+        if(nearest != null)
+        {
+            return nearest.transform.position;
+        }
+        else
+        {
+            return Vector3.zero;
+        }
     }
 }

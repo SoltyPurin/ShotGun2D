@@ -16,11 +16,14 @@ public class Holefall : MonoBehaviour
     private PlayerKnockBack _knockBack = default;
     [SerializeField, Header("ダメージの吹き飛び")]
     private PlayerDamageKnockBack _damageKnockBack = default;
+    [SerializeField, Header("SEマネージャー")]
+    private SEManager _seManager = default;
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.tag == HOLETAGNAME)
         {
             _rigidbody2D.simulated = false;
+            _seManager.PlayDropSound();
             _knockBack.Fall();
             _damageKnockBack.Fall();
             transform.position = collision.gameObject.transform.position;

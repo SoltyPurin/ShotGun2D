@@ -12,8 +12,6 @@ public class PlayerSEControlScript : MonoBehaviour
     [SerializeField, Header("通常攻撃効果音")]
     private AudioClip chargeSE;
     [SerializeField]
-    private AudioClip chargeSE_Loop;//ループはまだ何も使ってない。明日辺りに追加したいな(6/16清水)
-    [SerializeField]
     private AudioClip shotSE_Small;
     [SerializeField]
     private AudioClip shotSE_Medium;
