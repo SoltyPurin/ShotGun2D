@@ -68,14 +68,12 @@ public class SpriteDirection : MonoBehaviour
 
     private void TurnRight()
     {
-        Debug.Log("âEå¸Ç¢ÇΩ");
         _sprite.transform.localRotation = Quaternion.Euler(_rotation);
         _state = Direction.Right;
     }
 
     private void TurnLeft()
     {
-        Debug.Log("ç∂å¸Ç¢ÇΩ");
         _sprite.transform.localRotation = Quaternion.Euler(_rotationRe);
         _state = Direction.Left;
     }

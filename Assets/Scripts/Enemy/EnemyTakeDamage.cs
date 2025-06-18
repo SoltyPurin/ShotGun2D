@@ -18,7 +18,7 @@ public class EnemyTakeDamage : MonoBehaviour
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
 
-    private GameObject _playerObject = default;
+    protected GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
     private SEManager _playeTheSEManager = default;
@@ -38,7 +38,10 @@ public class EnemyTakeDamage : MonoBehaviour
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playeTheSEManager = seManager.GetComponent<SEManager>();
-        _hpUI.Initialize(_enemyHP);
+        if(_hpUI != null)
+        {
+            _hpUI.Initialize(_enemyHP);
+        }
     }
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {
@@ -88,7 +91,7 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
-    public IEnumerator DeathProtocol(float chargeTime)
+    public virtual IEnumerator DeathProtocol(float chargeTime)
     {
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         _playeTheSEManager.PlayEnemyDeathSound();

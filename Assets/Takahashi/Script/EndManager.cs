@@ -88,11 +88,16 @@ public class EndManager : MonoBehaviour
 
     public void FinishStage()
     {
-        _score = _scoreManager.ScoreCalculation();
-        if (_nextScene != "")
+        if(_scoreManager != null)
         {
-            SceneManager.LoadScene(_nextScene);
+            _score = _scoreManager.ScoreCalculation();
+            if (_nextScene != "")
+            {
+                SceneManager.LoadScene(_nextScene);
+            }
         }
+
+        
     }
 
     private void GameFadeOut()
