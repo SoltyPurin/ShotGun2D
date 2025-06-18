@@ -79,12 +79,10 @@ public class PlayerKnockBack : MonoBehaviour
                 if (_force >= 0)
                 {
                     _force -= 0.2f;
-
                 }
                 else
                 {
                     _isKnockBacking = false;
-
                 }
                 break;
         }

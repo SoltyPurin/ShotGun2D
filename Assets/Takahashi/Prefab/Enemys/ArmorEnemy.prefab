@@ -555,6 +555,7 @@ GameObject:
   - component: {fileID: 6238680381838658558}
   - component: {fileID: 2384911580161547408}
   - component: {fileID: 3723290423781215129}
+  - component: {fileID: 8236908032334838871}
   m_Layer: 6
   m_Name: ArmorEnemy
   m_TagString: Armor
@@ -767,6 +768,20 @@ MonoBehaviour:
   _spawnTime: 2
   _enableColliderTime: 1
   _state: 0
+--- !u!114 &8236908032334838871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3288336096731529523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d99d32877c183a4fb72311fd6a243b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 8214893857978754034}
+  _enemyTakeDamage: {fileID: 1281573033279327043}
 --- !u!1 &4821179557147943831
 GameObject:
   m_ObjectHideFlags: 0
