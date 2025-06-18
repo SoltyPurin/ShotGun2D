@@ -17,8 +17,10 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip shotSE_Medium;
     [SerializeField]
     private AudioClip shotSE_Large;
-    [SerializeField, Header("チャージマックスの音")]
-    private AudioClip shotSE_MaxCharge;
+    [SerializeField,Header("チャージマックス音")]
+    private AudioClip chargeSE_MaxCharge;
+    [SerializeField, Header("最大チャージ待機音")]
+    private AudioClip shotSE_WaitWithMaxCharge;
     [SerializeField, Header("必殺技効果音")]
     private AudioClip shotSE_SpecialAttack;
     [SerializeField]
@@ -36,6 +38,8 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioSource audioSource;
     [SerializeField]
     private AudioSource audioSource_Walk;
+    [SerializeField, Header("最大チャージの待機音出力先")]
+    private AudioSource audioSource_ChargeWait;
     [SerializeField, Header("発射音区分下限値")]//SmallはMedium以下の全てなのでなし
     float Shotgun_Shot_Large;
     [SerializeField]
@@ -111,28 +115,18 @@ public class PlayerSEControlScript : MonoBehaviour
         }
         if(currentCharge >=2 && !_isMaxPlaying)
         {
-            audioSource.clip = shotSE_MaxCharge;
-            audioSource.loop = true;
-            audioSource.Play();
+            audioSource.PlayOneShot(chargeSE_MaxCharge);
+            audioSource_ChargeWait.clip = shotSE_WaitWithMaxCharge;
+            audioSource_ChargeWait.loop = true;
+            audioSource_ChargeWait.Play();
             _isMaxPlaying = true;
         }
         else if (currentCharge <2 && _isMaxPlaying)
         {
-
+            audioSource_ChargeWait.Stop();
             _isMaxPlaying = false;
         }
         charge_wait = canShooting;
-        //最大チャージの音----------------------------------------------------------------------------
-        //bool isMaxCharge = currentCharge >= 2;
-        //if (isMaxCharge)
-        //{
-
-        //}
-        //else
-        //{
-
-        //}
-
 
         //必殺技の管理--------------------------------------------------------------------------------
         //ここをできればあたったかどうかで違う音を鳴らしたい。あたったときはそれっぽいけど、当たらなかったときに音がズレてキモい。(6/16清水)
