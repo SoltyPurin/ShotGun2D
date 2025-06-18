@@ -101,6 +101,7 @@ public class EnemyTakeDamage : MonoBehaviour
     public IEnumerator ContactStoneDeath()
     {
         yield return new WaitForSeconds(1);
+        _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
 }
