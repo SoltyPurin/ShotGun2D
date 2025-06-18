@@ -105,10 +105,10 @@ public class PlayerSEControlScript : MonoBehaviour
                 audioSource.PlayOneShot(shotSE_Small);
             }
 
-            if (isMaxCharge)
-            {
-                audioSource.loop;
-            }
+            //if (isMaxCharge)
+            //{
+            //    audioSource.loop;
+            //}
         }
         charge_wait = canShooting;
         //必殺技の管理--------------------------------------------------------------------------------
