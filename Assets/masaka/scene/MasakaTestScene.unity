@@ -489,6 +489,18 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1127214589}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: _waveList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8026803324788517036, guid: 82b1720e99366ae42aa3aad658926ef3, type: 3}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8026803324788517036, guid: 82b1720e99366ae42aa3aad658926ef3, type: 3}
     - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_Name
       value: WaveManager
@@ -768,6 +780,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1864280348 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 620903725327059123, guid: cc37fb13609584f4f8aa447ad947dbb8, type: 3}
+  m_PrefabInstance: {fileID: 839996082}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4324d50ff1af52b428b6af34b8b029af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &2034985924 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3564409035106840012, guid: 89094cf29f2e1564fa26328927776558, type: 3}
@@ -921,23 +944,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
---- !u!1 &2322998642823182641
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8458644327867043815}
-  - component: {fileID: 7835407803878208827}
-  m_Layer: 0
-  m_Name: TestWaveMasaka
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!114 &2348842887766092731 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8742357024178393398, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
@@ -1152,6 +1158,10 @@ PrefabInstance:
       propertyPath: _flashAnimator
       value: 
       objectReference: {fileID: 1177383432}
+    - target: {fileID: 4956229856970711813, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: _seManager
+      value: 
+      objectReference: {fileID: 1864280348}
     - target: {fileID: 5148643399998201332, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1300,60 +1310,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7309068921978670138, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
   m_PrefabInstance: {fileID: 6469740776292521825}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7835407803878208827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2322998642823182641}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36b18f95ad80cc24eb361c444aa8ce50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _waveType: 0
-  _gimmickList:
-  - _generateFrame: 30
-    _waveGimmick: {fileID: 0}
-  - _generateFrame: 10
-    _waveGimmick: {fileID: 0}
-  - _generateFrame: 50
-    _waveGimmick: {fileID: 0}
-  _objList:
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
-  - _generateFrame: 5
-    _waveObj: {fileID: 0}
---- !u!4 &8458644327867043815
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2322998642823182641}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &8879241053803743586
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1500,4 +1456,3 @@ SceneRoots:
   - {fileID: 35228098}
   - {fileID: 1560828028}
   - {fileID: 626048532}
-  - {fileID: 8458644327867043815}

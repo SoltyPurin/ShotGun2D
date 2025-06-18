@@ -107,7 +107,7 @@ public class PlayerSEControlScript : MonoBehaviour
 
             if (isMaxCharge)
             {
-                audioSource.loop;
+                //audioSource.loop;
             }
         }
         charge_wait = canShooting;
