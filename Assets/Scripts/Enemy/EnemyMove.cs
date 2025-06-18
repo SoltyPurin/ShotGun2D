@@ -17,7 +17,7 @@ public class EnemyMove : MonoBehaviour
     //変数はインスペクターから書き換えるためあえて子オブジェクトでは記述しない
 
     protected GameObject _playerObject = default; //プレイヤーのオブジェクト用の変数
-    protected private readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
+    protected  readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
     [Header("移動速度")]
     [SerializeField]protected float _moveSpeed = 5;//移動速度
     [Header("プレイヤーと取る距離")]
