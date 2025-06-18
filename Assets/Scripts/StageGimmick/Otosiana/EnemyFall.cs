@@ -12,19 +12,36 @@ public class EnemyFall : MonoBehaviour
         bool cantFallObject = collision.gameObject.CompareTag(ENEMYBULLETNAME) || collision.gameObject.CompareTag(PLAYERTAGNAME);
         if (!cantFallObject)
         {
-            EnemyKnockBack enKnockback = collision.gameObject.GetComponent<EnemyKnockBack>();
-            if (enKnockback.CanKnockBack)
+            FallMethod(collision.gameObject);
+        }
+    }
+
+    private void FallMethod(GameObject collision)
+    {
+        EnemyKnockBack enKnockback = collision.gameObject.GetComponent<EnemyKnockBack>();
+        if (enKnockback.CanKnockBack)
+        {
+            Debug.Log(collision.name);
+            enKnockback.Fall();
+            collision.gameObject.transform.position = this.gameObject.transform.position;
+            Animator animator = collision.gameObject.GetComponent<Animator>();
+            animator.enabled = true;
+            animator.SetTrigger("Fall");
+            if (collision.gameObject.CompareTag("Stone"))
             {
-                collision.gameObject.transform.position = this.transform.position;
-                Animator animator = collision.gameObject.GetComponent<Animator>();
-                animator.enabled = true;
-                animator.SetBool("_fallOut", true);
+                StartCoroutine(StoneDestroy(collision.gameObject));
+            }
+            else
+            {
                 EnemyTakeDamage takeDamage = collision.gameObject.GetComponent<EnemyTakeDamage>();
                 takeDamage.FallDamage();
             }
-
         }
-
     }
 
+    private IEnumerator StoneDestroy(GameObject hitObject)
+    {
+        yield return new WaitForSecondsRealtime(1);
+        Destroy(hitObject.gameObject);
+    }
 }

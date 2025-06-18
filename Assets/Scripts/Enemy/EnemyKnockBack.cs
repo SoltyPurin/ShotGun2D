@@ -36,6 +36,11 @@ public class EnemyKnockBack : MonoBehaviour
         KnockBackMethod();
     }
 
+    public virtual void Fall()
+    {
+        _force = 0;
+    }
+
     public virtual void KnockBackMethod()
     {
         if(_enemyMove.EnemyState != EnemyState.fall)
@@ -47,10 +52,8 @@ public class EnemyKnockBack : MonoBehaviour
             }
             else
             {
-                {
                     _canKnockBack = false;
                     _enemyMove.EnemyState = EnemyState.move;
-                }
             }
         }
         else

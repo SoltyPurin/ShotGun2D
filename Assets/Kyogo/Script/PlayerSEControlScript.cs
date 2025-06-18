@@ -1,0 +1,202 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerSEControlScript : MonoBehaviour
+{
+    [SerializeField, Header("オブジェクト")]
+    private GameObject playerObj;
+
+
+    [SerializeField, Header("通常攻撃効果音")]
+    private AudioClip chargeSE;
+    [SerializeField]
+    private AudioClip shotSE_Small;
+    [SerializeField]
+    private AudioClip shotSE_Medium;
+    [SerializeField]
+    private AudioClip shotSE_Large;
+    [SerializeField, Header("チャージマックスの音")]
+    private AudioClip shotSE_MaxCharge;
+    [SerializeField, Header("必殺技効果音")]
+    private AudioClip shotSE_SpecialAttack;
+    [SerializeField]
+    private AudioClip ChangeSE_SpecialAttack_ON;
+    [SerializeField]
+    private AudioClip ChangeSE_SpecialAttack_OFF;
+    [SerializeField, Header("その他効果音")]
+    private AudioClip[] Walk_SE;
+    [SerializeField]
+    private AudioClip DamageSE;
+    [SerializeField]
+    private AudioClip SlideSE;
+
+    [SerializeField, Header("audioSource")]
+    private AudioSource audioSource;
+    [SerializeField]
+    private AudioSource audioSource_Walk;
+    [SerializeField, Header("発射音区分下限値")]//SmallはMedium以下の全てなのでなし
+    float Shotgun_Shot_Large;
+    [SerializeField]
+    float Shotgun_Shot_Medium;
+
+    //Script
+    InputPlayerShot _inputPlayerShot;
+    PlayerStateManager _PlayerStateManager;
+    UltimateShot _UltimateShot;
+    Rigidbody2D _PlayerRigidbody;
+    private bool charge_wait = false; // 前フレームのチャージ状態を記録
+    private readonly string FIREBUTTONNAME = "Fire";
+
+
+    //足音用にタイマーをセット
+    [SerializeField, Header("足音の間隔")]
+    private float walkingInterval = 1.0f;
+
+    private float walkingTimer = 0f;
+
+    //必殺技のSEが同時にならないようにするロック用変数
+    private bool wasShotUltimate = false;
+
+    //SEが再生中かどうか
+    private bool _isMaxPlaying = false;
+
+    //直前の状態が通常攻撃か、必殺技の状態かを保存する用の変数
+    private PlayerState _prevState;
+    //敵にあたったときのタグ管理--------------------------------------------------------------------------------
+    string[] HitTarget = { "Enemy", "Armor", "Boss" };
+
+    void Start()
+    {
+        //Scriptを持ってきている
+        _inputPlayerShot = playerObj.GetComponent<InputPlayerShot>();
+        _PlayerStateManager = playerObj.GetComponent<PlayerStateManager>();
+        _PlayerRigidbody = playerObj.GetComponent<Rigidbody2D>();
+    }
+
+    void Update()
+    {
+        //ボタン管理--------------------------------------------------------------------------------
+        float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();//ゲームパッドのRTの押し込み具合を見ている
+        bool isrightTriggerInput = rightTriggerValue >= 0.9f;//RTが強く（90%以上)押されているのかを判定する
+        bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
+
+        //チャージ開始--------------------------------------------------------------------------------
+        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState != PlayerState.Ultimate))
+        {
+            audioSource.clip = chargeSE;
+            audioSource.loop = false;
+            audioSource.Play();
+        }
+
+        //発射音の管理--------------------------------------------------------------------------------
+        float currentCharge = _inputPlayerShot.ChargeValue;
+        if (charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState == PlayerState.Normal))
+        {
+            audioSource.Stop();
+            
+            if (currentCharge / 2 > Shotgun_Shot_Large)
+            {
+                audioSource.PlayOneShot(shotSE_Large); // 大きい発射音
+            }
+            else if (currentCharge / 2 > Shotgun_Shot_Medium)
+            {
+                audioSource.PlayOneShot(shotSE_Medium); // 中くらいの発射音
+            }
+            else
+            {
+                audioSource.PlayOneShot(shotSE_Small);
+            }
+        }
+        if(currentCharge >=2 && !_isMaxPlaying)
+        {
+            audioSource.clip = shotSE_MaxCharge;
+            audioSource.loop = true;
+            audioSource.Play();
+            _isMaxPlaying = true;
+        }
+        else if (currentCharge <2 && _isMaxPlaying)
+        {
+
+            _isMaxPlaying = false;
+        }
+        charge_wait = canShooting;
+        //最大チャージの音----------------------------------------------------------------------------
+        //bool isMaxCharge = currentCharge >= 2;
+        //if (isMaxCharge)
+        //{
+
+        //}
+        //else
+        //{
+
+        //}
+
+
+        //必殺技の管理--------------------------------------------------------------------------------
+        //ここをできればあたったかどうかで違う音を鳴らしたい。あたったときはそれっぽいけど、当たらなかったときに音がズレてキモい。(6/16清水)
+        bool nowShotUltimate = _inputPlayerShot.HasShotUltimate;
+        if (nowShotUltimate && !wasShotUltimate)
+        {
+            if (_UltimateShot)
+            {
+                audioSource.PlayOneShot(shotSE_SpecialAttack);
+            }
+            else
+            {
+                audioSource.PlayOneShot(shotSE_Large);
+            }
+            
+        }
+        wasShotUltimate = nowShotUltimate;
+
+
+        //通常攻撃と必殺技の切り替え管理--------------------------------------------------------------------------------
+        PlayerState currentState = _PlayerStateManager.PlayerState;
+
+        // 【起動音】Normalなど → Ultimate に切り替わった瞬間
+        if (_prevState != PlayerState.Ultimate && currentState == PlayerState.Ultimate)
+        {
+            audioSource.PlayOneShot(ChangeSE_SpecialAttack_ON); // 必殺技 起動音
+            audioSource.PlayOneShot(SlideSE);
+        }
+
+        // 【解除音】Ultimate → Normal に戻った瞬間
+        if (_prevState == PlayerState.Ultimate && currentState == PlayerState.Normal)
+        {
+            audioSource.PlayOneShot(ChangeSE_SpecialAttack_OFF); // 必殺技 解除音（変数名は仮）
+            audioSource.PlayOneShot(SlideSE);
+        }
+
+        _prevState = currentState; // 前の状態を更新
+
+        //足音の管理
+        // 移動しているか確認（速度が一定以上なら移動中とみなす）
+        if (_PlayerRigidbody.velocity.magnitude > 0.1f)
+        {
+            walkingTimer += Time.deltaTime;
+
+            if (walkingTimer >= walkingInterval)
+            {
+                walkingTimer = 0f;
+                int index = Random.Range(0, Walk_SE.Length);
+                audioSource_Walk.PlayOneShot(Walk_SE[index]);
+            }
+        }
+        else
+        {
+            // 動いていなければタイマーをリセット（連続再生防止）
+            walkingTimer = 0f;
+        }
+    }
+    
+    //敵にあたったときの管理--------------------------------------------------------------------------------
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (System.Array.Exists(HitTarget, tag => collision.gameObject.CompareTag(tag)))
+        {
+            audioSource.PlayOneShot(DamageSE);
+        }
+    }
+}

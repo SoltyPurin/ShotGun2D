@@ -33,13 +33,17 @@ public class UltimateShot : MonoBehaviour
             if (angle <= maxAngle / 2)
             {
                 GameObject hitObject = hit.gameObject;
-                if (!hitObject.CompareTag("Armor"))
+                if (hitObject.CompareTag("Armor"))
                 {
-                    NormalHitObject(hitObject, force);
+                    ArmorHitObject(hitObject, force);
+                }
+                else if(hitObject.CompareTag("Stone"))
+                {
+                    StoneHit(hitObject, force);
                 }
                 else
                 {
-                    ArmorHitObject(hitObject, force);
+                    NormalHitObject(hitObject, force);
                 }
                 _isHit = true;
             }
@@ -47,6 +51,18 @@ public class UltimateShot : MonoBehaviour
             {
                 _isHit= false;
             }
+        }
+    }
+
+    private void StoneHit(GameObject hitObject, float force)
+    {
+        SetKnockBackStone stoneKnockBack = hitObject.GetComponent<SetKnockBackStone>();
+        if(stoneKnockBack != null)
+        {
+            stoneKnockBack.SetDirectionAndForce((Vector2)transform.position, force);
+            _hitStop.HitStopMethod();
+            _shake.CanShake = true;
+            StartCoroutine(ShakeStop());
         }
     }
 

@@ -6,7 +6,7 @@ using UnityEngine;
 public class WaveGimmick : MonoBehaviour
 {
     [SerializeField, Header("アニメータ")]
-    private Animator _animator;
+    private WaveGimmickSpawn _waveGimmickSpawn = default;
 
     /// <summary>
     /// ギミックの出現アニメーションの再生メソッド。
@@ -14,9 +14,9 @@ public class WaveGimmick : MonoBehaviour
     /// </summary>
     public void GimmickPopAnm()
     {
-        if (_animator != null)
+        if( _waveGimmickSpawn != null)
         {
-            _animator.SetTrigger("Pop");
+            _waveGimmickSpawn.StartSpawn();
         }
     }
 
@@ -26,9 +26,6 @@ public class WaveGimmick : MonoBehaviour
     /// </summary>
     public void GimmickDestroyAnm()
     {
-        if( _animator != null)
-        {
-            _animator.SetTrigger("Destroy");
-        }
+        
     }
 }

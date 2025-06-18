@@ -10,11 +10,24 @@ public class Holefall : MonoBehaviour
     [SerializeField] private GameObject _playerObject = default;
     [SerializeField] private GameObject _playerImage = default;
     private readonly string HOLETAGNAME = "Hole";
+    [SerializeField, Header("リジッドボディを取得")]
+    private Rigidbody2D _rigidbody2D = default;
+    [SerializeField, Header("ショットガンの吹き飛び")]
+    private PlayerKnockBack _knockBack = default;
+    [SerializeField, Header("ダメージの吹き飛び")]
+    private PlayerDamageKnockBack _damageKnockBack = default;
+    [SerializeField, Header("SEマネージャー")]
+    private SEManager _seManager = default;
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.tag == HOLETAGNAME)
         {
-            _animator.SetBool("_fallOut", true);
+            _rigidbody2D.simulated = false;
+            _seManager.PlayDropSound();
+            _knockBack.Fall();
+            _damageKnockBack.Fall();
+            transform.position = collision.gameObject.transform.position;
+            _animator.SetTrigger("Fall");
             _coinKeep.ReduceCoin();
             _playerStateManager.FallState();
             StartCoroutine(MoveToRespawnPoint());
@@ -24,7 +37,8 @@ public class Holefall : MonoBehaviour
     private IEnumerator MoveToRespawnPoint()
     {
         yield return new WaitForSeconds(2);
-        _animator.SetBool("_fallOut", false);
+        _rigidbody2D.simulated = true;
+        _damageKnockBack.ResetForce();
         transform.SetParent(null);
         _playerObject.transform.position = new Vector3(0, 0);
         _playerStateManager.NormalState();

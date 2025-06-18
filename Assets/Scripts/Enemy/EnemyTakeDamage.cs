@@ -4,28 +4,40 @@ using UnityEngine;
 
 public class EnemyTakeDamage : MonoBehaviour
 {
-    [SerializeField, Header("‚»‚Ì“G‚ÌHP")] protected int _enemyHP = 1000;
-    [Header("ƒ`ƒƒ[ƒWŠÔ‚ÉæZ‚·‚é”’l")]
+    [SerializeField, Header("æ•µã®HP")] protected int _enemyHP = 1000;
+    [Header("ãƒ€ãƒ¡ãƒ¼ã‚¸ã«ä¹—ç®—ã™ã‚‹å€¤")]
     [SerializeField] protected int _damageMultiplier = 499;
-    [Header("ƒm[ƒ`ƒƒ[ƒW‚Å‚à—^‚¦‚ç‚ê‚éÅ’áƒ_ƒ[ƒW")]
+    [Header("ãƒãƒ¼ãƒãƒ£ãƒ¼ã‚¸ã®æ™‚ã®æœ€ä½ãƒ€ãƒ¡ãƒ¼ã‚¸")]
     [SerializeField] protected int _minDamage = 200;
-    [Header("”š”­‚ÉæZ‚·‚é’l")]
+    [Header("çˆ†ç™ºã®æ™‚ã®ä¹—ç®—å€¤")]
     [SerializeField] protected int _explosionMultiplier = 1000;
-    [Header("€‚Ê‚Ü‚Å‚ÌŠÔ‚ğ’²®‚·‚é’l")]
+    [Header("æ­»ã¬ã¾ã§ã®ã‚¿ã‚¤ãƒ ãƒ©ã‚°")]
     [SerializeField] protected float _deathTimeMultiplier = 2.5f;
-    [SerializeField, Header("ƒXƒe[ƒgØ‚è‘Ö‚¦‚Ì‚½‚ß‚ÌƒXƒNƒŠƒvƒg")]
+    [SerializeField, Header("ç§»å‹•ã®ã‚¹ã‚¯ãƒªãƒ—ãƒˆ")]
     private EnemyMove _enemyMove = default;
-    [SerializeField, Header("HP‚ÌƒLƒƒƒ“ƒoƒX‚ÌƒXƒNƒŠƒvƒg‚ğ“o˜^")]
+    [SerializeField, Header("HPã‚’è¡¨ç¤ºã™ã‚‹UI")]
     protected EnemyDamageUI _hpUI = default;
 
     private GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
+    private SEManager _playeTheSEManager = default;
 
+    private bool _bombDeath = false;//çˆ†å¼¾ã§æ­»ã‚“ã ã‹ã‚’ç¢ºèª
+    public int get_EnemyHP
+    {
+        get { return _enemyHP; }
+    }
+    public bool get_BombDeath
+    {
+        get { return _bombDeath; }
+    }
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
+        GameObject seManager = GameObject.FindWithTag("SEManager");
+        _playeTheSEManager = seManager.GetComponent<SEManager>();
         _hpUI.Initialize(_enemyHP);
     }
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
@@ -43,6 +55,7 @@ public class EnemyTakeDamage : MonoBehaviour
             damage = Mathf.Max(damage, _minDamage);
             _enemyHP = (_enemyHP - (int)damage);
             _hpUI.UpdateHP(_enemyHP);
+            _playeTheSEManager.PlayEnemyDamageSound();
             if (_enemyHP <= 0)
             {
                 StartCoroutine(DeathProtocol(chargeTime));
@@ -59,6 +72,7 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     private IEnumerator FallDeathProtocol()
     {
+        _playeTheSEManager.PlayDropSound();
         yield return new WaitForSeconds(2);
         Destroy(this.gameObject);
     }
@@ -69,6 +83,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
+            _bombDeath = true;
             StartCoroutine(DeathProtocol(chargeTime));
         }
     }
@@ -76,7 +91,10 @@ public class EnemyTakeDamage : MonoBehaviour
     public IEnumerator DeathProtocol(float chargeTime)
     {
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
+        _playeTheSEManager.PlayEnemyDeathSound();
         yield return new WaitForSeconds(timeLeftUntilDeath);
+        _playeTheSEManager.PlayRoadKill();
+        _playeTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
@@ -84,6 +102,7 @@ public class EnemyTakeDamage : MonoBehaviour
     public IEnumerator ContactStoneDeath()
     {
         yield return new WaitForSeconds(1);
+        _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
 }

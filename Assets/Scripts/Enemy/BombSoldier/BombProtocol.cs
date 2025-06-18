@@ -4,16 +4,16 @@ using UnityEngine;
 
 public class BombProtocol : MonoBehaviour
 {
-    private bool _isBlowing = false;    //‚«”ò‚Ñ’†‚©”»’è
+    private bool _isBlowing = false;    //å¹ã£é£›ã‚“ã§ã‚‹ã‹ã‚’åˆ¤æ–­
     public bool IsBlowing
     {
-        set { _isBlowing = value; } //ƒmƒbƒNƒoƒbƒN‚ÌƒXƒNƒŠƒvƒg‚©‚ç‚¢‚¶‚é
+        set { _isBlowing = value; } //BombKnockBackã‹ã‚‰æ›¸ãæ›ãˆã‚‹
     }
 
-    [Header("”š”­‚ÉƒvƒŒƒCƒ„[‚ğ‚«”ò‚Î‚·—Í")]
+    [Header("çˆ†ç™ºã®åŠ›")]
     [SerializeField] private float _bombPower = 5f;
     private float _bombEnemyPower = 2f;
-    [Header("“G‚ªƒvƒŒƒCƒ„[‚ÉÚG‚µ‚½Û‚É€‚Ê—p‚ÌƒXƒNƒŠƒvƒg")]
+    [Header("ãƒ€ãƒ¡ãƒ¼ã‚¸å‡¦ç†ã‚’è¡Œã†ã‚¹ã‚¯ãƒªãƒ—ãƒˆ")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
 
     private PlayTheBombEffect _playTheBombEffect = default;
@@ -76,10 +76,14 @@ public class BombProtocol : MonoBehaviour
                 {
                 EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
                 EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
-                if (knockback != null)
+                if (takeDamage != null)
                 {
                     knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
                     takeDamage.SetExplosionDamgage(_bombEnemyPower);
+                }
+                else
+                {
+                    knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
                 }
             }
             else

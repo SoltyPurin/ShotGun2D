@@ -14,7 +14,6 @@ public class ChargeAnimation : MonoBehaviour
     private void Update()
     {
         bool canPlayinganimation = _inputPlayerShot.IsPushShotButton && !_inputPlayerShot.IsDecCharge && !_inputPlayerShot.HasShotUltimate && !_isCharging;
-        Debug.Log(canPlayinganimation);
         if (canPlayinganimation)
         {
             _animator.SetTrigger("Charge");

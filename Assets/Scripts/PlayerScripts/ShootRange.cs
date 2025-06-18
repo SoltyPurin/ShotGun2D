@@ -61,29 +61,30 @@ public class ShootRange : MonoBehaviour
         stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime);
     }
 
-            private void BossHitObject(GameObject hitObject, float chargeTime)
-            {
-                BossHP bossHP = hitObject.GetComponent<BossHP>();
-                bossHP.SetTakeDamege(chargeTime, _stateManager.PlayerState);
-            }
-            private void ArmorHitObject(GameObject hitObject, float chargeTime)
-            {
-                ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
-                ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
-                armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal);
-                armorTakeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
-            }
+    private void BossHitObject(GameObject hitObject, float chargeTime)
+    {
+        BossHP bossHP = hitObject.GetComponent<BossHP>();
+        bossHP.SetTakeDamege(chargeTime, _stateManager.PlayerState);
+    }
+    private void ArmorHitObject(GameObject hitObject, float chargeTime)
+    {
+        ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
+        ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
+        armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal);
+        armorTakeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
+    }
 
-            private void NormalHitObject(GameObject hitObject, float chargeTime)
-            {
-                EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
-                EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
-                if (knockback != null)
-                {
-                    knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
-                    takeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
-                }
-            }
+    private void NormalHitObject(GameObject hitObject, float chargeTime)
+    {
+        EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+        EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
+        if (knockback != null)
+        {
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            takeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
+        }
+    }
+
 
             private void OnDrawGizmos()
             {
