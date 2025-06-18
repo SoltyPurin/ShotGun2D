@@ -21,6 +21,8 @@ public class SEManager : MonoBehaviour
     [SerializeField, Header("その他")]
     private AudioClip _dropSE = default;//敵の落下音
     [SerializeField]
+    private AudioClip _roadkillSE = default; //岩に轢かれた音
+    [SerializeField]
     private AudioClip _moneyDropSE = default;//コインが落ちる音
     [SerializeField, Header("システム音")]
     private AudioClip _enterSE = default;//クリック・決定音
@@ -48,6 +50,11 @@ public class SEManager : MonoBehaviour
     public void PlayBombSound()
     {
         _audioSource.PlayOneShot(_bombSE);
+    }
+
+    public void PlayRoadKill()
+    {
+        _audioSource.PlayOneShot(_roadkillSE);
     }
     //射撃音--------------------------------------------------------------------------------
     public void PlayEnemyShotSound()
