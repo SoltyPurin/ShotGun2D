@@ -17,6 +17,10 @@ public class EnemyTakeDamage : MonoBehaviour
     private EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
+    [SerializeField, Header("死んだときのアニメーションスクリプト")]
+    private Effect _deathAnimation = default;
+    [SerializeField, Header("アニメーションのオブジェクト")]
+    private GameObject _deathObject = default;
 
     protected GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
@@ -99,12 +103,16 @@ public class EnemyTakeDamage : MonoBehaviour
         _playeTheSEManager.PlayRoadKill();
         _playeTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
+        Instantiate(_deathObject,transform.position, Quaternion.identity);
+        _deathAnimation.StartAnim();
         Destroy(this.gameObject);
     }
 
     public IEnumerator ContactStoneDeath()
     {
         yield return new WaitForSeconds(1);
+        Instantiate(_deathObject, transform.position, Quaternion.identity);
+        _deathAnimation.StartAnim();
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
