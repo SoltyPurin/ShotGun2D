@@ -40,6 +40,11 @@ public class PlayerKnockBack : MonoBehaviour
         //‚Á”ò‚Ñ‚ª’x‚¢‚½‚ßƒtƒƒtƒ‚ÉŒ©‚¦‚é
     }
 
+    public void Fall()
+    {
+        _force = 0;
+    }
+
 
     private void FixedUpdate()
     {
