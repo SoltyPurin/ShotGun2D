@@ -18,12 +18,9 @@ public class DirectionArrow : MonoBehaviour
     {
         transform.position = _playerObject.transform.position;
         _direction = (FindNearEnemy("Enemy", "Armor") - transform.position).normalized;
-        if(_direction != null)
-        {
             _enemyPosition = (FindNearEnemy("Enemy", "Armor"));
             float atanDirection = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, atanDirection);
-        }
     }
 
 
@@ -43,7 +40,13 @@ public class DirectionArrow : MonoBehaviour
                 nearest = enemy;
             }
         }
-
-        return nearest.transform.position;
+        if(nearest != null)
+        {
+            return nearest.transform.position;
+        }
+        else
+        {
+            return Vector3.zero;
+        }
     }
 }
