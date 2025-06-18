@@ -6,6 +6,11 @@ using UnityEngine.UI;
 
 public class ScoreManager : MonoBehaviour
 {
+    private enum State
+    {
+
+    }
+
     [SerializeField, Header("Žæ“¾Œn")]
     private WaveManager _waveManager = default;
     [SerializeField]
