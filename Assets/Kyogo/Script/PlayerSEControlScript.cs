@@ -89,8 +89,8 @@ public class PlayerSEControlScript : MonoBehaviour
         if (charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState == PlayerState.Normal))
         {
             audioSource.Stop();
-            //Debug.Log("発射！");
             float currentCharge = _inputPlayerShot.ChargeValue;
+            bool isMaxCharge = currentCharge >= 2;
             //Debug.Log("現在のチャージ量: " + currentCharge / 2);
             if (currentCharge / 2 > Shotgun_Shot_Large)
             {
@@ -103,6 +103,11 @@ public class PlayerSEControlScript : MonoBehaviour
             else
             {
                 audioSource.PlayOneShot(shotSE_Small);
+            }
+
+            if (isMaxCharge)
+            {
+                audioSource.loop;
             }
         }
         charge_wait = canShooting;
