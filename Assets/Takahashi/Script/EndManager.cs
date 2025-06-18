@@ -28,7 +28,11 @@ public class EndManager : MonoBehaviour
     private bool _dontDestroy = true;
 
     [HideInInspector]
-    public float _score = 0;
+    private float _score = 0;
+    public float GetScore
+    {
+        get { return _score; }
+    }
     [HideInInspector]
     public EndState _state = EndState.Normal;
     [HideInInspector]

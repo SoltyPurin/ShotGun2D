@@ -6,6 +6,10 @@ public class SEManager : MonoBehaviour
 {
     [SerializeField, Header("オーディオソース")]
     private AudioSource _audioSource = default;//オーディオソース
+    [SerializeField, Header("シールド用オーディオソース")]
+    private AudioSource _shield_audioSource = default;//オーディオソース
+    [SerializeField,Header("落下音用")]
+    private AudioSource _fall_audioSource = default;//オーディオソース
     [SerializeField, Header("ダメージ系")]
     private AudioClip _enemyDamageSE = default;//ダメージ音
     [SerializeField]
@@ -45,7 +49,7 @@ public class SEManager : MonoBehaviour
     }
     public void PlayGuardSound()
     {
-        _audioSource.PlayOneShot(_guardSE);
+        _shield_audioSource.PlayOneShot(_guardSE);
     }
     public void PlayBombSound()
     {
@@ -64,7 +68,7 @@ public class SEManager : MonoBehaviour
     //その他--------------------------------------------------------------------------------
     public void PlayDropSound()
     {
-        _audioSource.PlayOneShot(_dropSE);
+        _fall_audioSource.PlayOneShot(_dropSE);
     }
     public void PlayMoneyDropSound()
     {

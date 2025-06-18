@@ -10,7 +10,7 @@ public class ArmorTakeDamage : EnemyTakeDamage
     private float _damage = 0;
     public override void SetTakeDamege(float chargeTime,PlayerState state)
     {
-        if(state == PlayerState.Ultimate)
+        if (state == PlayerState.Ultimate)
         {
             _hpUI.UpdateHP(0);
             StartCoroutine(DeathProtocol(2));

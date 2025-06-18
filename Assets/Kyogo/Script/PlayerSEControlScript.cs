@@ -17,6 +17,8 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip shotSE_Medium;
     [SerializeField]
     private AudioClip shotSE_Large;
+    [SerializeField, Header("チャージマックスの音")]
+    private AudioClip shotSE_MaxCharge;
     [SerializeField, Header("必殺技効果音")]
     private AudioClip shotSE_SpecialAttack;
     [SerializeField]
@@ -57,6 +59,9 @@ public class PlayerSEControlScript : MonoBehaviour
     //必殺技のSEが同時にならないようにするロック用変数
     private bool wasShotUltimate = false;
 
+    //SEが再生中かどうか
+    private bool _isMaxPlaying = false;
+
     //直前の状態が通常攻撃か、必殺技の状態かを保存する用の変数
     private PlayerState _prevState;
     //敵にあたったときのタグ管理--------------------------------------------------------------------------------
@@ -86,12 +91,11 @@ public class PlayerSEControlScript : MonoBehaviour
         }
 
         //発射音の管理--------------------------------------------------------------------------------
+        float currentCharge = _inputPlayerShot.ChargeValue;
         if (charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState == PlayerState.Normal))
         {
             audioSource.Stop();
-            float currentCharge = _inputPlayerShot.ChargeValue;
-            bool isMaxCharge = currentCharge >= 2;
-            //Debug.Log("現在のチャージ量: " + currentCharge / 2);
+            
             if (currentCharge / 2 > Shotgun_Shot_Large)
             {
                 audioSource.PlayOneShot(shotSE_Large); // 大きい発射音
@@ -104,13 +108,32 @@ public class PlayerSEControlScript : MonoBehaviour
             {
                 audioSource.PlayOneShot(shotSE_Small);
             }
+        }
+        if(currentCharge >=2 && !_isMaxPlaying)
+        {
+            audioSource.clip = shotSE_MaxCharge;
+            audioSource.loop = true;
+            audioSource.Play();
+            _isMaxPlaying = true;
+        }
+        else if (currentCharge <2 && _isMaxPlaying)
+        {
 
-            //if (isMaxCharge)
-            //{
-            //    audioSource.loop;
-            //}
+            _isMaxPlaying = false;
         }
         charge_wait = canShooting;
+        //最大チャージの音----------------------------------------------------------------------------
+        //bool isMaxCharge = currentCharge >= 2;
+        //if (isMaxCharge)
+        //{
+
+        //}
+        //else
+        //{
+
+        //}
+
+
         //必殺技の管理--------------------------------------------------------------------------------
         //ここをできればあたったかどうかで違う音を鳴らしたい。あたったときはそれっぽいけど、当たらなかったときに音がズレてキモい。(6/16清水)
         bool nowShotUltimate = _inputPlayerShot.HasShotUltimate;

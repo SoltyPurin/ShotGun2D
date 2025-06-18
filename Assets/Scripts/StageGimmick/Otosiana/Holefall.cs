@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class Holefall : MonoBehaviour
+public class EnemyFallCliffHole : MonoBehaviour
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField]private Animator _animator;
@@ -10,6 +10,7 @@ public class Holefall : MonoBehaviour
     [SerializeField] private GameObject _playerObject = default;
     [SerializeField] private GameObject _playerImage = default;
     private readonly string HOLETAGNAME = "Hole";
+    private readonly string CLIFFTAGNAME = "Cliff";
     [SerializeField, Header("リジッドボディを取得")]
     private Rigidbody2D _rigidbody2D = default;
     [SerializeField, Header("ショットガンの吹き飛び")]
@@ -27,6 +28,16 @@ public class Holefall : MonoBehaviour
             _knockBack.Fall();
             _damageKnockBack.Fall();
             transform.position = collision.gameObject.transform.position;
+            _animator.SetTrigger("Fall");
+            _coinKeep.ReduceCoin();
+            _playerStateManager.FallState();
+            StartCoroutine(MoveToRespawnPoint());
+        }else if(collision.gameObject.tag == CLIFFTAGNAME)
+        {
+            _rigidbody2D.simulated = false;
+            _seManager.PlayDropSound();
+            _knockBack.Fall();
+            _damageKnockBack.Fall();
             _animator.SetTrigger("Fall");
             _coinKeep.ReduceCoin();
             _playerStateManager.FallState();

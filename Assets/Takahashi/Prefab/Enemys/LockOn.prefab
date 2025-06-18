@@ -377,6 +377,7 @@ GameObject:
   - component: {fileID: 5603781281657930663}
   - component: {fileID: 7238766385490616969}
   - component: {fileID: 2563539108696474514}
+  - component: {fileID: -945537546286708809}
   m_Layer: 6
   m_Name: LockOn
   m_TagString: Enemy
@@ -448,8 +449,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 1000
-  _damageMultiplier: 399
-  _minDamage: 200
+  _damageMultiplier: 500
+  _minDamage: 100
   _explosionMultiplier: 1000
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 6268448899009020845}
@@ -589,6 +590,20 @@ MonoBehaviour:
   _spawnTime: 2
   _enableColliderTime: 1
   _state: 0
+--- !u!114 &-945537546286708809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6475060805928063372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d99d32877c183a4fb72311fd6a243b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 6078562185235508865}
+  _enemyTakeDamage: {fileID: 2821682838624853172}
 --- !u!1 &7748222109515116165
 GameObject:
   m_ObjectHideFlags: 0
