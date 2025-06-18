@@ -14,7 +14,7 @@ public class BombKnockBack : EnemyKnockBack
         if (_enemyMove.EnemyState != EnemyState.fall)
         {
 
-            if (_force >= 0)
+            if (_force > 0)
             {
                 _enemyMove.EnemyState = EnemyState.knockback;
                 _bombProtocol.IsBlowing = true;
@@ -22,6 +22,7 @@ public class BombKnockBack : EnemyKnockBack
             }
             else
             {
+                _canKnockBack = false;
                 _bombProtocol.IsBlowing = false;
                 _enemyMove.EnemyState = EnemyState.move;
             }

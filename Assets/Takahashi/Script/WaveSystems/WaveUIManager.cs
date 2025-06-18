@@ -26,8 +26,8 @@ public class WaveUIManager : MonoBehaviour
         _animator.SetTrigger("Hidden");
     }
 
-    public void FadeInImage()
+    public void FadeOutImage()
     {
-        _fadeAnimator.SetTrigger("FadeIn");
+        _fadeAnimator.SetTrigger("FadeOut");
     }
 }

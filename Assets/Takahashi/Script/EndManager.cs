@@ -21,6 +21,12 @@ public class EndManager : MonoBehaviour
     private float _transitionTime = 5.0f;
     private float _sceneTransitionTime = 3.0f;
 
+    [SerializeField, Header("次に遷移するシーン")]
+    private string _nextScene = default;
+
+    [SerializeField, Header("デストロイしないようにする？")]
+    private bool _dontDestroy = true;
+
     [HideInInspector]
     public float _score = 0;
     [HideInInspector]
@@ -39,8 +45,11 @@ public class EndManager : MonoBehaviour
     {
         if (_instance == null)
         {
-            DontDestroyOnLoad(gameObject);
             _instance = this;
+            if (_dontDestroy)
+            {
+                DontDestroyOnLoad(gameObject);
+            }
         }
         else
         {
@@ -76,7 +85,10 @@ public class EndManager : MonoBehaviour
     public void FinishStage()
     {
         _score = _scoreManager.ScoreCalculation();
-        SceneManager.LoadScene("ResultScene");
+        if (_nextScene != "")
+        {
+            SceneManager.LoadScene(_nextScene);
+        }
     }
 
     private void GameFadeOut()
@@ -88,7 +100,7 @@ public class EndManager : MonoBehaviour
         else if(_timer >= _transitionTime)
         {
             _timer = 0;
-            _waveUIManager.FadeInImage();
+            _waveUIManager.FadeOutImage();
             _bgmControll.BGMFade_Out(1, 0);
             _state = EndState.SceneTransition;
             return;

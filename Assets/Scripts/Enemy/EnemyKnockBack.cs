@@ -52,10 +52,8 @@ public class EnemyKnockBack : MonoBehaviour
             }
             else
             {
-                {
                     _canKnockBack = false;
                     _enemyMove.EnemyState = EnemyState.move;
-                }
             }
         }
         else

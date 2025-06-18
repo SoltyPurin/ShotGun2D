@@ -5,8 +5,8 @@ using UnityEngine;
 /// </summary>
 public class WaveObj : MonoBehaviour
 {
-    [SerializeField, Header("アニメータ")]
-    private Animator _animator;
+    [SerializeField, Header("取得")]
+    private EnemySpawnAnim _enemySpawnAnim;
     /// <summary>
     /// オブジェクトの生存判定用メソッド
     /// </summary>
@@ -23,9 +23,9 @@ public class WaveObj : MonoBehaviour
 
     public void PopAnim()
     {
-        if(_animator != null)
+        if(_enemySpawnAnim != null)
         {
-            _animator.SetTrigger("Pop");
+            _enemySpawnAnim.StartAnim();
         }
     }
 }
