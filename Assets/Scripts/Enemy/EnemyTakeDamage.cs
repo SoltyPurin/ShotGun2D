@@ -93,6 +93,7 @@ public class EnemyTakeDamage : MonoBehaviour
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         _playeTheSEManager.PlayEnemyDeathSound();
         yield return new WaitForSeconds(timeLeftUntilDeath);
+        _playeTheSEManager.PlayRoadKill();
         _playeTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
