@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9023249199071913800}
   m_Layer: 0
   m_Name: EndManager
-  m_TagString: Untagged
+  m_TagString: EndManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46,6 +46,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _scoreManager: {fileID: 0}
   _waveUIManager: {fileID: 0}
+  _bgmControll: {fileID: 0}
   _transitionTime: 5
-  _score: 0
+  _nextScene: 
+  _dontDestroy: 1
+  _state: 0
   _transition: 0

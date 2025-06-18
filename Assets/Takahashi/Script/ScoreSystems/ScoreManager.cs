@@ -6,11 +6,6 @@ using UnityEngine.UI;
 
 public class ScoreManager : MonoBehaviour
 {
-    private enum State
-    {
-
-    }
-
     [SerializeField, Header("取得系")]
     private WaveManager _waveManager = default;
     [SerializeField]
@@ -28,6 +23,9 @@ public class ScoreManager : MonoBehaviour
     private float _minute = 0;
     private float _second = 0;
     private float _oldSecond = 0;
+
+    [SerializeField, Header("タイム計測する？")]
+    private bool _timerActive = true;
 
     #region シングルトン化
     [HideInInspector]
@@ -53,11 +51,19 @@ public class ScoreManager : MonoBehaviour
         _minute = 0;
         _second = 0;
         _oldSecond = 0;
+
+        if (!_timerActive)
+        {
+            _timeText.text = "";
+        }
     }
 
     private void FixedUpdate()
     {
-       TimerChange();
+        if (_timerActive)
+        {
+            TimerChange();
+        }
     }
 
     /// <summary>
@@ -92,6 +98,11 @@ public class ScoreManager : MonoBehaviour
     /// <param name="cleanness">trueなら設定した透明度に変更、falseなら透明度をもとに戻す。</param>
     public void TextAlpha(bool cleanness)
     {
+        if (!_timerActive)
+        {
+            return;
+        }
+
         Color color = _timeText.color;
 
         if (cleanness)
