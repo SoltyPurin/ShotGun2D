@@ -6,6 +6,10 @@ using UnityEngine.SceneManagement;
 public class BossHP : MonoBehaviour
 {
     [SerializeField, Header("その敵のHP")] protected int _enemyHP = 1000;
+    public int BossHPVariable
+    {
+        get { return _enemyHP; }
+    }
     [Header("チャージ時間に乗算する数値")]
     [SerializeField] protected int _damageMultiplier = 499;
     [Header("ノーチャージでも与えられる最低ダメージ")]
@@ -70,7 +74,7 @@ public class BossHP : MonoBehaviour
         yield return new WaitForSeconds(timeLeftUntilDeath);
         _coinKeep.AdditionCoin();
         _enemyObjects = GameObject.FindGameObjectsWithTag("Enemy");
-        _enemyObjects2 = GameObject.FindGameObjectsWithTag("Arrmor");
+        _enemyObjects2 = GameObject.FindGameObjectsWithTag("Armor");
         foreach (GameObject enemy in _enemyObjects)
         {
             GameObject.Destroy(enemy);

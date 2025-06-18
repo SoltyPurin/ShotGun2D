@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class EnemyDamageUI : MonoBehaviour
 {
-    [SerializeField]private Slider _hpSlider;
+    [SerializeField]protected Slider _hpSlider;
 
 
     public void Initialize( float maxHP)

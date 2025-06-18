@@ -32,22 +32,27 @@ public class SummonEnemy : MonoBehaviour
     private void PopEnemy()
     {
         Vector3 enemy1Pos = new Vector3(transform.position.x,
-            transform.position.y + _enemyPopPos,
-            transform.position.z);
-        Instantiate(_bombEnemy, enemy1Pos, Quaternion.identity);
+    transform.position.y + _enemyPopPos,
+    transform.position.z);
+       GameObject bomb= Instantiate(_bombEnemy, enemy1Pos, Quaternion.identity);
+        WaveObj spawnBomb = bomb.GetComponent<WaveObj>();
+        spawnBomb.PopAnim();
 
         int index = Random.Range(0, _enemyList.Count);
         Vector3 enemy2Pos = new Vector3(transform.position.x + _enemyPopPos,
             transform.position.y - _enemyPopPos,
             transform.position.z);
-        Instantiate(_enemyList[index], enemy2Pos, Quaternion.identity);
+        GameObject en2= Instantiate(_enemyList[index], enemy2Pos, Quaternion.identity);
+        WaveObj spawnEn2 = en2.GetComponent<WaveObj>();
+        spawnEn2.PopAnim();
 
         int index2 = Random.Range(0, _enemyList.Count);
         Vector3 enemy3Pos = new Vector3(transform.position.x - _enemyPopPos,
             transform.position.y - _enemyPopPos,
             transform.position.z);
-        Instantiate(_enemyList[index2], enemy3Pos, Quaternion.identity);
-
+        GameObject en3 =Instantiate(_enemyList[index2], enemy3Pos, Quaternion.identity);
+        WaveObj spawnEn3 = en3.GetComponent<WaveObj>();
+        spawnEn3.PopAnim();
         _popTimer = 0;
     }//ìGê∂ê¨
 }

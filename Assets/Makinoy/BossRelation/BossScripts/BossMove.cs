@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BossMove : MonoBehaviour
+public class BossMove : EnemyMove
 {
     public enum BossState
     {
@@ -11,11 +11,8 @@ public class BossMove : MonoBehaviour
     }
     private BossState _currentState = BossState.Stop;
 
-    protected GameObject playerObject = default; //プレイヤーのオブジェクト用の変数
-    protected private readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
     private float _shotCoolTimer = 2.0f;
     private bool _canShot = false;
-    private Vector2 _direction = default;
     private Vector2 _direction2 = default;
     private Vector2 _direction3 = default;
     public Animator _bossAnimator;
@@ -35,8 +32,6 @@ public class BossMove : MonoBehaviour
     [Header("遠距離攻撃のクールタイム")]
     [SerializeField] private float _shotCoolTime = 2.0f;
 
-    [Header("移動速度")]
-    [SerializeField] protected float _moveSpeed = 5;
 
     [Header("遠距離攻撃の拡散具合")]
     [SerializeField] protected float _lange = 0;
@@ -49,16 +44,16 @@ public class BossMove : MonoBehaviour
         _bossAnimator = GetComponent<Animator>();
 
 
-        playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
+        _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
 
         //最初にプレイヤーの方向を計算してみる
-        _direction = (playerObject.transform.position - transform.position).normalized;
+        _direction = (_playerObject.transform.position - transform.position).normalized;
 
     }
 
     private void Update()
     {
-        float distance = Vector2.Distance(playerObject.transform.position, this.transform.position);
+        float distance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
 
         switch (_currentState)
         {
@@ -80,7 +75,7 @@ public class BossMove : MonoBehaviour
 
             case BossState.Approach:
 
-                ApproachToPlayer();
+                Moving();
 
                 if (_canShot)
                 {
@@ -131,13 +126,13 @@ public class BossMove : MonoBehaviour
             _canShot = false;
     }
 
-    private void ApproachToPlayer()
-    {
-        //プレイヤーの座標から自分の座標を引くことで方向を取得
-        _direction = (playerObject.transform.position - transform.position).normalized;
-        //移動方向に速度と時間を掛けて移動させる
-        transform.position += (Vector3)_direction * _moveSpeed * Time.deltaTime;
-    }
+    //private void ApproachToPlayer()
+    //{
+    //    //プレイヤーの座標から自分の座標を引くことで方向を取得
+    //    _direction = (playerObject.transform.position - transform.position).normalized;
+    //    //移動方向に速度と時間を掛けて移動させる
+    //    transform.position += (Vector3)_direction * _moveSpeed * Time.deltaTime;
+    //}
 
     private void ShotToPlayer()
     {
@@ -150,16 +145,16 @@ public class BossMove : MonoBehaviour
         EnemyShotBullet scriptOfBullet2 = bullet2.GetComponent<EnemyShotBullet>();
         EnemyShotBullet scriptOfBullet3 = bullet3.GetComponent<EnemyShotBullet>();
         //プレイヤーの座標から自分の座標を引くことで方向を取得
-        _direction = (playerObject.transform.position - transform.position).normalized;
+        _direction = (_playerObject.transform.position - transform.position).normalized;
 
-        Vector3 upPosition = new Vector3(playerObject.transform.position.x,
-            playerObject.transform.position.y + _lange,
-            playerObject.transform.position.z);
+        Vector3 upPosition = new Vector3(_playerObject.transform.position.x,
+            _playerObject.transform.position.y + _lange,
+            _playerObject.transform.position.z);
         _direction2 = (upPosition - transform.position).normalized;
 
-        Vector3 downPosition = new Vector3(playerObject.transform.position.x,
-           playerObject.transform.position.y - _lange,
-           playerObject.transform.position.z);
+        Vector3 downPosition = new Vector3(_playerObject.transform.position.x,
+           _playerObject.transform.position.y - _lange,
+           _playerObject.transform.position.z);
         _direction3 = (downPosition - transform.position).normalized;
 
 
