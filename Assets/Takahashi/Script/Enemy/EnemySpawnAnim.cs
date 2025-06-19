@@ -42,7 +42,10 @@ public class EnemySpawnAnim : MonoBehaviour
         
         _enemyCollider.enabled = false;
         _enemyMove.EnemyState = EnemyState.knockback;
-        _spriteCanvas.enabled = false;
+        if (_spriteCanvas != null)
+        {
+            _spriteCanvas.enabled = false;
+        }
         foreach (SpriteRenderer sr in _spriteRenderers)
         {
             if (sr != null)
@@ -93,7 +96,10 @@ public class EnemySpawnAnim : MonoBehaviour
         {
             _enemyCollider.enabled = true;
             _enemyMove.EnemyState = EnemyState.move;
-            _spriteCanvas.enabled = true;
+            if(_spriteCanvas != null)
+            {
+                _spriteCanvas.enabled = true;
+            }
             _timer = 0.0f;
             _state = AnimState.Wait;
             return;
