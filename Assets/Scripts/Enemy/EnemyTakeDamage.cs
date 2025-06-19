@@ -78,7 +78,6 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
-        _coinKeep.AdditionCoin();
         StartCoroutine(FallDeathProtocol());
     }
     private IEnumerator FallDeathProtocol()
