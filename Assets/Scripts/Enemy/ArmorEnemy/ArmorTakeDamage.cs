@@ -11,11 +11,9 @@ public class ArmorTakeDamage : EnemyTakeDamage
     private float _damage = 0;
     public override void SetTakeDamege(float chargeTime,PlayerState state)
     {
-        _damageTextObject.SetActive(true);
         if (state == PlayerState.Ultimate)
         {
             _hpUI.UpdateHP(0);
-            _damageText.text = _enemyHP.ToString();
             StartCoroutine(DeathProtocol(2));
             return;
         }
@@ -31,13 +29,11 @@ public class ArmorTakeDamage : EnemyTakeDamage
             _damage = Mathf.Max(_damage, _minDamage);
         }
         _enemyHP = (_enemyHP - (int)_damage);
-        _damageText.text = _damage.ToString("F0");
         _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
             StartCoroutine(DeathProtocol(chargeTime));
         }
-        StartCoroutine(DeActiveDamageText());
 
     }
 }

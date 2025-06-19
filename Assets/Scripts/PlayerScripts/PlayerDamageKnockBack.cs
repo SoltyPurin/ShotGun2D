@@ -29,6 +29,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
         if (collision.gameObject.CompareTag("Stone"))
         {
             return;
+        }else if (collision.gameObject.CompareTag("Bomb"))
+        {
+            return;
         }
         else if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
         {
@@ -63,15 +66,15 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ノックバック中でなければ処理
             if (!_isKnockBacking)
             {
-                _isKnockBacking = true;
+            _isKnockBacking = true;
                 //チャージ時間の乗を求める
                 float powValue = Mathf.Pow(power, 5f);
                 //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
                 _force = Mathf.Lerp(3, powValue, 0.5f);
                 _contactNormal = direction;
                 _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
-                //見てる方向と反対方向に力を加える
-                //吹っ飛びが遅いためフワフワに見える
+            //見てる方向と反対方向に力を加える
+            //吹っ飛びが遅いためフワフワに見える
         }
         else
         {
@@ -81,7 +84,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
             Vector2 newDirection = ((Vector2)direction + randomOffset).normalized;
             _contactNormal = newDirection;
         }
-        
     }
 
 
@@ -100,6 +102,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         if (_isKnockBacking)
         {
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
+            Debug.Log("方向は" + _contactNormal + "力は" + _force);
             _playerState.KnockBackingState();
             _force -= 0.5f;
             //_collider.isTrigger = true;

@@ -41,7 +41,7 @@ public class BombProtocol : MonoBehaviour
             PlayerDamageKnockBack knockback = collision.gameObject.GetComponent<PlayerDamageKnockBack>();
             if (knockback != null)
             {
-                Vector3 direction = (this.transform.position - collision.transform.position).normalized;
+                Vector3 direction = (collision.transform.position- this.transform.position).normalized;
                 knockback.SetDirection(direction, _bombPower,this.gameObject);
                 _takeDamage.PlayerCollision();
                 _playTheBombEffect.BombEffect(transform.position);
