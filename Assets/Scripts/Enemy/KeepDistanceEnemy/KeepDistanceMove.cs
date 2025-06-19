@@ -4,39 +4,37 @@ using UnityEngine;
 
 public enum MoveState
 {
-    Approach,  // �߂Â�
-    Stop,      // �U��
-    Leave      // ���E
+    Approach,  // 移動
+    Stop,      // 停止
+    Leave      // 離脱
 }
 public class KeepDistanceMove : EnemyMove
 {
     private MoveState _initState = MoveState.Approach;
-    //�������������A�܂���苗�������܂œ����Ȃ�
-    private bool _isKeepDistance = true;
-    [Header("�܂������o����܂ł̋���")]
+    [Header("どれくらい離れたら再移動するか")]
     [SerializeField] private float _reStartDistance = 7;
 
-    [Header("�ǂꂭ�炢�߂Â����痣��邩")]
+    [Header("どれくらい近づいたら離れるか")]
     [SerializeField] private float _leaveDistance = 3;
 
-    [Header("�ǂꂭ�炢���ꂽ��~�܂邩")]
+    [Header("どれくらい離れたら離脱を止めるか")]
     [SerializeField] private float _leaveStopDistance = 5;
 
 
-    private float _stoppingTime = 0.0f; //�~�܂��Ă�Ƃ��ɏe�e�������߁A�~�܂��Ă鎞�Ԃ𑪂�
-    [Header("�~�܂��Ă鎞�Ɍ����߂̊Ԋu")]
+    private float _stoppingTime = 0.0f; //停止してる時間
+    [Header("次に撃つまでの時間")]
     [SerializeField] private float _timeUntilNextShot = 2.0f;
 
-    [Header("�e�e�̃I�u�W�F�N�g")]
+    [Header("銃弾のオブジェクト")]
     [SerializeField] private GameObject _bulletObject = default;
 
     private SEManager _seManager = default;
 
     private void Start()
     {
-        _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//�v���C���[�̃I�u�W�F�N�g��T�����đ��
+        _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーを探索
 
-        //�ŏ��Ƀv���C���[�̕������v�Z���Ă݂�
+        //方向を計算
         _direction = (_playerObject.transform.position - transform.position).normalized;
 
         GameObject seManagerObject = GameObject.FindWithTag("SEManager");
@@ -51,12 +49,12 @@ public class KeepDistanceMove : EnemyMove
         {
             case MoveState.Approach:
 
-                //�v���C���[�̍��W���玩���̍��W���������Ƃŕ������擾
+                //方向を計算
                 _direction = (_playerObject.transform.position - transform.position).normalized;
-                //�ړ������ɑ��x�Ǝ��Ԃ��|���Ĉړ�������
+                //計算した方向に向かう
                 transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
 
-                if (distance <= _keepDistance)
+                if (distance <= _keepDistance) //一定距離まで近づいたら停止
                 {
                     _initState = MoveState.Stop;
                 }
@@ -64,32 +62,32 @@ public class KeepDistanceMove : EnemyMove
 
             case MoveState.Stop:
 
-                //�~�܂��Ă鎞�Ԃ��v������
+                //止まってる時間を加算
                 _stoppingTime += Time.fixedDeltaTime;
-                //�~�܂��Ă鎞�Ԃ��������l�𒴂�����e������
+                //停止時間が射撃時間を上回ったら射撃
                 if (_stoppingTime >= _timeUntilNextShot)
                 {
-                    //�e�e�𐶐�����GameObject�^�̕ϐ��ɑ��
+                    //銃弾を生成
                     GameObject bullet = Instantiate(_bulletObject, transform.position, Quaternion.identity);
-                    //GameObject�^�̕ϐ�����X�N���v�g���擾����
+                    //GameObjectからスクリプトを取得
                     EnemyShotBullet scriptOfBullet = bullet.GetComponent<EnemyShotBullet>();
-                    //�v���C���[�̍��W���玩���̍��W���������Ƃŕ������擾
+                    //方向を計算
                     _direction = (_playerObject.transform.position - transform.position).normalized;
-                    //����������Ă����X�N���v�g��direction�̏���n���ă��\�b�h�����s
+                    //銃弾に方向を渡す
                     scriptOfBullet.DirectionSetting(_direction);
-                    //�ˌ����Đ�
+                    //音を再生
                     _seManager.PlayEnemyShotSound();
-                    //�~�܂��Ă鎞�Ԃ����Z�b�g
+                    //停止時間をリセット
                     _stoppingTime = 0.0f;
                 }
 
-                //�������ǐՊJ�n�������������Ƃ��ǐՊJ�n
+                //距離が再起動距離を上回ったら移動
                 if (distance > _reStartDistance)
                 {
                     _initState = MoveState.Approach;
                 }
 
-                //���������E��������������Ƃ��ɗ��E�J�n
+                //プレイヤーが近づいてきたら移動
                 if(distance <= _leaveDistance)
                 {
                     _initState = MoveState.Leave;
@@ -99,7 +97,7 @@ public class KeepDistanceMove : EnemyMove
             case MoveState.Leave:
 
                 _direction = (_playerObject.transform.position - transform.position).normalized * -1;
-                transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
+                transform.position += (Vector3)_direction * _moveSpeed *3 * Time.fixedDeltaTime;
 
                 if (distance > _leaveStopDistance)
                 {
@@ -110,19 +108,6 @@ public class KeepDistanceMove : EnemyMove
         }
     }
 }
-//���u�L�����͂�����x�����̑z�����ł�����������
-//���u�L������2�̃C���v�b�g�������Ȃ�
-//�߂Â��Ă��鎞�������Ƃ��������C���v�b�g�ɂ���
-//���u��̂ɑ΂��Ă���Ȃɍl���������
-//�y�ɃN���A�ł��鏊�Ƃ��܂������Ȃ��Ȃ鏊����������킯��
-//�G�̓����������������p�^�[��������Ă����Ă��������Ă����V�X�e���Ƃ��ł����������H
-//�����̎�ނ��������I�ׂ���N���X������Ă���
-//�����͑��k
-//���u�����܂������Ȃ�
-//���Ղ͊w�K������
-//�����I�ȃv���C���[�̃��x����z�肵�Ēʂ��̃Q�[�������
-//�v���g�^�C�v�͕���Ȃ��ō��B���������x���f�U�C���ɂ͋C��t����
-//�������������V��łق������Ă����`����点��
-//����Ȃ��ł�������x�L���͈͂ɒʗp����Q�[���f�U�C����
+
 
 
