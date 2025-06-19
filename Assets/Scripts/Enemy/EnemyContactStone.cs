@@ -14,7 +14,7 @@ public class EnemyContactStone : MonoBehaviour
             if(stoneKnockBack.State == StoneState.KnockBack)
             {
                 _enemyKnockBack.SetDirectionAndForce(collision.gameObject.transform.position, 2);
-                _takeDamage.StartCoroutine("ContactStoneDeath");
+                _takeDamage.ContactStoneDeath();
             }
         }
     }

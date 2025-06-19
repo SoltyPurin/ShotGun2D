@@ -32,7 +32,6 @@ public class BossMove : EnemyMove
     [Header("遠距離攻撃のクールタイム")]
     [SerializeField] private float _shotCoolTime = 2.0f;
 
-
     [Header("遠距離攻撃の拡散具合")]
     [SerializeField] protected float _lange = 0;
 
@@ -41,9 +40,6 @@ public class BossMove : EnemyMove
 
     private void Start()
     {
-        _bossAnimator = GetComponent<Animator>();
-
-
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
 
         //最初にプレイヤーの方向を計算してみる
@@ -69,13 +65,13 @@ public class BossMove : EnemyMove
                     _currentState = BossState.Shot;
 
                 _fallAttackArea.SetActive(false);
-                _bossAnimator.ResetTrigger("_isFall");
+                _bossAnimator.ResetTrigger("IsFall");
 
                 break;//初期状態
 
             case BossState.Approach:
 
-                Moving();
+                //Moving();
 
                 if (_canShot)
                 {
@@ -103,9 +99,9 @@ public class BossMove : EnemyMove
                 if (!_fallAttackArea.activeSelf)//当たり判定のポジション設定
                 {
                     _fallAttackArea.transform.position = new Vector2(transform.position.x,
-                        transform.position.y - 4);
+                        transform.position.y - 3);
                 }
-                _bossAnimator.SetTrigger("_isFall");
+                _bossAnimator.SetTrigger("IsFall");
 
                 break;//近距離攻撃
 
@@ -136,6 +132,11 @@ public class BossMove : EnemyMove
 
     private void ShotToPlayer()
     {
+        if(EnemyState == EnemyState.knockback)
+        {
+            return;
+        }
+
         //銃弾を生成しつつGameObject型の変数に代入
         GameObject bullet = Instantiate(_bulletObject, transform.position, Quaternion.identity);
         GameObject bullet2 = Instantiate(_bulletObject, transform.position, Quaternion.identity);

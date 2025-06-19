@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyTakeDamage : MonoBehaviour
 {
@@ -17,6 +18,12 @@ public class EnemyTakeDamage : MonoBehaviour
     private EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
+    [SerializeField,Header("ダメージを表示するテキストのゲームオブジェクト")]
+    protected GameObject _damageTextObject = default;
+    [SerializeField,Header("ダメージ表記用UI")]
+    protected Text _damageText = default;
+    [SerializeField, Header("アニメーションのオブジェクト")]
+    private GameObject _deathObject = default;
 
     protected GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
@@ -34,6 +41,7 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     private void Start()
     {
+        _damageTextObject.SetActive(false);
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
@@ -45,9 +53,11 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {
-        if(state == PlayerState.Ultimate)
+        _damageTextObject.SetActive(true);
+        if (state == PlayerState.Ultimate)
         {
             _hpUI.UpdateHP(0);
+            _damageText.text = _enemyHP.ToString("F0");
             float delayInSeconds = 1.0f;
             float fakeCharge = delayInSeconds * _deathTimeMultiplier;
             StartCoroutine(DeathProtocol(fakeCharge));
@@ -57,6 +67,7 @@ public class EnemyTakeDamage : MonoBehaviour
             float damage = chargeTime * _damageMultiplier;
             damage = Mathf.Max(damage, _minDamage);
             _enemyHP = (_enemyHP - (int)damage);
+            _damageText.text = damage.ToString("F0");
             _hpUI.UpdateHP(_enemyHP);
             _playeTheSEManager.PlayEnemyDamageSound();
             if (_enemyHP <= 0)
@@ -64,6 +75,7 @@ public class EnemyTakeDamage : MonoBehaviour
                 StartCoroutine(DeathProtocol(chargeTime));
             }
         }
+        StartCoroutine(DeActiveDamageText());
     }
 
     public void FallDamage()
@@ -81,14 +93,17 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     public virtual void SetExplosionDamgage(float chargeTime)
     {
+        _damageTextObject.SetActive(true);
         float damage = chargeTime * _explosionMultiplier;
         _enemyHP = (_enemyHP - (int)damage);
+        _damageText.text = damage.ToString("F0");
         _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
             _bombDeath = true;
             StartCoroutine(DeathProtocol(chargeTime));
         }
+        StartCoroutine(DeActiveDamageText());
     }
 
     public virtual IEnumerator DeathProtocol(float chargeTime)
@@ -99,13 +114,23 @@ public class EnemyTakeDamage : MonoBehaviour
         _playeTheSEManager.PlayRoadKill();
         _playeTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
+        Instantiate(_deathObject,transform.position, Quaternion.identity);
         Destroy(this.gameObject);
     }
 
-    public IEnumerator ContactStoneDeath()
+    public void ContactStoneDeath()
     {
-        yield return new WaitForSeconds(1);
+        _playeTheSEManager.PlayRoadKill();
+        _damageText.text = _enemyHP.ToString("F0");
+        StartCoroutine(DeActiveDamageText());
+        Instantiate(_deathObject, transform.position, Quaternion.identity);
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
+    }
+
+    protected IEnumerator DeActiveDamageText()
+    {
+        yield return new WaitForSeconds(1);
+        _damageTextObject.SetActive(false);
     }
 }
