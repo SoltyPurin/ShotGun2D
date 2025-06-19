@@ -37,12 +37,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             transform.SetParent(collision.gameObject.transform);
             transform.localPosition = new Vector3(0, 0, 0);
-            _coinKeep.ReduceCoin();
             return;
         }
         else if (collision.gameObject.CompareTag(ENEMYBULLETTAGNAME))
         {
-            _coinKeep.ReduceCoin();
             SetDirection(_contactNormal, _force, collision.gameObject);
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
             Destroy(collision.gameObject);
@@ -50,7 +48,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         else
         {
             _contactNormal = collision.contacts[0].normal;
-            _coinKeep.ReduceCoin();
             SetDirection(_contactNormal, _force, collision.gameObject);
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         }
@@ -63,8 +60,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <param name="power">吹き飛ぶ力</param>
     public void SetDirection(Vector3 direction, float power,GameObject collision)
     {
+        _coinKeep.ReduceCoin();
         //ノックバック中でなければ処理
-            if (!_isKnockBacking)
+        if (!_isKnockBacking)
             {
             _isKnockBacking = true;
                 //チャージ時間の乗を求める
@@ -102,7 +100,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         if (_isKnockBacking)
         {
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
-            Debug.Log("方向は" + _contactNormal + "力は" + _force);
             _playerState.KnockBackingState();
             _force -= 0.5f;
             //_collider.isTrigger = true;
