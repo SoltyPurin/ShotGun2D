@@ -41,6 +41,10 @@ public class UltimateShot : MonoBehaviour
                 {
                     StoneHit(hitObject, force);
                 }
+                else if(hitObject.CompareTag("Boss"))
+                {
+                    BossHit(hitObject,force);
+                }
                 else
                 {
                     NormalHitObject(hitObject, force);
@@ -51,6 +55,20 @@ public class UltimateShot : MonoBehaviour
             {
                 _isHit= false;
             }
+        }
+    }
+
+    private void BossHit(GameObject hitObject, float force)
+    {
+        EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+        EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
+        if (knockback != null)
+        {
+            knockback.SetDirectionAndForce((Vector2)transform.position, force-0.5f);
+            takeDamage.SetTakeDamege(force, PlayerState.Ultimate);
+            _hitStop.HitStopMethod();
+            _shake.CanShake = true;
+            StartCoroutine(ShakeStop());
         }
     }
 
