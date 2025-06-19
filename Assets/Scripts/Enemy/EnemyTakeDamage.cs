@@ -21,6 +21,8 @@ public class EnemyTakeDamage : MonoBehaviour
     //private Effect _deathAnimation = default;
     [SerializeField, Header("アニメーションのオブジェクト")]
     private GameObject _deathObject = default;
+    [Header("ダメージエフェクトのアニメーター")]
+    public Animator _damageAnimator = default;
 
     protected GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
@@ -49,6 +51,8 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {
+        _damageAnimator.SetTrigger("Damage");
+
         if(state == PlayerState.Ultimate)
         {
             _hpUI.UpdateHP(0);
