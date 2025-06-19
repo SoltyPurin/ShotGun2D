@@ -22,6 +22,7 @@ public class InputPlayerShot : MonoBehaviour
     private MuzzleFlash _muzzleFlashAnimation = default;
 
     private float _chargeTime = 0.0f;//チャージしてる時間
+    private float _saveChargeTime = 0.0f;//チャージ時間を保存する値
     public float ChargeValue
     {
         get { return _chargeTime; }
@@ -69,8 +70,9 @@ public class InputPlayerShot : MonoBehaviour
                 //撃つボタンを離して、なおかつ現在チャージ中であれば実行
                 else if (!_isPushShootButton && _isCharge)
                 {
+                    _saveChargeTime = _chargeTime;
                     _isCharge = false;//チャージしてる判定を切る
-                                      //ノックバックのスクリプトに現在向いてる方向を渡す
+                    //ノックバックのスクリプトに現在向いてる方向を渡す
                     _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
                     _fan.ShotgunHitCheck(_chargeTime);
                     _vibe.ViblationPortocol(_chargeTime);//レバブルの命令を実行
@@ -114,7 +116,7 @@ public class InputPlayerShot : MonoBehaviour
         {
             return; // ウルト中など、チャージを扱わないときは何もしない
         }
-        if (_chargeTime >= 0 && !_isCharge)
+        if (_chargeTime > 0 && !_isCharge)
         {
             ChargeTimeDecrease();
             _isDecChargeTime = true; //チャージ減算中のboolをtrueに
@@ -128,6 +130,6 @@ public class InputPlayerShot : MonoBehaviour
     private void ChargeTimeDecrease()
     {
         //チャージタイムを貯めるより早く減算する
-        _chargeTime -= Time.fixedDeltaTime * 1.5f;
+        _chargeTime -= Time.fixedDeltaTime *1.5f;
     }
 }
