@@ -24,6 +24,12 @@ public class EndManager : MonoBehaviour
     [SerializeField, Header("次に遷移するシーン")]
     private string _nextScene = default;
 
+    [SerializeField, Header("オーディオソース")]
+    private AudioSource _audioSource = default;
+
+    [SerializeField, Header("遷移時の音")]
+    private AudioClip _audioClip = default;
+
     [SerializeField, Header("デストロイしないようにする？")]
     private bool _dontDestroy = true;
 
@@ -110,6 +116,7 @@ public class EndManager : MonoBehaviour
         {
             _timer = 0;
             _waveUIManager.FadeOutImage();
+            _audioSource.PlayOneShot(_audioClip);
             _bgmControll.BGMFade_Out(1, 0);
             _state = EndState.SceneTransition;
             return;

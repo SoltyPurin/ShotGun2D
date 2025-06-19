@@ -36,6 +36,7 @@ public class BossHP : EnemyTakeDamage
     }
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
+        _damageAnimator.SetTrigger("Damage");
         if (state == PlayerState.Ultimate)
         {
             float damage = _ultMultiplier;

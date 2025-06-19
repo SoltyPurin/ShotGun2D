@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class EnemyTakeDamage : MonoBehaviour
 {
@@ -18,8 +17,12 @@ public class EnemyTakeDamage : MonoBehaviour
     private EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
+    //[SerializeField, Header("死んだときのアニメーションスクリプト")]
+    //private Effect _deathAnimation = default;
     [SerializeField, Header("アニメーションのオブジェクト")]
     private GameObject _deathObject = default;
+    [Header("ダメージエフェクトのアニメーター")]
+    public Animator _damageAnimator = default;
 
     protected GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
@@ -48,7 +51,9 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {
-        if (state == PlayerState.Ultimate)
+        _damageAnimator.SetTrigger("Damage");
+
+        if(state == PlayerState.Ultimate)
         {
             _hpUI.UpdateHP(0);
             float delayInSeconds = 1.0f;
@@ -113,5 +118,4 @@ public class EnemyTakeDamage : MonoBehaviour
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
-
 }

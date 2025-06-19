@@ -43,7 +43,6 @@ public class EnemyShotBullet : MonoBehaviour
         {
             PlayerDamageKnockBack damageKnockBack = collision.GetComponent<PlayerDamageKnockBack>();
             damageKnockBack.SetDirection(_direction , _bulletBlowAway,this.gameObject);
-            Destroy(this.gameObject);
         }
     }
 
