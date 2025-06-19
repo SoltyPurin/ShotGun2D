@@ -19,8 +19,8 @@ public class EnemyTakeDamage : MonoBehaviour
     protected EnemyDamageUI _hpUI = default;
     //[SerializeField, Header("死んだときのアニメーションスクリプト")]
     //private Effect _deathAnimation = default;
-    [SerializeField, Header("アニメーションのオブジェクト")]
-    private GameObject _deathObject = default;
+    [Header("アニメーションのオブジェクト")]
+    public GameObject _deathObject = default;
     [Header("ダメージエフェクトのアニメーター")]
     public Animator _damageAnimator = default;
 
