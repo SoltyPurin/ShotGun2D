@@ -46,8 +46,9 @@ public class CoinKeep : MonoBehaviour
     {
 
         _usefulCoinCount -= NEEDUSEULTIMATECOIN;
-        if(_usefulCoinCount < NEEDUSEULTIMATECOIN)
+        if(_usefulCoinCount < NEEDUSEULTIMATECOIN && _stateManager.PlayerState == PlayerState.Ultimate)
         {
+            Debug.Log("ƒm[ƒ}ƒ‹Ø‚è‘Ö‚¦");
             _stateManager.NormalState();
             _changeState.UltimateActive = false;
         }
