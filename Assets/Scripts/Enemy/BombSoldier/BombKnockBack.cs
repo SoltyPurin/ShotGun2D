@@ -9,7 +9,6 @@ public class BombKnockBack : EnemyKnockBack
 
     public override void KnockBackMethod()
     {
-        Debug.Log(_enemyMove.EnemyState);
 
         if (_enemyMove.EnemyState != EnemyState.fall)
         {

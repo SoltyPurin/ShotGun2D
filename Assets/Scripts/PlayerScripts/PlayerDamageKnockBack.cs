@@ -29,17 +29,18 @@ public class PlayerDamageKnockBack : MonoBehaviour
         if (collision.gameObject.CompareTag("Stone"))
         {
             return;
+        }else if (collision.gameObject.CompareTag("Bomb"))
+        {
+            return;
         }
         else if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
         {
             transform.SetParent(collision.gameObject.transform);
             transform.localPosition = new Vector3(0, 0, 0);
-            _coinKeep.ReduceCoin();
             return;
         }
         else if (collision.gameObject.CompareTag(ENEMYBULLETTAGNAME))
         {
-            _coinKeep.ReduceCoin();
             SetDirection(_contactNormal, _force, collision.gameObject);
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
             Destroy(collision.gameObject);
@@ -47,7 +48,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         else
         {
             _contactNormal = collision.contacts[0].normal;
-            _coinKeep.ReduceCoin();
             SetDirection(_contactNormal, _force, collision.gameObject);
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         }
@@ -60,18 +60,19 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <param name="power">吹き飛ぶ力</param>
     public void SetDirection(Vector3 direction, float power,GameObject collision)
     {
+        _coinKeep.ReduceCoin();
         //ノックバック中でなければ処理
-            if (!_isKnockBacking)
+        if (!_isKnockBacking)
             {
-                _isKnockBacking = true;
+            _isKnockBacking = true;
                 //チャージ時間の乗を求める
                 float powValue = Mathf.Pow(power, 5f);
                 //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
                 _force = Mathf.Lerp(3, powValue, 0.5f);
                 _contactNormal = direction;
                 _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
-                //見てる方向と反対方向に力を加える
-                //吹っ飛びが遅いためフワフワに見える
+            //見てる方向と反対方向に力を加える
+            //吹っ飛びが遅いためフワフワに見える
         }
         else
         {
@@ -81,7 +82,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
             Vector2 newDirection = ((Vector2)direction + randomOffset).normalized;
             _contactNormal = newDirection;
         }
-        
     }
 
 
