@@ -1,29 +1,33 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class WaveUIManager : MonoBehaviour
 {
     [SerializeField, Header("表示用テキスト")]
-    private Text _waveText = default;
+    private Text[] _waveTexts = new Text[2];
 
     [SerializeField, Header("テキストのアニメータ")]
-    private Animator _animator = default;
+    private Animator[] _animators = new Animator[2];
     [SerializeField, Header("フェードのアニメータ")]
     private Animator _fadeAnimator = default;
-    public void PopText(string text)
+
+    [SerializeField]
+    private int _a = 0;
+    public void PopText(string text, int count)
     {
-        _waveText.text = text;
-        _animator.SetTrigger("Pop");
+        _waveTexts[count].text = text;
+        _animators[count].SetTrigger("Pop");
     }
 
-    public void TextChange(string text)
+    public void TextChange(string text, int count)
     {
-        _waveText.text = text;
+        _waveTexts[count].text = text;
     }
 
-    public void HiddenText()
+    public void HiddenText(int count)
     {
-        _animator.SetTrigger("Hidden");
+        _animators[count].SetTrigger("Hidden");
     }
 
     public void FadeOutImage()

@@ -93,15 +93,17 @@ public class WaveManager : MonoBehaviour
         if (_waveList[index]._waveType == Wave.WaveType.Boss)
         {
             _isBossWave = true;
-            _uiManager.TextChange("BOSS");
-            _uiManager.HiddenText();
+            _uiManager.TextChange("BOSS", 0);
+            _uiManager.HiddenText(0);
             _bgmControll.BGM_Start(1);
         }
         else
         //普通のウェーブだった場合、現在ウェーブ数を表示する。
         {
-            _uiManager.TextChange("Wave " + waveCount);
-            _uiManager.HiddenText();
+            _uiManager.TextChange("Wave " + waveCount, 0);
+            _uiManager.TextChange(waveCount + " / " + _waveList.Count, 1);
+            _uiManager.HiddenText(0);
+            _uiManager.HiddenText(1);
 
             //初回だった場合BGMを流すよ
             if (index == 0)
@@ -181,8 +183,7 @@ public class WaveManager : MonoBehaviour
             //ウェーブタイプがBOSSの場合、今流れているBGMをフェードアウトさせる。
             if(_transitionTimer <= 0)
             {
-                Debug.Log("BOSS");
-                _uiManager.PopText("WAVE CLEAR");
+                _uiManager.PopText("WAVE CLEAR", 0);
                 _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
                 _scoreManager.TextAlpha(true);
             }
@@ -204,7 +205,7 @@ public class WaveManager : MonoBehaviour
         {
             if (_transitionTimer <= 0)
             {
-                _uiManager.PopText("WAVE CLEAR");
+                _uiManager.PopText("WAVE CLEAR", 0);
                 _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
                 _scoreManager.TextAlpha(true);
             }

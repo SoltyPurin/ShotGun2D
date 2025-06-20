@@ -110,7 +110,7 @@ public class EndManager : MonoBehaviour
     {
         if(_timer <= 0)
         {
-            _waveUIManager.PopText("VICTORY");
+            _waveUIManager.PopText("VICTORY", 0);
         }
         else if(_timer >= _transitionTime)
         {

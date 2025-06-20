@@ -243,6 +243,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec8873cd886a57e47b0a84c519526ac0, type: 3}
+--- !u!114 &239465549 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8195249648040295254, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+  m_PrefabInstance: {fileID: 1092739621}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &657308999
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -755,6 +766,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+--- !u!95 &1092739622 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8736933434048040400, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+  m_PrefabInstance: {fileID: 1092739621}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1092739623 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2869669794157357533, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
@@ -872,7 +888,7 @@ PrefabInstance:
     - target: {fileID: 9023249199071913800, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
       propertyPath: _waveUIManager
       value: 
-      objectReference: {fileID: 2133045950}
+      objectReference: {fileID: 2133045953}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1519,18 +1535,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 954878806}
     m_Modifications:
-    - target: {fileID: 551427727874668516, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: _animator
-      value: 
-      objectReference: {fileID: 1092739627}
-    - target: {fileID: 551427727874668516, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: _waveText
-      value: 
-      objectReference: {fileID: 1092739628}
-    - target: {fileID: 551427727874668516, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: _fadeAnimator
-      value: 
-      objectReference: {fileID: 1323331073}
     - target: {fileID: 2463156472759330181, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1583,54 +1587,35 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1631373685}
-    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: _transitionInterval
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: _waveList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: '_waveList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 7062339162274925185, guid: 8ea2b710b0ba54f4ea658eac9ffd0c19, type: 3}
-    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: '_waveList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2597210271632089475, guid: f4fcc72aab23193468cc04a2f95ce047, type: 3}
-    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: '_waveList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 6349395792391172470, guid: 556c24fe3ff8a93488d8e1e8d5ca0e33, type: 3}
-    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: '_waveList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 7199732743448033607, guid: e3d5fb8580a864847bfa54b21af6eb09, type: 3}
     - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_Name
       value: WaveManager
       objectReference: {fileID: 0}
-    - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
+    - target: {fileID: 9071517967618440093, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: _fadeAnimator
+      value: 
+      objectReference: {fileID: 1323331073}
+    - target: {fileID: 9071517967618440093, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_animators.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1092739627}
+    - target: {fileID: 9071517967618440093, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_animators.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1092739622}
+    - target: {fileID: 9071517967618440093, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveTexts.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1092739628}
+    - target: {fileID: 9071517967618440093, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveTexts.Array.data[1]'
+      value: 
+      objectReference: {fileID: 239465549}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
---- !u!114 &2133045950 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 551427727874668516, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
-  m_PrefabInstance: {fileID: 2133045949}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ee746a5198273645af076b38c9119f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &2133045951 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
@@ -1647,6 +1632,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2463156472759330181, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
   m_PrefabInstance: {fileID: 2133045949}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2133045953 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9071517967618440093, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+  m_PrefabInstance: {fileID: 2133045949}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee746a5198273645af076b38c9119f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
