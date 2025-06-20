@@ -143,10 +143,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _moveSpeed: 5
-  _keepDistance: 5
+  _keepDistance: 15
   _reStartDistance: 7
-  _leaveDistance: 3
-  _leaveStopDistance: 5
+  _leaveDistance: 10
+  _leaveStopDistance: 15
   _timeUntilNextShot: 2
   _bulletObject: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
 --- !u!114 &2240716646400701488
@@ -181,6 +181,8 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 4074048449089120908}
   _hpUI: {fileID: 6240821534494124589}
+  _deathObject: {fileID: 0}
+  _damageAnimator: {fileID: 0}
 --- !u!95 &533079403553513740
 Animator:
   serializedVersion: 7
@@ -278,7 +280,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _animator: {fileID: 533079403553513740}
+  _enemySpawnAnim: {fileID: 0}
 --- !u!114 &4558977079088594961
 MonoBehaviour:
   m_ObjectHideFlags: 0

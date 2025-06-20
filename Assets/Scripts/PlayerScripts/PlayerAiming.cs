@@ -30,6 +30,8 @@ public class PlayerAiming : MonoBehaviour
             return;
         }
         _gamePad = Gamepad.current;//ゲームパッド型の変数に現在のコントローラーを代入
+        _direction = Vector3.right; 
+        _prevDirection = Vector3.right;
     }
 
 
