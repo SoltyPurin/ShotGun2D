@@ -51,6 +51,7 @@ public class InputPlayerShot : MonoBehaviour
 
     private void Update()
     {
+        if (_stateManager.PlayerState == PlayerState.Fall) return;
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
         bool isrightTriggerInput = rightTriggerValue >= 0.9f;
         switch (_stateManager.PlayerState)
@@ -67,8 +68,8 @@ public class InputPlayerShot : MonoBehaviour
                     _isCharge = true;//チャージしてる判定にする
                     _shape.FanShape(_playerAiming.Direction, _chargeTime);
                 }
-                //撃つボタンを離して、なおかつ現在チャージ中であれば実行
-                else if (!_isPushShootButton && _isCharge)
+                //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
+                else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
                 {
                     _saveChargeTime = _chargeTime;
                     _isCharge = false;//チャージしてる判定を切る

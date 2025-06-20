@@ -1,10 +1,11 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyFallCliffHole : MonoBehaviour
+public class FallHoleAndCliff : MonoBehaviour
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
-    [SerializeField]private Animator _animator;
+    [SerializeField] private Animator _animator;
     [SerializeField] private CoinKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _playerStateManager = default;
     [SerializeField] private GameObject _playerObject = default;
@@ -32,7 +33,8 @@ public class EnemyFallCliffHole : MonoBehaviour
             _coinKeep.ReduceCoin();
             _playerStateManager.FallState();
             StartCoroutine(MoveToRespawnPoint());
-        }else if(collision.gameObject.tag == CLIFFTAGNAME)
+        }
+        else if (collision.gameObject.tag == CLIFFTAGNAME)
         {
             _rigidbody2D.simulated = false;
             _seManager.PlayDropSound();
@@ -47,11 +49,12 @@ public class EnemyFallCliffHole : MonoBehaviour
 
     private IEnumerator MoveToRespawnPoint()
     {
+        transform.SetParent(null);
         yield return new WaitForSeconds(2);
         _rigidbody2D.simulated = true;
         _damageKnockBack.ResetForce();
-        transform.SetParent(null);
         _playerObject.transform.position = new Vector3(0, 0);
         _playerStateManager.NormalState();
     }
+
 }
