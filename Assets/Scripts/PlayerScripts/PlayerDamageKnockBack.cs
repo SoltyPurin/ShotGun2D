@@ -102,13 +102,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
             _playerState.KnockBackingState();
             _force -= 0.5f;
-            //_collider.isTrigger = true;
-            if (_force <= 0)
+            if (_force <= 0 || _playerState.PlayerState != PlayerState.Fall)
             {
                 _force = _originForce;
-                //_collider.isTrigger = false;
                 _isKnockBacking = false;
-                _playerState.NormalState();
+                Debug.Log("ƒm[ƒ}ƒ‹Ø‚è‘Ö‚¦");
             }
         }
     }

@@ -13,6 +13,10 @@ public class PlayerStateManager : MonoBehaviour
 {
     private PlayerState _playerState = PlayerState.Normal;
 
+    private void Update()
+    {
+        Debug.Log(_playerState);
+    }
     public PlayerState PlayerState
     {
         get { return _playerState; }
