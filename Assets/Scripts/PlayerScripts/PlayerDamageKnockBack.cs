@@ -97,16 +97,21 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_isKnockBacking)
+        if (_playerState.PlayerState == PlayerState.Fall)
+        {
+            return;
+        }
+            if (_isKnockBacking)
         {
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
             _playerState.KnockBackingState();
             _force -= 0.5f;
-            if (_force <= 0 || _playerState.PlayerState != PlayerState.Fall)
+            if (_force <= 0 )
             {
                 _force = _originForce;
                 _isKnockBacking = false;
-                Debug.Log("ƒm[ƒ}ƒ‹Ø‚è‘Ö‚¦");
+                    Debug.Log("ƒm[ƒ}ƒ‹Ø‚è‘Ö‚¦");
+                    _playerState.NormalState();
             }
         }
     }
