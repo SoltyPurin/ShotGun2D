@@ -60,12 +60,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 2963777385017446914}
     m_Modifications:
     - target: {fileID: 407526773842159644, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _moveSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 407526773842159644, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: _fallAttackArea
       value: 
       objectReference: {fileID: 5999922879904820713}
     - target: {fileID: 896013826991222920, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Name
       value: Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _enemyPopTime
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -106,6 +114,34 @@ PrefabInstance:
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5664278761013691538, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _fallDamage
+      value: 1500
+      objectReference: {fileID: 0}
+    - target: {fileID: 5664278761013691538, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _ultMultiplier
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5664278761013691538, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _damageMultiplier
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 5664278761013691538, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _explosionMultiplier
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 8104424340517015094, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8104424340517015094, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_LinearDrag
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8104424340517015094, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_AngularDrag
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

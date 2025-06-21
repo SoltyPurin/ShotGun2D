@@ -10,17 +10,10 @@ public class BossHP : EnemyTakeDamage
     {
         get { return _enemyHP; }
     }
-    //[Header("チャージ時間に乗算する数値")]
-    //[SerializeField] protected int _damageMultiplier = 499;
-    //[Header("ノーチャージでも与えられる最低ダメージ")]
-    //[SerializeField] protected int _minDamage = 200;
-    //[Header("爆発に乗算する値")]
-    //[SerializeField] protected int _explosionMultiplier = 1000;
     [Header("必殺技のダメージ")]
     [SerializeField] protected float _ultMultiplier = 1500;
-    //[Header("死ぬまでの時間を調整する値")]
-    //[SerializeField] protected float _deathTimeMultiplier = 2.5f;
-
+    [SerializeField, Header("落下のダメージ")]
+    private int _fallDamage = 1000;
 
     private GameObject[] _enemyObjects = default;
     private GameObject[] _enemyObjects2 = default;
@@ -58,6 +51,20 @@ public class BossHP : EnemyTakeDamage
         }
     }
 
+    public override void FallDamage()
+    {
+        _enemyMove.EnemyState = EnemyState.fall;
+        _enemyHP -= _fallDamage;
+        StartCoroutine(ReturnStage());
+    }
+
+    private IEnumerator ReturnStage()
+    {
+        yield return new WaitForSeconds(2);
+        transform.position = new Vector2(0, 0);
+        _enemyMove.EnemyState = EnemyState.move;
+    }
+
     public override void SetExplosionDamgage(float chargeTime)
     {
         float damage = _explosionMultiplier;
@@ -69,15 +76,6 @@ public class BossHP : EnemyTakeDamage
 
     }
 
-    //public  void SetExplosionDamgage(float chargeTime)
-    //{
-    //    float damage = chargeTime * _explosionMultiplier;
-    //    _enemyHP = (_enemyHP - (int)damage);
-    //    if (_enemyHP <= 0)
-    //    {
-    //        StartCoroutine(DeathProtocol(chargeTime));
-    //    }
-    //}
 
     public override IEnumerator DeathProtocol(float chargeTime)
     {
