@@ -58,24 +58,26 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// </summary>
     /// <param name="direction">吹き飛ぶ方向</param>
     /// <param name="power">吹き飛ぶ力</param>
-    public void SetDirection(Vector3 direction, float power,GameObject collision)
+    public void SetDirection(Vector3 direction, float power, GameObject collision)
     {
         _coinKeep.ReduceCoin();
         //ノックバック中でなければ処理
         if (!_isKnockBacking)
-            {
+        {
+            Debug.Log("初回のノックバック");
             _isKnockBacking = true;
-                //チャージ時間の乗を求める
-                float powValue = Mathf.Pow(power, 5f);
-                //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
-                _force = Mathf.Lerp(3, powValue, 0.5f);
-                _contactNormal = direction;
-                _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            //チャージ時間の乗を求める
+            float powValue = Mathf.Pow(power, 5f);
+            //最低1からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
+            _force = Mathf.Lerp(3, powValue, 0.5f);
+            _contactNormal = direction;
+            _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
             //見てる方向と反対方向に力を加える
             //吹っ飛びが遅いためフワフワに見える
         }
         else
         {
+            Debug.Log("以降のノックバック");
             _isKnockBacking = true;
             _force = 1;
             Vector2 randomOffset = Random.insideUnitCircle.normalized * 0.2f;
@@ -97,18 +99,20 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_isKnockBacking)
+        if (_playerState.PlayerState == PlayerState.Fall)
+        {
+            return;
+        }
+            if (_isKnockBacking)
         {
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
-            _playerState.KnockBackingState();
+            _playerState.DamageKnockBackState();
             _force -= 0.5f;
-            //_collider.isTrigger = true;
-            if (_force <= 0)
+            if (_force <= 0 )
             {
                 _force = _originForce;
-                //_collider.isTrigger = false;
                 _isKnockBacking = false;
-                _playerState.NormalState();
+                    _playerState.NormalState();
             }
         }
     }

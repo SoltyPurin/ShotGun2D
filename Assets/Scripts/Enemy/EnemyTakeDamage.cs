@@ -14,7 +14,7 @@ public class EnemyTakeDamage : MonoBehaviour
     [Header("死ぬまでのタイムラグ")]
     [SerializeField] protected float _deathTimeMultiplier = 2.5f;
     [SerializeField, Header("移動のスクリプト")]
-    private EnemyMove _enemyMove = default;
+    protected EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
     //[SerializeField, Header("死んだときのアニメーションスクリプト")]
@@ -74,7 +74,7 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
-    public void FallDamage()
+    public virtual void FallDamage()
     {
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
