@@ -343,6 +343,10 @@ PrefabInstance:
       propertyPath: _fall_audioSource
       value: 
       objectReference: {fileID: 1956438839}
+    - target: {fileID: 620903725327059123, guid: cc37fb13609584f4f8aa447ad947dbb8, type: 3}
+      propertyPath: _roadKillAudioSource
+      value: 
+      objectReference: {fileID: 1956438841}
     - target: {fileID: 1644231652023833380, guid: cc37fb13609584f4f8aa447ad947dbb8, type: 3}
       propertyPath: m_PlayOnAwake
       value: 0
@@ -878,6 +882,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9023249199071913800, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
+      propertyPath: _nextScene
+      value: Honpen
+      objectReference: {fileID: 0}
+    - target: {fileID: 9023249199071913800, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
       propertyPath: _bgmControll
       value: 
       objectReference: {fileID: 1319539118}
@@ -918,6 +926,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 954878806}
     m_Modifications:
+    - target: {fileID: 2929223862003627598, guid: 008b66181d099944aa659eeb1b10bdd2, type: 3}
+      propertyPath: _bgmVolume
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 2940275824941180147, guid: 008b66181d099944aa659eeb1b10bdd2, type: 3}
       propertyPath: m_Name
       value: BGMManager
@@ -1289,6 +1301,10 @@ PrefabInstance:
       propertyPath: _flashAnimator
       value: 
       objectReference: {fileID: 1001161725}
+    - target: {fileID: 4871525604961631533, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: _playerState
+      value: 
+      objectReference: {fileID: 1826182057}
     - target: {fileID: 4956229856970711813, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _seManager
       value: 
@@ -1333,6 +1349,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5805054188001678532, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: _seManager
+      value: 
+      objectReference: {fileID: 1803014700}
     - target: {fileID: 6446555401162115745, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _tutorialManager
       value: 
@@ -1386,6 +1406,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7818330625537861996, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
   m_PrefabInstance: {fileID: 1826182051}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1826182057 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5182742445779134991, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+  m_PrefabInstance: {fileID: 1826182051}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826182055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 319a106356f24844f83904d3f1485ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1841095828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1459,6 +1490,11 @@ Transform:
 --- !u!82 &1956438839 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 3772184609149216414, guid: cc37fb13609584f4f8aa447ad947dbb8, type: 3}
+  m_PrefabInstance: {fileID: 836585398}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1956438841 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 180050335407556947, guid: cc37fb13609584f4f8aa447ad947dbb8, type: 3}
   m_PrefabInstance: {fileID: 836585398}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2030031718
@@ -1590,11 +1626,11 @@ PrefabInstance:
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[0]'
       value: 
-      objectReference: {fileID: 1222450798226720445, guid: f4fcc72aab23193468cc04a2f95ce047, type: 3}
+      objectReference: {fileID: 1222450798226720445, guid: 8ea2b710b0ba54f4ea658eac9ffd0c19, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[1]'
       value: 
-      objectReference: {fileID: 6627640994585133265, guid: 8ea2b710b0ba54f4ea658eac9ffd0c19, type: 3}
+      objectReference: {fileID: 6627640994585133265, guid: f4fcc72aab23193468cc04a2f95ce047, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[2]'
       value: 
