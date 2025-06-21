@@ -2,6 +2,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+///ウェーブ中に出てくるUIのアニメーションや文言を管理するクラス
+/// </summary>
 public class WaveUIManager : MonoBehaviour
 {
     [SerializeField, Header("表示用テキスト")]

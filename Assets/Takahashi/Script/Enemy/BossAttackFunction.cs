@@ -1,7 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// ボスの近接攻撃がアニメーションで管理されてたのでそれに対応させるためだけのクラス
+/// （アニメーターがついてるオブジェクトに付けてね）
+/// </summary>
 public class BossAttackFunction : MonoBehaviour
 {
     [SerializeField, Header("BossMoveを取得")]
@@ -10,22 +12,34 @@ public class BossAttackFunction : MonoBehaviour
     [SerializeField, Header("Bossのコライダー取得")]
     private Collider2D _bossCollider = default;
     
+    /// <summary>
+    /// 近接攻撃全体を終了させるメソッド
+    /// </summary>
     public void AttackEnd()
     {
         _bossMove.OnAttackEnd();
     }
 
+    /// <summary>
+    /// プレイヤーへの攻撃判定を出現させるメソッド
+    /// </summary>
     public void AttackToPlayer()
     {
         _bossMove.JumpAtackToPlayer();
     }
 
+    /// <summary>
+    /// ボスを移動させなくするメソッド
+    /// </summary>
     public void BossDontMove()
     {
         _bossMove.EnemyState = EnemyState.knockback;
         _bossCollider.isTrigger = true;
     }
 
+    /// <summary>
+    /// ボスが移動できるようにするメソッド
+    /// </summary>
     public void BossCanMove()
     {
         _bossMove.EnemyState = EnemyState.move;

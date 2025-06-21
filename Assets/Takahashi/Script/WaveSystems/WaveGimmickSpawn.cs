@@ -1,7 +1,12 @@
 using UnityEngine;
 
+/// <summary>
+/// ギミックが出現するアニメーションを管理するクラス
+/// （正直これ使わずEnemySpawnAnimと統合すれば良いのではと思い始めている）
+/// </summary>
 public class WaveGimmickSpawn : MonoBehaviour
 {
+    //ギミックの状態遷移用enum
     public enum GimmickState
     {
         Wait,
@@ -30,6 +35,7 @@ public class WaveGimmickSpawn : MonoBehaviour
 
     private void Start()
     {
+        //初期化とスプライトの非表示
         _timer = 0.0f;
         _spawnCollider.enabled = false;
         foreach (SpriteRenderer sr in _spriteRenderers)
@@ -44,6 +50,7 @@ public class WaveGimmickSpawn : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //switchで状態によって処理を変更
         switch (_state)
         {
             case GimmickState.Wait:
@@ -57,6 +64,9 @@ public class WaveGimmickSpawn : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 出現地点予告からギミック出現までを管理するメソッド
+    /// </summary>
     private void NoticeTimer()
     {
         if (_timer >= _spawnTime)
@@ -78,6 +88,9 @@ public class WaveGimmickSpawn : MonoBehaviour
         _timer += Time.deltaTime;
     }
 
+    /// <summary>
+    /// ギミック出現から判定復活までを管理するメソッド
+    /// </summary>
     private void ColliderOn()
     {
         if(_timer >= _colliderOnTime)
@@ -91,6 +104,9 @@ public class WaveGimmickSpawn : MonoBehaviour
         _timer += Time.deltaTime;
     }
 
+    /// <summary>
+    /// ギミック出現開始用メソッド
+    /// </summary>
     public void StartSpawn()
     {
         _spawnPoint.SetTrigger("Spawn");
