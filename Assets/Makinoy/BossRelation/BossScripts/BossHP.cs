@@ -14,18 +14,23 @@ public class BossHP : EnemyTakeDamage
     [SerializeField] protected float _ultMultiplier = 1500;
     [SerializeField, Header("落下のダメージ")]
     private int _fallDamage = 1000;
+    [SerializeField, Header("岩にぶつかった時のダメージ")]
+    private int _stoneDamage = 700;
 
     private GameObject[] _enemyObjects = default;
     private GameObject[] _enemyObjects2 = default;
     //protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
-    private readonly string ENEMYTAGNAME = "Enemy";
+    [SerializeField,Header("コライダー登録")]
+    private CapsuleCollider2D _collider = default;
 
     private void Start()
     {
         Scene currentScene = SceneManager.GetActiveScene();
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
+        GameObject seManager = GameObject.FindWithTag("SEManager");
+        _playTheSEManager = seManager.GetComponent<SEManager>();
     }
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
@@ -53,14 +58,17 @@ public class BossHP : EnemyTakeDamage
 
     public override void FallDamage()
     {
+        _collider.isTrigger = true;
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _fallDamage;
+        _playTheSEManager.PlayDropSound();
         StartCoroutine(ReturnStage());
     }
 
     private IEnumerator ReturnStage()
     {
         yield return new WaitForSeconds(2);
+        _collider.isTrigger = false;
         transform.position = new Vector2(0, 0);
         _enemyMove.EnemyState = EnemyState.move;
     }
@@ -93,6 +101,14 @@ public class BossHP : EnemyTakeDamage
             GameObject.Destroy(enemy2);
         }
         Destroy(this.gameObject);
+
+    }
+
+    public override void ContactStoneMethod()
+    {
+        float damage = _stoneDamage;
+        _enemyHP = (_enemyHP - (int)damage);
+        _playTheSEManager.PlayRoadKill();
 
     }
 }

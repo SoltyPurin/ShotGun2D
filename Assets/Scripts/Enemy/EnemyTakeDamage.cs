@@ -27,7 +27,7 @@ public class EnemyTakeDamage : MonoBehaviour
     protected GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
-    private SEManager _playeTheSEManager = default;
+    protected SEManager _playTheSEManager = default;
 
     private bool _bombDeath = false;//爆弾で死んだかを確認
     public int get_EnemyHP
@@ -43,7 +43,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
-        _playeTheSEManager = seManager.GetComponent<SEManager>();
+        _playTheSEManager = seManager.GetComponent<SEManager>();
         if(_hpUI != null)
         {
             _hpUI.Initialize(_enemyHP);
@@ -66,7 +66,7 @@ public class EnemyTakeDamage : MonoBehaviour
             damage = Mathf.Max(damage, _minDamage);
             _enemyHP = (_enemyHP - (int)damage);
             _hpUI.UpdateHP(_enemyHP);
-            _playeTheSEManager.PlayEnemyDamageSound();
+            _playTheSEManager.PlayEnemyDamageSound();
             if (_enemyHP <= 0)
             {
                 StartCoroutine(DeathProtocol(chargeTime));
@@ -78,11 +78,11 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
+        _playTheSEManager.PlayDropSound();
         StartCoroutine(FallDeathProtocol());
     }
     private IEnumerator FallDeathProtocol()
     {
-        _playeTheSEManager.PlayDropSound();
         yield return new WaitForSeconds(2);
         Destroy(this.gameObject);
     }
@@ -101,18 +101,17 @@ public class EnemyTakeDamage : MonoBehaviour
     public virtual IEnumerator DeathProtocol(float chargeTime)
     {
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
-        _playeTheSEManager.PlayEnemyDeathSound();
+        _playTheSEManager.PlayEnemyDeathSound();
         yield return new WaitForSeconds(timeLeftUntilDeath);
-        _playeTheSEManager.PlayRoadKill();
-        _playeTheSEManager.PlayMoneyDropSound();
+        _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
         Destroy(this.gameObject);
     }
 
-    public void ContactStoneDeath()
+    public virtual void ContactStoneMethod()
     {
-        _playeTheSEManager.PlayRoadKill();
+        _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);

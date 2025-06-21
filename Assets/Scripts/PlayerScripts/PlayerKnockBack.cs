@@ -66,7 +66,6 @@ public class PlayerKnockBack : MonoBehaviour
     private void KnockBacking()
     {
         //Œ©‚Ä‚é•ûŒü‚Æ”½‘Î•ûŒü‚É—Í‚ğ‰Á‚¦‚é
-        Debug.Log("‚«”ò‚Ñ");
         transform.position += _minusDiretion * _force * Time.fixedDeltaTime;
         switch (_isInputLeftStick)
         {
