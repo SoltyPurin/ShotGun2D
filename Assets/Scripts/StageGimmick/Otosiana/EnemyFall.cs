@@ -7,6 +7,9 @@ public class EnemyFall : MonoBehaviour
 {
     private readonly string PLAYERTAGNAME = "Player";
     private readonly string ENEMYBULLETNAME = "EnemyBullet";
+    [SerializeField, Header("ギミックが湧くスクリプト")]
+    private WaveGimmickSpawn _waveGimmick = default;
+
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -30,6 +33,14 @@ public class EnemyFall : MonoBehaviour
             if (collision.gameObject.CompareTag("Stone"))
             {
                 StartCoroutine(StoneDestroy(collision.gameObject));
+            }
+            else if (collision.gameObject.CompareTag("Boss"))
+            {
+                EnemyTakeDamage takeDamage = collision.gameObject.GetComponent<EnemyTakeDamage>();
+                _waveGimmick.StartCoroutine("RespawnFallHole");
+                BossFallToCliffAndHole bossFall = collision.gameObject.GetComponent<BossFallToCliffAndHole>();
+                bossFall.StartCoroutine("HoleFallMethod");
+                takeDamage.FallDamage();
             }
             else
             {

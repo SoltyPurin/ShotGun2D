@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -111,5 +112,17 @@ public class WaveGimmickSpawn : MonoBehaviour
     {
         _spawnPoint.SetTrigger("Spawn");
         _state = GimmickState.Notice;
+    }
+
+    /// <summary>
+    /// ボスが落とし穴に落下した後にランダムな場所に移動させるメソッド
+    /// </summary>
+    public IEnumerator RespawnFallHole()
+    {
+        yield return new WaitForSeconds(2);
+        _spawnAnim.SetTrigger("Spawn");
+        float randomRangeX = Random.Range(-20, 20);
+        float randomRangeY = Random.Range(-20, 20);
+        this.transform.position = new Vector2(randomRangeX, randomRangeY);
     }
 }
