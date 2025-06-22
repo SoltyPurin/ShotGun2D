@@ -100,6 +100,7 @@ public class BossHP : EnemyTakeDamage
         {
             GameObject.Destroy(enemy2);
         }
+        Instantiate(_deathObject, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
 
     }
