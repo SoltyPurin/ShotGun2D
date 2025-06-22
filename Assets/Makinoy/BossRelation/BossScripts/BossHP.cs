@@ -69,7 +69,6 @@ public class BossHP : EnemyTakeDamage
     {
         yield return new WaitForSeconds(2);
         _collider.isTrigger = false;
-        transform.position = new Vector2(0, 0);
         _enemyMove.EnemyState = EnemyState.move;
     }
 
