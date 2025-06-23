@@ -11,6 +11,9 @@ public class ScoreManager : MonoBehaviour
     [SerializeField]
     private Text _timeText = default;
 
+    [SerializeField, Header("スコアキーパー")]
+    private GetScoreManager _getScoreManager = default;
+
     [SerializeField, Header("テキストの透明度")]
     private float _textAlpha = 0.5f;
 
@@ -71,7 +74,7 @@ public class ScoreManager : MonoBehaviour
     private void TimerChange()
     {
         //ウェーブ遷移中でない、もしくはウェーブが終わっていない間は時間を計測しテキストを変更
-        if (_waveManager._canTransition && !_waveManager._listEnd)
+        if (_waveManager.CanTransition && !_waveManager.ListEnd)
         {
             _scoreTimer += Time.deltaTime;
             _second = _scoreTimer;
@@ -124,9 +127,9 @@ public class ScoreManager : MonoBehaviour
     /// スコアを返すメソッド
     /// </summary>
     /// <returns>スコアをそのまま返します。現在はタイマーの値をそのまま返しますよ</returns>
-    public float ScoreCalculation()
+    public void ScoreCalculation()
     {
-        float score = Mathf.FloorToInt(_scoreTimer);
-        return score;
+        int score = Mathf.FloorToInt(_scoreTimer);
+        _getScoreManager.GetScore(score);
     }
 }
