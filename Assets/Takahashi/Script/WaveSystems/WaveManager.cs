@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using UnityEngine;
 
@@ -8,6 +9,13 @@ using UnityEngine;
 public class WaveManager : MonoBehaviour
 {
     #region 変数
+    private enum WaveType
+    {
+        Normal,
+        Tutorial,
+    }
+    [SerializeField, Header("ウェーブのタイプ")]
+    private WaveType _waveType = WaveType.Normal;
 
     [SerializeField, Header("ウェーブリスト")]
     private List<Wave> _waveList;
@@ -184,6 +192,10 @@ public class WaveManager : MonoBehaviour
         {           
             _listEnd = true;
             _scoreManager.TextAlpha(true);
+            if(_waveType != WaveType.Tutorial)
+            {
+                _scoreManager.ScoreCalculation();
+            }
             _sceneTransitionManager._state = SceneTransitionManager.TransitionState.FadeOut;
         }
     }
