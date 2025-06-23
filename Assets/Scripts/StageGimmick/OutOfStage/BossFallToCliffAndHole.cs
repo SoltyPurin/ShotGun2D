@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class BossFallToCliffAndHole : EnemyFallToCliff
 {
-
+    [SerializeField, Header("復帰用アニメーター登録")]
+    private Animator _returnAnim = default;
     /// <summary>
     /// 落下処理を行う
     /// </summary>
@@ -14,6 +15,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
         _seManager.PlayDropSound();
         _animator.SetTrigger("Fall");
         _enemyTakeDamage.FallDamage();
+        StartCoroutine(HoleFallMethod());
     }
 
     /// <summary>
@@ -23,7 +25,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
     public IEnumerator HoleFallMethod()
     {
         yield return new WaitForSeconds(2);
-        _animator.SetTrigger("IsFall");
+        _returnAnim.SetTrigger("IsFall");
         _bombEffect.BombEffect(this.transform.position);
 
     }
