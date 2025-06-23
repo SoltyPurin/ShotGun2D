@@ -64,7 +64,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ノックバック中でなければ処理
         if (!_isKnockBacking)
         {
-            Debug.Log("初回のノックバック");
             _isKnockBacking = true;
             //チャージ時間の乗を求める
             float powValue = Mathf.Pow(power, 5f);
@@ -77,7 +76,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         else
         {
-            Debug.Log("以降のノックバック");
             _isKnockBacking = true;
             _force = 1;
             Vector2 randomOffset = Random.insideUnitCircle.normalized * 0.2f;
