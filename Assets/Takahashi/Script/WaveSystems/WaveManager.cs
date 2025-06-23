@@ -40,6 +40,7 @@ public class WaveManager : MonoBehaviour
         get { return _isBossWave; }
     }
 
+    //各種定数
     private const float CUT_ON_TIME = 1.0f;
     private const float CUT_ON_VALUE = 1000f;
     private const float CUT_OFF_TIME = 3.0f;
@@ -64,6 +65,7 @@ public class WaveManager : MonoBehaviour
 
     private void Start()
     {
+        //数値の初期化
         _transitionTimer = 0.0f;
         _cloneList.Clear();
         StartWave(_cloneIndex);
@@ -93,15 +95,17 @@ public class WaveManager : MonoBehaviour
         if (_waveList[index]._waveType == Wave.WaveType.Boss)
         {
             _isBossWave = true;
-            _uiManager.TextChange("BOSS");
-            _uiManager.HiddenText();
+            _uiManager.TextChange("BOSS", 0);
+            _uiManager.HiddenText(0);
             _bgmControll.BGM_Start(1);
         }
         else
         //普通のウェーブだった場合、現在ウェーブ数を表示する。
         {
-            _uiManager.TextChange("Wave " + waveCount);
-            _uiManager.HiddenText();
+            _uiManager.TextChange("Wave " + waveCount, 0);
+            _uiManager.TextChange(waveCount + " / " + _waveList.Count, 1);
+            _uiManager.HiddenText(0);
+            _uiManager.HiddenText(1);
 
             //初回だった場合BGMを流すよ
             if (index == 0)
@@ -109,6 +113,7 @@ public class WaveManager : MonoBehaviour
                 _bgmControll.BGM_Start(0);
             }
         }
+        //Listにウェーブプレハブをコピーし追加
         _cloneList.Add((Wave)Instantiate(_waveList[index]));
     }
 
@@ -147,6 +152,7 @@ public class WaveManager : MonoBehaviour
         //ウェーブがまだ残っているなら次のウェーブへ
         if(_waveIndex < (_waveList.Count - 1))
         {
+            //それぞれの指標をプラスする
             _waveIndex++;
             _cloneIndex++;
             _canTransition = false;
@@ -181,11 +187,11 @@ public class WaveManager : MonoBehaviour
             //ウェーブタイプがBOSSの場合、今流れているBGMをフェードアウトさせる。
             if(_transitionTimer <= 0)
             {
-                Debug.Log("BOSS");
-                _uiManager.PopText("WAVE CLEAR");
+                _uiManager.PopText("WAVE CLEAR", 0);
                 _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
                 _scoreManager.TextAlpha(true);
             }
+            //timerの値が_bossTransitionInterval以上になったらbgmをフェードインさせる。
             else if(_transitionTimer >= _bossTransitionInterval)
             {
                 _transitionTimer = 0;
@@ -200,11 +206,13 @@ public class WaveManager : MonoBehaviour
                 _transitionTimer += Time.deltaTime;
             }
         }
+        //Bossウェーブでない場合
         else
         {
+            //ウェーブが終わったらWaveClearと表示し、BGMをハイカットし、タイマーを止める。
             if (_transitionTimer <= 0)
             {
-                _uiManager.PopText("WAVE CLEAR");
+                _uiManager.PopText("WAVE CLEAR", 0);
                 _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
                 _scoreManager.TextAlpha(true);
             }

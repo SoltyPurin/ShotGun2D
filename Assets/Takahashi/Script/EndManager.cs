@@ -1,8 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// ウェーブを終了する際に使用するクラス
+/// </summary>
 public class EndManager : MonoBehaviour
 {
+    //シーン遷移に必要なenum
     public enum EndState
     {
         Normal,
@@ -24,7 +28,7 @@ public class EndManager : MonoBehaviour
     [SerializeField, Header("次に遷移するシーン")]
     private string _nextScene = default;
 
-    [SerializeField, Header("オーディオソース")]
+    [SerializeField, Header("フェードアウト音に使うオーディオソース")]
     private AudioSource _audioSource = default;
 
     [SerializeField, Header("遷移時の音")]
@@ -70,6 +74,7 @@ public class EndManager : MonoBehaviour
 
     private void Start()
     {
+        //数値の初期化
         _score = 0;
         _timer = 0;
         _transition = false;
@@ -77,6 +82,7 @@ public class EndManager : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //シーン遷移をswitchによって管理
         switch (_state)
         {
             case EndState.Normal:
@@ -92,8 +98,12 @@ public class EndManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// ウェーブ終了時に次のシーンに移動する用のメソッド（_nextSceneに移動するシーンの名前を書いている必要アリ）
+    /// </summary>
     public void FinishStage()
     {
+        //ScoreManagerからゲームのスコアを持ってきて変数内に保存
         if(_scoreManager != null)
         {
             _score = _scoreManager.ScoreCalculation();
@@ -101,16 +111,18 @@ public class EndManager : MonoBehaviour
             {
                 SceneManager.LoadScene(_nextScene);
             }
-        }
-
-        
+        }       
     }
 
+    /// <summary>
+    /// ウェーブ終了からフェードアウトまでの管理用のメソッド
+    /// </summary>
     private void GameFadeOut()
     {
+        //_timerが_transitionTime以上になったらフェードアウトさせる。
         if(_timer <= 0)
         {
-            _waveUIManager.PopText("VICTORY");
+            _waveUIManager.PopText("VICTORY", 0);
         }
         else if(_timer >= _transitionTime)
         {
@@ -125,8 +137,12 @@ public class EndManager : MonoBehaviour
         _timer += Time.deltaTime;
     }
 
+    /// <summary>
+    /// フェードアウト後からシーン遷移までの管理用メソッド
+    /// </summary>
     private void SceneTransition()
     {
+        //_timerが_sceneTransitionTime以上になったらシーンを移動する。
         if(_timer >= _sceneTransitionTime)
         {
             _timer = 0;

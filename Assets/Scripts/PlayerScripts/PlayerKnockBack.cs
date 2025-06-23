@@ -10,6 +10,9 @@ public class PlayerKnockBack : MonoBehaviour
     [Header("スクリプトを設定")]
     [SerializeField] private PlayerMove _playerMove = default;
 
+    [SerializeField, Header("ステートを特定するスクリプト")]
+    private PlayerStateManager _playerState = default;
+
     private bool _isKnockBacking = false; //ノックバック中か
 
     private Vector3 _minusDiretion = default; //見てる方向とは逆方向を入れる
@@ -52,6 +55,10 @@ public class PlayerKnockBack : MonoBehaviour
         {
             return;
         }
+        if(_playerState.PlayerState == PlayerState.DamageKnockBack)
+        {
+            return;
+        }
         KnockBacking();
     }
 
@@ -59,7 +66,6 @@ public class PlayerKnockBack : MonoBehaviour
     private void KnockBacking()
     {
         //見てる方向と反対方向に力を加える
-
         transform.position += _minusDiretion * _force * Time.fixedDeltaTime;
         switch (_isInputLeftStick)
         {

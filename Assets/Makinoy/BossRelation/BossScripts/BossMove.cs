@@ -7,7 +7,8 @@ public class BossMove : EnemyMove
         Stop,//次の行動を思考
         Approach,//プレイヤーに接近
         Shot,//遠距離攻撃
-        JumpAtack//近距離攻撃
+        JumpAtack,//近距離攻撃
+        Drop //落下中
     }
     private BossState _currentState = BossState.Stop;
 
@@ -15,7 +16,8 @@ public class BossMove : EnemyMove
     private bool _canShot = false;
     private Vector2 _direction2 = default;
     private Vector2 _direction3 = default;
-    public Animator _bossAnimator;
+    [SerializeField,Header("ボスの攻撃用アニメーター")]
+    private Animator _bossAnimator;
 
     [Header("ボスが接近を行う距離")]
     [SerializeField] private float _needApproachDistance = 7;
@@ -122,13 +124,6 @@ public class BossMove : EnemyMove
             _canShot = false;
     }
 
-    //private void ApproachToPlayer()
-    //{
-    //    //プレイヤーの座標から自分の座標を引くことで方向を取得
-    //    _direction = (playerObject.transform.position - transform.position).normalized;
-    //    //移動方向に速度と時間を掛けて移動させる
-    //    transform.position += (Vector3)_direction * _moveSpeed * Time.deltaTime;
-    //}
 
     private void ShotToPlayer()
     {

@@ -9,6 +9,7 @@ public class ArmorTakeDamage : EnemyTakeDamage
     [SerializeField, Header("ガード時のエフェクト")]
     private Animator _guardEffect = default;
 
+    [SerializeField,Header("ガードしたときの最低ダメージ")]
     private float _guardMinDamage = 100;
     private float _damage = 0;
     public override void SetTakeDamege(float chargeTime,PlayerState state)

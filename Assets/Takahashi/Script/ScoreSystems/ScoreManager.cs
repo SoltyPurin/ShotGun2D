@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -51,6 +50,7 @@ public class ScoreManager : MonoBehaviour
         _second = 0;
         _oldSecond = 0;
 
+        //タイマーを使わない場合は何も表示しないようにする。
         if (!_timerActive)
         {
             _timeText.text = "";
@@ -76,18 +76,22 @@ public class ScoreManager : MonoBehaviour
             _scoreTimer += Time.deltaTime;
             _second = _scoreTimer;
 
+            //時間が60秒を超えたら、桁を繰り上がりさせる。
             if (_second >= 60.0f)
             {
                 _minute++;
                 _second = 0.0f;
+                _scoreTimer = 0.0f;
             }
 
+            //1秒単位で数値の変更があった場合のみタイマーの表記を変更する。
             if ((int)_second != (int)_oldSecond)
             {
                 _timeText.text = _minute.ToString("00") + ":" + ((int)_second).ToString("00");
             }
 
             _oldSecond = _second;
+
         }
     }
 
@@ -116,6 +120,10 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// スコアを返すメソッド
+    /// </summary>
+    /// <returns>スコアをそのまま返します。現在はタイマーの値をそのまま返しますよ</returns>
     public float ScoreCalculation()
     {
         float score = Mathf.FloorToInt(_scoreTimer);

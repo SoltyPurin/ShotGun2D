@@ -26,7 +26,8 @@ public class PlayerMove : MonoBehaviour
     {
         bool isStateFall = _playerStateManger.PlayerState == PlayerState.Fall;
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
-        if (isStateFall || isStateKnockBack)
+        bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;
+        if (isStateFall || isStateKnockBack ||isStateDamageKnockBack)
         {
             return ; //落下中は操作不可能にするため早期リターン
         }
