@@ -1268,6 +1268,7 @@ GameObject:
   - component: {fileID: 6530212548726006469}
   - component: {fileID: 5881697272432050811}
   - component: {fileID: 5805054188001678532}
+  - component: {fileID: 6556513743430600266}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1341,6 +1342,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerObject: {fileID: 7818330625537861996}
   _playerMove: {fileID: 3076492085969260531}
+  _playerState: {fileID: 5182742445779134991}
 --- !u!114 &3434075954694551364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1380,6 +1382,7 @@ MonoBehaviour:
   _coinKeep: {fileID: 6446555401162115745}
   _stateManager: {fileID: 5182742445779134991}
   _bulletPool: {fileID: 0}
+  _overHeat: {fileID: 6556513743430600266}
   _playerObject: {fileID: 7818330625537861996}
   _muzzleFlashAnimation: {fileID: 2585940765749468966}
 --- !u!114 &1207510284611377215
@@ -1727,6 +1730,23 @@ MonoBehaviour:
   _knockBack: {fileID: 4871525604961631533}
   _damageKnockBack: {fileID: 3434075954694551364}
   _seManager: {fileID: 0}
+--- !u!114 &6556513743430600266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7818330625537861996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b02490fe136efa043985e0622f9cae13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playerInput: {fileID: 8742357024178393398}
+  _maxHeatValue: 9
+  _heatSlider: {fileID: 0}
+  _substructionMultiplier: 1
+  _overHeatSubstructionMultiplier: 3
 --- !u!1 &8567636500977768082
 GameObject:
   m_ObjectHideFlags: 0
