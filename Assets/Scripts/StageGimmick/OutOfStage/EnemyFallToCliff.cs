@@ -11,20 +11,25 @@ public class EnemyFallToCliff : MonoBehaviour
     //[SerializeField, Header("リジッドボディを取得")]
     //private Rigidbody2D _rigidbody2D = default;
     protected SEManager _seManager = default;
+    protected PlayTheBombEffect _bombEffect = default; //爆発エフェクト
+
 
     private void Start()
     {
+        _bombEffect = GameObject.FindWithTag("EffectManager").GetComponent<PlayTheBombEffect>();
         _seManager = GameObject.FindWithTag("SEManager").GetComponent<SEManager>();
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.tag == CLIFFTAGNAME)
         {
-            Debug.Log("落下");
             FallMethod();
         }
     }
 
+    /// <summary>
+    /// 死亡処理及びアニメーションとSE再生
+    /// </summary>
     public virtual void FallMethod()
     {
         _seManager.PlayDropSound();
