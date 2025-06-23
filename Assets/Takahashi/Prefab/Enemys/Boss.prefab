@@ -99,8 +99,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 10000
-  _damageMultiplier: 499
-  _minDamage: 50
+  _damageMultiplier: 500
+  _minDamage: 200
   _explosionMultiplier: 500
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 407526773842159644}
@@ -238,6 +238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 2752926525503953099}
   _enemyTakeDamage: {fileID: 5664278761013691538}
+  _returnAnim: {fileID: 0}
 --- !u!114 &8431864425449081037
 MonoBehaviour:
   m_ObjectHideFlags: 0
