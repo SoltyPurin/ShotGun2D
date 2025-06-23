@@ -71,7 +71,6 @@ public class BombProtocol : MonoBehaviour
         foreach (Collider2D hit in hits)
         {
             if (hit.gameObject == this.gameObject) continue;
-            Debug.Log(hit.gameObject.name);
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = Vector2.right;
             float angle = Vector2.Angle(forward, directionToTarget);

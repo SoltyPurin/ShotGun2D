@@ -36,15 +36,20 @@ public class FallHoleAndCliff : MonoBehaviour
         }
         else if (collision.gameObject.tag == CLIFFTAGNAME)
         {
-            _rigidbody2D.simulated = false;
-            _seManager.PlayDropSound();
-            _knockBack.Fall();
-            _damageKnockBack.Fall();
-            _animator.SetTrigger("Fall");
-            _coinKeep.ReduceCoin();
-            _playerStateManager.FallState();
-            StartCoroutine(MoveToRespawnPoint());
+            FallMethod();
         }
+    }
+
+    public void FallMethod()
+    {
+        _rigidbody2D.simulated = false;
+        _seManager.PlayDropSound();
+        _knockBack.Fall();
+        _damageKnockBack.Fall();
+        _animator.SetTrigger("Fall");
+        _coinKeep.ReduceCoin();
+        _playerStateManager.FallState();
+        StartCoroutine(MoveToRespawnPoint());
     }
 
     private IEnumerator MoveToRespawnPoint()
