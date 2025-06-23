@@ -26,6 +26,7 @@ public class BombProtocol : MonoBehaviour
 
     private readonly string BOSSTAGNAME = "Boss";
 
+
     private void Start()
     {
         GameObject effectManager = GameObject.FindWithTag("EffectManager");
@@ -49,15 +50,22 @@ public class BombProtocol : MonoBehaviour
                 BombCircleCheck();
             }
         }
-
-        bool canBomb = _isBlowing && (collision.gameObject.CompareTag(ENEMYTAGNAME) || collision.gameObject.CompareTag(BOSSTAGNAME));
-        if (canBomb)
+        else
         {
-            BombCircleCheck();
-            _takeDamage.NormalDeath();
-            _playTheBombEffect.BombEffect(transform.position);
-            _playeTheSEManager.PlayBombSound();
+            if (_isBlowing)
+            {
+                BombCircleCheck();
+                _takeDamage.NormalDeath();
+                _playTheBombEffect.BombEffect(transform.position);
+                _playeTheSEManager.PlayBombSound();
+
+            }
         }
+
+        //bool canBomb = _isBlowing && (collision.gameObject.CompareTag(ENEMYTAGNAME) || collision.gameObject.CompareTag(BOSSTAGNAME));
+        //if (canBomb)
+        //{
+        //}
     }
 
     public void BombCircleCheck()
