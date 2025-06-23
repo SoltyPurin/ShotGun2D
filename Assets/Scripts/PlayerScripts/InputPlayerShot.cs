@@ -57,6 +57,7 @@ public class InputPlayerShot : MonoBehaviour
     public ShootState ShootState
     {
         set { _shootState = value; } //オーバーヒートのスクリプトから変更
+        get { return _shootState; } //SE再生のスクリプトから参照
     }
 
     //はじく理由付けが弱いのでそこらへんを考える
