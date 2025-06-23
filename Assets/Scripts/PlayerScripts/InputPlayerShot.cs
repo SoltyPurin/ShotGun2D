@@ -2,6 +2,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum ShootState
+{
+    CanShoot, //射撃可能
+    OverHeat//オーバーヒート
+}
+
 public class InputPlayerShot : MonoBehaviour
 {
     [Header("スクリプト登録")]
@@ -15,6 +21,8 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField] private CoinKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private BulletPool _bulletPool = default;
+    [SerializeField, Header("オーバーヒートのスクリプト")]
+    private OverHeat _overHeat = default;
     [Header("プレイヤーのオブジェクト登録")]
     [SerializeField] private GameObject _playerObject;
 
@@ -45,6 +53,12 @@ public class InputPlayerShot : MonoBehaviour
         get { return _isPushShootButton; }
     }
 
+    private ShootState _shootState = ShootState.CanShoot;
+    public ShootState ShootState
+    {
+        set { _shootState = value; } //オーバーヒートのスクリプトから変更
+        get { return _shootState; } //SE再生のスクリプトから参照
+    }
 
     //はじく理由付けが弱いのでそこらへんを考える
 
@@ -59,7 +73,7 @@ public class InputPlayerShot : MonoBehaviour
             case PlayerState.Normal:
                 //入力はUpdateで管理する
                 //撃つボタンを押してるとき
-                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime;
+                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime && _shootState == ShootState.CanShoot;
                 if (_isPushShootButton)
                 {
                     _chargeTime += Time.deltaTime;//チャージ時間に加算
@@ -71,6 +85,7 @@ public class InputPlayerShot : MonoBehaviour
                 //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
                 else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
                 {
+                    _overHeat.ShotCountPlus();
                     _saveChargeTime = _chargeTime;
                     _isCharge = false;//チャージしてる判定を切る
                     //ノックバックのスクリプトに現在向いてる方向を渡す
