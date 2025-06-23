@@ -9,8 +9,13 @@ public class GetScore : MonoBehaviour
     private void Start()
     {
         _scoreKeeper = GameObject.FindWithTag("ScoreKeeper");
-        _getScoreManager = _scoreKeeper.GetComponent<GetScoreManager>();
-        _scoreText.text = _getScoreManager.Score.ToString();
-        Destroy(_scoreKeeper);
+        if(_scoreKeeper != null)
+        {
+            Debug.Log("‚ ‚è‚Ü‚·");
+            _getScoreManager = _scoreKeeper.GetComponent<GetScoreManager>();
+            _scoreText.text = _getScoreManager.Score.ToString();
+            Destroy(_scoreKeeper);
+        }
+
     }
 }
