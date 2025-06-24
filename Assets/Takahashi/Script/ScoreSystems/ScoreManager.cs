@@ -24,6 +24,7 @@ public class ScoreManager : MonoBehaviour
     private float _minute = 0;
     private float _second = 0;
     private float _oldSecond = 0;
+    private float _timer = 0;
 
     [SerializeField, Header("タイム計測する？")]
     private bool _timerActive = true;
@@ -77,6 +78,7 @@ public class ScoreManager : MonoBehaviour
         if (_waveManager.CanTransition && !_waveManager.ListEnd)
         {
             _scoreTimer += Time.deltaTime;
+            _timer += Time.deltaTime;
             _second = _scoreTimer;
 
             //時間が60秒を超えたら、桁を繰り上がりさせる。
@@ -129,7 +131,7 @@ public class ScoreManager : MonoBehaviour
     /// <returns>スコアをそのまま返します。現在はタイマーの値をそのまま返しますよ</returns>
     public void ScoreCalculation()
     {
-        int score = Mathf.FloorToInt(_scoreTimer);
+        int score = Mathf.FloorToInt(_timer);
         _getScoreManager.GetScore(score);
     }
 }
