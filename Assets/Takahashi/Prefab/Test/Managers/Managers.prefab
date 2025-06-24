@@ -156,6 +156,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: _waveType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _endManager
       value: 
       objectReference: {fileID: 7873590836830257443}
@@ -167,6 +171,30 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 7025099635002027470}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: _waveList.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: _sceneTransitionManager
+      value: 
+      objectReference: {fileID: 7873590836830257443}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1222450798226720445, guid: 8ea2b710b0ba54f4ea658eac9ffd0c19, type: 3}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6627640994585133265, guid: f4fcc72aab23193468cc04a2f95ce047, type: 3}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8704741637203814776, guid: 556c24fe3ff8a93488d8e1e8d5ca0e33, type: 3}
+    - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: '_waveList.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2819876849883247697, guid: e3d5fb8580a864847bfa54b21af6eb09, type: 3}
     - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_Name
       value: WaveManager
@@ -217,7 +245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1946288841762677106, guid: 89094cf29f2e1564fa26328927776558, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5800668133918313989, guid: 89094cf29f2e1564fa26328927776558, type: 3}
       propertyPath: m_LocalPosition.x
@@ -279,7 +307,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5525493641591002572, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
       propertyPath: m_Name
-      value: EndManager
+      value: SceneTransitionManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5525493641591002572, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
+      propertyPath: m_TagString
+      value: SceneTransitionManager
       objectReference: {fileID: 0}
     - target: {fileID: 7431850164153855450, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
       propertyPath: m_LocalPosition.x
@@ -333,6 +365,10 @@ PrefabInstance:
       propertyPath: _dontDestroy
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9023249199071913800, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
+      propertyPath: _waveManager
+      value: 
+      objectReference: {fileID: 5240605929001033456}
     - target: {fileID: 9023249199071913800, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
       propertyPath: _scoreManager
       value: 
@@ -505,6 +541,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7863666968594424861}
     m_Modifications:
+    - target: {fileID: 6147555179690524133, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+      propertyPath: _breakStoneParticle
+      value: 
+      objectReference: {fileID: 3337972358436110974}
     - target: {fileID: 6517128157782983793, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -554,6 +594,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+--- !u!198 &3337972358436110974 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 796055186562218901, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+  m_PrefabInstance: {fileID: 2692866522917747179}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &9164691453708107162 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6517128157782983793, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
@@ -567,6 +612,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7863666968594424861}
     m_Modifications:
+    - target: {fileID: 2751767312693066560, guid: f3ff41353a4ac314f8330f86750e518d, type: 3}
+      propertyPath: _timerActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2751767312693066560, guid: f3ff41353a4ac314f8330f86750e518d, type: 3}
       propertyPath: _waveManager
       value: 
