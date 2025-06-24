@@ -78,6 +78,14 @@ PrefabInstance:
       propertyPath: _enemyPopTime
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 2991768862254151718, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _animator
+      value: 
+      objectReference: {fileID: 5306720392368207395}
+    - target: {fileID: 2991768862254151718, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _returnAnim
+      value: 
+      objectReference: {fileID: 8859854737335047101}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.0062
@@ -162,9 +170,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!95 &5306720392368207395 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1541806618305281365, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+  m_PrefabInstance: {fileID: 6683582536733625206}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8178720941457434411 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+  m_PrefabInstance: {fileID: 6683582536733625206}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8859854737335047101 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2752926525503953099, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 6683582536733625206}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7228638740640886944

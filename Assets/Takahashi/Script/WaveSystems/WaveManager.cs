@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using UnityEngine;
 
@@ -7,6 +8,15 @@ using UnityEngine;
 /// </summary>
 public class WaveManager : MonoBehaviour
 {
+    #region 変数
+    private enum WaveType
+    {
+        Normal,
+        Tutorial,
+    }
+    [SerializeField, Header("ウェーブのタイプ")]
+    private WaveType _waveType = WaveType.Normal;
+
     [SerializeField, Header("ウェーブリスト")]
     private List<Wave> _waveList;
 
@@ -20,20 +30,37 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private ScoreManager _scoreManager = default;
     [SerializeField]
-    private EndManager _endManager = default;
+    private SceneTransitionManager _sceneTransitionManager = default;
+
+    [SerializeField, Header("次に遷移するシーン")]
+    private string _nextSceneName = default;
+    public string NextSceneName
+    {
+        get { return _nextSceneName; }
+    }
 
     [SerializeField, Header("遷移にかかる時間")]
     private float _transitionInterval = 3.0f;
     [SerializeField]
     private float _bossTransitionInterval = 5.0f;
 
+    //ウェーブプレハブを格納する用のリスト
     private  List<Wave> _cloneList = new List<Wave>();
     private int _cloneIndex = 0;
     private float _transitionTimer = 0.0f;
-    [HideInInspector]
-    public bool _listEnd = false;
-    [HideInInspector]
-    public bool _canTransition = true;
+    //ウェーブが終了したか
+    private bool _listEnd = false;
+    public bool ListEnd
+    {
+        get { return _listEnd; }
+    }
+    //ウェーブ遷移可能かどうか
+    private bool _canTransition = true;
+    public bool CanTransition
+    {
+        get { return _canTransition; }
+    }
+    //ボスウェーブかどうか
     private bool _isBossWave = false;
     public bool IsBossWave
     {
@@ -45,6 +72,8 @@ public class WaveManager : MonoBehaviour
     private const float CUT_ON_VALUE = 1000f;
     private const float CUT_OFF_TIME = 3.0f;
     private const float FADE_OUT_TIME = 3.0f;
+
+    #endregion
 
     #region シングルトン化
     [HideInInspector]
@@ -163,7 +192,11 @@ public class WaveManager : MonoBehaviour
         {           
             _listEnd = true;
             _scoreManager.TextAlpha(true);
-            _endManager._state = EndManager.EndState.FadeOut;
+            if(_waveType != WaveType.Tutorial)
+            {
+                _scoreManager.ScoreCalculation();
+            }
+            _sceneTransitionManager._state = SceneTransitionManager.TransitionState.FadeOut;
         }
     }
 
