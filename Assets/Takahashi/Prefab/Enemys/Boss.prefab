@@ -89,6 +89,7 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _fallAttackArea: {fileID: 0}
   _shotCoolTime: 1
+  _secondBossMOve: {fileID: 7634318432869575876}
 --- !u!114 &7634318432869575876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,7 +105,7 @@ MonoBehaviour:
   _moveSpeed: 5
   _keepDistance: 0
   _bossAnimator: {fileID: 2752926525503953099}
-  _needApproachDistance: 7
+  _needApproachDistance: 6
   _jumpAttackDistance: 5
   _bulletObject:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
@@ -114,6 +115,7 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _fallAttackArea: {fileID: 0}
   _shotCoolTime: 2
+  _secondBossMOve: {fileID: 7634318432869575876}
 --- !u!114 &5664278761013691538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,6 +142,7 @@ MonoBehaviour:
   _stoneDamage: 700
   _collider: {fileID: 8108021001300841254}
   _bossMove: {fileID: 0}
+  _secondBossMove: {fileID: 0}
 --- !u!50 &8104424340517015094
 Rigidbody2D:
   serializedVersion: 4

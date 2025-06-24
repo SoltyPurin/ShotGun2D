@@ -17,10 +17,6 @@ public class BossMove : EnemyMove
         Drop //落下中
     }
     protected BossForm _initBossForm = BossForm.First;
-    public BossForm InitBossForm
-    {
-        set { _initBossForm = value; } //BossHPで体力が半分以下になったら書き換える
-    }
     protected BossState _currentState = BossState.Stop;
 
     protected float _shotCoolTimer = 2.0f;
@@ -43,10 +39,15 @@ public class BossMove : EnemyMove
     [Header("遠距離攻撃のクールタイム")]
     [SerializeField] protected float _shotCoolTime = 2.0f;
 
+    [SerializeField, Header("第二形態のスクリプト")]
+    private SecondBossMove _secondBossMOve = default;
+
     protected float[] _langeList ={ 0,15, 30};
 
+    protected float _enemyToPlayerDistance = 0;
 
-    private void Start()
+
+    protected virtual void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
 
@@ -55,22 +56,33 @@ public class BossMove : EnemyMove
 
     }
 
-    private void Update()
+    public void ChangeBossForm()
     {
-        if(_initBossForm != BossForm.First)
+        _initBossForm = BossForm.Second;
+    }
+
+    private void FixedUpdate()
+    {
+        Debug.Log("現在のステートは" + _currentState);
+        //第一形態でのみ処理を行う
+        if (_initBossForm == BossForm.First)
         {
-            return; //第二形態の時はこっちの処理をしないようにする
+            StateAction();
         }
-        float distance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
+    }
+
+    protected void StateAction()
+    {
+        _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
         switch (_currentState)
         {
             case BossState.Stop:
 
                 InStop();
 
-                if (distance > _needApproachDistance)
+                if (_enemyToPlayerDistance > _needApproachDistance)
                     _currentState = BossState.Approach;
-                else if (distance <= _jumpAttackDistance)
+                else if (_enemyToPlayerDistance <= _jumpAttackDistance)
                     _currentState = BossState.JumpAtack;
                 else if (_canShot)
                     _currentState = BossState.Shot;
@@ -82,7 +94,7 @@ public class BossMove : EnemyMove
 
             case BossState.Approach:
 
-                //Moving();
+                Moving();
 
                 if (_canShot)
                 {
@@ -99,7 +111,7 @@ public class BossMove : EnemyMove
                     ShotToPlayer();
                 }
 
-                if (distance > _needApproachDistance)
+                if (_enemyToPlayerDistance > _needApproachDistance)
                     _currentState = BossState.Approach;
                 else
                     _currentState = BossState.Stop;
@@ -117,6 +129,7 @@ public class BossMove : EnemyMove
                 break;//近距離攻撃
 
         }
+
     }
     public void OnAttackEnd()
     {
@@ -125,7 +138,7 @@ public class BossMove : EnemyMove
 
     public virtual void InStop()
     {
-        _shotCoolTimer += Time.deltaTime;
+        _shotCoolTimer += Time.fixedDeltaTime;
 
         if (_shotCoolTimer >= _shotCoolTime)
             _canShot = true;
@@ -145,7 +158,6 @@ public class BossMove : EnemyMove
         {
             _direction = (_playerObject.transform.position - transform.position).normalized;
             Vector2 rotatedDir = Quaternion.AngleAxis(_langeList[i], Vector3.forward) * _direction;
-            Debug.Log(rotatedDir);
             EnemyShotBullet shotBullet =Instantiate(_bulletObject[i], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
             shotBullet.DirectionSetting(rotatedDir);
         }
