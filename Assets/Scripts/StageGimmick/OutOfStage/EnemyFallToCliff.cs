@@ -24,6 +24,7 @@ public class EnemyFallToCliff : MonoBehaviour
         if (collision.gameObject.tag == CLIFFTAGNAME)
         {
             FallMethod();
+            _animator.enabled = true;
         }
     }
 

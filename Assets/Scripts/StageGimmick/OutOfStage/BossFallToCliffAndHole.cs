@@ -12,6 +12,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
 
     public override void FallMethod()
     {
+        Debug.Log("ƒ{ƒX—Ž‰º");
         _seManager.PlayDropSound();
         _animator.SetTrigger("Fall");
         _enemyTakeDamage.FallDamage();

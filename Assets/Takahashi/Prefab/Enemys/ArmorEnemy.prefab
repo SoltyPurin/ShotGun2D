@@ -45,7 +45,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4de99e017a7a0a146a3826d5c81348dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _changeRotationTime: 2
   _animator: {fileID: 3222613166097271327}
 --- !u!1 &2610022899549123001
 GameObject:
@@ -189,8 +188,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1acd235f6449594498d6cfaca36a6d49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 5
+  _moveSpeed: 20
   _keepDistance: 0
+  _armorRotation: {fileID: 817009997125686460}
+  _changeRotationTime: 5
+  _rushTime: 2
 --- !u!114 &7906090632137734389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,7 +220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13985f9bd8475db45a6973f7393c0954, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyHP: 2000
+  _enemyHP: 1000
   _damageMultiplier: 500
   _minDamage: 200
   _explosionMultiplier: 1000
@@ -230,7 +232,7 @@ MonoBehaviour:
   _armorKnockbackScript: {fileID: 7906090632137734389}
   _guardMultiplier: 250
   _guardEffect: {fileID: 3283637574439803550}
-  _guardMinDamage: 100
+  _guardMinDamage: 90
 --- !u!58 &8976544480547378066
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -238,7 +240,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2645171049969206999}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -663,13 +665,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4371844632961874103}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.3, y: 0.2, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1838384100613557345}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3873500565872840818
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -710,7 +712,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 2d0462d0a513ab6478d17d1f765b98e5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -989,7 +991,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.66, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6586493267263970483}

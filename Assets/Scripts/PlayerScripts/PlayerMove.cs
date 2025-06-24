@@ -71,6 +71,5 @@ public class PlayerMove : MonoBehaviour
     {
         float t = Mathf.Clamp01(chargeValue / 2); // maxChargeが2.0など
         _chargeMoveMultiplier = _chargeMoveMultiplier = Mathf.Lerp(1.0f, _minMoveSpeed, t);
-        Debug.Log(Mathf.Lerp(1.0f, _minMoveSpeed, t));
     }
 }
