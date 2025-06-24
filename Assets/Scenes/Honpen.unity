@@ -181,6 +181,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2cd560426d72814488bbc92ab5d3113f, type: 3}
+--- !u!1001 &49263562
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 352276018924091246, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1592384699}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086881048235076179, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6701287148701829286, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
+      propertyPath: m_Name
+      value: ScoreKeeper
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 835a56eb45d70e0459200e1d740fad4f, type: 3}
 --- !u!198 &188782526 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 3337972358436110974, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
@@ -586,6 +647,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1592384699 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7025099635002027470, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+  m_PrefabInstance: {fileID: 3251827210680873642}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f190adade0f5424448406ba7fcd031ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1708292179 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5985147049033603854, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
@@ -789,6 +861,10 @@ PrefabInstance:
     - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: _waveType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+      propertyPath: _nextSceneName
+      value: ResultScene
       objectReference: {fileID: 0}
     - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: _transitionInterval
@@ -1054,3 +1130,4 @@ SceneRoots:
   - {fileID: 35228098}
   - {fileID: 6469740776292521825}
   - {fileID: 626048532}
+  - {fileID: 49263562}
