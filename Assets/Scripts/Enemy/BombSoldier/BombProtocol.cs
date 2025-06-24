@@ -12,7 +12,10 @@ public class BombProtocol : MonoBehaviour
 
     [Header("爆発の力")]
     [SerializeField] private float _bombPower = 5f;
+    [SerializeField,Header("爆発で敵に与えるダメージ")]
     private float _bombEnemyPower = 2f;
+    [SerializeField, Header("爆発で弱点に与えるダメージ")]
+    private float _weekDamage = 4;
     [Header("ダメージ処理を行うスクリプト")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
 
@@ -87,6 +90,16 @@ public class BombProtocol : MonoBehaviour
             {
                 BombTakeDamage bombTakedamage = hitObject.GetComponent<BombTakeDamage>();
                 bombTakedamage.NormalDeath();
+            }
+            else if (hit.gameObject.CompareTag("WeekPoint"))
+            {
+                EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+                EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
+                if (takeDamage != null)
+                {
+                    knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
+                    takeDamage.SetExplosionDamgage(_weekDamage);
+                }
             }
             else
             {

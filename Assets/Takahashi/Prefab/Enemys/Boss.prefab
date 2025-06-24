@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3260744371818818653}
   - component: {fileID: 1673868314979653122}
   - component: {fileID: 407526773842159644}
+  - component: {fileID: 7634318432869575876}
   - component: {fileID: 5664278761013691538}
   - component: {fileID: 8104424340517015094}
   - component: {fileID: 8108021001300841254}
@@ -63,7 +64,7 @@ MonoBehaviour:
   - {fileID: 2645171049969206999, guid: 8c576324a2d8dad4696765c69d7c75cf, type: 3}
   - {fileID: 6475060805928063372, guid: 937520ba7fa6acb45bb35c6833671480, type: 3}
   - {fileID: 7256754549358920131, guid: ff4a2ca87682717429a58049636dc4bc, type: 3}
-  _enemyPopTime: 30
+  _enemyPopTime: 10
   _enemyPopPos: 7
 --- !u!114 &407526773842159644
 MonoBehaviour:
@@ -82,10 +83,37 @@ MonoBehaviour:
   _bossAnimator: {fileID: 2752926525503953099}
   _needApproachDistance: 6
   _jumpAttackDistance: 5
-  _bulletObject: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  _bulletObject:
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _fallAttackArea: {fileID: 0}
   _shotCoolTime: 1
-  _lange: 4
+--- !u!114 &7634318432869575876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98e1b6a423a79644899ad837bd21353a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _moveSpeed: 5
+  _keepDistance: 0
+  _bossAnimator: {fileID: 2752926525503953099}
+  _needApproachDistance: 7
+  _jumpAttackDistance: 5
+  _bulletObject:
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  _fallAttackArea: {fileID: 0}
+  _shotCoolTime: 2
 --- !u!114 &5664278761013691538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111,6 +139,7 @@ MonoBehaviour:
   _fallDamage: 1000
   _stoneDamage: 700
   _collider: {fileID: 8108021001300841254}
+  _bossMove: {fileID: 0}
 --- !u!50 &8104424340517015094
 Rigidbody2D:
   serializedVersion: 4
