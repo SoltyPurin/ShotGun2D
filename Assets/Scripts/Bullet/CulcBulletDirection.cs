@@ -5,7 +5,7 @@ public class CulcBulletDirection : MonoBehaviour
     public Vector3 CulcDirection(Vector3 direction, float chargeValue, bool isPlus)
     {
         //初期地点をチャージ時間によって変動させる
-        float startDirection = Random.Range(0, chargeValue/3);
+        float startDirection = Random.Range(0, 2.1f-chargeValue);
         //右上だった場合計算が狂うので右上と左下を判定する
         bool isRightUp = (direction.x >= 0 && direction.x <= 1 && direction.y >= 0 && direction.y <= 1);
         bool isLeftDown = (direction.x < 0 && direction.x >= -1 && direction.y < 0 && direction.y >= -1);
