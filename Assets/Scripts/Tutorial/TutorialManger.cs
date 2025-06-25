@@ -26,6 +26,8 @@ public class TutorialManger : MonoBehaviour
     [SerializeField, Header("ステート変化までの時間")]
     private float _transitionTime = 2.0f;
 
+    private GameObject _shootDecoy = default;
+
     private Gamepad _gamepad = default;
     private const float INPUTLIMITTIME = 2;
     private float _leftStickInputTime = default;
@@ -45,6 +47,7 @@ public class TutorialManger : MonoBehaviour
         }
 
         _timer = 0.0f;
+        _shootDecoy = null;
     }
     private void Update()
     {
@@ -56,9 +59,13 @@ public class TutorialManger : MonoBehaviour
         switch (_state)
         {
             case TutorialState.Shoot:
-                GameObject shootdecoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
+                _shootDecoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
                 GameObject check = GameObject.Find("Check");
-                Slider stickSliderValue = GameObject.FindGameObjectWithTag("Slider").GetComponent<Slider>();
+                if (check.activeInHierarchy)
+                {
+                    check.SetActive(false);
+                }
+                Slider stickSliderValue = GameObject.Find("Slider").GetComponent<Slider>();
                 stickSliderValue.maxValue = INPUTLIMITTIME;
                 if (_gamepad.rightStick.ReadValue() != Vector2.zero)
                 {
@@ -76,14 +83,18 @@ public class TutorialManger : MonoBehaviour
 
                 if (_rightStickInputTime > INPUTLIMITTIME)
                 {
+                    check.gameObject.SetActive(true);
+                    _nextState = TutorialState.Move;
                     _state = TutorialState.Transition;
-                    Destroy(shootdecoy.gameObject);
                 }
                 break;
 
 
             case TutorialState.Move:
-                GameObject decoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
+                _shootDecoy = GameObject.FindWithTag(DECOYENEMYTAGNAME);
+                check = GameObject.Find("Check");
+                stickSliderValue = GameObject.FindGameObjectWithTag("Slider").GetComponent<Slider>();
+                stickSliderValue.maxValue = INPUTLIMITTIME;
                 if (_gamepad.leftStick.ReadValue() != Vector2.zero)
                 {
                     _isInputLeftStick = true;
@@ -98,8 +109,8 @@ public class TutorialManger : MonoBehaviour
                 }
                 if(_leftStickInputTime > INPUTLIMITTIME)
                 {
-                    _state = TutorialState.Charge;     
-                    Destroy(decoy.gameObject);
+                    _state = TutorialState.Transition;
+                    _nextState = TutorialState.Charge;
                 }
                 break;
 
@@ -128,16 +139,22 @@ public class TutorialManger : MonoBehaviour
                 break;
 
             case TutorialState.Transition:
+                Transition();
                 break;
         }
     }
 
-    private void Transition(TutorialState state)
+    private void Transition()
     {
         if(_timer >= _transitionTime)
         {
             _timer = 0;
-            _state = state;
+            _state = _nextState;
+            if(_shootDecoy != null)
+            {
+                Destroy(_shootDecoy.gameObject);
+                _shootDecoy = null;
+            }
             return;
         }
 

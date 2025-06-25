@@ -356,6 +356,7 @@ Transform:
   m_Children:
   - {fileID: 7030254513213296154}
   - {fileID: 7131914083509024920}
+  - {fileID: 2966744254828727312}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1222450798226720445
@@ -373,7 +374,7 @@ MonoBehaviour:
   _waveType: 0
   _gimmickList: []
   _objList:
-  - _generateFrame: 5
+  - _generateFrame: 0
     _waveObj: {fileID: 73989486260386157}
 --- !u!1 &4733228740653091572
 GameObject:
@@ -392,7 +393,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8683926341064031892
 RectTransform:
   m_ObjectHideFlags: 0
@@ -525,6 +526,55 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &6037740053809650665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2966744254828727312}
+  - component: {fileID: 7624738642681965093}
+  m_Layer: 0
+  m_Name: TutorialManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2966744254828727312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6037740053809650665}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7501520739753525881}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7624738642681965093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6037740053809650665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1daa426d10309e64f96ab320c708fa94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _decoy: {fileID: 1085462346087855993}
+  _slider: {fileID: 1300075178699990800}
+  _check: {fileID: 4733228740653091572}
+  _checkInputTime: 2
+  _transitionTime: 2
 --- !u!1 &7704167205353235585
 GameObject:
   m_ObjectHideFlags: 0

@@ -131,15 +131,19 @@ public class WaveManager : MonoBehaviour
         else
         //普通のウェーブだった場合、現在ウェーブ数を表示する。
         {
-            _uiManager.TextChange("Wave " + waveCount, 0);
-            _uiManager.TextChange(waveCount + " / " + _waveList.Count, 1);
-            _uiManager.HiddenText(0);
-            _uiManager.HiddenText(1);
-
             //初回だった場合BGMを流すよ
             if (index == 0)
             {
                 _bgmControll.BGM_Start(0);
+            }
+            switch (_waveType)
+            {
+                case WaveType.Normal:
+                    _uiManager.TextChange("Wave " + waveCount, 0);
+                    _uiManager.TextChange(waveCount + " / " + _waveList.Count, 1);
+                    _uiManager.HiddenText(0);
+                    _uiManager.HiddenText(1);
+                    break;
             }
         }
         //Listにウェーブプレハブをコピーし追加
@@ -245,9 +249,14 @@ public class WaveManager : MonoBehaviour
             //ウェーブが終わったらWaveClearと表示し、BGMをハイカットし、タイマーを止める。
             if (_transitionTimer <= 0)
             {
-                _uiManager.PopText("WAVE CLEAR", 0);
+                switch (_waveType)
+                {
+                    case WaveType.Normal:
+                        _uiManager.PopText("WAVE CLEAR", 0);
+                        _scoreManager.TextAlpha(true);
+                        break;
+                }
                 _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
-                _scoreManager.TextAlpha(true);
             }
             else if (_transitionTimer >= _transitionInterval)
             {
@@ -255,7 +264,12 @@ public class WaveManager : MonoBehaviour
                 _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
                 StartWave(_waveIndex);
                 _canTransition = true;
-                _scoreManager.TextAlpha(false);
+                switch (_waveType)
+                {
+                    case WaveType.Normal:
+                        _scoreManager.TextAlpha(false);
+                        break;
+                }
             }
 
             if(!_canTransition)
