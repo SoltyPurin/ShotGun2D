@@ -132,8 +132,6 @@ public class BossMove : EnemyMove
                         transform.position.y - 3);
                 }
                 _bossAnimator.SetTrigger("IsFall");
-                //ジャンプ中は当たり判定無効化
-                _circleCollider2D.isTrigger = true;
                 break;//近距離攻撃
 
         }
@@ -142,8 +140,6 @@ public class BossMove : EnemyMove
     public void OnAttackEnd()
     {
         _currentState = BossState.Stop;//Animationの終了後にState遷移
-        //ジャンプ攻撃終了時に接触判定を戻す
-        _circleCollider2D.isTrigger = false;
     }
 
     public virtual void InStop()

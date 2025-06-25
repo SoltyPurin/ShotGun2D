@@ -12,8 +12,10 @@ public class BossKnockBack : EnemyKnockBack
         bool cantKnockBack = _firstBossMove.CurrentState == BossMove.BossState.JumpAtack || _secondBossMove.CurrentState == BossMove.BossState.JumpAtack;
         if (cantKnockBack)
         {
+            Debug.Log("ジャンプ中");
             return; //ジャンプ中とかだったら吹き飛ばしの処理をしない
         }
+        Debug.Log("ジャンプしてない");
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
         //チャージ時間の乗を求める
         _powValue = Mathf.Pow(chargeTime, 5f);

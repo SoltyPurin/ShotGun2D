@@ -39,7 +39,6 @@ public class BossAttackFunction : MonoBehaviour
     public void BossDontMove()
     {
         _bossMove.EnemyState = EnemyState.knockback;
-        _bossCollider.isTrigger = true;
     }
 
     /// <summary>
@@ -48,6 +47,5 @@ public class BossAttackFunction : MonoBehaviour
     public void BossCanMove()
     {
         _bossMove.EnemyState = EnemyState.move;
-        _bossCollider.isTrigger = false;
     }
 }

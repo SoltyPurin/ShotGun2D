@@ -64,7 +64,7 @@ public class ShootRange : MonoBehaviour
     private void BossHitObject(GameObject hitObject, float chargeTime)
     {
         BossHP bossHP = hitObject.GetComponent<BossHP>();
-        EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+        BossKnockBack knockback = hitObject.GetComponent<BossKnockBack>();
         if (knockback != null)
         {
             knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
