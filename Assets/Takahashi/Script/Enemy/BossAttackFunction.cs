@@ -33,6 +33,12 @@ public class BossAttackFunction : MonoBehaviour
         _secondBossMove.JumpAtackToPlayer();
     }
 
+    public void ShowAttackArea()
+    {
+        _bossMove.ShowAttackArea();
+        _secondBossMove.ShowAttackArea();
+    }
+
     /// <summary>
     /// ボスを移動させなくするメソッド
     /// </summary>
