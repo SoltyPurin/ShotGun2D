@@ -48,8 +48,6 @@ public class BombProtocol : MonoBehaviour
                 Vector3 direction = (collision.transform.position- this.transform.position).normalized;
                 knockback.SetDirection(direction, _bombPower,this.gameObject);
                 _takeDamage.PlayerCollision();
-                _playTheBombEffect.BombEffect(transform.position);
-                _playeTheSEManager.PlayBombSound();
                 BombCircleCheck();
             }
         }
@@ -59,8 +57,6 @@ public class BombProtocol : MonoBehaviour
             {
                 BombCircleCheck();
                 _takeDamage.NormalDeath();
-                _playTheBombEffect.BombEffect(transform.position);
-                _playeTheSEManager.PlayBombSound();
 
             }
         }
@@ -73,6 +69,8 @@ public class BombProtocol : MonoBehaviour
 
     public void BombCircleCheck()
     {
+        _playTheBombEffect.BombEffect(transform.position);
+        _playeTheSEManager.PlayBombSound();
         float t = Mathf.Clamp01(_bombEnemyPower / 2f);
         float radius = Mathf.Lerp(10f, 3f, t);
         float maxAngle = Mathf.Lerp(5f, 90f, t);
