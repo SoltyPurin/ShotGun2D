@@ -24,7 +24,7 @@ public class BossHP : EnemyTakeDamage
     //protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
     [SerializeField,Header("コライダー登録")]
-    private CapsuleCollider2D _collider = default;
+    private CircleCollider2D _collider = default;
     private PlayBossDeadExplosion _deathExplosion = default;
     [SerializeField, Header("第一形態のスクリプト")]
     private BossMove _bossMove = default;

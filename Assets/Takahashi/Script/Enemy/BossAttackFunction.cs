@@ -9,6 +9,9 @@ public class BossAttackFunction : MonoBehaviour
     [SerializeField, Header("BossMoveを取得")]
     private BossMove _bossMove = default;
 
+    [SerializeField, Header("第二形態のBossMoveを取得")]
+    private SecondBossMove _secondBossMove = default;
+
     [SerializeField, Header("Bossのコライダー取得")]
     private Collider2D _bossCollider = default;
     
@@ -18,6 +21,7 @@ public class BossAttackFunction : MonoBehaviour
     public void AttackEnd()
     {
         _bossMove.OnAttackEnd();
+        _secondBossMove.OnAttackEnd();
     }
 
     /// <summary>
@@ -26,6 +30,7 @@ public class BossAttackFunction : MonoBehaviour
     public void AttackToPlayer()
     {
         _bossMove.JumpAtackToPlayer();
+        _secondBossMove.JumpAtackToPlayer();
     }
 
     /// <summary>

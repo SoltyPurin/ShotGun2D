@@ -4,8 +4,16 @@ using UnityEngine;
 
 public class BossKnockBack : EnemyKnockBack
 {
+    [SerializeField, Header("ボスの現在のステートを取得するためのスクリプト")]
+    private BossMove _firstBossMove = default;
+    [SerializeField] private SecondBossMove _secondBossMove = default;
     public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime)
     {
+        bool cantKnockBack = _firstBossMove.CurrentState == BossMove.BossState.JumpAtack || _secondBossMove.CurrentState == BossMove.BossState.JumpAtack;
+        if (cantKnockBack)
+        {
+            return; //ジャンプ中とかだったら吹き飛ばしの処理をしない
+        }
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
         //チャージ時間の乗を求める
         _powValue = Mathf.Pow(chargeTime, 5f);

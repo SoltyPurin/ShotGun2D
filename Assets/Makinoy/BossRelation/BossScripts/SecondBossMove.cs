@@ -5,10 +5,16 @@ using UnityEngine;
 public class SecondBossMove : BossMove
 {
     private bool _isChangeFallAreaSize = false;
+    [SerializeField, Header("e’e‚Ì•ûŒü‚É‰ÁZ‚·‚é”’l")]
+    private float[] _attackAngle = new float[] { 0, 15, 30, 45, 60 };
+
+    [SerializeField, Header("‘æ“ñŒ`‘Ô‚ğ‚í‚©‚è‚â‚·‚­‚·‚é‚½‚ß‚Ì˜r")]
+    private GameObject _musccleArm = default;
     protected override void Start()
     {
         base.Start();
-        _langeList = new float[] { 0, 15, 30, 45, 60 };
+        _langeList = _attackAngle;
+        _musccleArm.SetActive(false);
     }
     private void FixedUpdate()
     {
@@ -21,6 +27,7 @@ public class SecondBossMove : BossMove
             {
                 _isChangeFallAreaSize = true;
                 _fallAttackArea.transform.localScale = new Vector2(10, 12);
+                _musccleArm.SetActive(true);
             }
         }
     }

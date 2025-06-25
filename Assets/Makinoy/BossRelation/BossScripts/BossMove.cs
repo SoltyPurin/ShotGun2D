@@ -18,6 +18,10 @@ public class BossMove : EnemyMove
     }
     protected BossForm _initBossForm = BossForm.First;
     protected BossState _currentState = BossState.Stop;
+    public BossState CurrentState
+    {
+        get { return _currentState; }
+    }
 
     protected float _shotCoolTimer = 2.0f;
     protected bool _canShot = false;
@@ -41,6 +45,9 @@ public class BossMove : EnemyMove
 
     [SerializeField, Header("第二形態のスクリプト")]
     private SecondBossMove _secondBossMOve = default;
+
+    [SerializeField, Header("接触判定のコライダー")]
+    protected CircleCollider2D _circleCollider2D = default;
 
     protected float[] _langeList ={ 0,15, 30};
 
@@ -125,7 +132,8 @@ public class BossMove : EnemyMove
                         transform.position.y - 3);
                 }
                 _bossAnimator.SetTrigger("IsFall");
-
+                //ジャンプ中は当たり判定無効化
+                _circleCollider2D.isTrigger = true;
                 break;//近距離攻撃
 
         }
@@ -134,6 +142,8 @@ public class BossMove : EnemyMove
     public void OnAttackEnd()
     {
         _currentState = BossState.Stop;//Animationの終了後にState遷移
+        //ジャンプ攻撃終了時に接触判定を戻す
+        _circleCollider2D.isTrigger = false;
     }
 
     public virtual void InStop()
