@@ -10,27 +10,46 @@ public class BossHP : EnemyTakeDamage
     {
         get { return _enemyHP; }
     }
+    private float _firstHP = default;
+    private float _halfFirstHP = default;
     [Header("必殺技のダメージ")]
     [SerializeField] protected float _ultMultiplier = 1500;
     [SerializeField, Header("落下のダメージ")]
     private int _fallDamage = 1000;
     [SerializeField, Header("岩にぶつかった時のダメージ")]
     private int _stoneDamage = 700;
-
+    private bool _canFormChange = true;
     private GameObject[] _enemyObjects = default;
     private GameObject[] _enemyObjects2 = default;
     //protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
     [SerializeField,Header("コライダー登録")]
-    private CapsuleCollider2D _collider = default;
-
+    private CircleCollider2D _collider = default;
+    private PlayBossDeadExplosion _deathExplosion = default;
+    [SerializeField, Header("第一形態のスクリプト")]
+    private BossMove _bossMove = default;
+    [SerializeField, Header("第二形態のスクリプト")]
+    private SecondBossMove _secondBossMove = default;
     private void Start()
     {
+        _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
         Scene currentScene = SceneManager.GetActiveScene();
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<CoinKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
+        _firstHP = _enemyHP;
+        _halfFirstHP = _firstHP / 2;
+    }
+
+    private void FixedUpdate()
+    {
+        if(_halfFirstHP >= _enemyHP && _canFormChange)
+        {
+            _canFormChange = false;
+            _bossMove.ChangeBossForm();
+            _secondBossMove.ChangeBossForm();
+        }
     }
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
@@ -100,6 +119,7 @@ public class BossHP : EnemyTakeDamage
             GameObject.Destroy(enemy2);
         }
         Instantiate(_deathObject, transform.position, Quaternion.identity);
+        _deathExplosion.Explosion(this.transform.position);
         Destroy(this.gameObject);
 
     }

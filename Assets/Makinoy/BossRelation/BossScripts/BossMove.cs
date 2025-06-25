@@ -1,7 +1,13 @@
 using UnityEngine;
-
+using System.Collections;
+using System.Collections.Generic;
 public class BossMove : EnemyMove
 {
+    public enum BossForm
+    {
+        First,
+        Second
+    }
     public enum BossState
     {
         Stop,//次の行動を思考
@@ -10,37 +16,45 @@ public class BossMove : EnemyMove
         JumpAtack,//近距離攻撃
         Drop //落下中
     }
-    private BossState _currentState = BossState.Stop;
+    protected BossForm _initBossForm = BossForm.First;
+    protected BossState _currentState = BossState.Stop;
+    public BossState CurrentState
+    {
+        get { return _currentState; }
+    }
 
-    private float _shotCoolTimer = 2.0f;
-    private bool _canShot = false;
-    private Vector2 _direction2 = default;
-    private Vector2 _direction3 = default;
+    protected float _shotCoolTimer = 2.0f;
+    protected bool _canShot = false;
     [SerializeField,Header("ボスの攻撃用アニメーター")]
-    private Animator _bossAnimator;
+    protected Animator _bossAnimator;
 
     [Header("ボスが接近を行う距離")]
-    [SerializeField] private float _needApproachDistance = 7;
+    [SerializeField] protected float _needApproachDistance = 7;
 
     [Header("近距離攻撃を行う距離")]
-    [SerializeField] private float _jumpAttackDistance = 5;
+    [SerializeField] protected float _jumpAttackDistance = 5;
 
-    [Header("銃弾のオブジェクト")]
-    [SerializeField] private GameObject _bulletObject = default;
+    [Header("銃弾のオブジェクトを入れる配列")]
+    [SerializeField] protected GameObject[] _bulletObject = new GameObject[3];
 
     [Header("近距離攻撃の当たり判定")]
-    [SerializeField] private GameObject _fallAttackArea;
+    [SerializeField] protected GameObject _fallAttackArea;
 
     [Header("遠距離攻撃のクールタイム")]
-    [SerializeField] private float _shotCoolTime = 2.0f;
+    [SerializeField] protected float _shotCoolTime = 2.0f;
 
-    [Header("遠距離攻撃の拡散具合")]
-    [SerializeField] protected float _lange = 0;
+    [SerializeField, Header("第二形態のスクリプト")]
+    private SecondBossMove _secondBossMOve = default;
+
+    [SerializeField, Header("接触判定のコライダー")]
+    protected CircleCollider2D _circleCollider2D = default;
+
+    protected float[] _langeList ={ 0,15, 30};
+
+    protected float _enemyToPlayerDistance = 0;
 
 
-
-
-    private void Start()
+    protected virtual void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
 
@@ -49,19 +63,33 @@ public class BossMove : EnemyMove
 
     }
 
-    private void Update()
+    public void ChangeBossForm()
     {
-        float distance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
+        _initBossForm = BossForm.Second;
+    }
 
+    private void FixedUpdate()
+    {
+        Debug.Log("現在のステートは" + _currentState);
+        //第一形態でのみ処理を行う
+        if (_initBossForm == BossForm.First)
+        {
+            StateAction();
+        }
+    }
+
+    protected void StateAction()
+    {
+        _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
         switch (_currentState)
         {
             case BossState.Stop:
 
                 InStop();
 
-                if (distance > _needApproachDistance)
+                if (_enemyToPlayerDistance > _needApproachDistance)
                     _currentState = BossState.Approach;
-                else if (distance <= _jumpAttackDistance)
+                else if (_enemyToPlayerDistance <= _jumpAttackDistance)
                     _currentState = BossState.JumpAtack;
                 else if (_canShot)
                     _currentState = BossState.Shot;
@@ -73,7 +101,7 @@ public class BossMove : EnemyMove
 
             case BossState.Approach:
 
-                //Moving();
+                Moving();
 
                 if (_canShot)
                 {
@@ -90,7 +118,7 @@ public class BossMove : EnemyMove
                     ShotToPlayer();
                 }
 
-                if (distance > _needApproachDistance)
+                if (_enemyToPlayerDistance > _needApproachDistance)
                     _currentState = BossState.Approach;
                 else
                     _currentState = BossState.Stop;
@@ -104,19 +132,19 @@ public class BossMove : EnemyMove
                         transform.position.y - 3);
                 }
                 _bossAnimator.SetTrigger("IsFall");
-
                 break;//近距離攻撃
 
         }
+
     }
     public void OnAttackEnd()
     {
         _currentState = BossState.Stop;//Animationの終了後にState遷移
     }
 
-    private void InStop()
+    public virtual void InStop()
     {
-        _shotCoolTimer += Time.deltaTime;
+        _shotCoolTimer += Time.fixedDeltaTime;
 
         if (_shotCoolTimer >= _shotCoolTime)
             _canShot = true;
@@ -125,40 +153,20 @@ public class BossMove : EnemyMove
     }
 
 
-    private void ShotToPlayer()
+    public virtual void ShotToPlayer()
     {
         if(EnemyState == EnemyState.knockback)
         {
             return;
         }
 
-        //銃弾を生成しつつGameObject型の変数に代入
-        GameObject bullet = Instantiate(_bulletObject, transform.position, Quaternion.identity);
-        GameObject bullet2 = Instantiate(_bulletObject, transform.position, Quaternion.identity);
-        GameObject bullet3 = Instantiate(_bulletObject, transform.position, Quaternion.identity);
-        //GameObject型の変数からスクリプトを取得する
-        EnemyShotBullet scriptOfBullet = bullet.GetComponent<EnemyShotBullet>();
-        EnemyShotBullet scriptOfBullet2 = bullet2.GetComponent<EnemyShotBullet>();
-        EnemyShotBullet scriptOfBullet3 = bullet3.GetComponent<EnemyShotBullet>();
-        //プレイヤーの座標から自分の座標を引くことで方向を取得
-        _direction = (_playerObject.transform.position - transform.position).normalized;
-
-        Vector3 upPosition = new Vector3(_playerObject.transform.position.x,
-            _playerObject.transform.position.y + _lange,
-            _playerObject.transform.position.z);
-        _direction2 = (upPosition - transform.position).normalized;
-
-        Vector3 downPosition = new Vector3(_playerObject.transform.position.x,
-           _playerObject.transform.position.y - _lange,
-           _playerObject.transform.position.z);
-        _direction3 = (downPosition - transform.position).normalized;
-
-
-        //さっき取ってきたスクリプトにdirectionの情報を渡してメソッドを実行
-        scriptOfBullet.DirectionSetting(_direction);
-        scriptOfBullet2.DirectionSetting(_direction2);
-        scriptOfBullet3.DirectionSetting(_direction3);
-
+        for(int i = 0; i<_bulletObject.Length; i++)
+        {
+            _direction = (_playerObject.transform.position - transform.position).normalized;
+            Vector2 rotatedDir = Quaternion.AngleAxis(_langeList[i], Vector3.forward) * _direction;
+            EnemyShotBullet shotBullet =Instantiate(_bulletObject[i], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+            shotBullet.DirectionSetting(rotatedDir);
+        }
         _shotCoolTimer = 0;
     }
 

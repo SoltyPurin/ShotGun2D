@@ -7,6 +7,13 @@ public class CoinKeep : MonoBehaviour
     [SerializeField] private TutorialManger _tutorialManager = default;
     private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
     private int _usefulCoinCount = 0;
+    [SerializeField, Header("ウルト使用可能アイコン")]
+    private GameObject _ultCanUseObject = default;
+
+    private void Start()
+    {
+        _ultCanUseObject.SetActive(false);
+    }
     public int UsefullCoin
     {
         get { return _usefulCoinCount; }  //使用可能なコイン
@@ -26,6 +33,18 @@ public class CoinKeep : MonoBehaviour
         if(_tutorialManager.State == TutorialState.Ultimate)
         {
             _usefulCoinCount = NEEDUSEULTIMATECOIN;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if(_usefulCoinCount>= NEEDUSEULTIMATECOIN)
+        {
+            _ultCanUseObject.SetActive(true);
+        }
+        else
+        {
+            _ultCanUseObject.SetActive(false);
         }
     }
     public void AdditionCoin()
