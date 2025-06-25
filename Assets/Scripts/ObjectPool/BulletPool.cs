@@ -37,7 +37,7 @@ public class BulletPool : MonoBehaviour
                 {
                     bullet.GetComponent<SpriteRenderer>().color = Color.white;
                     bullet.GetComponent<TrailRenderer>().startColor = Color.white;
-                    bulletScript.ChargeTime = chargeValue;
+                    bulletScript.ChargeTime = 2.1f-chargeValue;
                     Vector3 modifiedDir = _culcbulletDirection.CulcDirection(direction, chargeValue, _isPlus);
                     _isPlus = !_isPlus;
                     bulletScript.Init(modifiedDir, position);

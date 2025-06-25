@@ -22,8 +22,8 @@ public class EnemyMove : MonoBehaviour
     [SerializeField]protected float _moveSpeed = 5;//移動速度
     [Header("プレイヤーと取る距離")]
     [SerializeField] protected float _keepDistance = 0;//プレイヤーと取る距離
-    private bool _cantMove = false;
-    private EnemyState _enemyState = EnemyState.move;
+    protected bool _cantMove = false;
+    protected EnemyState _enemyState = EnemyState.move;
     protected Vector2 _direction = default;
     public Vector2 Direction
     {

@@ -25,6 +25,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
     public IEnumerator HoleFallMethod()
     {
         yield return new WaitForSeconds(2);
+        this.transform.position = new Vector2(0, 0);
         _returnAnim.SetTrigger("IsFall");
         _bombEffect.BombEffect(this.transform.position);
 

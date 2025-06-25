@@ -23,8 +23,8 @@ public class ShootRange : MonoBehaviour
     {
         _chargeTime = chargeTime;
         float t = Mathf.Clamp01(chargeTime / 2f);
-        float radius = Mathf.Lerp(_maxRange, 7f, t); //最大距離
-        float maxAngle = Mathf.Lerp(15f, 90f, t); //最大角
+        float radius = Mathf.Lerp( 7f,_maxRange, t); //最大距離
+        float maxAngle = Mathf.Lerp( 90f, 15f, t); //最大角
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius);
 
@@ -64,7 +64,7 @@ public class ShootRange : MonoBehaviour
     private void BossHitObject(GameObject hitObject, float chargeTime)
     {
         BossHP bossHP = hitObject.GetComponent<BossHP>();
-        EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+        BossKnockBack knockback = hitObject.GetComponent<BossKnockBack>();
         if (knockback != null)
         {
             knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
@@ -100,8 +100,8 @@ public class ShootRange : MonoBehaviour
                 // プレイヤーの向き
                 Vector3 forward = transform.right; // 方向は場合によって変更
                 float t = Mathf.Clamp01(_chargeTime / 2f);
-                float radius = Mathf.Lerp(_maxRange, 7f, t);       // radius = 射程距離
-                float maxAngle = Mathf.Lerp(15f, 90f, t);     // maxAngle = 横方向の広がり
+                float radius = Mathf.Lerp( 7f, _maxRange, t);       // radius = 射程距離
+                float maxAngle = Mathf.Lerp(90f, 15f, t);     // maxAngle = 横方向の広がり
 
                 int segments = 30; // 扇形を何分割するか（多いほど滑らか）
 

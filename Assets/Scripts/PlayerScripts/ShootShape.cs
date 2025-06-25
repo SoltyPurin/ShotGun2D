@@ -20,8 +20,8 @@ public class ShootShape : MonoBehaviour
         _lenderer.endWidth = 0.1f;//ê¸ÇÃïù
 
         float t = Mathf.Clamp01(0.1f / 2f);
-        float radius = Mathf.Lerp(_shootRange.MaxRange, 6.5f, t);
-        float maxAngle = Mathf.Lerp(15f, 85f, t);
+        float radius = Mathf.Lerp( 6.5f, _shootRange.MaxRange, t);
+        float maxAngle = Mathf.Lerp(85f,15f, t);
         float width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
 
 
@@ -84,8 +84,8 @@ public class ShootShape : MonoBehaviour
         _lenderer.endWidth = 0.1f;//ê¸ÇÃïù
 
         float t = Mathf.Clamp01(chargeTime / 2f);
-        float radius = Mathf.Lerp(_shootRange.MaxRange, 6.5f, t);
-        float maxAngle = Mathf.Lerp(15f, 85f, t);
+        float radius = Mathf.Lerp(6.5f,_shootRange.MaxRange, t);
+        float maxAngle = Mathf.Lerp( 85f, 15f, t);
         float width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
 
 

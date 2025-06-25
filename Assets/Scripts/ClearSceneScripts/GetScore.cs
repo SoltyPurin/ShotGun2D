@@ -11,9 +11,8 @@ public class GetScore : MonoBehaviour
         _scoreKeeper = GameObject.FindWithTag("ScoreKeeper");
         if(_scoreKeeper != null)
         {
-            Debug.Log("‚ ‚è‚Ü‚·");
             _getScoreManager = _scoreKeeper.GetComponent<GetScoreManager>();
-            _scoreText.text = _getScoreManager.Score.ToString();
+            _scoreText.text = _getScoreManager.Score.ToString() + "seconds";
             Destroy(_scoreKeeper);
         }
 
