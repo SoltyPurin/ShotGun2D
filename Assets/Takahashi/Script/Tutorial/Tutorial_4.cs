@@ -33,8 +33,8 @@ public class Tutorial_4 : TutorialCountUpper
 
     void Start()
     {
+        _coinKeep = GameObject.FindGameObjectWithTag("Player").GetComponent<CoinKeep>();
         _enemyCounter = _enemyCount;
-        _coinKeep = GameObject.FindWithTag("Player").GetComponent<CoinKeep>();
         _timer = 0.0f;
         _slider.maxValue = _enemyCounter;
         _check.SetActive(false);
@@ -45,7 +45,7 @@ public class Tutorial_4 : TutorialCountUpper
         switch (_state)
         {
             case State.Tutorial:
-                while(_coinKeep.UsefullCoin > 10)
+                if(_coinKeep.UsefullCoin < 10)
                 {
                     _coinKeep.AdditionCoin();
                 }
