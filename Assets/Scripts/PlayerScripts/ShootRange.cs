@@ -69,7 +69,7 @@ public class ShootRange : MonoBehaviour
                 {
                     StoneBlowAway(hitObject, chargeTime);
                 }
-                else if (hitObject.CompareTag("Armor"))
+                else if (hitObject.CompareTag("Armor") || hitObject.CompareTag("MediumArmor"))
                 {
                     ArmorHitObject(hitObject, chargeTime);
                 }
