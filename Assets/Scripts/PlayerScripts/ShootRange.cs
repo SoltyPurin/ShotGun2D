@@ -41,7 +41,7 @@ public class ShootRange : MonoBehaviour
         }
         else
         {
-            float pingpong = Mathf.PingPong(Time.time * 20f, _swingWidth) + 15;
+            float pingpong = 15 +Mathf.PingPong(Time.time * 20f, _swingWidth);
             float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
             float lerpValue = Mathf.Lerp(15, pingpong, blend);
             _maxAngle = lerpValue;
@@ -80,6 +80,7 @@ public class ShootRange : MonoBehaviour
                 }
             }
         }
+        _maxAngle = 15;
     }
     private void StoneBlowAway(GameObject hitObject, float chargeTime)
     {
