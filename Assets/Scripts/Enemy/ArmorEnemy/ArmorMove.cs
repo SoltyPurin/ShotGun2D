@@ -5,34 +5,51 @@ using UnityEngine;
 public enum ArmorState
 {
     Stop,
-    Rush
+    Rush,
+    Rotate
 }
 public class ArmorMove : EnemyMove
 {
     [SerializeField, Header("方向変換するスクリプト")]
     private ArmorRotation _armorRotation = default;
     private ArmorState _initState = ArmorState.Stop;
-    private float _stopTime = 0;
-    [Header("プレイヤーの方を向くまでの時間")]
-    [SerializeField] private float _changeRotationTime = 5;
+    [Header("突進後の後隙")]
+    [SerializeField] private float _recoveryTime = 5;
     [SerializeField, Header("突進する時間")]
     private float _rushTime = 2;
+    [SerializeField, Header("突撃するまでの待機時間")]
+    private float _waitLimitTime = 5;
+    //突撃の経過時間
     private float _initRushTime = 0;
+    //回転の経過時間
+    private float _initWaitTime = 0;
+    //後隙の経過時間
+    private float _stopTime = 0;
+
     private void FixedUpdate()
     {
         switch (_initState)
         {
             case ArmorState.Stop:
                 _stopTime += Time.fixedDeltaTime;
-                if(_stopTime >= _changeRotationTime)
+                if(_stopTime>= _recoveryTime)
                 {
+                    _initState = ArmorState.Rotate;
+                    _stopTime = 0;
+                }
+                break;
+            case ArmorState.Rotate:
+                _initWaitTime += Time.fixedDeltaTime;
                     //プレイヤーの座標から自分の座標を引くことで方向を取得
                     _direction = (_playerObject.transform.position - transform.position).normalized;
                     _armorRotation.ChangeRotate(_direction);
-                    _stopTime = 0;
+                if(_initWaitTime>= _waitLimitTime)
+                {
                     _initState = ArmorState.Rush;
+                    _initWaitTime = 0;
                 }
                 break;
+
 
             case ArmorState.Rush:
                 _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
@@ -42,6 +59,7 @@ public class ArmorMove : EnemyMove
                 }
                 Moving();
                 break;
+
         }
     }
 

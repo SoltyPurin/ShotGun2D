@@ -11,29 +11,58 @@ public class ShootRange : MonoBehaviour
 
     [SerializeField, Header("最大射程")]
     private int _maxRange = 15;
+
     public int MaxRange
     {
         get { return _maxRange; }
     }
 
+    private float _maxAngle = default;
+    public float MaxAngle
+    {
+        get { return _maxAngle; }
+    }
 
     private float _chargeTime = 0f;
+    private float _radius = 0;
+    private float _t = 0;
+
+    [SerializeField,Header("最大チャージの時の振れ幅、15に足す数字")]
+    private float _swingWidth = 15;
+
+    [SerializeField, Header("最大チャージの時の揺れる速度")]
+    private float _swingTime = 10;
+
+    public float CalcChargeAngle(float chargeTime)
+    {
+        _chargeTime = chargeTime;
+        _t = Mathf.Clamp01(chargeTime / 2f);
+        _radius = Mathf.Lerp(7f, _maxRange, _t); //最大距離
+        if(chargeTime < 2)
+        {
+            _maxAngle = Mathf.Lerp(90f, 15f, _t); //最大角
+        }
+        else
+        {
+            float pingpong = 15 +Mathf.PingPong(Time.time * _swingTime, _swingWidth);
+            float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
+            float lerpValue = Mathf.Lerp(15, pingpong, blend);
+            _maxAngle = lerpValue;
+        }
+        return _maxAngle;
+    }
 
     public void ShotgunHitCheck(float chargeTime)
     {
-        _chargeTime = chargeTime;
-        float t = Mathf.Clamp01(chargeTime / 2f);
-        float radius = Mathf.Lerp( 7f,_maxRange, t); //最大距離
-        float maxAngle = Mathf.Lerp( 90f, 15f, t); //最大角
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _radius);
 
         foreach (Collider2D hit in hits)
         {
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = _playerAiming.Direction;
             float angle = Vector2.Angle(forward, directionToTarget);
-            if (angle <= maxAngle / 2)
+            if (angle <= _maxAngle / 2)
             {
                 GameObject hitObject = hit.gameObject;
                 if (hitObject.CompareTag("Stone"))
@@ -54,6 +83,7 @@ public class ShootRange : MonoBehaviour
                 }
             }
         }
+        _maxAngle = 15;
     }
     private void StoneBlowAway(GameObject hitObject, float chargeTime)
     {
@@ -99,11 +129,7 @@ public class ShootRange : MonoBehaviour
 
                 // プレイヤーの向き
                 Vector3 forward = transform.right; // 方向は場合によって変更
-                float t = Mathf.Clamp01(_chargeTime / 2f);
-                float radius = Mathf.Lerp( 7f, _maxRange, t);       // radius = 射程距離
-                float maxAngle = Mathf.Lerp(90f, 15f, t);     // maxAngle = 横方向の広がり
-
-                int segments = 30; // 扇形を何分割するか（多いほど滑らか）
+        int segments = 30; // 扇形を何分割するか（多いほど滑らか）
 
                 Gizmos.color = new Color(1, 0, 0, 0.4f); // 赤、透明
 
@@ -111,10 +137,10 @@ public class ShootRange : MonoBehaviour
 
                 for (int i = 0; i <= segments; i++)
                 {
-                    float angle = -maxAngle / 2 + (maxAngle / segments) * i;
+                    float angle = -_maxAngle / 2 + (_maxAngle / segments) * i;
                     Quaternion rot = Quaternion.AngleAxis(angle, Vector3.forward);
                     Vector3 dir = rot * forward;
-                    Vector3 point = origin + dir.normalized * radius;
+                    Vector3 point = origin + dir.normalized * _radius;
 
                     // 線を描く
                     if (i > 0)
@@ -126,8 +152,8 @@ public class ShootRange : MonoBehaviour
                 }
 
                 // 中心から両端にも線を引く
-                Vector3 left = Quaternion.Euler(0, 0, -maxAngle / 2) * forward * radius;
-                Vector3 right = Quaternion.Euler(0, 0, maxAngle / 2) * forward * radius;
+                Vector3 left = Quaternion.Euler(0, 0, -_maxAngle / 2) * forward * _radius;
+                Vector3 right = Quaternion.Euler(0, 0, _maxAngle / 2) * forward * _radius;
                 Gizmos.DrawLine(origin, origin + left);
                 Gizmos.DrawLine(origin, origin + right);
             }

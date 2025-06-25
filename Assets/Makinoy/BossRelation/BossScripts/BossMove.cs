@@ -53,7 +53,7 @@ public class BossMove : EnemyMove
 
     protected float _enemyToPlayerDistance = 0;
 
-
+    protected CapsuleCollider2D _capsuleCollider2D = default;
     protected virtual void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
@@ -192,7 +192,14 @@ public class BossMove : EnemyMove
 
     public void JumpAtackToPlayer()
     {
+        _capsuleCollider2D.isTrigger = false;
+    }
+
+    public void ShowAttackArea()
+    {
         _fallAttackArea.SetActive(true);
+        _capsuleCollider2D = _fallAttackArea.GetComponent<CapsuleCollider2D>();
+        _capsuleCollider2D.isTrigger = true;
     }
 
 }
