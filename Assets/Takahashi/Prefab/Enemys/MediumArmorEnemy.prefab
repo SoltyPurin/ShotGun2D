@@ -874,7 +874,7 @@ GameObject:
   - component: {fileID: 2556123864025513134}
   m_Layer: 6
   m_Name: MediumArmorEnemy
-  m_TagString: Armor
+  m_TagString: MediumArmor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -914,8 +914,9 @@ MonoBehaviour:
   _moveSpeed: 40
   _keepDistance: 0
   _armorRotation: {fileID: 8525266786350066813}
-  _changeRotationTime: 2
+  _recoveryTime: 5
   _rushTime: 0.5
+  _waitLimitTime: 5
 --- !u!114 &3081958352932198646
 MonoBehaviour:
   m_ObjectHideFlags: 0
