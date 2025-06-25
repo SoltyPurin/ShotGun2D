@@ -56,6 +56,7 @@ public class WaveManager : MonoBehaviour
     }
     //ウェーブ遷移可能かどうか
     private bool _canTransition = true;
+    private bool _startWave = false;
     public bool CanTransition
     {
         get { return _canTransition; }
@@ -97,18 +98,20 @@ public class WaveManager : MonoBehaviour
         //数値の初期化
         _transitionTimer = 0.0f;
         _cloneList.Clear();
-        StartWave(_cloneIndex);
     }
 
     private void FixedUpdate()
     {
-        if(_canTransition)
+        if (_startWave)
         {
-            WaveDelete();
-        }
-        else
-        {
-            WaveTransition();
+            if (_canTransition)
+            {
+                WaveDelete();
+            }
+            else
+            {
+                WaveTransition();
+            }
         }
     }
 
@@ -116,8 +119,13 @@ public class WaveManager : MonoBehaviour
     /// ウェーブを開始する用のメソッド
     /// </summary>
     /// <param name="index">index番目のウェーブを複製しcloneListに格納する。</param>
-    private void StartWave(int index)
+    public void StartWave(int index)
     {
+        if(!_startWave)
+        {
+            _startWave = true;
+        }
+
         //ウェーブタイプによって挙動を変える
         int waveCount = index + 1;
         //ボスウェーブだった場合、BOSSと表示しBGMを変える。
