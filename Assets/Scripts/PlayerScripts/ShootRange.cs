@@ -30,6 +30,9 @@ public class ShootRange : MonoBehaviour
     [SerializeField,Header("最大チャージの時の振れ幅、15に足す数字")]
     private float _swingWidth = 15;
 
+    [SerializeField, Header("最大チャージの時の揺れる速度")]
+    private float _swingTime = 10;
+
     public float CalcChargeAngle(float chargeTime)
     {
         _chargeTime = chargeTime;
@@ -41,7 +44,7 @@ public class ShootRange : MonoBehaviour
         }
         else
         {
-            float pingpong = 15 +Mathf.PingPong(Time.time * 20f, _swingWidth);
+            float pingpong = 15 +Mathf.PingPong(Time.time * _swingTime, _swingWidth);
             float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
             float lerpValue = Mathf.Lerp(15, pingpong, blend);
             _maxAngle = lerpValue;
