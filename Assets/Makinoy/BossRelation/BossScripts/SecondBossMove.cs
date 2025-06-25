@@ -6,7 +6,7 @@ public class SecondBossMove : BossMove
 {
     private bool _isChangeFallAreaSize = false;
     [SerializeField, Header("e’e‚Ì•ûŒü‚É‰ÁZ‚·‚é”’l")]
-    private float[] _attackAngle = new float[] { 0, 15, 30, 45, 60 };
+    private float[] _attackAngle = new float[] { -30, -15, 0, 15, 30 };
 
     [SerializeField, Header("‘æ“ñŒ`‘Ô‚ğ‚í‚©‚è‚â‚·‚­‚·‚é‚½‚ß‚Ì˜r")]
     private GameObject _musccleArm = default;

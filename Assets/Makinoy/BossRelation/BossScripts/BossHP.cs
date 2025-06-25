@@ -107,6 +107,7 @@ public class BossHP : EnemyTakeDamage
     {
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         yield return new WaitForSeconds(timeLeftUntilDeath);
+        _playTheSEManager.PlayBossDeathSound();
         _coinKeep.AdditionCoin();
         _enemyObjects = GameObject.FindGameObjectsWithTag("Enemy");
         _enemyObjects2 = GameObject.FindGameObjectsWithTag("Armor");
