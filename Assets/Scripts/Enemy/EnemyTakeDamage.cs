@@ -74,6 +74,19 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
+    public virtual void SetMirrorDamage(float chargeTime)
+    {
+        float damage = chargeTime * _damageMultiplier;
+        damage = Mathf.Max(damage, _minDamage);
+        _enemyHP = (_enemyHP - (int)damage);
+        _hpUI.UpdateHP(_enemyHP);
+        _playTheSEManager.PlayEnemyDamageSound();
+        if (_enemyHP <= 0)
+        {
+            StartCoroutine(DeathProtocol(chargeTime));
+        }
+    }
+
     public virtual void FallDamage()
     {
         _enemyMove.EnemyState = EnemyState.fall;

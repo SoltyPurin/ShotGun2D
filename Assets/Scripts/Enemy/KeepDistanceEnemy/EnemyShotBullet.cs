@@ -5,13 +5,13 @@ using UnityEngine;
 public class EnemyShotBullet : MonoBehaviour
 {
 
-    private Vector2 _direction = default;
+    protected Vector2 _direction = default;
 
     private bool _canMove = false;
 
-    [SerializeField] private float _moveSpeed = 2;
+    [SerializeField] protected float _moveSpeed = 2;
 
-    [SerializeField] private float _bulletLifeLimitTime = 3;
+    [SerializeField] protected float _bulletLifeLimitTime = 3;
 
     private float _lifetime = 0.0f;
 
@@ -24,7 +24,7 @@ public class EnemyShotBullet : MonoBehaviour
         _direction = bulletDirection;
         _canMove = true;
     }
-    private void FixedUpdate()
+    public virtual void FixedUpdate()
     {
         if (_canMove)
         {
@@ -37,7 +37,7 @@ public class EnemyShotBullet : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    public virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {

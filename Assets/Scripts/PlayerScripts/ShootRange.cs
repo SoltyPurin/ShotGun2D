@@ -77,6 +77,10 @@ public class ShootRange : MonoBehaviour
                 {
                     BossHitObject(hitObject, chargeTime);
                 }
+                else if (hitObject.CompareTag("EnemyBullet"))
+                {
+                    MirrorTheBullet(hitObject);
+                }
                 else
                 {
                     NormalHitObject(hitObject, chargeTime);
@@ -84,6 +88,15 @@ public class ShootRange : MonoBehaviour
             }
         }
         _maxAngle = 15;
+    }
+
+    private void MirrorTheBullet(GameObject hitObject)
+    {
+        EnemyMirrorBullet mirror = hitObject.GetComponent<EnemyMirrorBullet>();
+        if(mirror != null)
+        {
+            mirror.Mirror(_chargeTime, _playerAiming.Direction);
+        }
     }
     private void StoneBlowAway(GameObject hitObject, float chargeTime)
     {
