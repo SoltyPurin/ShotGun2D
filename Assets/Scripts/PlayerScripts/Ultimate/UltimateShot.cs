@@ -9,6 +9,8 @@ public class UltimateShot : MonoBehaviour
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private HitStop _hitStop = default;
     [SerializeField] private ScreenVibration _shake = default;
+    [SerializeField, Header("銃弾が消えるときのエフェクト")]
+    private GameObject _destroyEffect = default;
 
     private bool _isHit = false;
     public bool IsHit
@@ -45,6 +47,10 @@ public class UltimateShot : MonoBehaviour
                 {
                     BossHit(hitObject,force);
                 }
+                else if (hitObject.CompareTag("EnemyBullet"))
+                {
+                    MirrorTheBullet(hitObject);
+                }
                 else
                 {
                     NormalHitObject(hitObject, force);
@@ -55,6 +61,20 @@ public class UltimateShot : MonoBehaviour
             {
                 _isHit= false;
             }
+        }
+    }
+
+    private void MirrorTheBullet(GameObject hitObject)
+    {
+        EnemyMirrorBullet mirror = hitObject.GetComponent<EnemyMirrorBullet>();
+        if (mirror != null)
+        {
+            mirror.Mirror(2, _playerAiming.Direction);
+        }
+        else
+        {
+            Instantiate(_destroyEffect, hitObject.transform.position, Quaternion.identity);
+            Destroy(hitObject);
         }
     }
 

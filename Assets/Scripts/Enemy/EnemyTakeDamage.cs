@@ -96,6 +96,8 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     private IEnumerator FallDeathProtocol()
     {
+        ComboCounter counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+        counter.ComboPlus();
         yield return new WaitForSeconds(2);
         Destroy(this.gameObject);
     }
@@ -116,6 +118,8 @@ public class EnemyTakeDamage : MonoBehaviour
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
         yield return new WaitForSeconds(timeLeftUntilDeath);
+        ComboCounter counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+        counter.ComboPlus();
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
