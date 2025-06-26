@@ -51,6 +51,18 @@ public class BossHP : EnemyTakeDamage
             _secondBossMove.ChangeBossForm();
         }
     }
+
+    public override void SetMirrorDamage(float chargeTime)
+    {
+        float damage = chargeTime * _damageMultiplier;
+        damage = Mathf.Max(damage, _minDamage);
+        _enemyHP = (_enemyHP - (int)damage);
+        _playTheSEManager.PlayEnemyDamageSound();
+        if (_enemyHP <= 0)
+        {
+            StartCoroutine(DeathProtocol(chargeTime));
+        }
+    }
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
         _damageAnimator.SetTrigger("Damage");

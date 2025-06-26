@@ -20,10 +20,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private CircleCollider2D _collider = default;
     [SerializeField, Header("ダメージエフェクト")]
     private DamageVignett _damageVignette = default;
-    [SerializeField, Header("コイン落ちるアニメーター")]
-    private Animator _dropCoinAnimator = default;
-    [SerializeField, Header("アニメーターを登録してあるキャンバス")]
-    private GameObject _canvas = default;
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
     private bool _isInvincible = false;
@@ -39,7 +35,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         _seManager = GameObject.FindWithTag("SEManager").GetComponent<SEManager>();
         _originForce = _force;
-        _canvas.SetActive(false);
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -80,13 +75,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
-        _canvas.SetActive(true);
         _damageVignette.Damage();
-        _dropCoinAnimator.SetTrigger("DropCoin");
         yield return new WaitForSecondsRealtime(0.25f);
         _isInvincible = false;
-        _canvas.SetActive(false);
-        _dropCoinAnimator.ResetTrigger("DropCoin");
     }
 
     /// <summary>
