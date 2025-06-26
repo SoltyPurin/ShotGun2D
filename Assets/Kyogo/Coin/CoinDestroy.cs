@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class CoinDestroy : MonoBehaviour
 {
-    public void Destroy()
+    public void DestroyParent()
     {
-        Destroy(this.gameObject);
+        Destroy(transform.parent.gameObject);
     }
 }
