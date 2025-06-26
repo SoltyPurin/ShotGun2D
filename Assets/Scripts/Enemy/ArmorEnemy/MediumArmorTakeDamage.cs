@@ -8,6 +8,8 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
     private float _stoneTakeDamage = 700;
     [SerializeField, Header("ウルトで喰らうダメージ")]
     private float _ultDamage = 1500;
+    [SerializeField, Header("落下で喰らうダメージ")]
+    private float _fallTakeDamage = 700;
 
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
@@ -43,6 +45,20 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
         _damage = _stoneTakeDamage;
         _enemyHP = (_enemyHP - (int)_damage);
         _hpUI.UpdateHP(_enemyHP);
-
     }
+
+    public override void FallDamage()
+    {
+        _enemyMove.EnemyState = EnemyState.fall;
+        _enemyHP -= (int)_fallTakeDamage;
+        _playTheSEManager.PlayDropSound();
+        StartCoroutine(ReturnStage());
+    }
+
+    private IEnumerator ReturnStage()
+    {
+        yield return new WaitForSeconds(2);
+        _enemyMove.EnemyState = EnemyState.move;
+    }
+
 }

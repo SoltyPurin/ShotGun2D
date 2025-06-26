@@ -869,9 +869,9 @@ GameObject:
   - component: {fileID: 4578660687166410891}
   - component: {fileID: 8204259209500720441}
   - component: {fileID: 2474203910217920414}
-  - component: {fileID: 2556123864025513134}
   - component: {fileID: 3962788595773850442}
   - component: {fileID: 5174406571932695504}
+  - component: {fileID: 4366336990161512593}
   m_Layer: 6
   m_Name: MediumArmorEnemy
   m_TagString: MediumArmor
@@ -1056,20 +1056,6 @@ MonoBehaviour:
   _spawnTime: 2
   _enableColliderTime: 1
   _state: 0
---- !u!114 &2556123864025513134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9007165033885049428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d99d32877c183a4fb72311fd6a243b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _animator: {fileID: 4578660687166410891}
-  _enemyTakeDamage: {fileID: 0}
 --- !u!114 &3962788595773850442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1107,10 +1093,26 @@ MonoBehaviour:
   _damageAnimator: {fileID: 6964201628597157433}
   _armorKnockbackScript: {fileID: 3081958352932198646}
   _guardMultiplier: 250
-  _guardEffect: {fileID: 0}
+  _guardEffect: {fileID: 4830486474994079775}
   _guardMinDamage: 100
   _stoneTakeDamage: 700
   _ultDamage: 1500
+  _fallTakeDamage: 700
+--- !u!114 &4366336990161512593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9007165033885049428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04f79a06c767a4141be8f0cf2840a99b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 4578660687166410891}
+  _enemyTakeDamage: {fileID: 5174406571932695504}
+  _returnAnim: {fileID: 0}
 --- !u!1001 &1658102665045505838
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1171,6 +1173,11 @@ PrefabInstance:
 --- !u!4 &2310982026792803777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3967814751444429551, guid: d14c0c0ac50a9db499a3e710b2de39a9, type: 3}
+  m_PrefabInstance: {fileID: 1658102665045505838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4830486474994079775 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6056099384028016433, guid: d14c0c0ac50a9db499a3e710b2de39a9, type: 3}
   m_PrefabInstance: {fileID: 1658102665045505838}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2184141354929853506
