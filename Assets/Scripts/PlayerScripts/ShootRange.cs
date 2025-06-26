@@ -28,7 +28,7 @@ public class ShootRange : MonoBehaviour
     private float _t = 0;
 
     [SerializeField,Header("最大チャージの時の振れ幅、15に足す数字")]
-    private float _swingWidth = 15;
+    private float _swingWidth = 20;
 
     [SerializeField, Header("最大チャージの時の揺れる速度")]
     private float _swingTime = 10;
