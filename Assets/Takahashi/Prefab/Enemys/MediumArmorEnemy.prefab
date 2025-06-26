@@ -864,14 +864,14 @@ GameObject:
   - component: {fileID: 2199527197466060690}
   - component: {fileID: 2106976858053371579}
   - component: {fileID: 3081958352932198646}
-  - component: {fileID: 8159303656510718800}
   - component: {fileID: 2061886704450368901}
   - component: {fileID: 2707015182352739478}
   - component: {fileID: 4578660687166410891}
   - component: {fileID: 8204259209500720441}
-  - component: {fileID: 1853547152391133476}
   - component: {fileID: 2474203910217920414}
   - component: {fileID: 2556123864025513134}
+  - component: {fileID: 3962788595773850442}
+  - component: {fileID: 5174406571932695504}
   m_Layer: 6
   m_Name: MediumArmorEnemy
   m_TagString: MediumArmor
@@ -934,31 +934,6 @@ MonoBehaviour:
   _forceMultiplier: 4
   _flont: 90
   _rotateChildren: {fileID: 4800929006631463977}
---- !u!114 &8159303656510718800
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9007165033885049428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13985f9bd8475db45a6973f7393c0954, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemyHP: 5000
-  _damageMultiplier: 500
-  _minDamage: 200
-  _explosionMultiplier: 1000
-  _deathTimeMultiplier: 2.5
-  _enemyMove: {fileID: 2106976858053371579}
-  _hpUI: {fileID: 2962448886369357138}
-  _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
-  _damageAnimator: {fileID: 6964201628597157433}
-  _armorKnockbackScript: {fileID: 3081958352932198646}
-  _guardMultiplier: 250
-  _guardEffect: {fileID: 4830486474994079775}
-  _guardMinDamage: 90
 --- !u!58 &2061886704450368901
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1057,20 +1032,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemySpawnAnim: {fileID: 2474203910217920414}
---- !u!114 &1853547152391133476
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9007165033885049428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcab6997c6189f344879b8cf5c2bd82c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemyKnockBack: {fileID: 3081958352932198646}
-  _takeDamage: {fileID: 8159303656510718800}
 --- !u!114 &2474203910217920414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1108,7 +1069,48 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 4578660687166410891}
-  _enemyTakeDamage: {fileID: 8159303656510718800}
+  _enemyTakeDamage: {fileID: 0}
+--- !u!114 &3962788595773850442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9007165033885049428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38fd673c801e44040b3acd84371414b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyKnockBack: {fileID: 3081958352932198646}
+  _takeDamage: {fileID: 5174406571932695504}
+--- !u!114 &5174406571932695504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9007165033885049428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b976f28bd5ead594a821de5bb16dd59b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyHP: 5000
+  _damageMultiplier: 500
+  _minDamage: 200
+  _explosionMultiplier: 1000
+  _deathTimeMultiplier: 2.5
+  _enemyMove: {fileID: 2106976858053371579}
+  _hpUI: {fileID: 2962448886369357138}
+  _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
+  _damageAnimator: {fileID: 6964201628597157433}
+  _armorKnockbackScript: {fileID: 3081958352932198646}
+  _guardMultiplier: 250
+  _guardEffect: {fileID: 0}
+  _guardMinDamage: 100
+  _stoneTakeDamage: 700
+  _ultDamage: 1500
 --- !u!1001 &1658102665045505838
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1169,11 +1171,6 @@ PrefabInstance:
 --- !u!4 &2310982026792803777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3967814751444429551, guid: d14c0c0ac50a9db499a3e710b2de39a9, type: 3}
-  m_PrefabInstance: {fileID: 1658102665045505838}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &4830486474994079775 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 6056099384028016433, guid: d14c0c0ac50a9db499a3e710b2de39a9, type: 3}
   m_PrefabInstance: {fileID: 1658102665045505838}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2184141354929853506
