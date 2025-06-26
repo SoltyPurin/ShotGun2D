@@ -34,6 +34,7 @@ public class EnemyMirrorBullet : EnemyShotBullet
             if (collision.CompareTag("Stone"))
             {
                 StoneBlowAway(hitObject, _chargeTime);
+
             }
             else if (collision.CompareTag("Armor") || collision.CompareTag("MediumArmor"))
             {
