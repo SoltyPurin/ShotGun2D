@@ -18,8 +18,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private CoinKeep _coinKeep = default;
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
-    [SerializeField, Header("ダメージエフェクト")]
-    private DamageVignett _damageVignette = default;
+    //[SerializeField, Header("ダメージエフェクト")]
+    //private DamageVignett _damageVignette = default;
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
     private bool _isInvincible = false;
@@ -75,7 +75,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
-        _damageVignette.Damage();
+        //_damageVignette.Damage();
         yield return new WaitForSecondsRealtime(0.25f);
         _isInvincible = false;
     }

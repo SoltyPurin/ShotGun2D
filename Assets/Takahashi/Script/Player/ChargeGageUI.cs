@@ -19,12 +19,16 @@ public class ChargeGageUI : MonoBehaviour
     private InputPlayerShot _inputPlayerShot = default;
     [SerializeField]
     private PlayerAiming _playerAiming = default;
+    [SerializeField]
+    private PlayerStateManager _playerStateManager = default;
 
     [SerializeField, Header("アニメーション")]
     private Animator _animator = default;
 
     [SerializeField, Header("反転させたいオブジェクト")]
     private GameObject _gageObj = default;
+    [SerializeField, Header("ウルト時のゲージオブジェクト")]
+    private GameObject _ultGage = default;
 
     private Vector3 _pos;
     private Vector3 _minusPos;
@@ -34,6 +38,11 @@ public class ChargeGageUI : MonoBehaviour
         _pos = _gageObj.transform.localPosition;
         float _posX = -_pos.x;
         _minusPos = new Vector3(_posX, _pos.y, _pos.z);
+
+        if(_playerStateManager.PlayerState != PlayerState.Ultimate)
+        {
+            _ultGage.SetActive(false);
+        }
     }
 
     private void FixedUpdate()
@@ -49,6 +58,8 @@ public class ChargeGageUI : MonoBehaviour
             _animator.SetBool("Max", false);
         }
 
+        UltGage();
+
         switch (_state)
         {
             case Direction.Right:
@@ -61,6 +72,26 @@ public class ChargeGageUI : MonoBehaviour
                 if (direction > 0)
                 {
                     Right();
+                }
+                break;
+        }
+    }
+
+    private void UltGage()
+    {
+        switch(_playerStateManager.PlayerState)
+        {
+            case PlayerState.Ultimate:
+                if (!_ultGage.activeInHierarchy)
+                {
+                    _ultGage.SetActive(true);
+                }
+                break;
+
+            case PlayerState.Normal:
+                if (_ultGage.activeInHierarchy)
+                {
+                    _ultGage.SetActive(false);
                 }
                 break;
         }
