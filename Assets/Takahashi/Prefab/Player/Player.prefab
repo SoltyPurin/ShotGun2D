@@ -1824,11 +1824,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _force: 2
-  _armorRushForce: 5
+  _armorRushForce: 3
   _playerState: {fileID: 5182742445779134991}
   _viblration: {fileID: 3021245131291900058}
   _coinKeep: {fileID: 6446555401162115745}
   _collider: {fileID: 4522636124778168893}
+  _damageVignette: {fileID: 0}
+  _invincibleTime: 0.5
 --- !u!114 &8742357024178393398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1873,6 +1875,7 @@ MonoBehaviour:
   _maxRange: 15
   _swingWidth: 15
   _swingTime: 10
+  _destroyEffect: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
 --- !u!114 &3021245131291900058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1962,7 +1965,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stateManager: {fileID: 5182742445779134991}
   _changeState: {fileID: 1986221706274936546}
-  _tutorialManager: {fileID: 0}
 --- !u!114 &6839498717324275558
 MonoBehaviour:
   m_ObjectHideFlags: 0
