@@ -1,14 +1,32 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CoinUI : MonoBehaviour
 {
-    [SerializeField] private CoinKeep _coinScript = default;
-    [SerializeField] private Text _coinText = default;
-    [SerializeField] private GameObject _canUltImage = default;
+    [SerializeField, Header("スクリプト取得")] 
+    private CoinKeep _coinScript = default;
+
+    [SerializeField, Header("コインのカウンター")] 
+    private Text _coinText = default;
+
+    [SerializeField, Header("ウルト発動可能UI")] 
+    private GameObject _canUltImage = default;
+
+    [SerializeField, Header("スライダー")]
+    private Slider[] sliders = new Slider[2];
+
     private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
+
+    private void Start()
+    {
+        foreach (var slider in sliders)
+        {
+            slider.maxValue = NEEDUSEULTIMATECOIN;
+        }
+    }
 
     private void FixedUpdate()
     {
@@ -20,6 +38,16 @@ public class CoinUI : MonoBehaviour
         else
         {
             _canUltImage.SetActive(false);
+        }
+
+        ChangeValue();
+    }
+
+    private void ChangeValue()
+    {
+        foreach(var slider in sliders)
+        {
+            slider.value = _coinScript.UsefullCoin;
         }
     }
 }
