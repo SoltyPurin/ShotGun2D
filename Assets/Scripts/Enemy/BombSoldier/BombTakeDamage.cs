@@ -22,6 +22,19 @@ public class BombTakeDamage : EnemyTakeDamage
         }
     }
 
+    public override IEnumerator DeathProtocol(float chargeTime)
+    {
+        float timeLeftUntilDeath = chargeTime / _deathTimeMultiplier;
+        _playTheSEManager.PlayEnemyDeathSound();
+        yield return new WaitForSeconds(timeLeftUntilDeath);
+        _bombProtocol.BombCircleCheck();
+        _playTheSEManager.PlayMoneyDropSound();
+        _coinKeep.AdditionCoin();
+        Instantiate(_deathObject, transform.position, Quaternion.identity);
+        Destroy(this.gameObject);
+
+    }
+
     public void PlayerCollision()
     {
         Destroy(this.gameObject);

@@ -6,6 +6,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     [Header("吹き飛ぶ力")]
     [SerializeField] private float _force = 2;
+    [SerializeField, Header("盾持ちに突撃されたときの吹き飛び")]
+    private float _armorRushForce = 5;
     [SerializeField, Header("ステート管理のスクリプト")]
     private PlayerStateManager _playerState = default;
     [SerializeField, Header("レバブルのスクリプト")] private ControllerVibelation _viblration = default;
@@ -44,6 +46,12 @@ public class PlayerDamageKnockBack : MonoBehaviour
             SetDirection(_contactNormal, _force, collision.gameObject);
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
             Destroy(collision.gameObject);
+        }
+        else if (collision.gameObject.CompareTag("MediumArmor"))
+        {
+            _contactNormal = collision.contacts[0].normal;
+            SetDirection(_contactNormal, _armorRushForce, collision.gameObject);
+            _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         }
         else
         {

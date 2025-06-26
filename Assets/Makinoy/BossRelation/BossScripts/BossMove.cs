@@ -49,11 +49,11 @@ public class BossMove : EnemyMove
     [SerializeField, Header("接触判定のコライダー")]
     protected CircleCollider2D _circleCollider2D = default;
 
-    protected float[] _langeList ={ 0,15, 30};
+    protected float[] _langeList ={ 15,0, -15};
 
     protected float _enemyToPlayerDistance = 0;
 
-
+    protected CapsuleCollider2D _capsuleCollider2D = default;
     protected virtual void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
@@ -170,9 +170,36 @@ public class BossMove : EnemyMove
         _shotCoolTimer = 0;
     }
 
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+
+        Vector3 start = transform.position;
+
+        // プレイヤーへの基本方向
+        Vector3 baseDirection = (_playerObject.transform.position - transform.position).normalized;
+        Gizmos.color = Color.green;
+        Gizmos.DrawLine(start, start + baseDirection * 3);
+
+        // 各弾の方向（例えば3発の扇形発射）
+        for (int i = 0; i < _langeList.Length; i++)
+        {
+            Vector2 rotatedDir = Quaternion.AngleAxis(_langeList[i], Vector3.forward) * baseDirection;
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(start, start + (Vector3)rotatedDir * 3);
+        }
+    }
+
     public void JumpAtackToPlayer()
     {
+        _capsuleCollider2D.isTrigger = false;
+    }
+
+    public void ShowAttackArea()
+    {
         _fallAttackArea.SetActive(true);
+        _capsuleCollider2D = _fallAttackArea.GetComponent<CapsuleCollider2D>();
+        _capsuleCollider2D.isTrigger = true;
     }
 
 }

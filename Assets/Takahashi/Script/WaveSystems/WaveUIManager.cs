@@ -15,8 +15,6 @@ public class WaveUIManager : MonoBehaviour
     [SerializeField, Header("フェードのアニメータ")]
     private Animator _fadeAnimator = default;
 
-    [SerializeField]
-    private int _a = 0;
     public void PopText(string text, int count)
     {
         _waveTexts[count].text = text;
@@ -36,5 +34,10 @@ public class WaveUIManager : MonoBehaviour
     public void FadeOutImage()
     {
         _fadeAnimator.SetTrigger("FadeOut");
+    }
+
+    public void FadeInImage()
+    {
+        _fadeAnimator.SetTrigger("FadeIn");
     }
 }

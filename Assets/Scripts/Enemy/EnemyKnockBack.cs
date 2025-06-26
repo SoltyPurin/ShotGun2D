@@ -12,15 +12,19 @@ public class EnemyKnockBack : MonoBehaviour
     }
     protected float _powValue = default;
     protected float _force = default;
+    [SerializeField, Header("吹っ飛ばしの最低値")]
+    private float _minForce = 20;
+    [SerializeField, Header("吹っ飛ばしの乗算値")]
+    private float _forceMultiplier = 5;
     protected Vector2 _blowAwayDirection = default;
 
     public virtual void SetDirectionAndForce(Vector2 playerPos,float chargeTime)
     {
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
         //チャージ時間の乗を求める
-        _powValue = Mathf.Pow(chargeTime, 5f);
+        _powValue = Mathf.Pow(chargeTime, _forceMultiplier);
         //最低6からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
-        _force = Mathf.Lerp(20, _powValue, 0.5f);
+        _force = Mathf.Lerp(_minForce, _powValue, 0.5f);
         //敵のノックバックは初速最速で瞬間的に最高速度から抵抗に負けて減速するみたいなシステムにする
         //長距離飛ぶわけではないけど沢山飛ぶわけではない
         //3つプレイヤーに気づかせることでプレイヤーは面白いと感じる
