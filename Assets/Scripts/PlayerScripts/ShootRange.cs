@@ -109,7 +109,10 @@ public class ShootRange : MonoBehaviour
     private void StoneBlowAway(GameObject hitObject, float chargeTime)
     {
         SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
-        stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+        if(stoneBlowAway != null)
+        {
+            stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+        }
     }
 
     private void BossHitObject(GameObject hitObject, float chargeTime)
@@ -126,8 +129,11 @@ public class ShootRange : MonoBehaviour
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
         ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
-        armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal);
-        armorTakeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
+        if(armorKnockback != null)
+        {
+            armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal);
+            armorTakeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
+        }
     }
 
     private void NormalHitObject(GameObject hitObject, float chargeTime)
