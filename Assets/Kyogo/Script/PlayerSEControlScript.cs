@@ -97,10 +97,11 @@ public class PlayerSEControlScript : MonoBehaviour
         //発射音の管理--------------------------------------------------------------------------------
         float currentCharge = _inputPlayerShot.ChargeValue;
         bool canPlaySound = charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState == PlayerState.Normal) && _inputPlayerShot.ShootState == ShootState.CanShoot;
+        Debug.Log(canPlaySound);
         if (canPlaySound)
         {
             audioSource.Stop();
-            
+
             if (currentCharge / 2 > Shotgun_Shot_Large)
             {
                 audioSource.PlayOneShot(shotSE_Large); // 大きい発射音
