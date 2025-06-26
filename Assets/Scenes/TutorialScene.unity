@@ -378,11 +378,11 @@ PrefabInstance:
     - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: '_waveList.Array.data[0]'
       value: 
-      objectReference: {fileID: 1222450798226720445, guid: 8ea2b710b0ba54f4ea658eac9ffd0c19, type: 3}
+      objectReference: {fileID: 1222450798226720445, guid: f4fcc72aab23193468cc04a2f95ce047, type: 3}
     - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: '_waveList.Array.data[1]'
       value: 
-      objectReference: {fileID: 6627640994585133265, guid: f4fcc72aab23193468cc04a2f95ce047, type: 3}
+      objectReference: {fileID: 6627640994585133265, guid: 8ea2b710b0ba54f4ea658eac9ffd0c19, type: 3}
     - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: '_waveList.Array.data[2]'
       value: 
@@ -534,6 +534,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4324d50ff1af52b428b6af34b8b029af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &799979856 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+  m_PrefabInstance: {fileID: 799979854}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d9a38aa93c544349b0d81d82a0196e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &867546776
@@ -768,6 +779,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 124990275916671499, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: _waveManager
+      value: 
+      objectReference: {fileID: 799979856}
     - target: {fileID: 1011540413503994021, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -777,6 +792,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2833050859777067891, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4616769739892607709, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
