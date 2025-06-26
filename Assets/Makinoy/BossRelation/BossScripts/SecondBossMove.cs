@@ -23,7 +23,7 @@ public class SecondBossMove : BossMove
         if (_initBossForm == BossForm.Second)
         {
             StateAction();
-            if (!_isChangeFallAreaSize)
+            if (!_isChangeFallAreaSize)//FallAreaのサイズ変更とBossのスプライト変更
             {
                 _isChangeFallAreaSize = true;
                 _fallAttackArea.transform.localScale = new Vector2(10, 12);

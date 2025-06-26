@@ -567,6 +567,8 @@ MonoBehaviour:
   _rigidbody: {fileID: 1038184963}
   _playerKnockBack: {fileID: 1038184965}
   _playerStateManger: {fileID: 0}
+  _inputPlayerShot: {fileID: 0}
+  _minMoveSpeed: 0.1
 --- !u!212 &1038184959
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -729,6 +731,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerObject: {fileID: 1038184957}
   _playerMove: {fileID: 1038184958}
+  _playerState: {fileID: 0}
 --- !u!114 &1038184966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -742,9 +745,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _force: 17
+  _armorRushForce: 5
   _playerState: {fileID: 0}
   _viblration: {fileID: 0}
   _coinKeep: {fileID: 0}
+  _collider: {fileID: 0}
 --- !u!114 &1038184967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -762,6 +767,8 @@ MonoBehaviour:
   _segments: 60
   _angle: 90
   _maxRange: 15
+  _swingWidth: 15
+  _swingTime: 10
 --- !u!114 &1038184968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -784,6 +791,7 @@ MonoBehaviour:
   _coinKeep: {fileID: 0}
   _stateManager: {fileID: 0}
   _bulletPool: {fileID: 0}
+  _overHeat: {fileID: 0}
   _playerObject: {fileID: 1038184957}
   _muzzleFlashAnimation: {fileID: 0}
 --- !u!114 &1038184969
@@ -1476,14 +1484,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06406e26251977e449047a4b2e1a574f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _moveSpeed: 5
+  _keepDistance: 0
   _bossAnimator: {fileID: 0}
   _needApproachDistance: 6
   _jumpAttackDistance: 5
-  _bulletObject: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  _bulletObject:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _fallAttackArea: {fileID: 0}
   _shotCoolTime: 1
-  _moveSpeed: 5
-  _lange: 4
+  _secondBossMOve: {fileID: 0}
+  _circleCollider2D: {fileID: 0}
 --- !u!1001 &1999007582900784067
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1583,7 +1596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &3651870311604235583
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1867,8 +1880,17 @@ MonoBehaviour:
   _damageMultiplier: 499
   _minDamage: 200
   _explosionMultiplier: 1500
-  _ultMultiplier: 1500
   _deathTimeMultiplier: 2.5
+  _enemyMove: {fileID: 0}
+  _hpUI: {fileID: 0}
+  _deathObject: {fileID: 0}
+  _damageAnimator: {fileID: 0}
+  _ultMultiplier: 1500
+  _fallDamage: 1000
+  _stoneDamage: 700
+  _collider: {fileID: 0}
+  _bossMove: {fileID: 0}
+  _secondBossMove: {fileID: 0}
 --- !u!50 &8147800090388512457
 Rigidbody2D:
   serializedVersion: 4

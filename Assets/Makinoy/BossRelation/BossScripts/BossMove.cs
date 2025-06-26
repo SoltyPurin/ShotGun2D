@@ -14,6 +14,7 @@ public class BossMove : EnemyMove
         Approach,//プレイヤーに接近
         Shot,//遠距離攻撃
         JumpAtack,//近距離攻撃
+        SpecialMove,//必殺技
         Drop //落下中
     }
     protected BossForm _initBossForm = BossForm.First;
@@ -25,6 +26,7 @@ public class BossMove : EnemyMove
 
     protected float _shotCoolTimer = 2.0f;
     protected bool _canShot = false;
+    protected bool _isSecondForm = false;
     [SerializeField,Header("ボスの攻撃用アニメーター")]
     protected Animator _bossAnimator;
 
@@ -49,10 +51,12 @@ public class BossMove : EnemyMove
     [SerializeField, Header("接触判定のコライダー")]
     protected CircleCollider2D _circleCollider2D = default;
 
+
     protected float[] _langeList ={ 15,0, -15};
 
     protected float _enemyToPlayerDistance = 0;
 
+    protected CircleCollider2D _bossCollider2D = default;
     protected CapsuleCollider2D _capsuleCollider2D = default;
     protected virtual void Start()
     {
@@ -66,6 +70,7 @@ public class BossMove : EnemyMove
     public void ChangeBossForm()
     {
         _initBossForm = BossForm.Second;
+        _isSecondForm = true;
     }
 
     private void FixedUpdate()
@@ -129,17 +134,29 @@ public class BossMove : EnemyMove
                 if (!_fallAttackArea.activeSelf)//当たり判定のポジション設定
                 {
                     _fallAttackArea.transform.position = new Vector2(transform.position.x,
-                        transform.position.y - 3);
+                        transform.position.y - 2);
                 }
                 _bossAnimator.SetTrigger("IsFall");
                 break;//近距離攻撃
 
+            case BossState.SpecialMove:
+
+                break;
+
         }
 
     }
-    public void OnAttackEnd()
+    public void OnAttackEnd()//Animationの終了後にState遷移
     {
-        _currentState = BossState.Stop;//Animationの終了後にState遷移
+        _bossCollider2D.isTrigger = false;
+        if (_enemyToPlayerDistance <= _jumpAttackDistance)
+        {
+            return;
+        }
+        else
+        {
+            _currentState = BossState.Stop;
+        }    
     }
 
     public virtual void InStop()
@@ -197,8 +214,10 @@ public class BossMove : EnemyMove
 
     public void ShowAttackArea()
     {
-        _fallAttackArea.SetActive(true);
+        _fallAttackArea.SetActive(true); 
+        _bossCollider2D = gameObject.GetComponent<CircleCollider2D>();
         _capsuleCollider2D = _fallAttackArea.GetComponent<CapsuleCollider2D>();
+        _bossCollider2D.isTrigger = true;
         _capsuleCollider2D.isTrigger = true;
     }
 

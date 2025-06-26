@@ -47,11 +47,4 @@ public class BossAttackFunction : MonoBehaviour
         _bossMove.EnemyState = EnemyState.knockback;
     }
 
-    /// <summary>
-    /// ボスが移動できるようにするメソッド
-    /// </summary>
-    public void BossCanMove()
-    {
-        _bossMove.EnemyState = EnemyState.move;
-    }
 }
