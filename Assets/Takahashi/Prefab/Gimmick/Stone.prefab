@@ -206,6 +206,7 @@ GameObject:
   - component: {fileID: 8176478725482217046}
   - component: {fileID: 3626034810493884392}
   - component: {fileID: 413403492753340308}
+  - component: {fileID: 4944104482548958280}
   m_Layer: 0
   m_Name: Stone
   m_TagString: Stone
@@ -363,6 +364,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4944104482548958280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7489009533188883926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd324c9af0a5ca44cb916c705ba9b641, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 413403492753340308}
+  _enemyTakeDamage: {fileID: 0}
 --- !u!1 &8499944262210331792
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,8 +405,8 @@ Transform:
   m_GameObject: {fileID: 8499944262210331792}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 4, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8636228454470099328}
@@ -436,13 +451,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
-  m_Sprite: {fileID: -75292869, guid: 29e21165cb3ae334d969d4be634eaa9e, type: 3}
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 5080074263285852504, guid: f88b3f088c7c3c74eb46b027198d0130, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.8828125, y: 1}
+  m_Size: {x: 1.28, y: 1.28}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

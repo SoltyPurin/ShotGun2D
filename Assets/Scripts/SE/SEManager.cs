@@ -10,9 +10,11 @@ public class SEManager : MonoBehaviour
     private AudioSource _shield_audioSource = default;//オーディオソース
     [SerializeField,Header("落下音用")]
     private AudioSource _fall_audioSource = default;//オーディオソース
+    [SerializeField,Header("轢殺音用")]
+    private AudioSource _roadKillAudioSource = default; //オーディオソース
     [SerializeField, Header("ダメージ系")]
     private AudioClip _enemyDamageSE = default;//ダメージ音
-    [SerializeField]
+    [SerializeField,Header("死亡音")]
     private AudioClip _enemyDeathSE = default;//死亡音
     [SerializeField]
     private AudioClip _bossDeathSE = default;//死亡音
@@ -58,8 +60,9 @@ public class SEManager : MonoBehaviour
 
     public void PlayRoadKill()
     {
-        _audioSource.PlayOneShot(_roadkillSE);
+        _roadKillAudioSource.PlayOneShot(_roadkillSE);
     }
+
     //射撃音--------------------------------------------------------------------------------
     public void PlayEnemyShotSound()
     {

@@ -4,6 +4,7 @@ public enum PlayerState
 {
     Normal,
     KnockBack,
+    DamageKnockBack,
     Ultimate,
     Fall
 }
@@ -13,10 +14,6 @@ public class PlayerStateManager : MonoBehaviour
 {
     private PlayerState _playerState = PlayerState.Normal;
 
-    private void Update()
-    {
-        Debug.Log(_playerState);
-    }
     public PlayerState PlayerState
     {
         get { return _playerState; }
@@ -40,5 +37,10 @@ public class PlayerStateManager : MonoBehaviour
     public void KnockBackingState()
     {
         _playerState = PlayerState.KnockBack;
+    }
+
+    public void DamageKnockBackState()
+    {
+        _playerState = PlayerState.DamageKnockBack;
     }
 }

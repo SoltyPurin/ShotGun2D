@@ -12,7 +12,10 @@ public class BombProtocol : MonoBehaviour
 
     [Header("爆発の力")]
     [SerializeField] private float _bombPower = 5f;
+    [SerializeField,Header("爆発で敵に与えるダメージ")]
     private float _bombEnemyPower = 2f;
+    [SerializeField, Header("爆発で弱点に与えるダメージ")]
+    private float _weekDamage = 4;
     [Header("ダメージ処理を行うスクリプト")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
 
@@ -25,6 +28,7 @@ public class BombProtocol : MonoBehaviour
     private readonly string ENEMYTAGNAME = "Enemy";
 
     private readonly string BOSSTAGNAME = "Boss";
+
 
     private void Start()
     {
@@ -44,24 +48,29 @@ public class BombProtocol : MonoBehaviour
                 Vector3 direction = (collision.transform.position- this.transform.position).normalized;
                 knockback.SetDirection(direction, _bombPower,this.gameObject);
                 _takeDamage.PlayerCollision();
-                _playTheBombEffect.BombEffect(transform.position);
-                _playeTheSEManager.PlayBombSound();
                 BombCircleCheck();
             }
         }
-
-        bool canBomb = _isBlowing && (collision.gameObject.CompareTag(ENEMYTAGNAME) || collision.gameObject.CompareTag(BOSSTAGNAME));
-        if (canBomb)
+        else
         {
-            BombCircleCheck();
-            _takeDamage.NormalDeath();
-            _playTheBombEffect.BombEffect(transform.position);
-            _playeTheSEManager.PlayBombSound();
+            if (_isBlowing)
+            {
+                BombCircleCheck();
+                _takeDamage.NormalDeath();
+
+            }
         }
+
+        //bool canBomb = _isBlowing && (collision.gameObject.CompareTag(ENEMYTAGNAME) || collision.gameObject.CompareTag(BOSSTAGNAME));
+        //if (canBomb)
+        //{
+        //}
     }
 
     public void BombCircleCheck()
     {
+        _playTheBombEffect.BombEffect(transform.position);
+        _playeTheSEManager.PlayBombSound();
         float t = Mathf.Clamp01(_bombEnemyPower / 2f);
         float radius = Mathf.Lerp(10f, 3f, t);
         float maxAngle = Mathf.Lerp(5f, 90f, t);
@@ -71,7 +80,6 @@ public class BombProtocol : MonoBehaviour
         foreach (Collider2D hit in hits)
         {
             if (hit.gameObject == this.gameObject) continue;
-            Debug.Log(hit.gameObject.name);
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = Vector2.right;
             float angle = Vector2.Angle(forward, directionToTarget);
@@ -80,6 +88,16 @@ public class BombProtocol : MonoBehaviour
             {
                 BombTakeDamage bombTakedamage = hitObject.GetComponent<BombTakeDamage>();
                 bombTakedamage.NormalDeath();
+            }
+            else if (hit.gameObject.CompareTag("WeekPoint"))
+            {
+                EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
+                EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
+                if (takeDamage != null)
+                {
+                    knockback.SetDirectionAndForce((Vector2)transform.position, _bombEnemyPower);
+                    takeDamage.SetExplosionDamgage(_weekDamage);
+                }
             }
             else
             {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using UnityEngine;
 
@@ -7,6 +8,15 @@ using UnityEngine;
 /// </summary>
 public class WaveManager : MonoBehaviour
 {
+    #region 変数
+    private enum WaveType
+    {
+        Normal,
+        Tutorial,
+    }
+    [SerializeField, Header("ウェーブのタイプ")]
+    private WaveType _waveType = WaveType.Normal;
+
     [SerializeField, Header("ウェーブリスト")]
     private List<Wave> _waveList;
 
@@ -20,30 +30,51 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private ScoreManager _scoreManager = default;
     [SerializeField]
-    private EndManager _endManager = default;
+    private SceneTransitionManager _sceneTransitionManager = default;
+
+    [SerializeField, Header("次に遷移するシーン")]
+    private string _nextSceneName = default;
+    public string NextSceneName
+    {
+        get { return _nextSceneName; }
+    }
 
     [SerializeField, Header("遷移にかかる時間")]
     private float _transitionInterval = 3.0f;
     [SerializeField]
     private float _bossTransitionInterval = 5.0f;
 
+    //ウェーブプレハブを格納する用のリスト
     private  List<Wave> _cloneList = new List<Wave>();
     private int _cloneIndex = 0;
     private float _transitionTimer = 0.0f;
-    [HideInInspector]
-    public bool _listEnd = false;
-    [HideInInspector]
-    public bool _canTransition = true;
+    //ウェーブが終了したか
+    private bool _listEnd = false;
+    public bool ListEnd
+    {
+        get { return _listEnd; }
+    }
+    //ウェーブ遷移可能かどうか
+    private bool _canTransition = true;
+    private bool _startWave = false;
+    public bool CanTransition
+    {
+        get { return _canTransition; }
+    }
+    //ボスウェーブかどうか
     private bool _isBossWave = false;
     public bool IsBossWave
     {
         get { return _isBossWave; }
     }
 
+    //各種定数
     private const float CUT_ON_TIME = 1.0f;
     private const float CUT_ON_VALUE = 1000f;
     private const float CUT_OFF_TIME = 3.0f;
     private const float FADE_OUT_TIME = 3.0f;
+
+    #endregion
 
     #region シングルトン化
     [HideInInspector]
@@ -64,20 +95,23 @@ public class WaveManager : MonoBehaviour
 
     private void Start()
     {
+        //数値の初期化
         _transitionTimer = 0.0f;
         _cloneList.Clear();
-        StartWave(_cloneIndex);
     }
 
     private void FixedUpdate()
     {
-        if(_canTransition)
+        if (_startWave)
         {
-            WaveDelete();
-        }
-        else
-        {
-            WaveTransition();
+            if (_canTransition)
+            {
+                WaveDelete();
+            }
+            else
+            {
+                WaveTransition();
+            }
         }
     }
 
@@ -85,30 +119,42 @@ public class WaveManager : MonoBehaviour
     /// ウェーブを開始する用のメソッド
     /// </summary>
     /// <param name="index">index番目のウェーブを複製しcloneListに格納する。</param>
-    private void StartWave(int index)
+    public void StartWave(int index)
     {
+        if(!_startWave)
+        {
+            _startWave = true;
+        }
+
         //ウェーブタイプによって挙動を変える
         int waveCount = index + 1;
         //ボスウェーブだった場合、BOSSと表示しBGMを変える。
         if (_waveList[index]._waveType == Wave.WaveType.Boss)
         {
             _isBossWave = true;
-            _uiManager.TextChange("BOSS");
-            _uiManager.HiddenText();
+            _uiManager.TextChange("BOSS", 0);
+            _uiManager.HiddenText(0);
             _bgmControll.BGM_Start(1);
         }
         else
         //普通のウェーブだった場合、現在ウェーブ数を表示する。
         {
-            _uiManager.TextChange("Wave " + waveCount);
-            _uiManager.HiddenText();
-
             //初回だった場合BGMを流すよ
             if (index == 0)
             {
                 _bgmControll.BGM_Start(0);
             }
+            switch (_waveType)
+            {
+                case WaveType.Normal:
+                    _uiManager.TextChange("Wave " + waveCount, 0);
+                    _uiManager.TextChange(waveCount + " / " + _waveList.Count, 1);
+                    _uiManager.HiddenText(0);
+                    _uiManager.HiddenText(1);
+                    break;
+            }
         }
+        //Listにウェーブプレハブをコピーし追加
         _cloneList.Add((Wave)Instantiate(_waveList[index]));
     }
 
@@ -147,6 +193,7 @@ public class WaveManager : MonoBehaviour
         //ウェーブがまだ残っているなら次のウェーブへ
         if(_waveIndex < (_waveList.Count - 1))
         {
+            //それぞれの指標をプラスする
             _waveIndex++;
             _cloneIndex++;
             _canTransition = false;
@@ -157,7 +204,11 @@ public class WaveManager : MonoBehaviour
         {           
             _listEnd = true;
             _scoreManager.TextAlpha(true);
-            _endManager._state = EndManager.EndState.FadeOut;
+            if(_waveType != WaveType.Tutorial)
+            {
+                _scoreManager.ScoreCalculation();
+            }
+            _sceneTransitionManager._state = SceneTransitionManager.TransitionState.FadeOut;
         }
     }
 
@@ -181,11 +232,11 @@ public class WaveManager : MonoBehaviour
             //ウェーブタイプがBOSSの場合、今流れているBGMをフェードアウトさせる。
             if(_transitionTimer <= 0)
             {
-                Debug.Log("BOSS");
-                _uiManager.PopText("WAVE CLEAR");
+                _uiManager.PopText("WAVE CLEAR", 0);
                 _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
                 _scoreManager.TextAlpha(true);
             }
+            //timerの値が_bossTransitionInterval以上になったらbgmをフェードインさせる。
             else if(_transitionTimer >= _bossTransitionInterval)
             {
                 _transitionTimer = 0;
@@ -200,13 +251,20 @@ public class WaveManager : MonoBehaviour
                 _transitionTimer += Time.deltaTime;
             }
         }
+        //Bossウェーブでない場合
         else
         {
+            //ウェーブが終わったらWaveClearと表示し、BGMをハイカットし、タイマーを止める。
             if (_transitionTimer <= 0)
             {
-                _uiManager.PopText("WAVE CLEAR");
+                switch (_waveType)
+                {
+                    case WaveType.Normal:
+                        _uiManager.PopText("WAVE CLEAR", 0);
+                        _scoreManager.TextAlpha(true);
+                        break;
+                }
                 _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
-                _scoreManager.TextAlpha(true);
             }
             else if (_transitionTimer >= _transitionInterval)
             {
@@ -214,7 +272,12 @@ public class WaveManager : MonoBehaviour
                 _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
                 StartWave(_waveIndex);
                 _canTransition = true;
-                _scoreManager.TextAlpha(false);
+                switch (_waveType)
+                {
+                    case WaveType.Normal:
+                        _scoreManager.TextAlpha(false);
+                        break;
+                }
             }
 
             if(!_canTransition)

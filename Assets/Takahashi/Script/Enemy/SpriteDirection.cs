@@ -1,14 +1,18 @@
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
+/// <summary>
+/// プレイヤースプライトを、右スティックの入力によって変更する用のクラス
+/// </summary>
 public class SpriteDirection : MonoBehaviour
 {
+    //右向きか、左向きかを保存するenum
     private enum Direction
     {
         Right,
         Left,
     }
 
+    //回転軸をどうするか
     private enum Shaft
     {
         X,
@@ -29,11 +33,7 @@ public class SpriteDirection : MonoBehaviour
     private Vector3 _rotationRe = Vector3.zero;
     void Start()
     {
-        if(_playerAiming == null)
-        {
-            Debug.LogError("PlayerAimingが取得されていません");
-        }
-
+        //回転軸の変更
         switch (_shaft)
         {
             case Shaft.X:
@@ -47,8 +47,10 @@ public class SpriteDirection : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //エイム方向を取得
         float direction = Mathf.Sign(_playerAiming.Direction.x);
 
+        //エイム方向が現在と反対を向いた時のみスプライトを反転する。
         switch (_state)
         {
             case Direction.Right:
@@ -66,12 +68,18 @@ public class SpriteDirection : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 右を向く用のメソッド
+    /// </summary>
     private void TurnRight()
     {
         _sprite.transform.localRotation = Quaternion.Euler(_rotation);
         _state = Direction.Right;
     }
 
+    /// <summary>
+    /// 左を向く用のメソッド
+    /// </summary>
     private void TurnLeft()
     {
         _sprite.transform.localRotation = Quaternion.Euler(_rotationRe);

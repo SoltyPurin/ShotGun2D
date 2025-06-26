@@ -1,9 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class EndManager : MonoBehaviour
+/// <summary>
+/// ウェーブを終了する際に使用するクラス
+/// </summary>
+public class SceneTransitionManager : MonoBehaviour
 {
-    public enum EndState
+    //シーン遷移に必要なenum
+    public enum TransitionState
     {
         Normal,
         FadeOut,
@@ -11,9 +15,9 @@ public class EndManager : MonoBehaviour
     }
 
     [SerializeField, Header("取得系")]
-    private ScoreManager _scoreManager = default;
-    [SerializeField]
     private WaveUIManager _waveUIManager = default;
+    [SerializeField]
+    private  WaveManager _waveManager = default;
     [SerializeField]
     private BGMControl_Ver2 _bgmControll = default;
 
@@ -21,17 +25,11 @@ public class EndManager : MonoBehaviour
     private float _transitionTime = 5.0f;
     private float _sceneTransitionTime = 3.0f;
 
-    [SerializeField, Header("次に遷移するシーン")]
-    private string _nextScene = default;
-
-    [SerializeField, Header("オーディオソース")]
+    [SerializeField, Header("フェードアウト音に使うオーディオソース")]
     private AudioSource _audioSource = default;
 
     [SerializeField, Header("遷移時の音")]
     private AudioClip _audioClip = default;
-
-    [SerializeField, Header("デストロイしないようにする？")]
-    private bool _dontDestroy = true;
 
     [HideInInspector]
     private float _score = 0;
@@ -40,36 +38,16 @@ public class EndManager : MonoBehaviour
         get { return _score; }
     }
     [HideInInspector]
-    public EndState _state = EndState.Normal;
+    public TransitionState _state = TransitionState.Normal;
     [HideInInspector]
     public bool _transition = false;
 
     private float _timer = 0;
     private bool _sceneLoadTransition = false;
 
-    #region シングルトン化
-    [HideInInspector]
-    public static EndManager _instance;
-
-    private void Awake()
-    {
-        if (_instance == null)
-        {
-            _instance = this;
-            if (_dontDestroy)
-            {
-                DontDestroyOnLoad(gameObject);
-            }
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-    #endregion
-
     private void Start()
     {
+        //数値の初期化
         _score = 0;
         _timer = 0;
         _transition = false;
@@ -77,40 +55,31 @@ public class EndManager : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //シーン遷移をswitchによって管理
         switch (_state)
         {
-            case EndState.Normal:
+            case TransitionState.Normal:
                 break;
 
-            case EndState.FadeOut:
+            case TransitionState.FadeOut:
                 GameFadeOut();
                 break;
 
-            case EndState.SceneTransition:
+            case TransitionState.SceneTransition:
                 SceneTransition();
                 break;
         }
     }
 
-    public void FinishStage()
-    {
-        if(_scoreManager != null)
-        {
-            _score = _scoreManager.ScoreCalculation();
-            if (_nextScene != "")
-            {
-                SceneManager.LoadScene(_nextScene);
-            }
-        }
-
-        
-    }
-
+    /// <summary>
+    /// ウェーブ終了からフェードアウトまでの管理用のメソッド
+    /// </summary>
     private void GameFadeOut()
     {
+        //_timerが_transitionTime以上になったらフェードアウトさせる。
         if(_timer <= 0)
         {
-            _waveUIManager.PopText("VICTORY");
+            _waveUIManager.PopText("VICTORY", 0);
         }
         else if(_timer >= _transitionTime)
         {
@@ -118,19 +87,23 @@ public class EndManager : MonoBehaviour
             _waveUIManager.FadeOutImage();
             _audioSource.PlayOneShot(_audioClip);
             _bgmControll.BGMFade_Out(1, 0);
-            _state = EndState.SceneTransition;
+            _state = TransitionState.SceneTransition;
             return;
         }
 
         _timer += Time.deltaTime;
     }
 
+    /// <summary>
+    /// フェードアウト後からシーン遷移までの管理用メソッド
+    /// </summary>
     private void SceneTransition()
     {
+        //_timerが_sceneTransitionTime以上になったらシーンを移動する。
         if(_timer >= _sceneTransitionTime)
         {
             _timer = 0;
-            FinishStage();
+            SceneManager.LoadScene(_waveManager.NextSceneName);
             return;
         }
 

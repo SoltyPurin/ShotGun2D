@@ -1,7 +1,11 @@
 using UnityEngine;
 
+/// <summary>
+/// 敵の出現アニメーションを管理するクラス
+/// </summary>
 public class EnemySpawnAnim : MonoBehaviour
 {
+    //アニメーションのステータス
     public enum AnimState
     {
         Wait,
@@ -38,14 +42,20 @@ public class EnemySpawnAnim : MonoBehaviour
 
     private void Start()
     {
+        //初期化
         _timer = 0.0f;
         
+        //出てくる前の敵の当たり判定を消し、移動しないようにする。
         _enemyCollider.enabled = false;
         _enemyMove.EnemyState = EnemyState.knockback;
+
+        //敵のHPインジゲーターを見えなくする。
         if (_spriteCanvas != null)
         {
             _spriteCanvas.enabled = false;
         }
+
+        //敵のスプライトを全て見えなくする。
         foreach (SpriteRenderer sr in _spriteRenderers)
         {
             if (sr != null)
@@ -57,6 +67,7 @@ public class EnemySpawnAnim : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //switchを使い、stateによってアニメーションの遷移を管理
         switch(_state)
         {
             case AnimState.Wait:
@@ -70,10 +81,16 @@ public class EnemySpawnAnim : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 出現地点を予告するアニメーションを管理するメソッド。
+    /// _spawnTimeによって出てくるまでの時間を変えられる。
+    /// </summary>
     private void NoticeTimer()
     {
+        //タイマーの値が_spawnTime以上になったら敵出現アニメーションの方に遷移
         if (_timer >= _spawnTime)
         {
+            //_spriteRenderers内にあるスプライト全てを見えるようにする。
             foreach (SpriteRenderer sr in _spriteRenderers)
             {
                 if (sr != null)
@@ -90,9 +107,14 @@ public class EnemySpawnAnim : MonoBehaviour
         _timer += Time.deltaTime;
     }
 
+    /// <summary>
+    /// 敵がポップしてから判定やHPバーが表示されるまでを管理するメソッド。
+    /// _enableColliderTimeによって出てくるまでの時間を変えられます。
+    /// </summary>
     private void SpawnTimer()
     {
-        if(_timer >= _enableColliderTime)
+        //タイマーの値が_enableColliderTime以上になったら敵出現アニメーションの方に遷移
+        if (_timer >= _enableColliderTime)
         {
             _enemyCollider.enabled = true;
             _enemyMove.EnemyState = EnemyState.move;
@@ -108,12 +130,18 @@ public class EnemySpawnAnim : MonoBehaviour
         _timer += Time.deltaTime;
     }
 
+    /// <summary>
+    /// スポーンを開始させるメソッド
+    /// </summary>
     public void StartAnim()
     {
         _spawnPoint.SetTrigger("Spawn");
         _state = AnimState.SpawnNotice;
     }
 
+    /// <summary>
+    /// 予告ゾーンを消し、敵がポップするアニメーションを再生させるためのメソッド
+    /// </summary>
     private void PopAnim()
     {
         _spawnPoint.SetTrigger("Wait");

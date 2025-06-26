@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +11,9 @@ public class ScoreManager : MonoBehaviour
     [SerializeField]
     private Text _timeText = default;
 
+    [SerializeField, Header("スコアキーパー")]
+    private GetScoreManager _getScoreManager = default;
+
     [SerializeField, Header("テキストの透明度")]
     private float _textAlpha = 0.5f;
 
@@ -22,6 +24,7 @@ public class ScoreManager : MonoBehaviour
     private float _minute = 0;
     private float _second = 0;
     private float _oldSecond = 0;
+    private float _timer = 0;
 
     [SerializeField, Header("タイム計測する？")]
     private bool _timerActive = true;
@@ -51,6 +54,7 @@ public class ScoreManager : MonoBehaviour
         _second = 0;
         _oldSecond = 0;
 
+        //タイマーを使わない場合は何も表示しないようにする。
         if (!_timerActive)
         {
             _timeText.text = "";
@@ -71,23 +75,28 @@ public class ScoreManager : MonoBehaviour
     private void TimerChange()
     {
         //ウェーブ遷移中でない、もしくはウェーブが終わっていない間は時間を計測しテキストを変更
-        if (_waveManager._canTransition && !_waveManager._listEnd)
+        if (_waveManager.CanTransition && !_waveManager.ListEnd)
         {
             _scoreTimer += Time.deltaTime;
+            _timer += Time.deltaTime;
             _second = _scoreTimer;
 
+            //時間が60秒を超えたら、桁を繰り上がりさせる。
             if (_second >= 60.0f)
             {
                 _minute++;
                 _second = 0.0f;
+                _scoreTimer = 0.0f;
             }
 
+            //1秒単位で数値の変更があった場合のみタイマーの表記を変更する。
             if ((int)_second != (int)_oldSecond)
             {
                 _timeText.text = _minute.ToString("00") + ":" + ((int)_second).ToString("00");
             }
 
             _oldSecond = _second;
+
         }
     }
 
@@ -116,9 +125,13 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    public float ScoreCalculation()
+    /// <summary>
+    /// スコアを返すメソッド
+    /// </summary>
+    /// <returns>スコアをそのまま返します。現在はタイマーの値をそのまま返しますよ</returns>
+    public void ScoreCalculation()
     {
-        float score = Mathf.FloorToInt(_scoreTimer);
-        return score;
+        int score = Mathf.FloorToInt(_timer);
+        _getScoreManager.GetScore(score);
     }
 }

@@ -13,6 +13,13 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private PlayerKnockBack _playerKnockBack = default;
 
     [SerializeField] private PlayerStateManager _playerStateManger = default;
+
+    [SerializeField, Header("チャージ量を取得する")]
+    private InputPlayerShot _inputPlayerShot = default;
+
+    [SerializeField, Header("最低移動速度")]
+    private float _minMoveSpeed = 0.1f;
+    private float _chargeMoveMultiplier = 1;
     private void Start()
     {
         if(Gamepad.current == null)//コントローラーがない場合はリターン
@@ -26,9 +33,18 @@ public class PlayerMove : MonoBehaviour
     {
         bool isStateFall = _playerStateManger.PlayerState == PlayerState.Fall;
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
-        if (isStateFall || isStateKnockBack)
+        bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;
+        if (isStateFall || isStateKnockBack ||isStateDamageKnockBack)
         {
             return ; //落下中は操作不可能にするため早期リターン
+        }
+        if (_inputPlayerShot.IsPushShotButton)
+        {
+            CalcMoveMultiplier(_inputPlayerShot.ChargeValue);
+        }
+        else
+        {
+            _chargeMoveMultiplier = 1;
         }
         Move();//移動のメソッド呼び出し
     }
@@ -40,10 +56,20 @@ public class PlayerMove : MonoBehaviour
         //Vector3型に変換
         Vector3 moveDirection = new Vector3(input.x, input.y, 0f);
         ////ベロシティを移動方向*スピードで直接変更
-        _rigidbody.velocity = moveDirection * _playerMoveSpeed;
+        _rigidbody.velocity = moveDirection * _playerMoveSpeed * _chargeMoveMultiplier;
         if(input.x !=0 || input.y != 0)
         {
             _playerKnockBack.IsInputLeftStick = true;
         }
+    }
+
+    /// <summary>
+    /// チャージ量に応じて速度を下げるスクリプト
+    /// </summary>
+    /// <param name="chargeValue">チャージを入力してる時間</param>
+    private void CalcMoveMultiplier(float chargeValue)
+    {
+        float t = Mathf.Clamp01(chargeValue / 2); // maxChargeが2.0など
+        _chargeMoveMultiplier = _chargeMoveMultiplier = Mathf.Lerp(1.0f, _minMoveSpeed, t);
     }
 }

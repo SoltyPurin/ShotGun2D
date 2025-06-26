@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 9023249199071913800}
   - component: {fileID: 8701373894868034980}
   m_Layer: 0
-  m_Name: EndManager
-  m_TagString: EndManager
+  m_Name: SceneTransitionManager
+  m_TagString: SceneTransitionManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -45,14 +45,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5469ac53b3f83ae48bf0f593992ef268, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _scoreManager: {fileID: 0}
   _waveUIManager: {fileID: 0}
+  _waveManager: {fileID: 0}
   _bgmControll: {fileID: 0}
   _transitionTime: 5
-  _nextScene: EijiTestScene
   _audioSource: {fileID: 8701373894868034980}
   _audioClip: {fileID: 8300000, guid: 854f34b024e236849a52c186a9907212, type: 3}
-  _dontDestroy: 0
   _state: 0
   _transition: 0
 --- !u!82 &8701373894868034980
