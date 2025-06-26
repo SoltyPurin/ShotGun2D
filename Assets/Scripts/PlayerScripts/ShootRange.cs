@@ -33,6 +33,9 @@ public class ShootRange : MonoBehaviour
     [SerializeField, Header("最大チャージの時の揺れる速度")]
     private float _swingTime = 10;
 
+    [SerializeField, Header("弾が消えるエフェクト")]
+    private GameObject _destroyEffect = default;
+
     public float CalcChargeAngle(float chargeTime)
     {
         _chargeTime = chargeTime;
@@ -96,6 +99,11 @@ public class ShootRange : MonoBehaviour
         if(mirror != null)
         {
             mirror.Mirror(_chargeTime, _playerAiming.Direction);
+        }
+        else
+        {
+                Instantiate(_destroyEffect, hitObject.transform.position, Quaternion.identity);
+                Destroy(hitObject);
         }
     }
     private void StoneBlowAway(GameObject hitObject, float chargeTime)
