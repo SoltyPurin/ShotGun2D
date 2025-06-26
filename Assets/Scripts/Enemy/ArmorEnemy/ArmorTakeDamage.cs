@@ -3,15 +3,15 @@ using UnityEngine;
 public class ArmorTakeDamage : EnemyTakeDamage
 {
     [Header("ガードしてるかの判断用にスクリプト設定")]
-    [SerializeField] private ArmorKnockBack _armorKnockbackScript = default;
+    [SerializeField] protected ArmorKnockBack _armorKnockbackScript = default;
     [Header("ガードしたときに食らうダメージの乗算用数字")]
-    [SerializeField] private float _guardMultiplier = 250;
+    [SerializeField] protected float _guardMultiplier = 250;
     [SerializeField, Header("ガード時のエフェクト")]
-    private Animator _guardEffect = default;
+    protected Animator _guardEffect = default;
 
     [SerializeField,Header("ガードしたときの最低ダメージ")]
-    private float _guardMinDamage = 100;
-    private float _damage = 0;
+    protected float _guardMinDamage = 100;
+    protected float _damage = 0;
     public override void SetTakeDamege(float chargeTime,PlayerState state)
     {
         if (state == PlayerState.Ultimate)
