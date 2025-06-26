@@ -57,6 +57,7 @@ public class WaveManager : MonoBehaviour
     //ウェーブ遷移可能かどうか
     private bool _canTransition = true;
     private bool _startWave = false;
+    //falseだった場合はウェーブ遷移中trueでウェーブ中
     public bool CanTransition
     {
         get { return _canTransition; }

@@ -76,7 +76,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
         _damageVignette.Damage();
-        yield return new WaitForSecondsRealtime(0.25f);
+        yield return new WaitForSecondsRealtime(_invincibleTime);
         _isInvincible = false;
     }
 
