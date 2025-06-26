@@ -80,7 +80,6 @@ public class ShootShape : MonoBehaviour
     }
     public void FanShape(Vector3 direction,float chargeTime,float maxAngle)
     {
-        Debug.Log(maxAngle);
         _lenderer.startWidth = 0.1f;//ü‚Ì•
         _lenderer.endWidth = 0.1f;//ü‚Ì•
 
