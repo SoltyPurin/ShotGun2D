@@ -80,7 +80,8 @@ public class InputPlayerShot : MonoBehaviour
                                                   //チャージ時間は最大2秒なのでその中に収まるようにする
                     _chargeTime = Mathf.Clamp(_chargeTime, 0, 2);
                     _isCharge = true;//チャージしてる判定にする
-                    _shape.FanShape(_playerAiming.Direction, _chargeTime, _fan.CalcChargeAngle(_chargeTime) * 0.5f); ;
+                    _fan.CalcChargeAngle(_chargeTime);
+                    //_shape.FanShape(_playerAiming.Direction, _chargeTime, _fan.CalcChargeAngle(_chargeTime) * 0.5f); ;
                 }
                 //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
                 else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
