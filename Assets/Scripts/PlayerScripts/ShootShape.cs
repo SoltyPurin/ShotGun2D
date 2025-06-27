@@ -21,7 +21,7 @@ public class ShootShape : MonoBehaviour
 
         float t = Mathf.Clamp01(0.1f / 2f);
         float radius = Mathf.Lerp( 6.5f, _shootRange.MaxRange, t);
-        float maxAngle = Mathf.Lerp(85f,15f, t);
+        float maxAngle = Mathf.Lerp(90f,15f, t);
         float width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
 
 

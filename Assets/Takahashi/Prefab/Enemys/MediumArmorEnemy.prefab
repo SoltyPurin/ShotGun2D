@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 5890077565680599555}
   - component: {fileID: 4608362219287531237}
   - component: {fileID: 857378688344403450}
+  - component: {fileID: 8502912199271059002}
   m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
@@ -219,6 +220,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8502912199271059002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620174025693469183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6f2d2629f34a440969f2d3dd1ac79a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _armorMove: {fileID: 2106976858053371579}
+  _sprite: {fileID: 4608362219287531237}
 --- !u!1 &2168621064859826612
 GameObject:
   m_ObjectHideFlags: 0
@@ -911,12 +926,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1acd235f6449594498d6cfaca36a6d49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 40
+  _moveSpeed: 50
   _keepDistance: 0
   _armorRotation: {fileID: 8525266786350066813}
   _recoveryTime: 5
   _rushTime: 0.5
   _waitLimitTime: 5
+  _backSpeed: 40
+  _decSpeed: 10
+  _backTime: 0.3
+  _reservoirTime: 0.2
 --- !u!114 &3081958352932198646
 MonoBehaviour:
   m_ObjectHideFlags: 0

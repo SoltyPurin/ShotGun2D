@@ -35,7 +35,7 @@ public class EnemyMove : MonoBehaviour
         set { _enemyState = value; }
     }
 
-    private void Start()
+    public virtual void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
     }
