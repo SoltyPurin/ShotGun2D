@@ -152,22 +152,20 @@ public class PlayerDamageKnockBack : MonoBehaviour
             {
                 _force = _originForce;
                 _isKnockBacking = false;
-                switch(_oldState)
+                if(_oldState == PlayerState.Ultimate)
                 {
-                    case PlayerState.Ultimate:
-                        
-                        if(_coinKeep.UsefullCoin < _coinKeep.NeedUseUltimateCoin)
-                        {
-                            _playerState.NormalState();
-                        }
-                        else
-                        {
-                            _playerState.UltimateState();
-                        }
-                        break;
-                    case PlayerState.Normal:
+                    if (_coinKeep.UsefullCoin < _coinKeep.NeedUseUltimateCoin)
+                    {
                         _playerState.NormalState();
-                        break;
+                    }
+                    else
+                    {
+                        _playerState.UltimateState();
+                    }
+                }
+                else
+                {
+                    _playerState.NormalState();
                 }
             }
         }
