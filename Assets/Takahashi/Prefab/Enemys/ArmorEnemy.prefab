@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 129073237519369272}
   - component: {fileID: 5513560506135758637}
   - component: {fileID: 2502901149081779454}
+  - component: {fileID: 3411793780569027562}
   m_Layer: 6
   m_Name: ArmorEnemy
   m_TagString: Armor
@@ -191,8 +192,13 @@ MonoBehaviour:
   _moveSpeed: 20
   _keepDistance: 0
   _armorRotation: {fileID: 817009997125686460}
-  _changeRotationTime: 4
+  _recoveryTime: 5
   _rushTime: 1
+  _waitLimitTime: 5
+  _backSpeed: 100
+  _decSpeed: 20
+  _backTime: 0.5
+  _reservoirTime: 0.5
 --- !u!114 &7906090632137734389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,6 +212,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 2664016255502827421}
+  _minForce: 20
+  _forceMultiplier: 5
   _flont: 60
   _rotateChildren: {fileID: 2200436985500632281}
 --- !u!114 &5577378464611854927
@@ -227,6 +235,7 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 2664016255502827421}
   _hpUI: {fileID: 3665943506680681985}
+  _playerCoinDrop: {fileID: 3411793780569027562}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 3843811332470241739}
   _armorKnockbackScript: {fileID: 7906090632137734389}
@@ -383,6 +392,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 3222613166097271327}
   _enemyTakeDamage: {fileID: 5577378464611854927}
+--- !u!114 &3411793780569027562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2645171049969206999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6cab3b03ecebf4bbb10469fd71e009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
 --- !u!1 &2721772271296352545
 GameObject:
   m_ObjectHideFlags: 0

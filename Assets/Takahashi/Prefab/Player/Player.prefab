@@ -769,7 +769,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: -2311659948842064771, guid: 5a31004101f482b4abc9cf8433b0ad6e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1846,6 +1846,7 @@ GameObject:
   - component: {fileID: 5881697272432050811}
   - component: {fileID: 5805054188001678532}
   - component: {fileID: 6556513743430600266}
+  - component: {fileID: 7400905808707408290}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2077,6 +2078,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stateManager: {fileID: 5182742445779134991}
   _changeState: {fileID: 1986221706274936546}
+  _playerCoinDrop: {fileID: 7400905808707408290}
 --- !u!114 &6839498717324275558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2338,6 +2340,19 @@ MonoBehaviour:
   _heatSlider: {fileID: 0}
   _substructionMultiplier: 2
   _overHeatSubstructionMultiplier: 4
+--- !u!114 &7400905808707408290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7818330625537861996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6cab3b03ecebf4bbb10469fd71e009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
 --- !u!1 &7941919494106184781
 GameObject:
   m_ObjectHideFlags: 0
@@ -2545,7 +2560,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 3
   m_Sprite: {fileID: 21300026, guid: 0bd96f6f4899f644ea1ffd9b4735a5e6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

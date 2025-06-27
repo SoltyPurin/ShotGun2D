@@ -517,6 +517,7 @@ GameObject:
   - component: {fileID: 6113802471463070447}
   - component: {fileID: 5781265572620159207}
   - component: {fileID: 7253680547355407263}
+  - component: {fileID: 235323412207202290}
   m_Layer: 6
   m_Name: Slow
   m_TagString: Enemy
@@ -571,6 +572,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 8993745834543382895}
+  _minForce: 20
+  _forceMultiplier: 5
 --- !u!114 &200524836940845449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,6 +593,7 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 8993745834543382895}
   _hpUI: {fileID: 7380327548896226648}
+  _playerCoinDrop: {fileID: 235323412207202290}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 584199526075634233}
 --- !u!114 &4312116322597634551
@@ -741,6 +745,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 2869724502269468304}
   _enemyTakeDamage: {fileID: 200524836940845449}
+--- !u!114 &235323412207202290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7256754549358920131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6cab3b03ecebf4bbb10469fd71e009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
 --- !u!1 &8416660324212134203
 GameObject:
   m_ObjectHideFlags: 0
