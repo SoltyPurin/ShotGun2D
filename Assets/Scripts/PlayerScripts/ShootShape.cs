@@ -28,8 +28,10 @@ public class ShootShape : MonoBehaviour
         bool isMaxCharge = (_playerShot.ChargeValue >= 2);
         if (isMaxCharge)
         {
-            float pingPongValue = Mathf.PingPong(Time.time * _shootRange.SwingTime, _shootRange.SwingWidth);
-            _width= _shootRange.MinAngle + pingPongValue;
+            //float pingPongValue = Mathf.PingPong(Time.time * _shootRange.SwingTime, _shootRange.SwingWidth);
+            //_width = _shootRange.MaxAngle+pingPongValue;
+            _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.MaxAngle / 2));
+
         }
         else
         {

@@ -65,10 +65,10 @@ public class ShootRange : MonoBehaviour
         }
         else
         {
-            float pingpong = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
-            float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
-            float lerpValue = Mathf.Lerp(15, pingpong, blend);
-            _maxAngle = lerpValue;
+            _maxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
+            //float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
+            //float lerpValue = Mathf.Lerp(15, pingpong, blend);
+            //_maxAngle = lerpValue;
         }
         float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
         _width = Mathf.Tan(halfAngleRad) * _radius;
@@ -77,16 +77,14 @@ public class ShootRange : MonoBehaviour
 
     public void ShotgunHitCheck(float chargeTime)
     {
-        Vector2 size = new Vector2(_width * 2, _radius); // 横幅と奥行き
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _radius);
+        Vector2 center = (Vector3)transform.position + _playerAiming.Direction.normalized * (_radius / 2);
+        Vector2 size = new Vector2(_width * 2, _radius);
+        float angle = Mathf.Atan2(_playerAiming.Direction.y, _playerAiming.Direction.x) * Mathf.Rad2Deg - 90;
+
+        Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, angle);
 
         foreach (Collider2D hit in hits)
         {
-            Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
-            Vector2 forward = _playerAiming.Direction;
-            float angle = Vector2.Angle(forward, directionToTarget);
-            if (angle <= _maxAngle / 2)
-            {
                 GameObject hitObject = hit.gameObject;
                 if (hitObject.CompareTag("Stone"))
                 {
@@ -108,7 +106,6 @@ public class ShootRange : MonoBehaviour
                 {
                     NormalHitObject(hitObject, chargeTime);
                 }
-            }
         }
         _maxAngle = 15;
     }
@@ -174,8 +171,8 @@ public class ShootRange : MonoBehaviour
         // プレイヤーの位置（このスクリプトがアタッチされてるオブジェクト）
         Vector3 origin = transform.position;
 
+        Vector3 forward = new Vector3(_playerAiming.Direction.x, _playerAiming.Direction.y, 0).normalized;
         // プレイヤーの向き
-        Vector3 forward = transform.right; // 方向は場合によって変更
         float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
 
         Vector3 right = Quaternion.Euler(0, 0, 90) * forward; // プレイヤーの右方向
