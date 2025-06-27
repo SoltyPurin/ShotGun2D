@@ -1817,6 +1817,7 @@ MonoBehaviour:
   _lenderer: {fileID: 1853439131349850411}
   _shootRange: {fileID: 1207510284611377215}
   _playerShot: {fileID: 8742357024178393398}
+  _playerState: {fileID: 5182742445779134991}
 --- !u!1 &7818330625537861996
 GameObject:
   m_ObjectHideFlags: 0
@@ -1937,7 +1938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _force: 2
-  _armorRushForce: 5
+  _armorRushForce: 3
   _playerState: {fileID: 5182742445779134991}
   _viblration: {fileID: 3021245131291900058}
   _coinKeep: {fileID: 6446555401162115745}
@@ -2337,7 +2338,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerInput: {fileID: 8742357024178393398}
   _maxHeatValue: 9
-  _heatSlider: {fileID: 0}
   _substructionMultiplier: 2
   _overHeatSubstructionMultiplier: 4
 --- !u!114 &7400905808707408290
@@ -2497,6 +2497,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6338316888776618704}
   - component: {fileID: 7550977227147576714}
+  - component: {fileID: 8306448145923790061}
   m_Layer: 0
   m_Name: OT Shotgun 1
   m_TagString: Untagged
@@ -2562,7 +2563,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_Sprite: {fileID: 21300026, guid: 0bd96f6f4899f644ea1ffd9b4735a5e6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2572,6 +2573,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8306448145923790061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8655539475921127093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6662e4c4fe44f479293c2070f554a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overHeat: {fileID: 6556513743430600266}
+  _sprite: {fileID: 7550977227147576714}
 --- !u!1 &8731393291188924287
 GameObject:
   m_ObjectHideFlags: 0

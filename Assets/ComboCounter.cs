@@ -71,6 +71,7 @@ public class ComboCounter : MonoBehaviour
             {
                 CalcBonusTimeAndEffect();
                 _isContinuation = false;
+                _deathCounter = 0;
             }
         }
 
@@ -80,6 +81,8 @@ public class ComboCounter : MonoBehaviour
             if(_bonusContinuationTime <= 0)
             {
                 _playerMove.ResetMoveSpeed();
+                _isContinuationBonus = false;
+                _deathCounter = 0;
             }
 
         }
@@ -92,13 +95,13 @@ public class ComboCounter : MonoBehaviour
         {
             return;//前回の討伐数を上回ってなければリターン
         }
+        _playerMove.ResetMoveSpeed();
         _isContinuationBonus = true;
         _saveDeathCounter = _deathCounter;
-        _bonusContinuationTime = _deathCounter * 3;
+        _bonusContinuationTime = _deathCounter * 2;
         //+1しないと小数点以下になって減速するため足す
         _bonusStrengthOfEffect = 1+_deathCounter * 0.05f;
         _playerMove.BonusSet(_bonusStrengthOfEffect );
-        _deathCounter = 0;
     }
 
 }
