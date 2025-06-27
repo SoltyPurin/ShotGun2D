@@ -18,7 +18,11 @@ public class ShootRange : MonoBehaviour
     }
 
     [SerializeField, Header("最大チャージの最低射角")]
-    private int _minAngle = 25;
+    private int _minAngle = 15;
+    public int MinAngle
+    {
+        get { return _minAngle; }
+    }
 
     private float _maxAngle = default;
     public float MaxAngle
@@ -34,10 +38,18 @@ public class ShootRange : MonoBehaviour
 
 
     [SerializeField, Header("最大チャージの時の振れ幅、15に足す数字")]
-    private float _swingWidth = 20;
+    private float _swingWidth = 5;
+    public float SwingWidth
+    {
+        get { return _swingWidth; }
+    }
 
     [SerializeField, Header("最大チャージの時の揺れる速度")]
     private float _swingTime = 10;
+    public float SwingTime
+    {
+        get { return _swingTime; }
+    }
 
     [SerializeField, Header("弾が消えるエフェクト")]
     private GameObject _destroyEffect = default;

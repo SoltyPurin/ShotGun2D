@@ -1708,6 +1708,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _lenderer: {fileID: 1853439131349850411}
   _shootRange: {fileID: 1207510284611377215}
+  _playerShot: {fileID: 8742357024178393398}
 --- !u!1 &7818330625537861996
 GameObject:
   m_ObjectHideFlags: 0
@@ -1832,6 +1833,7 @@ MonoBehaviour:
   _viblration: {fileID: 3021245131291900058}
   _coinKeep: {fileID: 6446555401162115745}
   _collider: {fileID: 4522636124778168893}
+  _damageVignette: {fileID: 0}
   _invincibleTime: 0.5
 --- !u!114 &8742357024178393398
 MonoBehaviour:
@@ -1873,8 +1875,8 @@ MonoBehaviour:
   _playerAiming: {fileID: 5217797160776847579}
   _stateManager: {fileID: 5182742445779134991}
   _segments: 60
-  _angle: 90
   _maxRange: 15
+  _minAngle: 25
   _swingWidth: 15
   _swingTime: 10
   _destroyEffect: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
