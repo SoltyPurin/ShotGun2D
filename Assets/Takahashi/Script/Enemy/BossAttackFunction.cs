@@ -33,11 +33,12 @@ public class BossAttackFunction : MonoBehaviour
         _secondBossMove.JumpAtackToPlayer();
     }
 
-    public void ShowAttackArea()
+    public void JumpAtackStart()
     {
-        _bossMove.ShowAttackArea();
-        _secondBossMove.ShowAttackArea();
+        _bossMove.JumpAtacked();
+        _secondBossMove.JumpAtacked();
     }
+
 
     /// <summary>
     /// ボスを移動させなくするメソッド
@@ -47,4 +48,8 @@ public class BossAttackFunction : MonoBehaviour
         _bossMove.EnemyState = EnemyState.knockback;
     }
 
+    public void ChargeReady()
+    {
+        _bossMove.SpecialChargeReady();
+    }
 }
