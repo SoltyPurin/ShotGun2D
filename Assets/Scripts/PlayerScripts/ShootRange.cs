@@ -17,6 +17,9 @@ public class ShootRange : MonoBehaviour
         get { return _maxRange; }
     }
 
+    [SerializeField, Header("最大チャージの最低射角")]
+    private int _minAngle = 25;
+
     private float _maxAngle = default;
     public float MaxAngle
     {
@@ -28,6 +31,7 @@ public class ShootRange : MonoBehaviour
 
     //横幅
     private float _width = 0;
+
 
     [SerializeField, Header("最大チャージの時の振れ幅、15に足す数字")]
     private float _swingWidth = 20;
@@ -45,11 +49,11 @@ public class ShootRange : MonoBehaviour
         _radius = Mathf.Lerp(7f, _maxRange, _t); //最大距離
         if (chargeTime < 2)
         {
-            _maxAngle = Mathf.Lerp(90f, 15f, _t); //最大角
+            _maxAngle = Mathf.Lerp(90f, _minAngle, _t); //最大角
         }
         else
         {
-            float pingpong = 15 + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
+            float pingpong = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
             float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
             float lerpValue = Mathf.Lerp(15, pingpong, blend);
             _maxAngle = lerpValue;
