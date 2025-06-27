@@ -35,6 +35,7 @@ public class PlayerMove : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Debug.Log(_playerMoveSpeed);
         bool isStateFall = _playerStateManger.PlayerState == PlayerState.Fall;
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
         bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;
