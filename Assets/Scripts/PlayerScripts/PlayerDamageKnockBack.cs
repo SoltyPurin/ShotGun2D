@@ -8,25 +8,26 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     [Header("吹き飛ぶ力")]
     [SerializeField] private float _force = 2;
+
     [SerializeField, Header("盾持ちに突撃されたときの吹き飛び")]
     private float _armorRushForce = 5;
-    [SerializeField, Header("ステート管理のスクリプト")]
+
+    [SerializeField, Header("スクリプト取得")]
     private PlayerStateManager _playerState = default;
-    [SerializeField, Header("レバブルのスクリプト")] private ControllerVibelation _viblration = default;
-    private float _originForce = default;//吹き飛ぶ力を保存する
-    [SerializeField, Header("コインのスクリプト登録")]
+    [SerializeField] 
+    private ControllerVibelation _viblration = default;
+    [SerializeField]
     private CoinKeep _coinKeep = default;
+
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
     [SerializeField, Header("ダメージエフェクト")]
     private DamageVignett _damageVignette = default;
-    [SerializeField, Header("コイン落ちるアニメーター")]
-    private Animator _dropCoinAnimator = default;
-    [SerializeField, Header("アニメーターを登録してあるキャンバス")]
-    private GameObject _canvas = default;
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
+
     private bool _isInvincible = false;
+    private float _originForce = default;//吹き飛ぶ力を保存する
 
     private bool _isKnockBacking = false; //ノックバック中かを確認する
 
@@ -35,11 +36,12 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     private SEManager _seManager = default;
 
+    private PlayerState _oldState = default;
+
     private void Start()
     {
         _seManager = GameObject.FindWithTag("SEManager").GetComponent<SEManager>();
         _originForce = _force;
-        _canvas.SetActive(false);
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -80,13 +82,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
-        _canvas.SetActive(true);
         _damageVignette.Damage();
-        _dropCoinAnimator.SetTrigger("DropCoin");
-        yield return new WaitForSecondsRealtime(0.25f);
+        yield return new WaitForSecondsRealtime(_invincibleTime);
         _isInvincible = false;
-        _canvas.SetActive(false);
-        _dropCoinAnimator.ResetTrigger("DropCoin");
     }
 
     /// <summary>
@@ -106,6 +104,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ノックバック中でなければ処理
         if (!_isKnockBacking)
         {
+            _oldState = _playerState.PlayerState;
             _isKnockBacking = true;
             //チャージ時間の乗を求める
             float powValue = Mathf.Pow(power, 5f);
@@ -118,6 +117,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         else
         {
+            _oldState = _playerState.PlayerState;
             _isKnockBacking = true;
             _force = 1;
             Vector2 randomOffset = Random.insideUnitCircle.normalized * 0.2f;
@@ -152,7 +152,21 @@ public class PlayerDamageKnockBack : MonoBehaviour
             {
                 _force = _originForce;
                 _isKnockBacking = false;
+                if(_oldState == PlayerState.Ultimate)
+                {
+                    if (_coinKeep.UsefullCoin < _coinKeep.NeedUseUltimateCoin)
+                    {
+                        _playerState.NormalState();
+                    }
+                    else
+                    {
+                        _playerState.UltimateState();
+                    }
+                }
+                else
+                {
                     _playerState.NormalState();
+                }
             }
         }
     }

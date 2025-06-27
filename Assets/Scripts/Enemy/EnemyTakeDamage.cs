@@ -17,6 +17,8 @@ public class EnemyTakeDamage : MonoBehaviour
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
+    [SerializeField, Header("コイン落とすスクリプト")]
+    private PlayerCoinDrop _playerCoinDrop = default;
     //[SerializeField, Header("死んだときのアニメーションスクリプト")]
     //private Effect _deathAnimation = default;
     [Header("アニメーションのオブジェクト")]
@@ -96,6 +98,8 @@ public class EnemyTakeDamage : MonoBehaviour
     }
     private IEnumerator FallDeathProtocol()
     {
+        ComboCounter counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+        counter.ComboPlus();
         yield return new WaitForSeconds(2);
         Destroy(this.gameObject);
     }
@@ -116,9 +120,16 @@ public class EnemyTakeDamage : MonoBehaviour
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
         yield return new WaitForSeconds(timeLeftUntilDeath);
+        ComboCounter counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+        counter.ComboPlus();
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
+        if(_playerCoinDrop != null)
+        {
+            _playerCoinDrop.CoinDrop(1);
+
+        }
         Destroy(this.gameObject);
     }
 
@@ -126,6 +137,11 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
+        if (_playerCoinDrop != null)
+        {
+            _playerCoinDrop.CoinDrop(1);
+
+        }
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }

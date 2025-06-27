@@ -100,7 +100,7 @@ public class PlayerSEControlScript : MonoBehaviour
         if (canPlaySound)
         {
             audioSource.Stop();
-            
+
             if (currentCharge / 2 > Shotgun_Shot_Large)
             {
                 audioSource.PlayOneShot(shotSE_Large); // 大きい発射音

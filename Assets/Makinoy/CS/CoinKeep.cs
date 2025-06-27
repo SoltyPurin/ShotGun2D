@@ -4,15 +4,17 @@ public class CoinKeep : MonoBehaviour
 {
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private InputChangeState _changeState = default;
-    [SerializeField] private TutorialManger _tutorialManager = default;
+    [SerializeField, Header("コインドロップ")]
+    private PlayerCoinDrop _playerCoinDrop = default;
+
     private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
     private int _usefulCoinCount = 0;
-    [SerializeField, Header("ウルト使用可能アイコン")]
-    private GameObject _ultCanUseObject = default;
+    //[SerializeField, Header("ウルト使用可能アイコン")]
+    //private GameObject _ultCanUseObject = default;
 
     private void Start()
     {
-        _ultCanUseObject.SetActive(false);
+        //_ultCanUseObject.SetActive(false);
     }
     public int UsefullCoin
     {
@@ -24,28 +26,29 @@ public class CoinKeep : MonoBehaviour
         get { return _totalGetCoins; }
     }
 
+    public int NeedUseUltimateCoin
+    {
+        get { return NEEDUSEULTIMATECOIN; }
+    }
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
             _usefulCoinCount += NEEDUSEULTIMATECOIN;
         }
-        if(_tutorialManager.State == TutorialState.Ultimate)
-        {
-            _usefulCoinCount = NEEDUSEULTIMATECOIN;
-        }
     }
 
     private void FixedUpdate()
     {
-        if(_usefulCoinCount>= NEEDUSEULTIMATECOIN)
-        {
-            _ultCanUseObject.SetActive(true);
-        }
-        else
-        {
-            _ultCanUseObject.SetActive(false);
-        }
+        //if(_usefulCoinCount>= NEEDUSEULTIMATECOIN)
+        //{
+        //    _ultCanUseObject.SetActive(true);
+        //}
+        //else
+        //{
+        //    _ultCanUseObject.SetActive(false);
+        //}
     }
     public void AdditionCoin()
     {
@@ -58,6 +61,7 @@ public class CoinKeep : MonoBehaviour
         if (_usefulCoinCount > 0)
         {
             _usefulCoinCount--;
+            _playerCoinDrop.CoinDrop(3);
         }
     }
 

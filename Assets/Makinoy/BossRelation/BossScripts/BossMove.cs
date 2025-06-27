@@ -53,9 +53,6 @@ public class BossMove : EnemyMove
     [SerializeField, Header("遠距離攻撃のクールタイム")]
     protected float _shotCoolTime = 1.0f;
 
-    [SerializeField, Header("第二形態のスクリプト")]
-    private SecondBossMove _secondBossMOve = default;
-
     [SerializeField, Header("接触判定のコライダー")]
     protected CircleCollider2D _circleCollider2D = default;
 

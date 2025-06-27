@@ -2,8 +2,24 @@ using UnityEngine;
 
 public class InputChangeState : MonoBehaviour
 {
-    [SerializeField] private CoinKeep _coinKeep = default;
-    [SerializeField] private PlayerStateManager _stateManager = default;
+    [SerializeField, Header("モードチェンジエフェクトのオブジェクト")]
+    private GameObject _toNormal = default;
+    [SerializeField]
+    private GameObject _toUlt = default;
+
+    [SerializeField, Header("エフェクトのアニメータ")]
+    private Animator _toNormalAnim = default;
+    [SerializeField]
+    private Animator _toUltAnim = default;
+
+    [SerializeField, Header("ウルト中のオーラ")]
+    private GameObject _ultAura = default;
+
+    [SerializeField, Header("スクリプト取得")] 
+    private CoinKeep _coinKeep = default;
+    [SerializeField] 
+    private PlayerStateManager _stateManager = default;
+
     private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
     private bool _canUseUltimate = false; //ウルトを使用可能か
     private readonly string USEULTIMATEBUTTON = "Ultimate";
@@ -13,6 +29,13 @@ public class InputChangeState : MonoBehaviour
         set { _ultimateActive = value; }
     }
 
+    private void Start()
+    {
+        if(_ultAura != null)
+        {
+            _ultAura.SetActive(false);
+        }
+    }
 
     private void Update()
     {
@@ -20,9 +43,11 @@ public class InputChangeState : MonoBehaviour
         {
             _canUseUltimate = true;
         }
-        else
+        else if(_canUseUltimate)
         {
             _canUseUltimate = false;
+            _ultimateActive = false;
+            ToNormalAnimation();
         }
 
         if (Input.GetButtonDown(USEULTIMATEBUTTON))
@@ -31,13 +56,30 @@ public class InputChangeState : MonoBehaviour
             {
                 _stateManager.UltimateState();
                 _ultimateActive = true;
+                ToUltAnimation();
             }
             else if (_ultimateActive)
             {
                 _stateManager.NormalState();
                 _ultimateActive = false;
+                ToNormalAnimation();
             }
         }
+    }
 
+    public void ToNormalAnimation()
+    {
+        if (_toNormal == null) return;
+        _toNormal.transform.position = this.transform.position;
+        _toNormalAnim.SetTrigger("Change");
+        _ultAura.SetActive(false);
+    }
+
+    public void ToUltAnimation()
+    {
+        if(_toUlt == null) return;
+        _toUlt.transform.position = this.transform.position;
+        _toUltAnim.SetTrigger("Change");
+        _ultAura.SetActive(true);
     }
 }

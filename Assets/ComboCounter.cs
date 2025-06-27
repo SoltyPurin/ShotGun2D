@@ -1,0 +1,104 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ComboCounter : MonoBehaviour
+{
+    [SerializeField, Header("コンボを一時停止するためのウェーブマネージャー")]
+    private WaveManager _waveManager = default;
+
+    [SerializeField, Header("コンボが続くまでの時間")]
+    private float _comboLimitTime = 5;
+
+    [SerializeField, Header("スライダー")]
+    private Slider _timeSlider = default;
+
+    [SerializeField, Header("敵のカウント")]
+    private Text _contText = default;
+
+    [SerializeField, Header("プレイヤーの移動スクリプト")]
+    private PlayerMove _playerMove = default;
+
+    //ご褒美継続時間
+    private float _bonusContinuationTime = 0;
+
+    //ご褒美の効果の強さ
+    private float _bonusStrengthOfEffect = 0;
+
+    //ご褒美が継続中かどうか
+    private bool _isContinuationBonus = false;
+
+    //最初のコンボ継続可能時間を保存
+    private float _originLimitTime = default;
+
+    //敵を倒した数
+    private int _deathCounter = 0;
+
+    //コンボが途切れた時に撃破数を保存する値
+    private int _saveDeathCounter = 0;
+
+    //コンボの継続を開始したかどうか
+    private bool _isContinuation = false;
+
+
+    private void Start()
+    {
+        _originLimitTime = _comboLimitTime;
+        _timeSlider.maxValue = _originLimitTime;
+        _timeSlider.value = 0;
+    }
+
+    public void ComboPlus()
+    {
+        _comboLimitTime = _originLimitTime;
+        _deathCounter++;
+        _isContinuation = true;
+    }
+
+    private void FixedUpdate()
+    {
+        if (!_waveManager.CanTransition)
+        {
+            return; //ウェーブ移行中は全ての動作を停止するため早期リターン
+        }
+        _contText.text = _deathCounter.ToString();
+        _timeSlider.value = _comboLimitTime;
+        if (_isContinuation && _waveManager.CanTransition)
+        {
+            _comboLimitTime -= Time.fixedDeltaTime;
+            if (_comboLimitTime <=0)
+            {
+                CalcBonusTimeAndEffect();
+                _isContinuation = false;
+            }
+        }
+
+        if (_isContinuationBonus)
+        {
+            _bonusContinuationTime -= Time.fixedDeltaTime;
+            if(_bonusContinuationTime <= 0)
+            {
+                _playerMove.ResetMoveSpeed();
+            }
+
+        }
+
+    }
+
+    private void CalcBonusTimeAndEffect()
+    {
+        if(_deathCounter < _saveDeathCounter)
+        {
+            return;//前回の討伐数を上回ってなければリターン
+        }
+        _isContinuationBonus = true;
+        _saveDeathCounter = _deathCounter;
+        _bonusContinuationTime = _deathCounter * 3;
+        //+1しないと小数点以下になって減速するため足す
+        _bonusStrengthOfEffect = 1+_deathCounter * 0.05f;
+        _playerMove.BonusSet(_bonusStrengthOfEffect );
+        _deathCounter = 0;
+    }
+
+}
