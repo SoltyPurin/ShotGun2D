@@ -96,7 +96,6 @@ public class ChargeGageUI : MonoBehaviour
                 break;
         }
     }
-
     private void Left()
     {
         _gageObj.transform.localPosition = _minusPos;
