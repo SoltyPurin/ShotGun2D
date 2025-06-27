@@ -708,6 +708,7 @@ GameObject:
   - component: {fileID: 2654307624479212308}
   - component: {fileID: 5929739857686872143}
   - component: {fileID: 5246067625662027227}
+  - component: {fileID: 2494180594447865767}
   m_Layer: 6
   m_Name: MediumLockOn
   m_TagString: Enemy
@@ -788,6 +789,7 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 3598947254076066259}
   _hpUI: {fileID: 2669993891269048731}
+  _playerCoinDrop: {fileID: 2494180594447865767}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 8615387023088694621}
 --- !u!95 &3702608950900012604
@@ -939,6 +941,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 3702608950900012604}
   _enemyTakeDamage: {fileID: 2637200202413583885}
+--- !u!114 &2494180594447865767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7646019057050490149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6cab3b03ecebf4bbb10469fd71e009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
 --- !u!1001 &682981847610253094
 PrefabInstance:
   m_ObjectHideFlags: 0

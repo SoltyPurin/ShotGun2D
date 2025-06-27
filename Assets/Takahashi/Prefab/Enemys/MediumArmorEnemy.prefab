@@ -887,6 +887,7 @@ GameObject:
   - component: {fileID: 3962788595773850442}
   - component: {fileID: 5174406571932695504}
   - component: {fileID: 4366336990161512593}
+  - component: {fileID: 5356080610709457703}
   m_Layer: 6
   m_Name: MediumArmorEnemy
   m_TagString: MediumArmor
@@ -1108,6 +1109,7 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 2106976858053371579}
   _hpUI: {fileID: 2962448886369357138}
+  _playerCoinDrop: {fileID: 5356080610709457703}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 6964201628597157433}
   _armorKnockbackScript: {fileID: 3081958352932198646}
@@ -1132,6 +1134,19 @@ MonoBehaviour:
   _animator: {fileID: 4578660687166410891}
   _enemyTakeDamage: {fileID: 5174406571932695504}
   _returnAnim: {fileID: 0}
+--- !u!114 &5356080610709457703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9007165033885049428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6cab3b03ecebf4bbb10469fd71e009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
 --- !u!1001 &1658102665045505838
 PrefabInstance:
   m_ObjectHideFlags: 0

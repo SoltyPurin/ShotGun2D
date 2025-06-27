@@ -20,7 +20,8 @@ public class PlayerCoinDrop : MonoBehaviour
         //指定回数Coinを生成
         for (int i = 0; i < CoinDrops; ++i)
         {
-            Instantiate(Coin);
+            GameObject coin = Instantiate(Coin);
+            coin.transform.position = this.transform.position;
         }
     }
 }

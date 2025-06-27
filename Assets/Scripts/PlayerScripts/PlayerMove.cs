@@ -5,6 +5,9 @@ public class PlayerMove : MonoBehaviour
 {
     [Header("プレイヤーの移動速度")]
     [SerializeField] private float _playerMoveSpeed = 0.3f;
+
+    private float _originPlayerMoveSpeed = default;
+
     private Gamepad _gamePad;//コントローラー取得
 
     [Header("rigidBody取得")]
@@ -27,10 +30,12 @@ public class PlayerMove : MonoBehaviour
             return;
         }
         _gamePad = Gamepad.current;//現在のコントローラーを代入
+        _originPlayerMoveSpeed = _playerMoveSpeed;
     }
 
     private void FixedUpdate()
     {
+        Debug.Log(_playerMoveSpeed);
         bool isStateFall = _playerStateManger.PlayerState == PlayerState.Fall;
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
         bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;
@@ -71,5 +76,22 @@ public class PlayerMove : MonoBehaviour
     {
         float t = Mathf.Clamp01(chargeValue / 2); // maxChargeが2.0など
         _chargeMoveMultiplier = _chargeMoveMultiplier = Mathf.Lerp(1.0f, _minMoveSpeed, t);
+    }
+
+    /// <summary>
+    /// コンボのご褒美として速度を上げるメソッド
+    /// </summary>
+    /// <param name="bonusValue">速度に乗算する値</param>
+    public void BonusSet(float bonusValue)
+    {
+        _playerMoveSpeed *= bonusValue;
+    }
+
+    /// <summary>
+    /// ご褒美終了、速度を戻すメソッド
+    /// </summary>
+    public void ResetMoveSpeed()
+    {
+        _playerMoveSpeed = _originPlayerMoveSpeed;
     }
 }
