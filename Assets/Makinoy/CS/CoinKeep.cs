@@ -23,6 +23,11 @@ public class CoinKeep : MonoBehaviour
         get { return _totalGetCoins; }
     }
 
+    public int NeedUseUltimateCoin
+    {
+        get { return NEEDUSEULTIMATECOIN; }
+    }
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
