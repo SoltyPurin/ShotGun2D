@@ -137,6 +137,11 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
+        if (_playerCoinDrop != null)
+        {
+            _playerCoinDrop.CoinDrop(1);
+
+        }
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
