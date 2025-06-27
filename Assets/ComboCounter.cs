@@ -39,7 +39,7 @@ public class ComboCounter : MonoBehaviour
     private int _saveDeathCounter = 0;
 
     //コンボの継続を開始したかどうか
-    private bool _isContituation = false;
+    private bool _isContinuation = false;
 
 
     private void Start()
@@ -53,7 +53,7 @@ public class ComboCounter : MonoBehaviour
     {
         _comboLimitTime = _originLimitTime;
         _deathCounter++;
-        _isContituation = true;
+        _isContinuation = true;
     }
 
     private void FixedUpdate()
@@ -64,20 +64,14 @@ public class ComboCounter : MonoBehaviour
         }
         _contText.text = _deathCounter.ToString();
         _timeSlider.value = _comboLimitTime;
-        if (_isContituation && _waveManager.CanTransition)
+        if (_isContinuation && _waveManager.CanTransition)
         {
             _comboLimitTime -= Time.fixedDeltaTime;
             if (_comboLimitTime <=0)
             {
                 CalcBonusTimeAndEffect();
-                _isContituation = false;
+                _isContinuation = false;
             }
-        }
-
-        if (!_waveManager.CanTransition)
-        {
-            _deathCounter = 0;
-            _timeSlider.value = 0;
         }
 
         if (_isContinuationBonus)
@@ -88,10 +82,6 @@ public class ComboCounter : MonoBehaviour
                 _playerMove.ResetMoveSpeed();
             }
 
-            if(_saveDeathCounter <= _deathCounter)
-            {
-                CalcBonusTimeAndEffect();
-            }
         }
 
     }
@@ -105,9 +95,9 @@ public class ComboCounter : MonoBehaviour
         _isContinuationBonus = true;
         _saveDeathCounter = _deathCounter;
         _bonusContinuationTime = _deathCounter * 3;
-        _bonusStrengthOfEffect = _deathCounter * 0.05f;
-        //+1しないと小数点以下になって減速する
-        _playerMove.BonusSet(_bonusStrengthOfEffect +1);
+        //+1しないと小数点以下になって減速するため足す
+        _bonusStrengthOfEffect = 1+_deathCounter * 0.05f;
+        _playerMove.BonusSet(_bonusStrengthOfEffect );
         _deathCounter = 0;
     }
 
