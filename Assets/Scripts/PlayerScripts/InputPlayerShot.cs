@@ -60,7 +60,8 @@ public class InputPlayerShot : MonoBehaviour
         get { return _shootState; } //SE再生のスクリプトから参照
     }
 
-    //はじく理由付けが弱いのでそこらへんを考える
+    //チャージ時間に乗算する値、ご褒美中はこの値が増加する
+    private float _bonusMultiplier = 1.0f; 
 
 
     private void Update()
@@ -76,7 +77,7 @@ public class InputPlayerShot : MonoBehaviour
                 _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime && _shootState == ShootState.CanShoot;
                 if (_isPushShootButton)
                 {
-                    _chargeTime += Time.deltaTime;//チャージ時間に加算
+                    _chargeTime += Time.deltaTime * _bonusMultiplier;//チャージ時間に加算
                                                   //チャージ時間は最大2秒なのでその中に収まるようにする
                     _chargeTime = Mathf.Clamp(_chargeTime, 0, 2);
                     _isCharge = true;//チャージしてる判定にする
@@ -148,5 +149,15 @@ public class InputPlayerShot : MonoBehaviour
     {
         //チャージタイムを貯めるより早く減算する
         _chargeTime -= Time.fixedDeltaTime *1.5f;
+    }
+
+    public void BonusSet(float bonusValue)
+    {
+        _bonusMultiplier = bonusValue;
+    }
+
+    public void ResetBonusMultiplier()
+    {
+        _bonusMultiplier = 1.0f;
     }
 }

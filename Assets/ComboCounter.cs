@@ -20,6 +20,12 @@ public class ComboCounter : MonoBehaviour
     [SerializeField, Header("プレイヤーの移動スクリプト")]
     private PlayerMove _playerMove = default;
 
+    [SerializeField,Header("チャージ時間のスクリプト")]
+    private InputPlayerShot _inputPlayerShot = default;
+
+    [SerializeField,Header("敵一体につきご褒美に加算する数字")]
+    private float _bonusValue = 0.01f;
+
     //ご褒美継続時間
     private float _bonusContinuationTime = 0;
 
@@ -81,6 +87,7 @@ public class ComboCounter : MonoBehaviour
             if(_bonusContinuationTime <= 0)
             {
                 _playerMove.ResetMoveSpeed();
+                _inputPlayerShot.ResetBonusMultiplier();
                 _isContinuationBonus = false;
                 _deathCounter = 0;
             }
@@ -96,12 +103,14 @@ public class ComboCounter : MonoBehaviour
             return;//前回の討伐数を上回ってなければリターン
         }
         _playerMove.ResetMoveSpeed();
+        _inputPlayerShot.ResetBonusMultiplier();
         _isContinuationBonus = true;
         _saveDeathCounter = _deathCounter;
         _bonusContinuationTime = _deathCounter * 2;
         //+1しないと小数点以下になって減速するため足す
-        _bonusStrengthOfEffect = 1+_deathCounter * 0.05f;
+        _bonusStrengthOfEffect = 1+_deathCounter * _bonusValue;
         _playerMove.BonusSet(_bonusStrengthOfEffect );
+        _inputPlayerShot.BonusSet(_bonusStrengthOfEffect );
     }
 
 }
