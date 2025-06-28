@@ -1,13 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class PlayerSEControlScript : MonoBehaviour
 {
     [SerializeField, Header("オブジェクト")]
     private GameObject playerObj;
-
 
     [SerializeField, Header("通常攻撃効果音")]
     private AudioClip chargeSE;
@@ -34,6 +34,8 @@ public class PlayerSEControlScript : MonoBehaviour
     [SerializeField]
     private AudioClip SlideSE;
 
+    [SerializeField, Header("オーディオミキサー")]
+    private AudioMixer _mixer = default;
     [SerializeField, Header("audioSource")]
     private AudioSource audioSource;
     [SerializeField]
@@ -113,8 +115,11 @@ public class PlayerSEControlScript : MonoBehaviour
             {
                 audioSource.PlayOneShot(shotSE_Small);
             }
+            float pitchCorrection = 1f / _inputPlayerShot.BonusMultiplier;
+            audioSource.pitch = _inputPlayerShot.BonusMultiplier;
+            _mixer.SetFloat("Pitch", pitchCorrection);
         }
-        if(currentCharge >=2 && !_isMaxPlaying)
+        if (currentCharge >=2 && !_isMaxPlaying)
         {
             audioSource.PlayOneShot(chargeSE_MaxCharge);
             audioSource_ChargeWait.clip = shotSE_WaitWithMaxCharge;

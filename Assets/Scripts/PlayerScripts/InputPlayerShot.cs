@@ -62,7 +62,10 @@ public class InputPlayerShot : MonoBehaviour
 
     //チャージ時間に乗算する値、ご褒美中はこの値が増加する
     private float _bonusMultiplier = 1.0f; 
-
+    public float BonusMultiplier
+    {
+        get { return _bonusMultiplier; }
+    }
 
     private void Update()
     {
