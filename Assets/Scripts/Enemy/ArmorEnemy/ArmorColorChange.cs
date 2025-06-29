@@ -10,7 +10,6 @@ public class ArmorColorChange : MonoBehaviour
     [SerializeField, Header("スプライト登録")]
     private SpriteRenderer _sprite = default;
 
-    private const float RED = 255;
     private float _green = 255;
     private float _blue = 255;
 

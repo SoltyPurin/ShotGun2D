@@ -10,6 +10,8 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
     private float _ultDamage = 1500;
     [SerializeField, Header("落下で喰らうダメージ")]
     private float _fallTakeDamage = 700;
+    [SerializeField, Header("ステージに戻るスクリプト")]
+    private BossFallToCliffAndHole _bossFall = default;
 
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
@@ -45,6 +47,10 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
         _damage = _stoneTakeDamage;
         _enemyHP = (_enemyHP - (int)_damage);
         _hpUI.UpdateHP(_enemyHP);
+        if (_enemyHP <= 0)
+        {
+            StartCoroutine(DeathProtocol(1));
+        }
     }
 
     public override void FallDamage()
@@ -52,13 +58,21 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= (int)_fallTakeDamage;
         _playTheSEManager.PlayDropSound();
+        _bossFall.StartCoroutine("HoleFallMethod");
+        _hpUI.UpdateHP(_enemyHP);
         StartCoroutine(ReturnStage());
+        if (_enemyHP <= 0)
+        {
+            StartCoroutine(DeathProtocol(1));
+        }
     }
 
     private IEnumerator ReturnStage()
     {
         yield return new WaitForSeconds(2);
         _enemyMove.EnemyState = EnemyState.move;
+        this.transform.position = new Vector2(0, 0);
+
     }
 
 }

@@ -6,6 +6,9 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
 {
     [SerializeField, Header("復帰用アニメーター登録")]
     private Animator _returnAnim = default;
+
+    [SerializeField, Header("盾持ちのスクリプト登録")]
+    private ArmorMove _armorMove = default;
     /// <summary>
     /// 落下処理を行う
     /// </summary>
@@ -16,6 +19,10 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
         _animator.SetTrigger("Fall");
         _enemyTakeDamage.FallDamage();
         StartCoroutine(HoleFallMethod());
+        if (_armorMove != null)
+        {
+            _armorMove.ContactWithSomethingDuring();
+        }
     }
 
     /// <summary>

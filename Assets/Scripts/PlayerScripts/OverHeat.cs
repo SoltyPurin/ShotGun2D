@@ -7,22 +7,29 @@ public class OverHeat : MonoBehaviour
     private InputPlayerShot _playerInput = default;
     [SerializeField, Header("オーバーヒートまでの最大値")]
     private float _maxHeatValue = 9;
-    [SerializeField, Header("オーバーヒートのスライダー")]
-    private Slider _heatSlider = default;
+    public float MaxHeatValue
+    {
+        get { return _maxHeatValue; }
+    }
     [SerializeField, Header("オバヒ減算に乗算する値")]
     private float _substructionMultiplier = 1.0f;
     [SerializeField, Header("完全オーバーヒートした時の減算に乗算する値")]
     private float _overHeatSubstructionMultiplier = 2.0f;
+    [SerializeField, Header("オバヒのアニメーション")]
+    private Animator _overHeatAnimator = default;
+    [SerializeField,Header("効果音再生")]
+    private PlayerSEControlScript _seScript = default;
     private float _tempMultiplier = 0.0f;
+    //現在のオバヒの値
     private float _initHeatGage = 0;
+    public float InitHeatGageValue
+    {
+        get { return _initHeatGage; }
+    }
     private bool _isOverHeating = false;
     //打つたびにプラス1してゲージに追加。
     //常にオーバーヒートゲージは減るがチャージショットはクールタイムもあるので基本オーバーヒートしない
 
-    private void Start()
-    {
-        _heatSlider.maxValue = _maxHeatValue;
-    }
     public void ShotCountPlus()
     {
         _initHeatGage++;
@@ -33,7 +40,6 @@ public class OverHeat : MonoBehaviour
         if (_initHeatGage >= 0)
         {
             _initHeatGage -= Time.fixedDeltaTime * _substructionMultiplier;
-            _heatSlider.value = _initHeatGage;
         }
 
         if(_initHeatGage >= _maxHeatValue && !_isOverHeating)
@@ -43,13 +49,18 @@ public class OverHeat : MonoBehaviour
             _tempMultiplier = _substructionMultiplier;
             _substructionMultiplier = _overHeatSubstructionMultiplier;
             _overHeatSubstructionMultiplier = _tempMultiplier;
-        }else if(_initHeatGage <= 0 && _isOverHeating)
+            _overHeatAnimator.SetTrigger("Start");
+            _seScript.PlayTheOverHeat();
+        }
+        else if(_initHeatGage <= 0 && _isOverHeating)
         {
             _playerInput.ShootState = ShootState.CanShoot;
             _tempMultiplier = _substructionMultiplier;
             _substructionMultiplier = _overHeatSubstructionMultiplier;
             _overHeatSubstructionMultiplier = _tempMultiplier;
             _isOverHeating = false;
+            _overHeatAnimator.ResetTrigger("Start");
+            _overHeatAnimator.SetTrigger("Wait");
         }
     }
 }

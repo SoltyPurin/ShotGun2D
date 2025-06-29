@@ -84,6 +84,7 @@ public class PlayerMove : MonoBehaviour
     /// <param name="bonusValue">速度に乗算する値</param>
     public void BonusSet(float bonusValue)
     {
+        _playerMoveSpeed = _originPlayerMoveSpeed;
         _playerMoveSpeed *= bonusValue;
     }
 
