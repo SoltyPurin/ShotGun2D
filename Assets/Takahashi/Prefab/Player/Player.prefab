@@ -1942,6 +1942,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _force: 2
   _armorRushForce: 3
+  _bossMirrorBulletForce: 3
+  _bossMirrorBullet: {fileID: 0}
   _playerState: {fileID: 5182742445779134991}
   _viblration: {fileID: 3021245131291900058}
   _coinKeep: {fileID: 6446555401162115745}
@@ -2083,6 +2085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stateManager: {fileID: 5182742445779134991}
   _changeState: {fileID: 1986221706274936546}
+  _seScript: {fileID: 0}
   _playerCoinDrop: {fileID: 7400905808707408290}
 --- !u!114 &6839498717324275558
 MonoBehaviour:
@@ -2122,6 +2125,7 @@ MonoBehaviour:
   _ultAura: {fileID: 4321757205769193734}
   _canUltAura: {fileID: 546441012702957589}
   _flashAnimator: {fileID: 6409282630140631319}
+  _seScript: {fileID: 0}
   _coinKeep: {fileID: 6446555401162115745}
   _stateManager: {fileID: 5182742445779134991}
 --- !u!114 &5182742445779134991
@@ -2200,6 +2204,7 @@ MonoBehaviour:
   shotSE_WaitWithMaxCharge: {fileID: 8300000, guid: 833bcf7d2651b6b4c8e3e35e59ea7b79, type: 3}
   shotSE_SpecialAttack: {fileID: 8300000, guid: 5a126f60b6b88904d9d0a3825dcf6328, type: 3}
   _overHeatSE: {fileID: 8300000, guid: 94b7e562f7d675f4a8495cd2e9ef2c49, type: 3}
+  _canUseUltSE: {fileID: 8300000, guid: d2ae1d726320637479dcb46731148d3d, type: 3}
   ChangeSE_SpecialAttack_ON: {fileID: 8300000, guid: 1e4fcab8f42b65b4ab39740fe3668d02, type: 3}
   ChangeSE_SpecialAttack_OFF: {fileID: 8300000, guid: d6622eeb9d14842499e192f081b4fa5a, type: 3}
   Walk_SE:
