@@ -40,6 +40,6 @@ public class ArmorTakeDamage : EnemyTakeDamage
         {
             StartCoroutine(DeathProtocol(chargeTime));
         }
-
     }
+
 }

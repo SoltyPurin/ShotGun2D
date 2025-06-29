@@ -1,13 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class PlayerSEControlScript : MonoBehaviour
 {
     [SerializeField, Header("オブジェクト")]
     private GameObject playerObj;
-
 
     [SerializeField, Header("通常攻撃効果音")]
     private AudioClip chargeSE;
@@ -23,6 +23,10 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip shotSE_WaitWithMaxCharge;
     [SerializeField, Header("必殺技効果音")]
     private AudioClip shotSE_SpecialAttack;
+    [SerializeField, Header("オーバーヒートの音")]
+    private AudioClip _overHeatSE = default;
+
+
     [SerializeField]
     private AudioClip ChangeSE_SpecialAttack_ON;
     [SerializeField]
@@ -34,6 +38,8 @@ public class PlayerSEControlScript : MonoBehaviour
     [SerializeField]
     private AudioClip SlideSE;
 
+    [SerializeField, Header("オーディオミキサー")]
+    private AudioMixer _mixer = default;
     [SerializeField, Header("audioSource")]
     private AudioSource audioSource;
     [SerializeField]
@@ -87,7 +93,7 @@ public class PlayerSEControlScript : MonoBehaviour
         bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
 
         //チャージ開始--------------------------------------------------------------------------------
-        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState != PlayerState.Ultimate))
+        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState != PlayerState.Ultimate) && _inputPlayerShot.ShootState == ShootState.CanShoot)
         {
             audioSource.clip = chargeSE;
             audioSource.loop = false;
@@ -113,8 +119,11 @@ public class PlayerSEControlScript : MonoBehaviour
             {
                 audioSource.PlayOneShot(shotSE_Small);
             }
+            float pitchCorrection = 1f / _inputPlayerShot.BonusMultiplier;
+            audioSource.pitch = _inputPlayerShot.BonusMultiplier;
+            _mixer.SetFloat("Pitch", pitchCorrection);
         }
-        if(currentCharge >=2 && !_isMaxPlaying)
+        if (currentCharge >=2 && !_isMaxPlaying)
         {
             audioSource.PlayOneShot(chargeSE_MaxCharge);
             audioSource_ChargeWait.clip = shotSE_WaitWithMaxCharge;
@@ -194,4 +203,10 @@ public class PlayerSEControlScript : MonoBehaviour
             audioSource.PlayOneShot(DamageSE);
         }
     }
+
+    public void PlayTheOverHeat()
+    {
+        audioSource.PlayOneShot(_overHeatSE);
+    }
+
 }

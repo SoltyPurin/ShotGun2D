@@ -145,4 +145,9 @@ public class ArmorMove : EnemyMove
             _initState = ArmorState.Stop;
         }
     }
+
+    public void ContactWithSomethingDuring()
+    {
+        _initRushTime = _rushTime;
+    }
 }

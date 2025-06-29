@@ -884,10 +884,10 @@ GameObject:
   - component: {fileID: 4578660687166410891}
   - component: {fileID: 8204259209500720441}
   - component: {fileID: 2474203910217920414}
-  - component: {fileID: 3962788595773850442}
   - component: {fileID: 5174406571932695504}
   - component: {fileID: 4366336990161512593}
   - component: {fileID: 5356080610709457703}
+  - component: {fileID: -7290166355595770235}
   m_Layer: 6
   m_Name: MediumArmorEnemy
   m_TagString: MediumArmor
@@ -1076,20 +1076,6 @@ MonoBehaviour:
   _spawnTime: 2
   _enableColliderTime: 1
   _state: 0
---- !u!114 &3962788595773850442
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9007165033885049428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38fd673c801e44040b3acd84371414b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemyKnockBack: {fileID: 3081958352932198646}
-  _takeDamage: {fileID: 5174406571932695504}
 --- !u!114 &5174406571932695504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1119,6 +1105,7 @@ MonoBehaviour:
   _stoneTakeDamage: 700
   _ultDamage: 1500
   _fallTakeDamage: 700
+  _bossFall: {fileID: 4366336990161512593}
 --- !u!114 &4366336990161512593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1134,6 +1121,7 @@ MonoBehaviour:
   _animator: {fileID: 4578660687166410891}
   _enemyTakeDamage: {fileID: 5174406571932695504}
   _returnAnim: {fileID: 0}
+  _armorMove: {fileID: 2106976858053371579}
 --- !u!114 &5356080610709457703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1147,6 +1135,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
+--- !u!114 &-7290166355595770235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9007165033885049428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268fb6967d68cd7409484004f2f718b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyKnockBack: {fileID: 3081958352932198646}
+  _takeDamage: {fileID: 5174406571932695504}
+  _armorMove: {fileID: 2106976858053371579}
+  _mediumTakeDamage: {fileID: 5174406571932695504}
+  _armorTakeDamage: {fileID: 0}
 --- !u!1001 &1658102665045505838
 PrefabInstance:
   m_ObjectHideFlags: 0

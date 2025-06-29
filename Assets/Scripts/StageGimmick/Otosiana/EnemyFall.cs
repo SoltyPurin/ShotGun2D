@@ -48,6 +48,34 @@ public class EnemyFall : MonoBehaviour
                 takeDamage.FallDamage();
             }
         }
+
+        if(collision.CompareTag("Armor") || collision.CompareTag("MediumArmor"))
+        {
+            enKnockback.Fall();
+            collision.gameObject.transform.position = this.gameObject.transform.position;
+            Animator animator = collision.gameObject.GetComponent<Animator>();
+            animator.enabled = true;
+            animator.SetTrigger("Fall");
+
+            ArmorMove armorMove = collision.gameObject.GetComponent<ArmorMove>();
+            if(armorMove != null)
+            {
+                armorMove.ContactWithSomethingDuring();
+                RushArmorCollisionHole(armorMove,collision.gameObject);
+            }
+        }
+    }
+
+    private void RushArmorCollisionHole(ArmorMove armorMove,GameObject collision)
+    {
+        if(armorMove.InitState == ArmorState.Rush)
+        {
+            ArmorTakeDamage takeDamage = collision.gameObject.GetComponent<ArmorTakeDamage>();
+            if(takeDamage != null)
+            {
+                takeDamage.FallDamage();
+            }
+        }
     }
 
     private IEnumerator StoneDestroy(GameObject hitObject)

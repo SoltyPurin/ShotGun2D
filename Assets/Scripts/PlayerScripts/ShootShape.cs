@@ -10,6 +10,9 @@ public class ShootShape : MonoBehaviour
 
     [SerializeField] private InputPlayerShot _playerShot = default;
 
+    [SerializeField, Header("プレイヤーのステート")]
+    private PlayerStateManager _playerState = default;
+
     private Vector3 _notShootTimeDirection = default;
     public Vector3 NotShootTimeDirection
     {
@@ -20,6 +23,10 @@ public class ShootShape : MonoBehaviour
 
     private void Update()
     {
+        if(_playerState.PlayerState == PlayerState.Ultimate)
+        {
+            return; //ウルト状態だったら処理しない
+        }
         _lenderer.startWidth = 0.1f;//線の幅
         _lenderer.endWidth = 0.1f;//線の幅
         float t = Mathf.Clamp01(_playerShot.ChargeValue / 2f);
@@ -28,8 +35,6 @@ public class ShootShape : MonoBehaviour
         bool isMaxCharge = (_playerShot.ChargeValue >= 2);
         if (isMaxCharge)
         {
-            //float pingPongValue = Mathf.PingPong(Time.time * _shootRange.SwingTime, _shootRange.SwingWidth);
-            //_width = _shootRange.MaxAngle+pingPongValue;
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.MaxAngle / 2));
 
         }
