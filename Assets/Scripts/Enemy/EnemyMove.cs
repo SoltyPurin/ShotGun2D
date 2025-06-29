@@ -18,6 +18,7 @@ public class EnemyMove : MonoBehaviour
 
     protected GameObject _playerObject = default; //プレイヤーのオブジェクト用の変数
     protected  readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
+    private PlayerStateManager _playerStateManager;
     [Header("移動速度")]
     [SerializeField]protected float _moveSpeed = 5;//移動速度
     [Header("プレイヤーと取る距離")]
@@ -38,12 +39,17 @@ public class EnemyMove : MonoBehaviour
     public virtual void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
+        _playerStateManager = _playerObject.GetComponent<PlayerStateManager>();
     }
 
     private void FixedUpdate()
     {
         _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
         if (_cantMove) //ノックバック中または落下中は移動しないようにする
+        {
+            return;
+        }
+        if(_playerStateManager.PlayerState == PlayerState.Fall)
         {
             return;
         }

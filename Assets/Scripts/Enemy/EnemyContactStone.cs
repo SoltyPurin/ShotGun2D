@@ -6,6 +6,11 @@ public class EnemyContactStone : MonoBehaviour
 {
     [SerializeField] protected EnemyKnockBack _enemyKnockBack = default;
     [SerializeField] protected EnemyTakeDamage _takeDamage = default;
+    protected ComboCounter _counter;
+    private void Start()
+    {
+        _counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Stone"))
@@ -21,6 +26,7 @@ public class EnemyContactStone : MonoBehaviour
         {
             _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2);
             _takeDamage.ContactStoneMethod();
+            _counter.ComboPlus();
         }
 
     }

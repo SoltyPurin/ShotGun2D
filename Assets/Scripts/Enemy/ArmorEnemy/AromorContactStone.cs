@@ -23,6 +23,7 @@ public class AromorContactStone : EnemyContactStone
         _playTheBombEffect = effectManager.GetComponent<PlayTheBombEffect>();
         GameObject seManagerObject = GameObject.FindWithTag("SEManager");
         _seManager = seManagerObject.GetComponent<SEManager>();
+        _counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
     }
 
     public override void ContactStoneMethod(GameObject collision)
@@ -41,6 +42,7 @@ public class AromorContactStone : EnemyContactStone
             _armorMove.ContactWithSomethingDuring();
             _playTheBombEffect.BreakEffect(transform.position);
             _seManager.PlayRoadKill();
+            _counter.ComboPlus();
             Destroy(collision.gameObject);
         }
     }

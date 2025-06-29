@@ -49,7 +49,7 @@ public class UltimateShot : MonoBehaviour
                 {
                     BossHit(hitObject,force);
                 }
-                else if (hitObject.CompareTag("EnemyBullet"))
+                else if (hitObject.CompareTag("EnemyBullet") || hitObject.CompareTag("MirrorBullet"))
                 {
                     MirrorTheBullet(hitObject);
                 }
@@ -71,7 +71,7 @@ public class UltimateShot : MonoBehaviour
         EnemyMirrorBullet mirror = hitObject.GetComponent<EnemyMirrorBullet>();
         if (mirror != null)
         {
-            mirror.DecBulletHP(2, _playerAiming.Direction);
+            mirror.DecBulletHP(1.4f, _playerAiming.Direction);
         }
         else
         {

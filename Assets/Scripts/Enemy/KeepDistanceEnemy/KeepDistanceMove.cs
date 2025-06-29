@@ -30,17 +30,14 @@ public class KeepDistanceMove : EnemyMove
 
     private SEManager _seManager = default;
 
-    private void Start()
+    public override void Start()
     {
-        _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーを探索
-
-        //方向を計算
+        base.Start();
         _direction = (_playerObject.transform.position - transform.position).normalized;
 
         GameObject seManagerObject = GameObject.FindWithTag("SEManager");
         _seManager = seManagerObject.GetComponent<SEManager>();
-
-    }
+    } 
     public override void Moving()
     {
         float distance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
@@ -108,6 +105,7 @@ public class KeepDistanceMove : EnemyMove
         }
     }
 }
+
 
 
 
