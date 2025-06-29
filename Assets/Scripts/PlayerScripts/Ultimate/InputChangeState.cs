@@ -21,6 +21,9 @@ public class InputChangeState : MonoBehaviour
     [SerializeField, Header("ウルトフラッシュ")]
     private Animator _flashAnimator = default;
 
+    [SerializeField, Header("効果音")]
+    private PlayerSEControlScript _seScript = default;
+
     [SerializeField, Header("スクリプト取得")] 
     private CoinKeep _coinKeep = default;
     [SerializeField] 
@@ -55,6 +58,7 @@ public class InputChangeState : MonoBehaviour
             if (!_canUseUltimate)
             {
                 _flashAnimator.SetTrigger("Flash");
+                _seScript.PlayCanUseUltSound();
             }
             _canUseUltimate = true;
 

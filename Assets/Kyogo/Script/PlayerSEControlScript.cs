@@ -28,6 +28,8 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip shotSE_SpecialAttack;
     [SerializeField, Header("オーバーヒートの音")]
     private AudioClip _overHeatSE = default;
+    [SerializeField, Header("ウルト使用可能の時の音")]
+    private AudioClip _canUseUltSE = default;
 
 
     [SerializeField]
@@ -210,6 +212,11 @@ public class PlayerSEControlScript : MonoBehaviour
     public void PlayTheOverHeat()
     {
         audioSource.PlayOneShot(_overHeatSE);
+    }
+
+    public void PlayCanUseUltSound()
+    {
+        audioSource.PlayOneShot(_canUseUltSE);
     }
 
 }

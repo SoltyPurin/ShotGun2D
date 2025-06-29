@@ -48,8 +48,8 @@ public class BossMove : EnemyMove
     [SerializeField, Header("衝撃波のオブジェクト")]
     protected GameObject _shockWave;
 
-    [SerializeField, Header("必殺技のオブジェクト")]
-    protected GameObject _specialMoveArea;
+    [SerializeField, Header("必殺技の銃弾")]
+    protected GameObject _specialMoveBullet;
 
     [SerializeField, Header("遠距離攻撃のクールタイム")]
     protected float _shotCoolTime = 1.0f;
@@ -190,7 +190,6 @@ public class BossMove : EnemyMove
     {
         _actionCoolTimer = 0;
         _circleCollider2D.isTrigger = false;
-        _specialMoveArea.SetActive(false);
         _currentState = BossState.Stop;
     }
 
@@ -266,9 +265,8 @@ public class BossMove : EnemyMove
 
     public void SpecialChargeReady()//必殺技発射
     {
-
         _direction = (_playerObject.transform.position - transform.position).normalized;
-        EnemyShotBullet shotBullet = Instantiate(_bulletObject[1], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+        EnemyShotBullet shotBullet = Instantiate(_specialMoveBullet, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
         shotBullet.transform.localScale = new Vector3(8,8,1);
         SpriteRenderer renderer = shotBullet.GetComponent<SpriteRenderer>();
         renderer.color = Color.red; // 赤にする
