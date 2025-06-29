@@ -17,6 +17,7 @@ public class EnemyMirrorBullet : EnemyShotBullet
     private float _forceMultiplier = 4;
     public virtual void DecBulletHP(float chargeTime,Vector2 playerDirection)
     {
+        Debug.Log("”½ŽË");
         _bulletHP -= chargeTime;
         if (_bulletHP <= 0)
         {

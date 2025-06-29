@@ -121,10 +121,12 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  _fallAttackArea: {fileID: 0}
+  _shockWave: {fileID: 0}
+  _specialMoveBullet: {fileID: 0}
   _shotCoolTime: 0.5
-  _secondBossMOve: {fileID: 7634318432869575876}
   _circleCollider2D: {fileID: 8819204074285814828}
+  _maxAngle: 60
+  _bossHPInts: 401f000070170000a00f0000d0070000
 --- !u!114 &7634318432869575876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,10 +152,12 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  _fallAttackArea: {fileID: 0}
+  _shockWave: {fileID: 0}
+  _specialMoveBullet: {fileID: 0}
   _shotCoolTime: 2
-  _secondBossMOve: {fileID: 7634318432869575876}
   _circleCollider2D: {fileID: 8819204074285814828}
+  _maxAngle: 60
+  _bossHPInts: 401f000070170000a00f0000d0070000
   _attackAngle:
   - 0
   - 15
@@ -182,6 +186,7 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 407526773842159644}
   _hpUI: {fileID: 0}
+  _playerCoinDrop: {fileID: 0}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 7823556101798294662}
   _ultMultiplier: 1500
@@ -300,6 +305,7 @@ MonoBehaviour:
   _animator: {fileID: 1541806618305281365}
   _enemyTakeDamage: {fileID: 5664278761013691538}
   _returnAnim: {fileID: 2752926525503953099}
+  _armorMove: {fileID: 0}
 --- !u!114 &8431864425449081037
 MonoBehaviour:
   m_ObjectHideFlags: 0

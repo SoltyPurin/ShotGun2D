@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -58,12 +59,16 @@ public class BossMove : EnemyMove
     [SerializeField, Header("接触判定のコライダー")]
     protected CircleCollider2D _circleCollider2D = default;
 
+    [SerializeField, Header("エフェクト再生")]
+    private PlayTheBombEffect _playTheBombEffect = default;
+
 
     //[SerializeField] private LineRenderer _lenderer = default;
     [SerializeField] private float _maxAngle = 60f;  // 扇の角度
 
     private BossHP _bossHP = default;
 
+    [SerializeField,Header("ボスがウルトを撃つHP")]
     protected int[] _bossHPInts = { 6000, 2000 };
     protected float[] _langeList = { 15, 0, -15 };
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
@@ -89,11 +94,15 @@ public class BossMove : EnemyMove
 
     private void FixedUpdate()
     {
-        //if (_currentState == BossState.Stun)
-        //{
-        //    return;
-        //}
-        
+        if (_currentState == BossState.Stun)
+        {
+            return;
+        }
+
+        _actionCoolTimer = 0;
+        _circleCollider2D.isTrigger = false;
+        _currentState = BossState.Stop;
+
         //Debug.Log("現在のステートは" + _currentState);
         //第一形態でのみ処理を行う
         if (_initBossForm == BossForm.First)
@@ -160,9 +169,9 @@ public class BossMove : EnemyMove
                 SpecialMoveToPlayer();
                 break;//必殺技
 
-            //case BossState.Stun:
-            //    StunBoss();
-            //    break;
+            case BossState.Stun:
+                StunBoss();
+                break;
 
         }
     }
@@ -188,20 +197,12 @@ public class BossMove : EnemyMove
     public void JumpAtacked()//ボス自身の当たり判定無効
     {
         _circleCollider2D.isTrigger = true;
-        if (_circleCollider2D.isTrigger)
-        {
-            print("すり抜ける");
-        }
-        else
-        {
-            print("当たる");
-        }
     }
     public void OnAttackEnd()//Animationの終了後にState遷移
     {
+        _currentState = BossState.Stop;
         _actionCoolTimer = 0;
         _circleCollider2D.isTrigger = false;
-        _currentState = BossState.Stop;
     }
 
     public virtual void InStop()//各CoolTimeの計算と各boolの切り替え
@@ -269,6 +270,12 @@ public class BossMove : EnemyMove
     {
 
         _bossAnimator.SetTrigger("IsSpecialMove");
+        StartCoroutine(ResetSpecialMovement());
+    }
+
+    private IEnumerator ResetSpecialMovement()
+    {
+        yield return new WaitForSeconds(7);
         _isSpecialMovement = false;
     }
 
@@ -284,22 +291,23 @@ public class BossMove : EnemyMove
 
     }
 
-    //public void StunBoss()//スタン状態
-    //{
-    //    _bossAnimator.SetTrigger("IsStun");
-    //}
+    public void StunBoss()//スタン状態
+    {
+        _bossAnimator.SetTrigger("IsStun");
+    }
 
-    //public void OnTriggerEnter2D(Collider2D collision)
-    //{
-    //    if (_currentState == BossState.SpecialMove)
-    //    {
-    //        print("当たった");
-    //        _currentState = BossState.Stun;
-    //    }
-    //    else
-    //    {
-    //        return;
-    //    }
-    //}
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (!collision.gameObject.CompareTag("MirrorBullet"))
+        {
+            return;
+        }
+        if (_currentState == BossState.SpecialMove)
+        {
+            print("当たった");
+            _playTheBombEffect.BombEffect(this.transform.position);
+            _currentState = BossState.Stun;
+        }
+    }
 
 }

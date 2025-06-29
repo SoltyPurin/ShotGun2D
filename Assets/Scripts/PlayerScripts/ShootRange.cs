@@ -98,7 +98,7 @@ public class ShootRange : MonoBehaviour
                 {
                     BossHitObject(hitObject, chargeTime);
                 }
-                else if (hitObject.CompareTag("EnemyBullet"))
+                else if (hitObject.CompareTag("EnemyBullet") || hitObject.CompareTag("MirrorBullet"))
                 {
                     MirrorTheBullet(hitObject);
                 }
