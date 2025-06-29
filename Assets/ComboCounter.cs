@@ -128,7 +128,7 @@ public class ComboCounter : MonoBehaviour
     {
         if(_deathCounter >= 15)
         {
-            _bonusCharText.text = _comboChar[0];
+            _bonusCharText.text = _comboChar[2];
         }
         else if(_deathCounter >=10 && _deathCounter <= 14)
         {
@@ -136,11 +136,11 @@ public class ComboCounter : MonoBehaviour
         }
         else if(_deathCounter >=5 && _deathCounter <= 9)
         {
-            _bonusCharText.text = _comboChar[2];
+            _bonusCharText.text = _comboChar[0];
         }
         else
         {
-            _bonusCharText.text = " ";
+            _bonusCharText.text = "nice";
         }
 
         _bonusCharText.gameObject.SetActive(true);
