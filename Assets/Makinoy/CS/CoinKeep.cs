@@ -9,6 +9,9 @@ public class CoinKeep : MonoBehaviour
     [SerializeField, Header("コインドロップ")]
     private PlayerCoinDrop _playerCoinDrop = default;
 
+    [SerializeField,Header("ウェーブ管理")]
+    private WaveManager _waveManager = default; 
+
     private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
     private int _usefulCoinCount = 0;
 
@@ -41,11 +44,15 @@ public class CoinKeep : MonoBehaviour
 
     public void AdditionCoin()
     {
-        _totalGetCoins++;
-        _usefulCoinCount++;
-        if(_usefulCoinCount >= NEEDUSEULTIMATECOIN)
+        if(_waveManager.IsBossWave == true)
         {
-
+            _totalGetCoins += 2;
+            _usefulCoinCount += 2;
+        }
+        else
+        {
+            _totalGetCoins++;
+            _usefulCoinCount++;
         }
     }
 
