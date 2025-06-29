@@ -101,6 +101,14 @@ public class EnemyTakeDamage : MonoBehaviour
         ComboCounter counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
         counter.ComboPlus();
         yield return new WaitForSeconds(2);
+        _playTheSEManager.PlayMoneyDropSound();
+        _coinKeep.AdditionCoin();
+        Instantiate(_deathObject, transform.position, Quaternion.identity);
+        if (_playerCoinDrop != null)
+        {
+            _playerCoinDrop.CoinDrop(1);
+
+        }
         Destroy(this.gameObject);
     }
     public virtual void SetExplosionDamgage(float chargeTime)
