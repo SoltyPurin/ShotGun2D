@@ -141,7 +141,7 @@ public class InputPlayerShot : MonoBehaviour
         {
             return; // ウルト中など、チャージを扱わないときは何もしない
         }
-        if (_chargeTime >= 0 && !_isCharge)
+        if (_chargeTime > 0 && !_isCharge)
         {
             ChargeTimeDecrease();
             _isDecChargeTime = true; //チャージ減算中のboolをtrueに
