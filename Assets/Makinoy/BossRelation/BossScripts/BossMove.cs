@@ -266,7 +266,6 @@ public class BossMove : EnemyMove
 
     public void SpecialChargeReady()//•KŽE‹Z”­ŽË
     {
-
         _direction = (_playerObject.transform.position - transform.position).normalized;
         EnemyShotBullet shotBullet = Instantiate(_bulletObject[1], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
         shotBullet.transform.localScale = new Vector3(8,8,1);
