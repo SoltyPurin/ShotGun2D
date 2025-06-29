@@ -66,7 +66,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         else if(collision.gameObject == _bossMirrorBullet)
         {
-            print(_bossMirrorBulletForce);
             SetDirection(_contactNormal, _bossMirrorBulletForce, collision.gameObject);
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
             Destroy(collision.gameObject);
