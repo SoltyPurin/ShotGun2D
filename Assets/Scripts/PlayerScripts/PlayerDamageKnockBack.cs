@@ -14,7 +14,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     [SerializeField, Header("ボスのミラーバレットが当たったときの吹き飛び")]
     private float _bossMirrorBulletForce = 3;
-    [SerializeField, Header("ボスのミラーバレットプレハブ")]
+    [SerializeField, Header("ボスの必殺技オブジェクト")]
     private GameObject _bossMirrorBullet;
 
     [SerializeField, Header("スクリプト取得")]
@@ -64,7 +64,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
             StartCoroutine(DamagePerformance());
             transform.localPosition = new Vector3(0, 0, 0);
         }
-        else if(collision.gameObject == _bossMirrorBullet)
+        else if(collision.gameObject.CompareTag("MirrorBullet"))
         {
             SetDirection(_contactNormal, _bossMirrorBulletForce, collision.gameObject);
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
