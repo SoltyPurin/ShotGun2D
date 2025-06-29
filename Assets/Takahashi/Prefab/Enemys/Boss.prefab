@@ -119,7 +119,7 @@ MonoBehaviour:
   _jumpAttackDistance: 10
   _bulletObject:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  - {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _fallAttackArea: {fileID: 0}
   _shotCoolTime: 0.5
@@ -243,6 +243,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 407526773842159644}
+  _minForce: 20
+  _forceMultiplier: 5
 --- !u!114 &5066842935737198753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,6 +258,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 407526773842159644}
+  _minForce: 20
+  _forceMultiplier: 5
   _firstBossMove: {fileID: 407526773842159644}
   _secondBossMove: {fileID: 7634318432869575876}
 --- !u!114 &634808198399846140
