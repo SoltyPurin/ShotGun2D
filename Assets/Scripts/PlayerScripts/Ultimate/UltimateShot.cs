@@ -9,6 +9,7 @@ public class UltimateShot : MonoBehaviour
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private HitStop _hitStop = default;
     [SerializeField] private ScreenVibration _shake = default;
+    [SerializeField]private UltBloom _ultBloom = default;
     [SerializeField, Header("銃弾が消えるときのエフェクト")]
     private GameObject _destroyEffect = default;
 
@@ -21,6 +22,7 @@ public class UltimateShot : MonoBehaviour
     private int _hitEnemyCount = 0;
     public void UltimateShotProtocol()
     {
+        _ultBloom.UseUltimate();
         float radius = 20;       // 射程固定
         float maxAngle = 90f;     // 前方90度以内だけ
         float force = 2.5f;        // 高威力（吹き飛ばし力）
