@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// プレイヤーのSEをコントロールするスクリプト
+/// </summary>
 public class PlayerSEControlScript : MonoBehaviour
 {
     [SerializeField, Header("オブジェクト")]
