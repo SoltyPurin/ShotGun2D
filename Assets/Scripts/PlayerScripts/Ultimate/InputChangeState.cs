@@ -15,6 +15,12 @@ public class InputChangeState : MonoBehaviour
     [SerializeField, Header("ウルト中のオーラ")]
     private GameObject _ultAura = default;
 
+    [SerializeField, Header("ウルト可能かどうかのオーラ")]
+    private GameObject _canUltAura = default;
+
+    [SerializeField, Header("ウルトフラッシュ")]
+    private Animator _flashAnimator = default;
+
     [SerializeField, Header("スクリプト取得")] 
     private CoinKeep _coinKeep = default;
     [SerializeField] 
@@ -35,13 +41,27 @@ public class InputChangeState : MonoBehaviour
         {
             _ultAura.SetActive(false);
         }
+
+        if(_canUltAura != null)
+        {
+            _canUltAura.SetActive(false);
+        }
     }
 
     private void Update()
     {
         if (_coinKeep.UsefullCoin >= NEEDUSEULTIMATECOIN)
         {
+            if (!_canUseUltimate)
+            {
+                _flashAnimator.SetTrigger("Flash");
+            }
             _canUseUltimate = true;
+
+            if (!_canUltAura.activeInHierarchy && !_ultimateActive)
+            {
+                _canUltAura.SetActive(true);
+            }
         }
         else if(_canUseUltimate)
         {
@@ -81,5 +101,6 @@ public class InputChangeState : MonoBehaviour
         _toUlt.transform.position = this.transform.position;
         _toUltAnim.SetTrigger("Change");
         _ultAura.SetActive(true);
+        _canUltAura.SetActive(false);
     }
 }
