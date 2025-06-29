@@ -30,6 +30,7 @@ public class BossHP : EnemyTakeDamage
     private BossMove _bossMove = default;
     [SerializeField, Header("第二形態のスクリプト")]
     private SecondBossMove _secondBossMove = default;
+
     private void Start()
     {
         _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
