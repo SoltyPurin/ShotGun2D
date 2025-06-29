@@ -4,7 +4,10 @@ using UnityEngine.InputSystem;
 public class PlayerMove : MonoBehaviour
 {
     [Header("プレイヤーの移動速度")]
-    [SerializeField] private float _playerMoveSpeed = 0.3f;
+    [SerializeField] private float _playerMoveSpeed = 10f;
+
+    [SerializeField, Header("プレイヤーの移動速度の最大値")]
+    private float _playerMoveSpeedMaxLimit = 30;
 
     private float _originPlayerMoveSpeed = default;
 
@@ -60,8 +63,10 @@ public class PlayerMove : MonoBehaviour
         Vector2 input = _gamePad.leftStick.ReadValue();
         //Vector3型に変換
         Vector3 moveDirection = new Vector3(input.x, input.y, 0f);
+        float limit = Mathf.Clamp(_playerMoveSpeed * _chargeMoveMultiplier, _playerMoveSpeed, _playerMoveSpeedMaxLimit);
         ////ベロシティを移動方向*スピードで直接変更
         _rigidbody.velocity = moveDirection * _playerMoveSpeed * _chargeMoveMultiplier;
+
         if(input.x !=0 || input.y != 0)
         {
             _playerKnockBack.IsInputLeftStick = true;
