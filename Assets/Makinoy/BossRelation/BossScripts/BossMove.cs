@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 public class BossMove : EnemyMove
 {
@@ -60,11 +61,9 @@ public class BossMove : EnemyMove
     //[SerializeField] private LineRenderer _lenderer = default;
     [SerializeField] private float _maxAngle = 60f;  // 扇の角度
 
-
-    private float _radius = 100f;     // 扇の長さ
     private BossHP _bossHP = default;
 
-    protected int[] _bossHPInts = { 6000, 500, -100 };
+    protected int[] _bossHPInts = { 6000, 2000};
     protected float[] _langeList = { 15, 0, -15 };
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
 
@@ -104,6 +103,7 @@ public class BossMove : EnemyMove
         switch (_currentState)
         {
             case BossState.Stop:
+                
                 _bossAnimator.ResetTrigger("IsFall");
                 _bossAnimator.ResetTrigger("IsSpecialMove");
                 InStop();
@@ -145,16 +145,11 @@ public class BossMove : EnemyMove
                 break;//遠距離攻撃
 
             case BossState.JumpAtack:
-
-                //if (!_fallAttackArea.activeSelf)//当たり判定のポジション設定
-                //{
-                //    _fallAttackArea.transform.position = new Vector2(transform.position.x,
-                //        transform.position.y - 2);
-                //}
                 _bossAnimator.SetTrigger("IsFall");
                 break;//近距離攻撃
 
             case BossState.SpecialMove:
+                SpecialMovePoint();
                 SpecialMoveToPlayer();
                 break;//必殺技
 
@@ -179,9 +174,17 @@ public class BossMove : EnemyMove
         _circleCollider2D.isTrigger = false;
     }
 
-    public void JumpAtacked()
+    public void JumpAtacked()//ボス自身の当たり判定無効
     {
         _circleCollider2D.isTrigger = true;
+        if (_circleCollider2D.isTrigger)
+        {
+            print("すり抜ける");
+        }
+        else
+        {
+            print("当たる");
+        }
     }
     public void OnAttackEnd()//Animationの終了後にState遷移
     {
@@ -217,16 +220,15 @@ public class BossMove : EnemyMove
         }
 
         //必殺技発動可否
-        if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+        if (_bossHPIntsNum < _bossHPInts.Length)
         {
-            _isSpecialMovement = true;
-            if (_bossHPIntsNum <= _bossHPInts.Length)
+            if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
             {
-                _bossHPIntsNum++;
-                print("gpne");
+                _isSpecialMovement = true;
+                    _bossHPIntsNum++;
             }
-
         }
+            
 
     }
 
@@ -247,75 +249,32 @@ public class BossMove : EnemyMove
         _shotCoolTimer = 0;
     }
 
-    //private void OnDrawGizmos()
-    //{
-    //    Gizmos.color = Color.red;
 
-    //    Vector3 start = transform.position;
-
-    //    // プレイヤーへの基本方向
-    //    Vector3 baseDirection = (_playerObject.transform.position - transform.position).normalized;
-    //    Gizmos.color = Color.green;
-    //    Gizmos.DrawLine(start, start + baseDirection * 3);
-
-    //    // 各弾の方向（例えば3発の扇形発射）
-    //    for (int i = 0; i < _langeList.Length; i++)
-    //    {
-    //        Vector2 rotatedDir = Quaternion.AngleAxis(_langeList[i], Vector3.forward) * baseDirection;
-    //        Gizmos.color = Color.red;
-    //        Gizmos.DrawLine(start, start + (Vector3)rotatedDir * 3);
-    //    }
-    //}
-
-    //public void JumpAtackToPlayer()
-    //{
-    //    _capsuleCollider2D.isTrigger = false;
-    //}
-
-    public void SpecialMoveToPlayer()//必殺技
+    public void SpecialMovePoint()//必殺技発動時のポジション移動
     {
-        //Vector2 specialPosition = new Vector2(20.0f, 0);
-        //transform.position = specialPosition;
-        _bossAnimator.SetTrigger("IsSpecialMove");
-        //_specialMoveArea.transform.position = new Vector2(transform.position.x-105,transform.position.y);
+        Vector2 specialPosition = new Vector2(10, 9.7f);
+        float speed = 1.0f;
+        transform.position = Vector3.Lerp(transform.position, specialPosition, speed * Time.deltaTime);
+    }
 
+    public void SpecialMoveToPlayer()//必殺技発動
+    {
+        
+        _bossAnimator.SetTrigger("IsSpecialMove");
         _isSpecialMovement = false;
     }
 
-    public void SpecialChargeReady()
+    public void SpecialChargeReady()//必殺技発射
     {
-        //_specialMoveArea.SetActive(true);
+
+        _direction = (_playerObject.transform.position - transform.position).normalized;
+        EnemyShotBullet shotBullet = Instantiate(_bulletObject[1], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+        shotBullet.transform.localScale = new Vector3(8,8,1);
+        SpriteRenderer renderer = shotBullet.GetComponent<SpriteRenderer>();
+        renderer.color = Color.red; // 赤にする
+        shotBullet.DirectionSetting(_direction);
+
     }
-    //public void FanShape()
-    //{
-    //    _lenderer.startWidth = 0.1f;//線の幅
-    //    _lenderer.endWidth = 0.1f;//線の幅
-
-    //    //float t = Mathf.Clamp01(chargeTime / 2f);
-    //    //float radius = Mathf.Lerp(6.5f, _shootRange.MaxRange, t);
-    //    float width = _radius * Mathf.Tan(Mathf.Deg2Rad * (_maxAngle / 2));
-
-
-    //    _lenderer.positionCount = 5; //頂点の数、終点と始点をつなげるために5個用意
-
-    //    Vector3 leftBottom = new Vector3(0, 0, 0);//左下
-    //    Vector3 leftTop = new Vector3(-width, _radius, 0);//左上
-    //    Vector3 rightTop = new Vector3(width, _radius, 0);//右上
-    //    Vector3 rightBottom = new Vector3(0, 0, 0);//右下
-    //    //プレイヤーの向いてる方に回転
-    //    Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _direction);
-
-    //    leftBottom = rotation * leftBottom + transform.position;
-    //    leftTop = rotation * leftTop + transform.position;
-    //    rightTop = rotation * rightTop + transform.position;
-    //    rightBottom = rotation * rightBottom + transform.position;
-
-    //    _lenderer.SetPosition(0, leftBottom);
-    //    _lenderer.SetPosition(1, leftTop);
-    //    _lenderer.SetPosition(2, rightTop);
-    //    _lenderer.SetPosition(3, rightBottom);
-    //    _lenderer.SetPosition(4, leftBottom); // 戻る
-    //}
-
+    
 
 }

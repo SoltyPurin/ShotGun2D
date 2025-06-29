@@ -12,6 +12,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("盾持ちに突撃されたときの吹き飛び")]
     private float _armorRushForce = 5;
 
+    [SerializeField, Header("ボスのミラーバレットが当たったときの吹き飛び")]
+    private float _bossMirrorBulletForce = 3;
+    [SerializeField, Header("ボスのミラーバレットプレハブ")]
+    private GameObject _bossMirrorBullet;
+
     [SerializeField, Header("スクリプト取得")]
     private PlayerStateManager _playerState = default;
     [SerializeField] 
@@ -48,7 +53,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
         if (collision.gameObject.CompareTag("Stone"))
         {
             return;
-        }else if (collision.gameObject.CompareTag("Bomb"))
+        }
+        else if (collision.gameObject.CompareTag("Bomb"))
         {
             return;
         }
@@ -57,6 +63,13 @@ public class PlayerDamageKnockBack : MonoBehaviour
             transform.SetParent(collision.gameObject.transform);
             StartCoroutine(DamagePerformance());
             transform.localPosition = new Vector3(0, 0, 0);
+        }
+        else if(collision.gameObject == _bossMirrorBullet)
+        {
+            print(_bossMirrorBulletForce);
+            SetDirection(_contactNormal, _bossMirrorBulletForce, collision.gameObject);
+            _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            Destroy(collision.gameObject);
         }
         else if (collision.gameObject.CompareTag(ENEMYBULLETTAGNAME))
         {
