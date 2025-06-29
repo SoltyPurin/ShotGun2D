@@ -15,6 +15,10 @@ public class OverHeat : MonoBehaviour
     private float _substructionMultiplier = 1.0f;
     [SerializeField, Header("完全オーバーヒートした時の減算に乗算する値")]
     private float _overHeatSubstructionMultiplier = 2.0f;
+    [SerializeField, Header("オバヒのアニメーション")]
+    private Animator _overHeatAnimator = default;
+    [SerializeField,Header("効果音再生")]
+    private PlayerSEControlScript _seScript = default;
     private float _tempMultiplier = 0.0f;
     //現在のオバヒの値
     private float _initHeatGage = 0;
@@ -45,13 +49,18 @@ public class OverHeat : MonoBehaviour
             _tempMultiplier = _substructionMultiplier;
             _substructionMultiplier = _overHeatSubstructionMultiplier;
             _overHeatSubstructionMultiplier = _tempMultiplier;
-        }else if(_initHeatGage <= 0 && _isOverHeating)
+            _overHeatAnimator.SetTrigger("Start");
+            _seScript.PlayTheOverHeat();
+        }
+        else if(_initHeatGage <= 0 && _isOverHeating)
         {
             _playerInput.ShootState = ShootState.CanShoot;
             _tempMultiplier = _substructionMultiplier;
             _substructionMultiplier = _overHeatSubstructionMultiplier;
             _overHeatSubstructionMultiplier = _tempMultiplier;
             _isOverHeating = false;
+            _overHeatAnimator.ResetTrigger("Start");
+            _overHeatAnimator.SetTrigger("Wait");
         }
     }
 }

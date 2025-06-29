@@ -21,6 +21,7 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField] private CoinKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private BulletPool _bulletPool = default;
+    [SerializeField]private PlayerSEControlScript _seScript = default;
     [SerializeField, Header("オーバーヒートのスクリプト")]
     private OverHeat _overHeat = default;
     [Header("プレイヤーのオブジェクト登録")]
@@ -121,6 +122,7 @@ public class InputPlayerShot : MonoBehaviour
         }
     }
 
+
     private IEnumerator UltProtocolWithDelay()
     {
         _vibe.StartCoroutine(_vibe.UltVibeProtocol());
@@ -163,4 +165,6 @@ public class InputPlayerShot : MonoBehaviour
     {
         _bonusMultiplier = 1.0f;
     }
+
+
 }

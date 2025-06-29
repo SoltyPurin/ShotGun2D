@@ -23,6 +23,10 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip shotSE_WaitWithMaxCharge;
     [SerializeField, Header("必殺技効果音")]
     private AudioClip shotSE_SpecialAttack;
+    [SerializeField, Header("オーバーヒートの音")]
+    private AudioClip _overHeatSE = default;
+
+
     [SerializeField]
     private AudioClip ChangeSE_SpecialAttack_ON;
     [SerializeField]
@@ -89,7 +93,7 @@ public class PlayerSEControlScript : MonoBehaviour
         bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
 
         //チャージ開始--------------------------------------------------------------------------------
-        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState != PlayerState.Ultimate))
+        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState != PlayerState.Ultimate) && _inputPlayerShot.ShootState == ShootState.CanShoot)
         {
             audioSource.clip = chargeSE;
             audioSource.loop = false;
@@ -199,4 +203,10 @@ public class PlayerSEControlScript : MonoBehaviour
             audioSource.PlayOneShot(DamageSE);
         }
     }
+
+    public void PlayTheOverHeat()
+    {
+        audioSource.PlayOneShot(_overHeatSE);
+    }
+
 }
