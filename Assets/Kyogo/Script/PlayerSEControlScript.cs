@@ -95,7 +95,9 @@ public class PlayerSEControlScript : MonoBehaviour
         bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
 
         //チャージ開始--------------------------------------------------------------------------------
-        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState != PlayerState.Ultimate) && _inputPlayerShot.ShootState == ShootState.CanShoot)
+        //_inputPlayerShot.ChargeValue <= 0f &&
+        //&& !_inputPlayerShot.IsDecCharge
+        if ( canShooting  && _PlayerStateManager.PlayerState == PlayerState.Normal && _inputPlayerShot.ShootState == ShootState.CanShoot)
         {
             audioSource.clip = chargeSE;
             audioSource.loop = false;

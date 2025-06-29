@@ -68,6 +68,7 @@ public class InputPlayerShot : MonoBehaviour
         get { return _bonusMultiplier; }
     }
 
+
     private void Update()
     {
         if (_stateManager.PlayerState == PlayerState.Fall) return;
@@ -86,6 +87,7 @@ public class InputPlayerShot : MonoBehaviour
                     _chargeTime = Mathf.Clamp(_chargeTime, 0, 2);
                     _isCharge = true;//チャージしてる判定にする
                     _fan.CalcChargeAngle(_chargeTime);
+
                     //_shape.FanShape(_playerAiming.Direction, _chargeTime, _fan.CalcChargeAngle(_chargeTime) * 0.5f); ;
                 }
                 //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
@@ -139,7 +141,7 @@ public class InputPlayerShot : MonoBehaviour
         {
             return; // ウルト中など、チャージを扱わないときは何もしない
         }
-        if (_chargeTime > 0 && !_isCharge)
+        if (_chargeTime >= 0 && !_isCharge)
         {
             ChargeTimeDecrease();
             _isDecChargeTime = true; //チャージ減算中のboolをtrueに
