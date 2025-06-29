@@ -15,6 +15,7 @@ public class BossMove : EnemyMove
         Shot,//遠距離攻撃
         JumpAtack,//近距離攻撃
         SpecialMove,//必殺技
+        Stun,//スタン状態
         Drop //落下中
     }
     protected BossForm _initBossForm = BossForm.First;
@@ -63,7 +64,7 @@ public class BossMove : EnemyMove
 
     private BossHP _bossHP = default;
 
-    protected int[] _bossHPInts = { 6000, 2000};
+    protected int[] _bossHPInts = { 6000, 2000 };
     protected float[] _langeList = { 15, 0, -15 };
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
 
@@ -88,6 +89,11 @@ public class BossMove : EnemyMove
 
     private void FixedUpdate()
     {
+        //if (_currentState == BossState.Stun)
+        //{
+        //    return;
+        //}
+        
         //Debug.Log("現在のステートは" + _currentState);
         //第一形態でのみ処理を行う
         if (_initBossForm == BossForm.First)
@@ -98,12 +104,13 @@ public class BossMove : EnemyMove
 
     protected void StateAction()
     {
+        print(_currentState);
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
         //FanShape();
         switch (_currentState)
         {
             case BossState.Stop:
-                
+
                 _bossAnimator.ResetTrigger("IsFall");
                 _bossAnimator.ResetTrigger("IsSpecialMove");
                 InStop();
@@ -153,6 +160,10 @@ public class BossMove : EnemyMove
                 SpecialMoveToPlayer();
                 break;//必殺技
 
+            //case BossState.Stun:
+            //    StunBoss();
+            //    break;
+
         }
     }
 
@@ -193,7 +204,6 @@ public class BossMove : EnemyMove
         _currentState = BossState.Stop;
     }
 
-
     public virtual void InStop()//各CoolTimeの計算と各boolの切り替え
     {
         _shotCoolTimer += Time.fixedDeltaTime;
@@ -224,10 +234,10 @@ public class BossMove : EnemyMove
             if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
             {
                 _isSpecialMovement = true;
-                    _bossHPIntsNum++;
+                _bossHPIntsNum++;
             }
         }
-            
+
 
     }
 
@@ -248,7 +258,6 @@ public class BossMove : EnemyMove
         _shotCoolTimer = 0;
     }
 
-
     public void SpecialMovePoint()//必殺技発動時のポジション移動
     {
         Vector2 specialPosition = new Vector2(10, 9.7f);
@@ -258,7 +267,7 @@ public class BossMove : EnemyMove
 
     public void SpecialMoveToPlayer()//必殺技発動
     {
-        
+
         _bossAnimator.SetTrigger("IsSpecialMove");
         _isSpecialMovement = false;
     }
@@ -266,13 +275,31 @@ public class BossMove : EnemyMove
     public void SpecialChargeReady()//必殺技発射
     {
         _direction = (_playerObject.transform.position - transform.position).normalized;
-        EnemyShotBullet shotBullet = Instantiate(_specialMoveBullet, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-        shotBullet.transform.localScale = new Vector3(8,8,1);
+        Vector2 shotPosition = new Vector2(transform.position.x - 8, transform.position.y);
+        EnemyShotBullet shotBullet = Instantiate(_specialMoveBullet, shotPosition, Quaternion.identity).GetComponent<EnemyShotBullet>();
+        shotBullet.transform.localScale = new Vector3(8, 8, 1);
         SpriteRenderer renderer = shotBullet.GetComponent<SpriteRenderer>();
         renderer.color = Color.red; // 赤にする
         shotBullet.DirectionSetting(_direction);
 
     }
-    
+
+    //public void StunBoss()//スタン状態
+    //{
+    //    _bossAnimator.SetTrigger("IsStun");
+    //}
+
+    //public void OnTriggerEnter2D(Collider2D collision)
+    //{
+    //    if (_currentState == BossState.SpecialMove)
+    //    {
+    //        print("当たった");
+    //        _currentState = BossState.Stun;
+    //    }
+    //    else
+    //    {
+    //        return;
+    //    }
+    //}
 
 }

@@ -25,9 +25,4 @@ public class SpecialMoveMirrorBullet : EnemyMirrorBullet
         }
 
     }
-
-    public void ColorChange()
-    {
-
-    }
 }
