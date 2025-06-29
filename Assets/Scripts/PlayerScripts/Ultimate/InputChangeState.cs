@@ -71,6 +71,7 @@ public class InputChangeState : MonoBehaviour
         {
             _canUseUltimate = false;
             _ultimateActive = false;
+            _canUltAura.SetActive(false);
             ToNormalAnimation();
         }
 
