@@ -71,7 +71,7 @@ public class UltimateShot : MonoBehaviour
         EnemyMirrorBullet mirror = hitObject.GetComponent<EnemyMirrorBullet>();
         if (mirror != null)
         {
-            mirror.Mirror(2, _playerAiming.Direction);
+            mirror.DecBulletHP(2, _playerAiming.Direction);
         }
         else
         {

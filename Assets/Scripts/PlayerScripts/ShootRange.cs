@@ -115,7 +115,7 @@ public class ShootRange : MonoBehaviour
         EnemyMirrorBullet mirror = hitObject.GetComponent<EnemyMirrorBullet>();
         if (mirror != null)
         {
-            mirror.Mirror(_chargeTime, _playerAiming.Direction);
+            mirror.DecBulletHP(_chargeTime, _playerAiming.Direction);
         }
         else
         {

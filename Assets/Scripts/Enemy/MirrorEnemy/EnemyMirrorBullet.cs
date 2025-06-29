@@ -10,8 +10,19 @@ public class EnemyMirrorBullet : EnemyShotBullet
 
     private float _chargeTime = default;
 
+    [SerializeField, Header("’e‚Ì“à•”HP")]
+    protected float _bulletHP = 0.1f;
+
     [SerializeField, Header("‚«”ò‚Î‚µ‚ÌæZ’l")]
     private float _forceMultiplier = 4;
+    public virtual void DecBulletHP(float chargeTime,Vector2 playerDirection)
+    {
+        _bulletHP -= chargeTime;
+        if (_bulletHP <= 0)
+        {
+            Mirror(chargeTime, playerDirection);
+        }
+    }
     public void Mirror(float chargeTime,Vector2 playerDirection)
     {
         _isMirroring = true;
