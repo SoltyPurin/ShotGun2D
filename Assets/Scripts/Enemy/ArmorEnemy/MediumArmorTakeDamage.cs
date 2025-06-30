@@ -71,7 +71,7 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
     {
         yield return new WaitForSeconds(2);
         _enemyMove.EnemyState = EnemyState.move;
-        this.transform.position = new Vector2(0, 0);
+        this.transform.position = new Vector2(0, 10);
 
     }
 
