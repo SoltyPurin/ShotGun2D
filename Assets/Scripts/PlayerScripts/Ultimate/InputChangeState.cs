@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InputChangeState : MonoBehaviour
 {
@@ -33,6 +34,7 @@ public class InputChangeState : MonoBehaviour
     private bool _canUseUltimate = false; //ウルトを使用可能か
     private readonly string USEULTIMATEBUTTON = "Ultimate";
     private bool _ultimateActive = false;
+    private bool _isLeftTriggerPressed = false;
     public bool UltimateActive
     {
         set { _ultimateActive = value; }
@@ -74,9 +76,11 @@ public class InputChangeState : MonoBehaviour
             _canUltAura.SetActive(false);
             ToNormalAnimation();
         }
-
-        if (Input.GetButtonDown(USEULTIMATEBUTTON))
+        float leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
+        bool isLeftTriggerInput = leftTriggerValue >= 0.9f;
+        if ((Input.GetButtonDown(USEULTIMATEBUTTON) || isLeftTriggerInput) && !_isLeftTriggerPressed)
         {
+            _isLeftTriggerPressed = true;
             if (!_ultimateActive && _canUseUltimate)
             {
                 _stateManager.UltimateState();
@@ -89,7 +93,13 @@ public class InputChangeState : MonoBehaviour
                 _ultimateActive = false;
                 ToNormalAnimation();
             }
+
         }
+        if (!isLeftTriggerInput)
+        {
+            _isLeftTriggerPressed = false;
+        }
+
     }
 
     public void ToNormalAnimation()
