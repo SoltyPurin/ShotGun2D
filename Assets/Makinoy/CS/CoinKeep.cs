@@ -34,10 +34,10 @@ public class CoinKeep : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            _usefulCoinCount += NEEDUSEULTIMATECOIN;
-        }
+        //if (Input.GetKeyDown(KeyCode.R))
+        //{
+        //    _usefulCoinCount += NEEDUSEULTIMATECOIN;
+        //}
     }
 
     public void AdditionCoin()
