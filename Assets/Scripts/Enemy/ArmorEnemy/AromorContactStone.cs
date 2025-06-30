@@ -45,5 +45,6 @@ public class AromorContactStone : EnemyContactStone
             _counter.ComboPlus();
             Destroy(collision.gameObject);
         }
+        Destroy(collision.gameObject);
     }
 }
