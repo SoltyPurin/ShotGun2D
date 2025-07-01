@@ -66,9 +66,6 @@ public class ShootRange : MonoBehaviour
         else
         {
             _maxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
-            //float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
-            //float lerpValue = Mathf.Lerp(15, pingpong, blend);
-            //_maxAngle = lerpValue;
         }
         float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
         _width = Mathf.Tan(halfAngleRad) * _radius;
