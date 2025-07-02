@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+/// <summary>
+/// 最初のチュートリアル用のスクリプト
+/// </summary>
 public class Tutorial_1 : MonoBehaviour
 {
     private enum State
@@ -33,11 +36,13 @@ public class Tutorial_1 : MonoBehaviour
 
     void Start()
     {
+        //ゲームパッドを取得
         if (Gamepad.current != null)
         {
             _gamepad = Gamepad.current;
         }
 
+        //各種数値を初期化
         _timer = 0.0f;
         _slider.maxValue = _checkInputTime;
         _check.SetActive(false);
@@ -45,16 +50,19 @@ public class Tutorial_1 : MonoBehaviour
 
     void Update()
     {
+        //ゲームパッドが取得されていない場合はまた取得
         if(_gamepad == null)
         {
+            _gamepad = Gamepad.current;
             return;
         } 
 
+        //switchで状態を管理
         switch(_state)
         {
             case State.Tutorial:
-                StickInput();
-                if (_isInputStick)
+                //スティックの入力がある間だけタイマーを加算し、マックスになったら次のチュートリアルに遷移
+                if (StickInput())
                 {
                     _timer += Time.deltaTime;
                     _slider.value = _timer;
@@ -73,18 +81,25 @@ public class Tutorial_1 : MonoBehaviour
         }
     }
 
-    private void StickInput()
+    /// <summary>
+    /// スティックの入力がある場合はtrueを返すスクリプト
+    /// </summary>
+    /// <returns>スティックの入力があるならtrue,ないならfalse</returns>
+    private bool StickInput()
     {
         if (_gamepad.rightStick.ReadValue() != Vector2.zero)
         {
-            _isInputStick = true;
+            return true;
         }
         else
         {
-            _isInputStick = false;
+            return false;
         }
     }
 
+    /// <summary>
+    /// タスククリア後次のチュートリアルに遷移するまでを管理するメソッド
+    /// </summary>
     private void Transition()
     {
         if(_timer >= _transitionTime)

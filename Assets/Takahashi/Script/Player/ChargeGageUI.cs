@@ -1,8 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// チャージゲージのUIを変化させるスクリプト
+/// </summary>
 public class ChargeGageUI : MonoBehaviour
 {
     private enum Direction
@@ -35,10 +36,12 @@ public class ChargeGageUI : MonoBehaviour
 
     private void Start()
     {
+        //UIのポジションと反対のポジションを設定
         _pos = _gageObj.transform.localPosition;
         float _posX = -_pos.x;
         _minusPos = new Vector3(_posX, _pos.y, _pos.z);
 
+        //ウルト状態でない場合はウルトゲージUIを隠す
         if(_playerStateManager.PlayerState != PlayerState.Ultimate)
         {
             _ultGage.SetActive(false);
@@ -47,8 +50,13 @@ public class ChargeGageUI : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //プレイヤーの向いている方向を取得
         float direction = Mathf.Sign(_playerAiming.Direction.x);
+
+        //円形のゲージなので、FillAmountを使用。FillAmountは0～１なので、チャージバリューを調整し画像を変更
         _image.fillAmount = Mathf.Clamp01(_inputPlayerShot.ChargeValue / 2f);
+
+        //チャージバリューが最大の場合はMAX状態のアニメーションを再生
         if(_inputPlayerShot.ChargeValue >= 2)
         {
             _animator.SetBool("Max", true);
@@ -60,6 +68,7 @@ public class ChargeGageUI : MonoBehaviour
 
         UltGage();
 
+        //switchでゲージの位置を変更する。
         switch (_state)
         {
             case Direction.Right:
@@ -77,6 +86,9 @@ public class ChargeGageUI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// ウルト状態のゲージを出すかどうかの判定をするメソッド
+    /// </summary>
     private void UltGage()
     {
         switch(_playerStateManager.PlayerState)
@@ -96,12 +108,19 @@ public class ChargeGageUI : MonoBehaviour
                 break;
         }
     }
+
+    /// <summary>
+    /// 左向いたらUIを反対に向かせるメソッド
+    /// </summary>
     private void Left()
     {
         _gageObj.transform.localPosition = _minusPos;
         _state = Direction.Left;
     }
 
+    /// <summary>
+    /// 右向いたらUIを反対に向かせるメソッド
+    /// </summary>
     private void Right()
     {
         _gageObj.transform.localPosition = _pos;

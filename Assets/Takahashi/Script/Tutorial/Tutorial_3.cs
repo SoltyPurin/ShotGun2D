@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// 三番目のチュートリアル用のスクリプト
+/// </summary>
 public class Tutorial_3 : TutorialCountUpper
 {
     private enum State
@@ -30,6 +33,7 @@ public class Tutorial_3 : TutorialCountUpper
 
     void Start()
     {
+        //各種数値の初期化
         _enemyCounter = _enemyCount;
         _timer = 0.0f;   
         _slider.maxValue = _enemyCounter;
@@ -38,6 +42,7 @@ public class Tutorial_3 : TutorialCountUpper
 
     private void FixedUpdate()
     {
+        //switchで状態遷移
         switch (_state)
         {
             case State.Tutorial:
@@ -49,6 +54,9 @@ public class Tutorial_3 : TutorialCountUpper
         }
     }
 
+    /// <summary>
+    /// 敵が死んだ時に値を増やし、スライダーを調整するメソッド
+    /// </summary>
     public override void CountDown()
     {
         _enemyCounter--;
@@ -61,6 +69,9 @@ public class Tutorial_3 : TutorialCountUpper
         }
     }
 
+    /// <summary>
+    /// タスククリア後次のチュートリアルに遷移するまでを管理するメソッド
+    /// </summary>
     private void Transition()
     {
         if (_timer >= _transitionTime)

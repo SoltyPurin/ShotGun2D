@@ -63,6 +63,7 @@ public class Wave : MonoBehaviour
     /// </summary>
     private void ObjSetFalse()
     {
+        //ギミックを一旦全て無効化
         for(int i = 0; i < _gimmickList.Count; i++)
         {
             if (_gimmickList[i]._waveGimmick)
@@ -71,6 +72,7 @@ public class Wave : MonoBehaviour
             }
         }
 
+        //敵を一旦全て無効化
         for(int i = 0; i < _objList.Count; i++)
         {
             if (_objList[i]._waveObj)
@@ -88,6 +90,7 @@ public class Wave : MonoBehaviour
         //ギミックが無い、もしくは有効化完了したら敵の有効化へ
         if(_gimmickList.Count <= 0 || _gimmickSet)
         {
+            //敵の有効化メソッドを実行
             ObjSetTrue();
             return;
         }
@@ -97,12 +100,14 @@ public class Wave : MonoBehaviour
         //generateFrame分時間が経ったら有効化して次へ
         while(_gimmickFrame >= _gimmickList[_nowGimmick]._generateFrame)
         {
+            //リスト内にギミックが存在するなら、ギミックを出現させる。
             if (_gimmickList[_nowGimmick]._waveGimmick != null)
             {
                 _gimmickList[_nowGimmick]._waveGimmick.gameObject.SetActive(true);
                 _gimmickList[_nowGimmick]._waveGimmick.GimmickPopAnm();
             }
 
+            //次のギミックへ移動
             NextGimmick();
 
             if (_gimmickSet)
@@ -128,12 +133,14 @@ public class Wave : MonoBehaviour
         //generateFrame以上の時間が経ったらオブジェクトを有効化
         while(_objFrame >= _objList[_nowObj]._generateFrame)
         {
+            //リスト内に敵が存在するなら出現させる。
             if (_objList[_nowObj]._waveObj != null)
             {
                 _objList[_nowObj]._waveObj.gameObject.SetActive(true);
                 _objList[_nowObj]._waveObj.PopAnim();
             }
 
+            //次のギミックへ移動
             NextObj();
 
             if (_waveEnd)
@@ -150,14 +157,15 @@ public class Wave : MonoBehaviour
     {
         if(_nowGimmick < (_gimmickList.Count - 1))
         {
+            //指標を変更
             _nowGimmick++;
             _gimmickFrame = 0;
         }
         else
         {
+            //ギミックセット完了を通達
             _gimmickSet = true;
         }
-
     }
 
     /// <summary>
@@ -168,11 +176,13 @@ public class Wave : MonoBehaviour
         //次のリストの位置に移動しframeの値を初期化
         if(_nowObj < (_objList.Count - 1))
         {
+            //指標を変更
             ++_nowObj;
             _objFrame = 0;
         }
         else
         {
+            //敵配置完了を通達
             _waveEnd = true;
         }
     }

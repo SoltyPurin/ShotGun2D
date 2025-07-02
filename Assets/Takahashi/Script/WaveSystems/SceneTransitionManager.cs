@@ -31,12 +31,12 @@ public class SceneTransitionManager : MonoBehaviour
     [SerializeField, Header("‘JˆÚŽž‚Ì‰¹")]
     private AudioClip _audioClip = default;
 
-    [HideInInspector]
     private float _score = 0;
     public float GetScore
     {
         get { return _score; }
     }
+
     [HideInInspector]
     public TransitionState _state = TransitionState.Normal;
     [HideInInspector]

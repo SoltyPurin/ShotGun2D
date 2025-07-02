@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// 四番目のチュートリアル用のスクリプト
+/// </summary>
 public class Tutorial_4 : TutorialCountUpper
 {
     private enum State
@@ -33,6 +36,7 @@ public class Tutorial_4 : TutorialCountUpper
 
     void Start()
     {
+        //各種数値の初期化＋スクリプトの取得
         _coinKeep = GameObject.FindGameObjectWithTag("Player").GetComponent<CoinKeep>();
         _enemyCounter = _enemyCount;
         _timer = 0.0f;
@@ -42,6 +46,7 @@ public class Tutorial_4 : TutorialCountUpper
 
     private void FixedUpdate()
     {
+        //switchで状態を管理
         switch (_state)
         {
             case State.Tutorial:
@@ -57,6 +62,9 @@ public class Tutorial_4 : TutorialCountUpper
         }
     }
 
+    /// <summary>
+    /// 敵が死んだ時に値を増やし、スライダーを調整するメソッド
+    /// </summary>
     public override void CountDown()
     {
         _enemyCounter--;
@@ -69,6 +77,9 @@ public class Tutorial_4 : TutorialCountUpper
         }
     }
 
+    /// <summary>
+    /// タスククリア後次のチュートリアルに遷移するまでを管理するメソッド
+    /// </summary>
     private void Transition()
     {
         if (_timer >= _transitionTime)

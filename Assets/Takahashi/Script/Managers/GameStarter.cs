@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.Playables;
 
+/// <summary>
+/// ゲーム開始時の演出を実行するスクリプト
+/// </summary>
 public class GameStarter : MonoBehaviour
 {
     [SerializeField, Header("取得系")]
@@ -17,11 +20,15 @@ public class GameStarter : MonoBehaviour
 
     private void Start()
     {
+        //ゲーム開始時プレイヤーを動かなくし、UIを非表示にする。
         _playerStateManager.KnockBackingState();
         _canvas.SetActive(false);
 
     }
 
+    /// <summary>
+    /// TimeLine内で実行するメソッド、ムービー終了時ウェーブを開始する。
+    /// </summary>
     public void TimelineEnd()
     {
         _canvas.SetActive(true);
