@@ -7,16 +7,27 @@ public class HitStop : MonoBehaviour
     //必殺技の時に視覚的にもっとわかりやすく
     //例、SF6のSA打つときのようにキャラクターに
     //この極端に短い停止時間の中に効果音を入れる
+    //ヒットストップのタイムスケール
     private float _hitStopTimeScale = 0.0f;
+    //タイムスケールを戻すまでの時間
     private float _returnTimeScaleTime = 0.1f;
-    private float _hitStopMultiplier = 0.1f;
+
+    /// <summary>
+    /// タイムスケールを変更するメソッド
+    /// </summary>
     public void HitStopMethod()
     {
         Time.timeScale = _hitStopTimeScale;
         StartCoroutine(ReturnTimeScale());
     }
+
+    /// <summary>
+    /// タイムスケールを戻すコルーチン
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator ReturnTimeScale()
     {
+        //実際の時間を元にタイムスケールを戻す
         yield return new WaitForSecondsRealtime(_returnTimeScaleTime);
         Time.timeScale = 1;
     }

@@ -4,42 +4,34 @@ using UnityEngine;
 
 public class EnemyTakeDamage : MonoBehaviour
 {
-    [SerializeField, Header("敵のHP")] protected int _enemyHP = 1000;
-    [Header("ダメージに乗算する値")]
-    [SerializeField] protected int _damageMultiplier = 499;
-    [Header("ノーチャージの時の最低ダメージ")]
-    [SerializeField] protected int _minDamage = 200;
-    [Header("爆発の時の乗算値")]
-    [SerializeField] protected int _explosionMultiplier = 1000;
-    [Header("死ぬまでのタイムラグ")]
-    [SerializeField] protected float _deathTimeMultiplier = 2.5f;
+    [SerializeField, Header("敵のHP")] 
+    protected int _enemyHP = 1000;
+    [SerializeField,Header("ダメージに乗算する値")]
+    protected int _damageMultiplier = 499;
+    [SerializeField,Header("ノーチャージの時の最低ダメージ")]
+    protected int _minDamage = 200;
+    [SerializeField,Header("爆発の時の乗算値")]
+    protected int _explosionMultiplier = 1000;
+    [SerializeField,Header("死ぬまでのタイムラグ")]
+    protected float _deathTimeMultiplier = 2.5f;
     [SerializeField, Header("移動のスクリプト")]
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
     [SerializeField, Header("コイン落とすスクリプト")]
     private PlayerCoinDrop _playerCoinDrop = default;
-    //[SerializeField, Header("死んだときのアニメーションスクリプト")]
-    //private Effect _deathAnimation = default;
-    [Header("アニメーションのオブジェクト")]
-    public GameObject _deathObject = default;
-    [Header("ダメージエフェクトのアニメーター")]
-    public Animator _damageAnimator = default;
+    [SerializeField,Header("アニメーションのオブジェクト")]
+    protected GameObject _deathObject = default;
+    [SerializeField,Header("ダメージエフェクトのアニメーター")]
+    protected Animator _damageAnimator = default;
 
+    //プレイヤーのオブジェクト及びそれに付随するスクリプト達
     protected GameObject _playerObject = default;
     protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
+    //SEのスクリプト
     protected SEManager _playTheSEManager = default;
 
-    private bool _bombDeath = false;//爆弾で死んだかを確認
-    public int get_EnemyHP
-    {
-        get { return _enemyHP; }
-    }
-    public bool get_BombDeath
-    {
-        get { return _bombDeath; }
-    }
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
@@ -48,15 +40,24 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager = seManager.GetComponent<SEManager>();
         if(_hpUI != null)
         {
+            //最初にHP表示のバーに最大hpを設定
             _hpUI.Initialize(_enemyHP);
         }
     }
+    /// <summary>
+    /// ダメージを喰らったときのメソッド、ウルトと通常で挙動が変わる
+    /// </summary>
+    /// <param name="chargeTime">チャージ時間</param>
+    /// <param name="state">現在のプレイヤーのステート</param>
     public virtual void SetTakeDamege(float chargeTime,PlayerState state)
     {
+        //ダメージのアニメーション再生
         _damageAnimator.SetTrigger("Damage");
 
+        //プレイヤーのステートがウルトの時に実行
         if(state == PlayerState.Ultimate)
         {
+            //体力を速攻0にする
             _hpUI.UpdateHP(0);
             float delayInSeconds = 1.0f;
             float fakeCharge = delayInSeconds * _deathTimeMultiplier;
@@ -64,11 +65,16 @@ public class EnemyTakeDamage : MonoBehaviour
         }
         else
         {
+            //ダメージはチャージ時間と乗算値を掛けて求める
             float damage = chargeTime * _damageMultiplier;
+            //ダメージが低すぎた場合、最低保証をする
             damage = Mathf.Max(damage, _minDamage);
+            //hpを更新
             _enemyHP = (_enemyHP - (int)damage);
             _hpUI.UpdateHP(_enemyHP);
+            //被弾音を再生
             _playTheSEManager.PlayEnemyDamageSound();
+            //体力が0になったらコルーチン起動
             if (_enemyHP <= 0)
             {
                 StartCoroutine(DeathProtocol(chargeTime));
@@ -76,6 +82,10 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 反射弾を喰らったときのダメージ
+    /// </summary>
+    /// <param name="chargeTime"></param>
     public virtual void SetMirrorDamage(float chargeTime)
     {
         float damage = chargeTime * _damageMultiplier;
@@ -118,7 +128,6 @@ public class EnemyTakeDamage : MonoBehaviour
         _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
-            _bombDeath = true;
             StartCoroutine(DeathProtocol(chargeTime));
         }
     }
