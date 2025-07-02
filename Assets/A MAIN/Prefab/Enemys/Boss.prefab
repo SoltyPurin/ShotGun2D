@@ -121,12 +121,13 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  _shockWave: {fileID: 0}
-  _specialMoveBullet: {fileID: 0}
+  _shockWave: {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
+  _specialMoveBullet: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _shotCoolTime: 0.5
   _circleCollider2D: {fileID: 8819204074285814828}
   _maxAngle: 60
   _bossHPInts: 401f000070170000a00f0000d0070000e8030000
+  _jumpAttackCoolTime: 3
 --- !u!114 &7634318432869575876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,6 +159,7 @@ MonoBehaviour:
   _circleCollider2D: {fileID: 8819204074285814828}
   _maxAngle: 60
   _bossHPInts: 401f000070170000a00f0000d0070000e8030000
+  _jumpAttackCoolTime: 3
   _attackAngle:
   - 0
   - 15
