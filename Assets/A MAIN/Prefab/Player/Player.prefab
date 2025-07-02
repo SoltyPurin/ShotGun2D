@@ -1893,6 +1893,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerMoveSpeed: 10
+  _playerMoveSpeedMaxLimit: 30
   _rigidbody: {fileID: 1249530366437928586}
   _playerKnockBack: {fileID: 4871525604961631533}
   _playerStateManger: {fileID: 5182742445779134991}
@@ -2087,7 +2088,6 @@ MonoBehaviour:
   _changeState: {fileID: 1986221706274936546}
   _seScript: {fileID: 6530212548726006469}
   _playerCoinDrop: {fileID: 7400905808707408290}
-  _waveManager: {fileID: 0}
 --- !u!114 &6839498717324275558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2352,7 +2352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerInput: {fileID: 8742357024178393398}
-  _maxHeatValue: 9
+  _maxHeatValue: 5
   _substructionMultiplier: 2
   _overHeatSubstructionMultiplier: 4
   _overHeatAnimator: {fileID: 153867301247437113}
