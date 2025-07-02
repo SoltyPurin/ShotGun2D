@@ -1,0 +1,44 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class BossFallToCliffAndHole : EnemyFallToCliff
+{
+    [SerializeField, Header("復帰用アニメーター登録")]
+    private Animator _returnAnim = default;
+
+    [SerializeField, Header("盾持ちのスクリプト登録")]
+    private ArmorMove _armorMove = default;
+    /// <summary>
+    /// 落下処理を行う
+    /// </summary>
+
+    public override void FallMethod()
+    {
+        _seManager.PlayDropSound();
+        _animator.SetTrigger("Fall");
+        _enemyTakeDamage.FallDamage();
+        StartCoroutine(HoleFallMethod());
+        if (_armorMove != null)
+        {
+            _armorMove.ContactWithSomethingDuring();
+        }
+    }
+
+    /// <summary>
+    /// 落とし穴に落ちた後エフェクトを再生するメソッド
+    /// </summary>
+    /// <returns></returns>
+    public IEnumerator HoleFallMethod()
+    {
+        yield return new WaitForSeconds(2);
+        this.transform.position = new Vector2(0, 10);
+        if(_returnAnim != null)
+        {
+            _returnAnim.SetTrigger("IsFall");
+        }
+        _bombEffect.BombEffect(this.transform.position);
+
+    }
+
+}

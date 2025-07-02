@@ -4,13 +4,14 @@ public class CoinKeep : MonoBehaviour
 {
     [SerializeField] private PlayerStateManager _stateManager = default;
     [SerializeField] private InputChangeState _changeState = default;
+    [SerializeField, Header("効果音")]
+    private PlayerSEControlScript _seScript = default;
     [SerializeField, Header("コインドロップ")]
     private PlayerCoinDrop _playerCoinDrop = default;
 
+
     private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
     private int _usefulCoinCount = 0;
-    //[SerializeField, Header("ウルト使用可能アイコン")]
-    //private GameObject _ultCanUseObject = default;
 
     private void Start()
     {
@@ -39,21 +40,11 @@ public class CoinKeep : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
-    {
-        //if(_usefulCoinCount>= NEEDUSEULTIMATECOIN)
-        //{
-        //    _ultCanUseObject.SetActive(true);
-        //}
-        //else
-        //{
-        //    _ultCanUseObject.SetActive(false);
-        //}
-    }
     public void AdditionCoin()
     {
-        _totalGetCoins++;
-        _usefulCoinCount++;
+
+            _totalGetCoins++;
+            _usefulCoinCount++;
     }
 
     public void ReduceCoin()

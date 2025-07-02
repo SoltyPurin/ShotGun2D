@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// プレイヤーのSEをコントロールするスクリプト
+/// </summary>
 public class PlayerSEControlScript : MonoBehaviour
 {
     [SerializeField, Header("オブジェクト")]
@@ -25,6 +28,8 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip shotSE_SpecialAttack;
     [SerializeField, Header("オーバーヒートの音")]
     private AudioClip _overHeatSE = default;
+    [SerializeField, Header("ウルト使用可能の時の音")]
+    private AudioClip _canUseUltSE = default;
 
 
     [SerializeField]
@@ -93,7 +98,10 @@ public class PlayerSEControlScript : MonoBehaviour
         bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
 
         //チャージ開始--------------------------------------------------------------------------------
-        if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState != PlayerState.Ultimate) && _inputPlayerShot.ShootState == ShootState.CanShoot)
+
+        if (canShooting &&_inputPlayerShot.ChargeValue <= 0.1f
+        && !_inputPlayerShot.IsDecCharge
+        && _PlayerStateManager.PlayerState == PlayerState.Normal && _inputPlayerShot.ShootState == ShootState.CanShoot)
         {
             audioSource.clip = chargeSE;
             audioSource.loop = false;
@@ -207,6 +215,11 @@ public class PlayerSEControlScript : MonoBehaviour
     public void PlayTheOverHeat()
     {
         audioSource.PlayOneShot(_overHeatSE);
+    }
+
+    public void PlayCanUseUltSound()
+    {
+        audioSource.PlayOneShot(_canUseUltSE);
     }
 
 }

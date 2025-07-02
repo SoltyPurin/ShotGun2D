@@ -19,8 +19,32 @@ public class SecondBossMove : BossMove
     }
     private void FixedUpdate()
     {
-        //Debug.Log("現在のステートは" + _currentState);
-        //第二形態じゃないと処理しない
+        //  最優先でスタン判定
+        if (_currentState == BossState.Stun)
+        {
+            InStop();
+            return;
+        }
+
+        _shotCoolTimer += Time.fixedDeltaTime;
+        _actionCoolTimer += Time.fixedDeltaTime;
+
+        if (_shotCoolTimer >= _shotCoolTime)
+            _canShot = true;
+        else
+            _canShot = false;
+
+        if (_actionCoolTimer >= _actionCoolTime)
+            _canAction = true;
+        else
+            _canAction = false;
+
+        //  スタン中ならCheckSpecialMoveTriggerは絶対に呼ばない
+        if (_currentState != BossState.Stun)
+        {
+            CheckSpecialMoveTrigger();
+        }
+
         if (_initBossForm == BossForm.Second)
         {
             if (_actionCoolTime > _secondActionCoolTime)
@@ -29,7 +53,8 @@ public class SecondBossMove : BossMove
             }
 
             StateAction();
-            if (!_isChangeFallAreaSize)//Bossのスプライト変更
+
+            if (!_isChangeFallAreaSize)
             {
                 _isChangeFallAreaSize = true;
                 _musccleArm.SetActive(true);
