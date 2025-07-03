@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ChargeAnimation : MonoBehaviour
@@ -8,16 +6,21 @@ public class ChargeAnimation : MonoBehaviour
     private InputPlayerShot _inputPlayerShot = default;
     [SerializeField, Header("アニメーターを登録")]
     private Animator _animator = default;
+    //現在のチャージ時間
     private float _chargeTime = 0;  
+    //チャージが最大かどうかのフラグ
     private bool _isChargeMax = false;
+    //現在チャージしてるかどうかのフラグ
     private bool _isCharging = false;   
     private void Update()
     {
+        //射撃ボタンを押していてチャージ時間が減算中でなくウルトを撃ってる状態でもなく現在チャージ中でなければtrue
         bool canPlayinganimation = _inputPlayerShot.IsPushShotButton && !_inputPlayerShot.IsDecCharge && !_inputPlayerShot.HasShotUltimate && !_isCharging;
         if (canPlayinganimation)
         {
             _animator.SetTrigger("Charge");
             _isCharging = true;
+            //射撃ボタンを離したら処理
         }else if(!_inputPlayerShot.IsPushShotButton)
         {
             _animator.SetTrigger("Wait");
@@ -29,6 +32,7 @@ public class ChargeAnimation : MonoBehaviour
         if (_isCharging)
         {
             _chargeTime += Time.deltaTime;
+            //一回しか最大チャージの音がならないようにする
             if(_chargeTime >= 2 && !_isChargeMax)
             {
                 _animator.SetTrigger("MAX");

@@ -17,11 +17,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("ボスの必殺技オブジェクト")]
     private GameObject _bossMirrorBullet;
 
-    [SerializeField, Header("スクリプト取得")]
+    [SerializeField, Header("ステートを取得")]
     private PlayerStateManager _playerState = default;
-    [SerializeField] 
+    [SerializeField,Header("レバブルのスクリプト")] 
     private ControllerVibelation _viblration = default;
-    [SerializeField]
+    [SerializeField,Header("コインのスクリプト")]
     private CoinKeep _coinKeep = default;
 
     [SerializeField, Header("コライダー登録")]
@@ -31,71 +31,100 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
 
+    //無敵時間中かどうかのフラグ
     private bool _isInvincible = false;
     private float _originForce = default;//吹き飛ぶ力を保存する
 
     private bool _isKnockBacking = false; //ノックバック中かを確認する
 
     private readonly string ENEMYBULLETTAGNAME = "EnemyBullet";//敵のタグの名前
-    private readonly string FALLHOLETAGNAME = "Hole";
+    private readonly string FALLHOLETAGNAME = "Hole"; //落とし穴のタグ
+    private readonly string SEMANAGERTAGNAME = "SEManager";//SEManagerのタグの名前
+    private readonly string STONETAGNAME = "Stone";//岩のタグの名前
+    private readonly string BOMBTAGNAME = "Bomb";//爆弾のタグの名前
+    private readonly string MIRRORBULLETTAGNAME = "MirrorBullet"; //反射弾のタグの名前
+    private readonly string MEDIUMARMORTAGNAME = "MediumArmor";//中ボスのタグの名前
 
+    //効果音のスクリプト
     private SEManager _seManager = default;
-
+    //前のステートを保存
     private PlayerState _oldState = default;
 
     private void Start()
     {
-        _seManager = GameObject.FindWithTag("SEManager").GetComponent<SEManager>();
-        _originForce = _force;
+        //タグで探して登録
+        _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
+        _originForce = _force; //最初のforceを保存
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Stone"))
+        if (collision.gameObject.CompareTag(STONETAGNAME))
         {
             return;
         }
-        else if (collision.gameObject.CompareTag("Bomb"))
+        else if (collision.gameObject.CompareTag(BOMBTAGNAME))
         {
             return;
         }
         else if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
         {
+            //落とし穴を親オブジェクトとしてそこの場所に位置を移動
             transform.SetParent(collision.gameObject.transform);
-            StartCoroutine(DamagePerformance());
             transform.localPosition = new Vector3(0, 0, 0);
+            //ダメージ演出のコルーチンを呼び出す
+            StartCoroutine(DamagePerformance());
         }
-        else if(collision.gameObject.CompareTag("MirrorBullet"))
+        else if(collision.gameObject.CompareTag(MIRRORBULLETTAGNAME))
         {
+            //吹き飛ぶ方向のメソッド呼び出し
             SetDirection(_contactNormal, _bossMirrorBulletForce, collision.gameObject);
+            //ダメージのレバブルを設定
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            //ぶつかってきた銃弾を削除
             Destroy(collision.gameObject);
         }
         else if (collision.gameObject.CompareTag(ENEMYBULLETTAGNAME))
         {
+            //吹き飛ぶ方向のメソッド呼び出し
             SetDirection(_contactNormal, _force, collision.gameObject);
+            //ダメージのレバブルを設定
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            //ぶつかってきた銃弾を削除
             Destroy(collision.gameObject);
         }
-        else if (collision.gameObject.CompareTag("MediumArmor"))
+        else if (collision.gameObject.CompareTag(MEDIUMARMORTAGNAME))
         {
+            //ぶつかってきた方向を代入
             _contactNormal = collision.contacts[0].normal;
+            //吹き飛ぶ方向のメソッド呼び出し
             SetDirection(_contactNormal, _armorRushForce, collision.gameObject);
+            //ダメージのレバブルを設定
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         }
         else
         {
+            //ぶつかってきた方向を代入
             _contactNormal = collision.contacts[0].normal;
+            //吹き飛ぶ方向のメソッド呼び出し
             SetDirection(_contactNormal, _force, collision.gameObject);
+            //ダメージのレバブルを設定
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         }
     }
-
+    
+    /// <summary>
+    /// ダメージ演出のコルーチン
+    /// </summary>
+    /// <returns>無敵時間待ってから無敵解除</returns>
     private IEnumerator DamagePerformance()
     {
+        //金を落とす音とダメージ音を再生
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
+        //ダメージのビネットを再生
         _damageVignette.Damage();
         yield return new WaitForSecondsRealtime(_invincibleTime);
+        //無敵解除
         _isInvincible = false;
     }
 
@@ -106,17 +135,22 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <param name="power">吹き飛ぶ力</param>
     public void SetDirection(Vector3 direction, float power, GameObject collision)
     {
-        if (_isInvincible)
+        if (_isInvincible)//無敵時間中だったらなにもしない
         {
             return;
         }
+        //無敵判定のフラグをON
         _isInvincible = true;
+        //ダメージの演出コルーチン呼び出し
         StartCoroutine(DamagePerformance());
+        //所有コイン減算メソッド呼び出し
         _coinKeep.ReduceCoin();
         //ノックバック中でなければ処理
         if (!_isKnockBacking)
         {
+            //前のステートを保存
             _oldState = _playerState.PlayerState;
+            //ノックバックのフラグをON
             _isKnockBacking = true;
             //チャージ時間の乗を求める
             float powValue = Mathf.Pow(power, 5f);
@@ -125,25 +159,36 @@ public class PlayerDamageKnockBack : MonoBehaviour
             _contactNormal = direction;
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
             //見てる方向と反対方向に力を加える
-            //吹っ飛びが遅いためフワフワに見える
         }
         else
         {
+            //前のステートを保存
             _oldState = _playerState.PlayerState;
+            //ノックバックのフラグをON
             _isKnockBacking = true;
+            //乗算しないように強制的に1の力を与える
             _force = 1;
+            //ランダムな方向を生成
             Vector2 randomOffset = Random.insideUnitCircle.normalized * 0.2f;
+            //次に吹き飛ぶ方向を設定
             Vector2 newDirection = ((Vector2)direction + randomOffset).normalized;
+            //代入
             _contactNormal = newDirection;
         }
     }
 
 
+    /// <summary>
+    /// 落下中に吹き飛ばないように力をリセット
+    /// </summary>
     public void Fall()
     {
         _force = 0;
     }
 
+    /// <summary>
+    /// 吹き飛びの力をリセットして元の値に戻す
+    /// </summary>
     public void ResetForce()
     {
         _force = 2f;
@@ -151,32 +196,45 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //落下中は処理を行わない
         if (_playerState.PlayerState == PlayerState.Fall)
         {
             return;
         }
-            if (_isKnockBacking)
+        //ノックバック中だったら処理
+        if (_isKnockBacking)
         {
+            //吹き飛び方向に移動させる
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
+            //ステートをダメージノックバックにする
             _playerState.DamageKnockBackState();
+            //吹き飛び力を減算
             _force -= 0.5f;
-            if (_force <= 0 )
+            //吹き飛びが0以下になったら実行
+            if (_force <= 0)
             {
+                //力を最初のやつにリセット
                 _force = _originForce;
+                //ノックバックのフラグをOFFにする
                 _isKnockBacking = false;
-                if(_oldState == PlayerState.Ultimate)
+                //前のステートがウルトだった場合実行
+                if (_oldState == PlayerState.Ultimate)
                 {
+                    //所有してるコインがウルトの必要枚数を下回ってるかどうか確認
                     if (_coinKeep.UsefullCoin < _coinKeep.NeedUseUltimateCoin)
                     {
+                        //ステートをノーマルに変更
                         _playerState.NormalState();
                     }
                     else
                     {
+                        //ウルトを継続
                         _playerState.UltimateState();
                     }
                 }
                 else
                 {
+                    //前のステートがウルト以外だったらステートをノーマル継続
                     _playerState.NormalState();
                 }
             }
