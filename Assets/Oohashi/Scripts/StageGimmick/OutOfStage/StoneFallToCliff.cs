@@ -5,13 +5,16 @@ using UnityEngine;
 public class StoneFallToCliff : EnemyFallToCliff
 {
 
+    //---アニメーターのトリガー---//
+    private readonly string FALLTRIGGER = "Fall";
+
     /// <summary>
     /// 落下のSEとアニメーション再生
     /// </summary>
     public override void FallMethod()
     {
         _seManager.PlayDropSound();
-        _animator.SetTrigger("Fall");
+        _animator.SetTrigger(FALLTRIGGER);
         StartCoroutine(DestroyStone());
     }
     /// <summary>
