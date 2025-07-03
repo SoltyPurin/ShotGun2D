@@ -21,9 +21,11 @@ public class ShootRange : MonoBehaviour
     private int _minAngle = 15;
     [SerializeField, Header("ノーチャージの最大角度")]
     private float _maxAngle = 90;
+
+    private float _originMaxAngle = default;
     //表示用に返す最大角度
     private float _viewMaxAngle = default;
-    public float MaxAngle
+    public float ViewAngle
     {
         get { return _viewMaxAngle; }
     }
@@ -62,7 +64,10 @@ public class ShootRange : MonoBehaviour
     private readonly string NORMALBULLETTAGNAME = "EnemyBullet";
     private readonly string MIRRORBULLETTAGNAME = "MirrorBullet";
 
-
+    private void Start()
+    {
+        _originMaxAngle = _maxAngle;
+    }
     /// <summary>
     /// 最大射角及び射程距離を計算するメソッド
     /// </summary>
@@ -79,12 +84,14 @@ public class ShootRange : MonoBehaviour
         if (chargeTime < 2)
         {
             //チャージ2秒未満の場合は最大角度から最低角度まで下げていく
-            _maxAngle = Mathf.Lerp(_maxAngle, _minAngle, _t); 
+            _maxAngle = Mathf.Lerp(_originMaxAngle, _minAngle, _t); 
         }
         else
         {
             //2秒以上だったら最低角度をピンポンで大きくしたり小さくしたりする
             _maxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
+            //10引くのがちょうどいいのでここは変更するな
+            _viewMaxAngle = _maxAngle - 10;
         }
         //半分の角度の値を度からラジアンに変換して渡す
         float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
