@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ShootShape : MonoBehaviour
@@ -45,7 +43,7 @@ public class ShootShape : MonoBehaviour
         if (isMaxCharge)
         {
             //‘å¬‚Ìƒsƒ“ƒ|ƒ“
-            _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.MaxAngle / 2));
+            _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.ViewAngle / 2));
 
         }
         else
