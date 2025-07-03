@@ -12,6 +12,10 @@ public class PlayBossDeadExplosion : MonoBehaviour
     [SerializeField, Header("ボス撃破時のスロー演出のタイムスケール")]
     private float _slowTimeScale = 0.5f;
 
+    /// <summary>
+    /// 一回目のボスの爆死エフェクト再生
+    /// </summary>
+    /// <param name="position">ボスが死んだ場所</param>
     public void Explosion(Vector2 position)
     {
         Time.timeScale = _slowTimeScale;
@@ -23,6 +27,10 @@ public class PlayBossDeadExplosion : MonoBehaviour
         StartCoroutine(SecondExplosion());
     }
 
+    /// <summary>
+    /// 二回目の爆発のコルーチン
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator SecondExplosion()
     {
         yield return new WaitForSecondsRealtime(1);

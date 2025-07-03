@@ -65,6 +65,9 @@ public class ComboCounter : MonoBehaviour
         _bonusCharText.gameObject.SetActive(false);
     }
 
+    /// <summary>
+    /// 敵が死んだときにコンボ値をプラスする
+    /// </summary>
     public void ComboPlus()
     {
         _comboLimitTime = _originLimitTime;

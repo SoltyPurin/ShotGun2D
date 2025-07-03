@@ -2,6 +2,13 @@ using UnityEngine;
 
 public class CulcBulletDirection : MonoBehaviour
 {
+    /// <summary>
+    /// 銃弾の飛んでいく方向を計算
+    /// </summary>
+    /// <param name="direction">プレイヤーの向いている方向</param>
+    /// <param name="chargeValue">チャージ時間</param>
+    /// <param name="isPlus">ばらけさせるためのフラグ</param>
+    /// <returns></returns>
     public Vector3 CulcDirection(Vector3 direction, float chargeValue, bool isPlus)
     {
         //初期地点をチャージ時間によって変動させる

@@ -20,6 +20,11 @@ public class Bullet : MonoBehaviour
     private Vector3 _firstDirection = new Vector3(0, 0, 0);//右スティックの入力無しかどうかを判断する
     private Vector3 _startPosition = default;
 
+    /// <summary>
+    /// 銃弾の向きを設定するメソッド
+    /// </summary>
+    /// <param name="direction">プレイヤーの向いている方向</param>
+    /// <param name="position">射撃を行った地点</param>
     public void Init(Vector3 direction, Vector3 position)
     {
         if(_firstDirection == direction)//スティックに入力せずに撃った場合
@@ -48,7 +53,10 @@ public class Bullet : MonoBehaviour
             return;//そうじゃなければリターン
         }
     }
-
+    /// <summary>
+    /// 銃弾の移動スクリプト
+    /// </summary>
+    /// <param name="direction">向かう方向</param>
     private void Moveing(Vector3 direction)
     {
         float t = Mathf.Clamp01(_chargeTime / 2f);
