@@ -19,7 +19,7 @@ public class EnemyKnockBack : MonoBehaviour
     [SerializeField, Header("‚Á”ò‚Î‚µ‚ÌæZ’l")]
     private float _forceMultiplier = 5;
     [SerializeField, Header("Œ¸‘¬‚·‚é’l")]
-    private float _decelerationValue = 0.5f;
+    protected float _decelerationValue = 0.5f;
     //‚«”ò‚Ô•ûŒü
     protected Vector2 _blowAwayDirection = default;
 

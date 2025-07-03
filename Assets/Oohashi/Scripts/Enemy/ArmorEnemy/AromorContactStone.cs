@@ -53,13 +53,18 @@ public class AromorContactStone : EnemyContactStone
             {
                 _mediumTakeDamage.ContactStoneMethod();
             }
-
+            //岩にぶつかったときのメソッド
             _armorMove.ContactWithSomethingDuring();
+            //岩が砕けた時のエフェクト
             _playTheBombEffect.BreakEffect(transform.position);
+            //轢殺音再生
             _seManager.PlayRoadKill();
+            //コンボ数にプラスする
             _counter.ComboPlus();
+            //轢殺
             Destroy(collision.gameObject);
         }
+        //最終的に轢殺
         Destroy(collision.gameObject);
     }
 }

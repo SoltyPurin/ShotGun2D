@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
 public class BombSoldierMove : EnemyMove
 {
+    //爆弾の移動スクリプト
 }

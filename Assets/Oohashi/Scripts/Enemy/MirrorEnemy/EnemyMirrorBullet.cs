@@ -15,6 +15,20 @@ public class EnemyMirrorBullet : EnemyShotBullet
 
     [SerializeField, Header("吹き飛ばしの乗算値")]
     private float _forceMultiplier = 4;
+
+    private readonly string STONETAGNAME = "Stone";
+
+    private readonly string ARMORTAGNAME = "Armor";
+
+    private readonly string MEDIUMARMORTAGNAME = "MediumArmor";
+
+    private readonly string BOSSTAGNAME = "Boss";
+
+    /// <summary>
+    /// 打った時に銃弾の内部HPを減算する
+    /// </summary>
+    /// <param name="chargeTime">チャージ時間</param>
+    /// <param name="playerDirection">プレイヤーの見てる方向、反射に使う</param>
     public virtual void DecBulletHP(float chargeTime,Vector2 playerDirection)
     {
         _bulletHP -= chargeTime;
@@ -23,6 +37,11 @@ public class EnemyMirrorBullet : EnemyShotBullet
             Mirror(chargeTime, playerDirection);
         }
     }
+    /// <summary>
+    /// 反射のメソッド
+    /// </summary>
+    /// <param name="chargeTime">チャージ時間</param>
+    /// <param name="playerDirection">プレイヤーの見てる方向</param>
     public void Mirror(float chargeTime,Vector2 playerDirection)
     {
         _isMirroring = true;
@@ -42,16 +61,16 @@ public class EnemyMirrorBullet : EnemyShotBullet
         GameObject hitObject = collision.gameObject;
         if (_isMirroring)
         {
-            if (collision.CompareTag("Stone"))
+            if (collision.CompareTag(STONETAGNAME))
             {
                 StoneBlowAway(hitObject, _chargeTime);
 
             }
-            else if (collision.CompareTag("Armor") || collision.CompareTag("MediumArmor"))
+            else if (collision.CompareTag(ARMORTAGNAME) || collision.CompareTag(MEDIUMARMORTAGNAME))
             {
                 ArmorHitObject(hitObject, _chargeTime);
             }
-            else if (collision.CompareTag("Boss"))
+            else if (collision.CompareTag(BOSSTAGNAME))
             {
                 BossHitObject(hitObject, _chargeTime);
             }
@@ -62,6 +81,11 @@ public class EnemyMirrorBullet : EnemyShotBullet
         }
     }
 
+    /// <summary>
+    /// 反射して岩に当たった場合のメソッド
+    /// </summary>
+    /// <param name="hitObject">岩のオブジェクト</param>
+    /// <param name="chargeTime">チャージ時間</param>
     private void StoneBlowAway(GameObject hitObject, float chargeTime)
     {
         SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
@@ -72,6 +96,11 @@ public class EnemyMirrorBullet : EnemyShotBullet
         }
     }
 
+    /// <summary>
+    /// 反射してボスに当たった場合のメソッド
+    /// </summary>
+    /// <param name="hitObject">ボスのオブジェクト</param>
+    /// <param name="chargeTime">チャージ時間</param>
     private void BossHitObject(GameObject hitObject, float chargeTime)
     {
         BossHP bossHP = hitObject.GetComponent<BossHP>();
@@ -83,6 +112,12 @@ public class EnemyMirrorBullet : EnemyShotBullet
             Destroy(this.gameObject);
         }
     }
+
+    /// <summary>
+    /// 反射してアーマーに当たった時のメソッド
+    /// </summary>
+    /// <param name="hitObject"></param>
+    /// <param name="chargeTime"></param>
     private void ArmorHitObject(GameObject hitObject, float chargeTime)
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();

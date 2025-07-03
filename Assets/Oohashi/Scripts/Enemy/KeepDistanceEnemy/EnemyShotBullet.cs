@@ -18,7 +18,10 @@ public class EnemyShotBullet : MonoBehaviour
     [SerializeField, Header("銃弾の吹っ飛び")]
     private float _bulletBlowAway = 2f;
 
-    //プレイヤーのいる方向に飛ばすために回転させる
+    /// <summary>
+    /// プレイヤーのいる方向に飛ばすために回転させる
+    /// </summary>
+    /// <param name="bulletDirection"></param>
     public void DirectionSetting(Vector2 bulletDirection)
     {
         _direction = bulletDirection;
