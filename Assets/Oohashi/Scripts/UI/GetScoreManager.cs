@@ -21,6 +21,10 @@ public class GetScoreManager : MonoBehaviour
         _score = 0;
     }
 
+    /// <summary>
+    /// “n‚³‚ê‚½ƒXƒRƒA‚ğ•Û‘¶‚·‚é(Œ»İ‚ÍintŒ^‚ÌŠÔ)
+    /// </summary>
+    /// <param name="score"></param>
     public void GetScore(int score)
     {
         _score = score; 

@@ -24,6 +24,9 @@ public class UltBloom : MonoBehaviour
         _postProcess.profile.TryGetSettings<Bloom>(out _ultUsingBloom);
     }
 
+    /// <summary>
+    /// ウルト撃った時のチェレンコフ光を表示
+    /// </summary>
     public void UseUltimate()
     {
         _ultUsingBloom.softKnee.value = _strangthBloomValue;

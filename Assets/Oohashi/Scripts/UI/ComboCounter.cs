@@ -108,7 +108,9 @@ public class ComboCounter : MonoBehaviour
         }
 
     }
-
+    /// <summary>
+    /// ボーナス時間と効果量を計算する
+    /// </summary>
     private void CalcBonusTimeAndEffect()
     {
         if(_deathCounter < _saveDeathCounter)
@@ -127,6 +129,9 @@ public class ComboCounter : MonoBehaviour
         SetBonusChar();
     }
 
+    /// <summary>
+    /// 誉め言葉を設定する
+    /// </summary>
     private void SetBonusChar()
     {
         if(_deathCounter >= 15)
@@ -150,6 +155,10 @@ public class ComboCounter : MonoBehaviour
          StartCoroutine(DisableBonusChar());
     }
 
+    /// <summary>
+    /// 誉め言葉を消すコルーチン
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator DisableBonusChar()
     {
         yield return new WaitForSeconds(_charTime);
