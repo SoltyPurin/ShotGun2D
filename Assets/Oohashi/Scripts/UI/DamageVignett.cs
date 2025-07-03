@@ -27,6 +27,9 @@ public class DamageVignett : MonoBehaviour
         _postProcess.profile.TryGetSettings<Vignette>(out _damageVignette);
     }
 
+    /// <summary>
+    /// ダメージを喰らったときにビネットを表示する
+    /// </summary>
     public void Damage()
     {
         _damageVignette.intensity.value = _sizeOfDamageVignette;

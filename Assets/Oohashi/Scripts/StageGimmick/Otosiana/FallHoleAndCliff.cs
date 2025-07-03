@@ -20,6 +20,9 @@ public class FallHoleAndCliff : MonoBehaviour
     private PlayerDamageKnockBack _damageKnockBack = default;
     [SerializeField, Header("SEマネージャー")]
     private SEManager _seManager = default;
+
+    //---アニメーターのトリガー---//
+    private readonly string FALLTRIGGER = "Fall";
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.tag == HOLETAGNAME)
@@ -29,7 +32,7 @@ public class FallHoleAndCliff : MonoBehaviour
             _knockBack.Fall();
             _damageKnockBack.Fall();
             transform.position = collision.gameObject.transform.position;
-            _animator.SetTrigger("Fall");
+            _animator.SetTrigger(FALLTRIGGER);
             _coinKeep.ReduceCoin();
             _playerStateManager.FallState();
             StartCoroutine(MoveToRespawnPoint());
@@ -40,18 +43,26 @@ public class FallHoleAndCliff : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 落下メソッド
+    /// </summary>
     public void FallMethod()
     {
         _rigidbody2D.simulated = false;
         _seManager.PlayDropSound();
         _knockBack.Fall();
         _damageKnockBack.Fall();
-        _animator.SetTrigger("Fall");
+        _animator.SetTrigger(FALLTRIGGER);
         _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
         StartCoroutine(MoveToRespawnPoint());
     }
 
+
+    /// <summary>
+    /// リスポーン座標に移動するコルーチン
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator MoveToRespawnPoint()
     {
         transform.SetParent(null);
