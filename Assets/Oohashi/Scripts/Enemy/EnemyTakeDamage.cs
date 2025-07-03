@@ -32,6 +32,8 @@ public class EnemyTakeDamage : MonoBehaviour
     //SEのスクリプト
     protected SEManager _playTheSEManager = default;
 
+    private readonly string COMBOCOUNTERTAGNAME = "ComboCounter";
+
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
@@ -88,6 +90,7 @@ public class EnemyTakeDamage : MonoBehaviour
     /// <param name="chargeTime"></param>
     public virtual void SetMirrorDamage(float chargeTime)
     {
+        //ダメージの代入、HPの書き換え
         float damage = chargeTime * _damageMultiplier;
         damage = Mathf.Max(damage, _minDamage);
         _enemyHP = (_enemyHP - (int)damage);
@@ -99,6 +102,9 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 落下のダメージ、基本は一発で死ぬ
+    /// </summary>
     public virtual void FallDamage()
     {
         _enemyMove.EnemyState = EnemyState.fall;
@@ -106,21 +112,33 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager.PlayDropSound();
         StartCoroutine(FallDeathProtocol());
     }
+    /// <summary>
+    /// 落下の演出及びコンボ加算
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator FallDeathProtocol()
     {
-        ComboCounter counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
         counter.ComboPlus();
+        //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
         yield return new WaitForSeconds(2);
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
         if (_playerCoinDrop != null)
         {
+            //コインが落ちるアニメーション再生
             _playerCoinDrop.CoinDrop(1);
 
         }
+        //滅殺
         Destroy(this.gameObject);
     }
+
+    /// <summary>
+    /// 爆発のダメージ、渡された仮の値に爆発の乗算値を掛ける
+    /// </summary>
+    /// <param name="chargeTime">爆発のプロトコルから渡される仮のチャージ値</param>
     public virtual void SetExplosionDamgage(float chargeTime)
     {
         float damage = chargeTime * _explosionMultiplier;
@@ -132,26 +150,39 @@ public class EnemyTakeDamage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 死亡処理を行うコルーチン
+    /// </summary>
+    /// <param name="chargeTime">チャージ値、これによって死ぬまでの時間が変わる</param>
+    /// <returns></returns>
     public virtual IEnumerator DeathProtocol(float chargeTime)
     {
+        //チャージ時間を死ぬまでの乗算値で割って死亡時間を出す
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
+        //死亡時間待つ
         yield return new WaitForSeconds(timeLeftUntilDeath);
-        ComboCounter counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+        //コンボカウンターにプラス
         counter.ComboPlus();
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
         if(_playerCoinDrop != null)
         {
+            //コインを落とすアニメーション再生
             _playerCoinDrop.CoinDrop(1);
 
         }
         Destroy(this.gameObject);
     }
 
+    /// <summary>
+    /// 岩に接触したときのメソッド、惨たらしい轢殺
+    /// </summary>
     public virtual void ContactStoneMethod()
     {
+        //轢殺音再生
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
         if (_playerCoinDrop != null)

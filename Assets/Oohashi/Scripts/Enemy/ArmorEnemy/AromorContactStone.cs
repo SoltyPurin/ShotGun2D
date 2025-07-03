@@ -13,32 +13,47 @@ public class AromorContactStone : EnemyContactStone
     [SerializeField,Header("アーマーの被弾スクリプト(中ボスはここに登録しない)")]
     private ArmorTakeDamage _armorTakeDamage = default;
 
+    //爆発エフェクト
     private PlayTheBombEffect _playTheBombEffect = default;
+    //SEのマネージャー
     private SEManager _seManager = default;
+
+    private readonly string EFFECTTAGNAME = "EffectManager";
+
+    private readonly string SEMANAGERTAGNAME = "SEManager";
+
+    private readonly string COMBOCOUNTERTAGNAME = "ComboCounter";
 
 
     private void Start()
     {
-        GameObject effectManager = GameObject.FindWithTag("EffectManager");
+        GameObject effectManager = GameObject.FindWithTag(EFFECTTAGNAME);
         _playTheBombEffect = effectManager.GetComponent<PlayTheBombEffect>();
-        GameObject seManagerObject = GameObject.FindWithTag("SEManager");
+        GameObject seManagerObject = GameObject.FindWithTag(SEMANAGERTAGNAME);
         _seManager = seManagerObject.GetComponent<SEManager>();
-        _counter = GameObject.FindWithTag("ComboCounter").GetComponent<ComboCounter>();
+        _counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
     }
 
+    /// <summary>
+    /// 岩に接触したときのメソッド、突撃中にぶつかった時の処理を追加
+    /// </summary>
+    /// <param name="collision">岩のゲームオブジェクト</param>
     public override void ContactStoneMethod(GameObject collision)
     {
         base.ContactStoneMethod(collision);
+        //突撃中だった場合処理を行う
         if(_armorMove.InitState == ArmorState.Rush)
         {
+            //通常アーマーの処理
             if (_armorTakeDamage != null)
             {
                 _armorTakeDamage.ContactStoneMethod();
             }
-            else
+            else //中ボスアーマーの処理
             {
                 _mediumTakeDamage.ContactStoneMethod();
             }
+
             _armorMove.ContactWithSomethingDuring();
             _playTheBombEffect.BreakEffect(transform.position);
             _seManager.PlayRoadKill();
