@@ -17,6 +17,7 @@ public class ControllerVibelation : MonoBehaviour
             return;
         }
         _gamepad = Gamepad.current;
+        _gamepad.SetMotorSpeeds(0, 0);
     }
 
     /// <summary>

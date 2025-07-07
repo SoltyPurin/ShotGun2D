@@ -139,7 +139,7 @@ public class PlayerSEControlScript : MonoBehaviour
             audioSource_ChargeWait.Play();
             _isMaxPlaying = true;
         }
-        else if (currentCharge <2 && _isMaxPlaying)
+        else if (currentCharge <2 && _isMaxPlaying && !_inputPlayerShot.CanDecChargeValue)
         {
             audioSource_ChargeWait.Stop();
             _isMaxPlaying = false;

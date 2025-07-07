@@ -36,9 +36,18 @@ public class InputPlayerShot : MonoBehaviour
     private OverHeat _overHeat = default;
     [Header("プレイヤーのオブジェクト登録")]
     [SerializeField] private GameObject _playerObject;
-
     [SerializeField, Header("マズルフラッシュのスクリプト登録")]
     private MuzzleFlash _muzzleFlashAnimation = default;
+    [SerializeField, Header("最大チャージを保てる時間、満たしたら徐々にゲージ減る")]
+    private float _parmissionChargeMaxTimeValue = 2;
+    //最大チャージになってから何秒経過したか
+    private float _initMaxChargetTime = 0.0f;
+    //チャージ減算した後は最低チャージの値まで下げる
+    private bool _canDecChargeValue = false;
+    public bool CanDecChargeValue
+    {
+        get { return _canDecChargeValue; }
+    }
 
     private float _chargeTime = 0.0f;//チャージしてる時間
     public float ChargeValue
@@ -83,6 +92,7 @@ public class InputPlayerShot : MonoBehaviour
     {
         //落下中は早期リターンする
         if (_stateManager.PlayerState == PlayerState.Fall) return;
+        MaxChargeDec();
         //右トリガーから値を取得
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
         //入力が0.9以上であれば実行判定に移す
@@ -93,7 +103,7 @@ public class InputPlayerShot : MonoBehaviour
                 //入力はUpdateで管理する
                 //撃つボタンを押しており、チャージ減算中でなく、ステートが射撃可能な時に撃つ
                 _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime && _shootState == ShootState.CanShoot;
-                if (_isPushShootButton)
+                if (_isPushShootButton && !_canDecChargeValue)
                 {
                     //チャージ時間に加算
                     _chargeTime += Time.deltaTime * _bonusMultiplier;
@@ -108,6 +118,8 @@ public class InputPlayerShot : MonoBehaviour
                 //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
                 else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
                 {
+                    _canDecChargeValue = false;
+                    _initMaxChargetTime = 0;
                     //オーバーヒートの値を加算するメソッド実行
                     _overHeat.ShotCountPlus();
                     //チャージしてる判定を切る
@@ -148,6 +160,29 @@ public class InputPlayerShot : MonoBehaviour
                 case PlayerState.Fall:
                 //落下中はなにもできない
                 break;
+        }
+
+        if(_chargeTime >= 2 && _isPushShootButton)
+        {
+            _initMaxChargetTime += Time.deltaTime;
+            if(_initMaxChargetTime >= _parmissionChargeMaxTimeValue)
+            {
+                Debug.Log("最大チャージ");
+                _canDecChargeValue = true;
+            }
+        }
+
+    }
+
+    private void MaxChargeDec()
+    {
+        if (!_canDecChargeValue)
+        {
+            return;
+        }
+        if (_chargeTime >= 0.1f)
+        {
+            _chargeTime -= Time.deltaTime;
         }
     }
 
