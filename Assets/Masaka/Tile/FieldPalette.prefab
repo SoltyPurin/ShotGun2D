@@ -30,8 +30,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 715938454317306741}
+  m_Children: []
   m_Father: {fileID: 6826069791059155485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1839735485 &5715080453797835280
@@ -587,15 +586,15 @@ Tilemap:
   - m_RefCount: 32
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.9651352, g: 0.41266942, b: 0.4942361, a: 1}
+    m_Data: {r: 0.99382424, g: 0.471444, b: 0.54517126, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.7940461, g: 0.50540024, b: 0.53620726, a: 1}
+    m_Data: {r: 0.7983808, g: 0.49681896, b: 0.526678, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.733118, g: 0.35142604, b: 0.379912, a: 1}
+    m_Data: {r: 0.8592191, g: 0.48545763, b: 0.55625045, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.9469809, g: 0.6359474, b: 0.6751329, a: 1}
+    m_Data: {r: 0.8407226, g: 0.459623, b: 0.56487757, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.8096722, g: 0.3980698, b: 0.502473, a: 1}
+    m_Data: {r: 0.942788, g: 0.57875955, b: 0.65570045, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -714,68 +713,6 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!1001 &3680133932314368056
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3675128286188708167}
-    m_Modifications:
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -5.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -5.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6758744143309234169, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-      propertyPath: m_Name
-      value: ProtMap2
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
---- !u!4 &715938454317306741 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4250817965992545101, guid: 64bb099ed38fb6f4cac4a690e31030f8, type: 3}
-  m_PrefabInstance: {fileID: 3680133932314368056}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &659377609070352844
 MonoBehaviour:
   m_ObjectHideFlags: 0
