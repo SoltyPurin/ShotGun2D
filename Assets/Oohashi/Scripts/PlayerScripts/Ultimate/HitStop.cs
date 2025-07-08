@@ -8,16 +8,27 @@ public class HitStop : MonoBehaviour
     //例、SF6のSA打つときのようにキャラクターに
     //この極端に短い停止時間の中に効果音を入れる
     //ヒットストップのタイムスケール
-    private float _hitStopTimeScale = 0.0f;
+    private float _ultHitStopTimeScale = 0.0f;
     //タイムスケールを戻すまでの時間
     private float _returnTimeScaleTime = 0.1f;
+    //クリティカルショットのヒットストップのタイムスケール
+    private float _criticalHitStopTimeScale = 0.1f;
 
     /// <summary>
     /// タイムスケールを変更するメソッド
     /// </summary>
-    public void HitStopMethod()
+    public void UltHitStopMethod()
     {
-        Time.timeScale = _hitStopTimeScale;
+        Time.timeScale = _ultHitStopTimeScale;
+        StartCoroutine(ReturnTimeScale());
+    }
+
+    /// <summary>
+    /// クリティカルヒットのタイムスケールを変更
+    /// </summary>
+    public void CriticalHitStopMethod()
+    {
+        Time.timeScale = _ultHitStopTimeScale;
         StartCoroutine(ReturnTimeScale());
     }
 

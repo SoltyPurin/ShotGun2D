@@ -38,12 +38,29 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField] private GameObject _playerObject;
     [SerializeField, Header("マズルフラッシュのスクリプト登録")]
     private MuzzleFlash _muzzleFlashAnimation = default;
-    [SerializeField, Header("最大チャージを保てる時間、満たしたら徐々にゲージ減る")]
-    private float _parmissionChargeMaxTimeValue = 2;
+    [SerializeField, Header("ヒットストップのスクリプト")]
+    private HitStop _hitstop = default;
+    [SerializeField, Header("クリティカル演出のブルーム呼び出しスクリプト")]
+    private BloomScript _bloom = default;
+
+    [SerializeField, Header("クリティカルヒットの瞬間の吹き飛び値")]
+    private float _criticalPower = 2.4f;
+
+    //[SerializeField, Header("最大チャージを保てる時間、満たしたら徐々にゲージ減る")]
+    //private float _parmissionChargeMaxTimeValue = 2;
+
     //最大チャージになってから何秒経過したか
-    private float _initMaxChargetTime = 0.0f;
+    //private float _initMaxChargetTime = 0.0f;
+
     //チャージ減算した後は最低チャージの値まで下げる
     private bool _canDecChargeValue = false;
+
+    [SerializeField, Header("クリティカルショットの猶予時間")]
+    private float _criticalGraceTime = 0.1f;
+
+    //瞬間　心重ねて
+    private bool _canCriticalShoot = false;
+
     public bool CanDecChargeValue
     {
         get { return _canDecChargeValue; }
@@ -54,6 +71,8 @@ public class InputPlayerShot : MonoBehaviour
     {
         get { return _chargeTime; }
     }
+    //制限されない現在のチャージ時間を測定
+    private float _initChargeTime = 0.0f;
     private bool _isCharge = false;//チャージしてるかどうか
     private bool _isDecChargeTime = false; //チャージを減算中かどうか
     public bool IsDecCharge
@@ -87,12 +106,19 @@ public class InputPlayerShot : MonoBehaviour
         get { return _bonusMultiplier; }
     }
 
+    private const float MAXCHARGEVALUE = 2;
+    private void Start()
+    {
+        _criticalGraceTime += MAXCHARGEVALUE;
+    }
+
 
     private void Update()
     {
         //落下中は早期リターンする
         if (_stateManager.PlayerState == PlayerState.Fall) return;
-        MaxChargeDec();
+        Debug.Log(_canCriticalShoot);
+        //MaxChargeDec();
         //右トリガーから値を取得
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
         //入力が0.9以上であれば実行判定に移す
@@ -105,27 +131,37 @@ public class InputPlayerShot : MonoBehaviour
                 _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime && _shootState == ShootState.CanShoot;
                 if (_isPushShootButton && !_canDecChargeValue)
                 {
-                    //チャージ時間に加算
-                    _chargeTime += Time.deltaTime * _bonusMultiplier;
-                    //チャージ時間は最大2秒なのでその中に収まるようにする
-                    _chargeTime = Mathf.Clamp(_chargeTime, 0, 2);
-                    //チャージしてる判定にする
-                    _isCharge = true;
                     //当たり判定の計算メソッドを実行
                     _shootRange.CalcChargeAngle(_chargeTime);
-
+                    //クリティカル判定のメソッド
+                    CriticalMethod();
+                    //チャージするメソッド
+                    Charge();
                 }
                 //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
                 else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
                 {
-                    _canDecChargeValue = false;
-                    _initMaxChargetTime = 0;
+                    _initChargeTime = 0;
+                   _canDecChargeValue = false;
+                    //_initMaxChargetTime = 0;
                     //オーバーヒートの値を加算するメソッド実行
                     _overHeat.ShotCountPlus();
                     //チャージしてる判定を切る
                     _isCharge = false;
                     //ノックバックのスクリプトに現在向いてる方向を渡す
-                    _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
+                    //クリティカル判定だった場合プレイヤーの反動はほぼ0
+                    if (_canCriticalShoot)
+                    {
+                        _knockBackScriput.SetDirection(_playerAiming.Direction, 0.1f);
+                        _hitstop.CriticalHitStopMethod();
+                        _bloom.UseCritical();
+                        Debug.Log("クリティカル発生");
+                    }
+                    else
+                    {
+                        _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
+                        Debug.Log("ノットクリティカル");
+                    }
                     //当たり判定上の敵にダメージを与えるメソッドを実行
                     _shootRange.ShotgunHitCheck(_chargeTime);
                     //レバブルにチャージ時間を渡して震えさせるメソッドを実行
@@ -162,29 +198,63 @@ public class InputPlayerShot : MonoBehaviour
                 break;
         }
 
-        if(_chargeTime >= 2 && _isPushShootButton)
-        {
-            _initMaxChargetTime += Time.deltaTime;
-            if(_initMaxChargetTime >= _parmissionChargeMaxTimeValue)
-            {
-                Debug.Log("最大チャージ");
-                _canDecChargeValue = true;
-            }
-        }
+
+        //最大チャージ後数秒経過してチャージ値が減るメソッドを呼び出す処理
+        //if(_chargeTime >= 2 && _isPushShootButton)
+        //{
+        //    _initMaxChargetTime += Time.deltaTime;
+        //    if(_initMaxChargetTime >= _parmissionChargeMaxTimeValue)
+        //    {
+        //        Debug.Log("最大チャージ");
+        //        _canDecChargeValue = true;
+        //    }
+        //}
 
     }
 
-    private void MaxChargeDec()
+    private void Charge()
     {
-        if (!_canDecChargeValue)
+        _initChargeTime += Time.deltaTime * _bonusMultiplier;
+        if (_canCriticalShoot)
         {
-            return;
+            _chargeTime = _criticalPower;
         }
-        if (_chargeTime >= 0.1f)
+        else
         {
-            _chargeTime -= Time.deltaTime;
+            //チャージ時間に加算
+            _chargeTime += Time.deltaTime * _bonusMultiplier;
+            //チャージ時間は最大2秒なのでその中に収まるようにする
+            _chargeTime = Mathf.Clamp(_chargeTime, 0, MAXCHARGEVALUE);
+            //チャージしてる判定にする
+            _isCharge = true;
+
         }
     }
+
+
+    private void CriticalMethod()
+    {
+        if(_initChargeTime >= 2 && _initChargeTime < _criticalGraceTime)
+        {
+            _canCriticalShoot = true;
+        }
+        else
+        {
+            _canCriticalShoot = false;
+        }
+    }
+    //チャージ値減算処理
+    //private void MaxChargeDec()
+    //{
+    //    if (!_canDecChargeValue)
+    //    {
+    //        return;
+    //    }
+    //    if (_chargeTime >= 0.1f)
+    //    {
+    //        _chargeTime -= Time.deltaTime;
+    //    }
+    //}
 
     /// <summary>
     /// ウルトの判定メソッド及びレバブルメソッドを実行
