@@ -15,6 +15,9 @@ public class DamageVignett : MonoBehaviour
     [SerializeField, Header("エフェクトを小さくする値")]
     private float _decDamageVignettValue = 0.05f;
 
+    [SerializeField, Header("プレイヤーのHP")]
+    private PlayerHP _hp = default;
+
     //最初のビネットの大きさを保存する変数
     private float _firstVignette = 0;
 
@@ -32,22 +35,26 @@ public class DamageVignett : MonoBehaviour
     /// </summary>
     public void Damage()
     {
-        _damageVignette.intensity.value = _sizeOfDamageVignette;
+        //元の処理、しっくりこなかったら戻す
+        //_damageVignette.intensity.value = _sizeOfDamageVignette;
+        _damageVignette.intensity.value += _sizeOfDamageVignette;
         _canSizeDownVignette = true;
+        _hp.TakeDamage();
     }
 
     private void FixedUpdate()
     {
-        if (_canSizeDownVignette)
-        {
-            _damageVignette.intensity.value = _sizeOfDamageVignette;
-            _sizeOfDamageVignette -= _decDamageVignettValue;
-            if (_sizeOfDamageVignette <= 0)
-            {
-                _canSizeDownVignette = false;
-                _sizeOfDamageVignette = _firstVignette;
-            }
-        }
+        //元の処理、しっくりこなかったら戻す
+        //if (_canSizeDownVignette)
+        //{
+        //    _damageVignette.intensity.value = _sizeOfDamageVignette;
+        //    _sizeOfDamageVignette -= _decDamageVignettValue;
+        //    if (_sizeOfDamageVignette <= 0)
+        //    {
+        //        _canSizeDownVignette = false;
+        //        _sizeOfDamageVignette = _firstVignette;
+        //    }
+        //}
 
     }
 }
