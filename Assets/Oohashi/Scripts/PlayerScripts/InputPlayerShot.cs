@@ -46,6 +46,9 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField, Header("クリティカルヒットの瞬間の吹き飛び値")]
     private float _criticalPower = 2.4f;
 
+    [SerializeField, Header("クリティカルショットのノックバックの値")]
+    private float _criticalKnockBackValue = 1.8f;
+
     //[SerializeField, Header("最大チャージを保てる時間、満たしたら徐々にゲージ減る")]
     //private float _parmissionChargeMaxTimeValue = 2;
 
@@ -152,7 +155,7 @@ public class InputPlayerShot : MonoBehaviour
                     //クリティカル判定だった場合プレイヤーの反動はほぼ0
                     if (_canCriticalShoot)
                     {
-                        _knockBackScriput.SetDirection(_playerAiming.Direction, 0.1f);
+                        _knockBackScriput.SetDirection(_playerAiming.Direction, _criticalKnockBackValue);
                         _hitstop.CriticalHitStopMethod();
                         _bloom.UseCritical();
                         Debug.Log("クリティカル発生");
