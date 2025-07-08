@@ -14,6 +14,13 @@ public class ShootShape : MonoBehaviour
     [SerializeField, Header("プレイヤーのステート")]
     private PlayerStateManager _playerState = default;
 
+    [SerializeField, Header("オバヒ取得用のインプットスクリプト")]
+    private InputPlayerShot _inputState = default;
+
+    private Color32 _overHeatColor = new Color32(255, 0, 0,255);
+
+    private Color32 _normalColor = new Color32(255, 242, 85,255);
+
     //なにも入力してないときの見てる方向
     private Vector3 _notShootTimeDirection = default;
     public Vector3 NotShootTimeDirection
@@ -29,6 +36,15 @@ public class ShootShape : MonoBehaviour
         if(_playerState.PlayerState == PlayerState.Ultimate)
         {
             return; //ウルト状態だったら処理しない
+        }
+
+        if(_inputState.ShootState == ShootState.OverHeat)
+        {
+            _lenderer.material.color = _overHeatColor;
+        }
+        else
+        {
+            _lenderer.material.color = _normalColor;
         }
         _lenderer.startWidth = 0.1f;//線の幅
         _lenderer.endWidth = 0.1f;//線の幅
