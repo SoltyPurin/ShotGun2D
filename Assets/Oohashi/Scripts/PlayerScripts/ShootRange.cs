@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ShootRange : MonoBehaviour
 {
@@ -42,17 +41,9 @@ public class ShootRange : MonoBehaviour
 
     [SerializeField, Header("最大チャージの時の振れ幅、15に足す数字")]
     private float _swingWidth = 5;
-    public float SwingWidth
-    {
-        get { return _swingWidth; }
-    }
 
     [SerializeField, Header("最大チャージの時の揺れる速度")]
     private float _swingTime = 10;
-    public float SwingTime
-    {
-        get { return _swingTime; }
-    }
 
     [SerializeField, Header("弾が消えるエフェクト")]
     private GameObject _destroyEffect = default;

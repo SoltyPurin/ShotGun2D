@@ -17,7 +17,7 @@ public class UltimateShot : MonoBehaviour
     [SerializeField,Header("カメラが揺れるスクリプト")]
     private ScreenVibration _shake = default;
     [SerializeField,Header("ウルトのブルーム効果演出のスクリプト")]
-    private UltBloom _ultBloom = default;
+    private BloomScript _ultBloom = default;
     [SerializeField, Header("銃弾が消えるときのエフェクト")]
     private GameObject _destroyEffect = default;
 
@@ -117,7 +117,7 @@ public class UltimateShot : MonoBehaviour
         {
             knockback.SetDirectionAndForce((Vector2)transform.position, force-0.5f);
             takeDamage.SetTakeDamege(force, PlayerState.Ultimate);
-            _hitStop.HitStopMethod();
+            _hitStop.UltHitStopMethod();
             _shake.CanShake = true;
             StartCoroutine(ShakeStop());
         }
@@ -134,7 +134,7 @@ public class UltimateShot : MonoBehaviour
         if(stoneKnockBack != null)
         {
             stoneKnockBack.SetDirectionAndForce((Vector2)transform.position, force);
-            _hitStop.HitStopMethod();
+            _hitStop.UltHitStopMethod();
             _shake.CanShake = true;
             StartCoroutine(ShakeStop());
         }
@@ -153,7 +153,7 @@ public class UltimateShot : MonoBehaviour
         {
             knockback.SetDirectionAndForce((Vector2)transform.position, force);
             takeDamage.SetTakeDamege(force, PlayerState.Ultimate);
-            _hitStop.HitStopMethod();
+            _hitStop.UltHitStopMethod();
             _shake.CanShake = true;
             StartCoroutine(ShakeStop());
         }
@@ -170,7 +170,7 @@ public class UltimateShot : MonoBehaviour
         ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
         armorKnockback.SetDirectionAndForce((Vector2)transform.position, force,PlayerState.Ultimate);
         armorTakeDamage.SetTakeDamege(force, _stateManager.PlayerState);
-        _hitStop.HitStopMethod();
+        _hitStop.UltHitStopMethod();
         _shake.CanShake = true;
         StartCoroutine(ShakeStop());
     }
