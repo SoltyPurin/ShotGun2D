@@ -14,12 +14,12 @@ public class ShootShape : MonoBehaviour
     [SerializeField, Header("プレイヤーのステート")]
     private PlayerStateManager _playerState = default;
 
-    [SerializeField, Header("オバヒ取得用のインプットスクリプト")]
-    private InputPlayerShot _inputState = default;
+    [SerializeField, Header("オバヒ取得用のスクリプト")]
+    private OverHeat _overHeat = default;
 
-    private Color32 _overHeatColor = new Color32(255, 0, 0,255);
+    private const float MAXBLUEVALUE = 242;
 
-    private Color32 _normalColor = new Color32(255, 242, 85,255);
+    private const float MAXGREENVALUE = 85;
 
     //なにも入力してないときの見てる方向
     private Vector3 _notShootTimeDirection = default;
@@ -38,14 +38,12 @@ public class ShootShape : MonoBehaviour
             return; //ウルト状態だったら処理しない
         }
 
-        if(_inputState.ShootState == ShootState.OverHeat)
-        {
-            _lenderer.material.color = _overHeatColor;
-        }
-        else
-        {
-            _lenderer.material.color = _normalColor;
-        }
+        float blueValue = Mathf.Lerp(MAXBLUEVALUE, 0, _overHeat.ComplementValue);
+        float greenValue = Mathf.Lerp(MAXGREENVALUE, 0, _overHeat.ComplementValue);
+
+        _lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue, 255);
+
+
         _lenderer.startWidth = 0.1f;//線の幅
         _lenderer.endWidth = 0.1f;//線の幅
         //現在のチャージ時間を割って0,1で出力、補正値とする
