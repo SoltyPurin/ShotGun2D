@@ -17,6 +17,22 @@ public class ShootShape : MonoBehaviour
     [SerializeField, Header("オバヒ取得用のスクリプト")]
     private OverHeat _overHeat = default;
 
+    [SerializeField, Header("塗りつぶしのマテリアル")]
+    private Material _innerMaterial = default;
+
+    [SerializeField, Header("メッシュフィルター")]
+    private MeshFilter _meshFilter = default;
+
+    [SerializeField,Header("メッシュ")]
+    private Mesh _innerMesh = default;
+
+    [SerializeField,Header("メッシュレンダラー")]
+    private MeshRenderer _meshRenderer = default;
+
+    private Vector3[] _vertices = new Vector3[3];
+
+    private int[] _triangles = new int[3] { 0, 1, 2 };
+
     private const float MAXBLUEVALUE = 242;
 
     private const float MAXGREENVALUE = 85;
@@ -30,6 +46,24 @@ public class ShootShape : MonoBehaviour
 
     //表示する横幅
     private float _width = default;
+
+    private Vector3 _leftTop = default;
+    public Vector3 LeftTop
+    {
+        get { return _leftTop; }
+    }
+
+    private Vector3 _rightTop = default;
+    public Vector3 RightTop
+    {
+        get { return _rightTop; }
+    }
+
+    private Vector3 _bottom = default;
+    public Vector3 Bottom
+    {
+        get { return _bottom; }
+    }
 
     private void Update()
     {
@@ -67,26 +101,49 @@ public class ShootShape : MonoBehaviour
         }
 
 
-        _lenderer.positionCount = 5; //頂点の数、終点と始点をつなげるために5個用意
+        _lenderer.positionCount = 4; //頂点の数
 
-        Vector3 leftBottom = new Vector3(0, 0, 0);//左下
-        Vector3 leftTop = new Vector3(-_width, radius, 0);//左上
-        Vector3 rightTop = new Vector3(_width, radius, 0);//右上
-        Vector3 rightBottom = new Vector3(0, 0, 0);//右下
+        _bottom = Vector3.zero;//下
+        _leftTop = new Vector3(-_width, radius, 0);//左上
+        _rightTop= new Vector3(_width, radius, 0);//右上
         //プレイヤーの向いてる方に回転
         Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _notShootTimeDirection);
 
-        leftBottom = rotation * leftBottom + transform.position;
-        leftTop = rotation * leftTop + transform.position;
-        rightTop = rotation * rightTop + transform.position;
-        rightBottom = rotation * rightBottom + transform.position;
+        _bottom = rotation * _bottom + transform.position;
+        _leftTop = rotation * _leftTop + transform.position;
+        _rightTop = rotation * _rightTop + transform.position;
 
-        _lenderer.SetPosition(0, leftBottom);
-        _lenderer.SetPosition(1, leftTop);
-        _lenderer.SetPosition(2, rightTop);
-        _lenderer.SetPosition(3, rightBottom);
-        _lenderer.SetPosition(4, leftBottom); // 戻る
+        _lenderer.SetPosition(0, _bottom);
+        _lenderer.SetPosition(1, _leftTop);
+        _lenderer.SetPosition(2, _rightTop);
+        _lenderer.SetPosition(3, _bottom);// 戻る
 
+
+        Vector3 localBottom = rotation * Vector3.zero;
+        Vector3 localLeftTop = rotation * new Vector3(-_width/2 , radius/2, 0);
+        Vector3 localRightTop = rotation * new Vector3(_width/2 , radius/2, 0);
+
+        _vertices[0] = localBottom;
+        _vertices[1] = localLeftTop;
+        _vertices[2] = localRightTop;
+
+
+        _innerMesh.vertices = _vertices;
+
+        _innerMesh.subMeshCount = 1;
+
+        _innerMesh.SetTriangles(_triangles, 0);
+
+        _innerMesh.uv = new Vector2[]
+        {
+            _vertices[0],
+            _vertices[1],
+            _vertices[2]
+        };
+
+        _meshRenderer.sharedMaterial = _innerMaterial;
+
+        _meshFilter.sharedMesh = _innerMesh;
     }
 
     public void UltShape(Vector3 direction)
