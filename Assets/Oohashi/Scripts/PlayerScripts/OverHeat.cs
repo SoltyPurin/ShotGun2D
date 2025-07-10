@@ -27,6 +27,12 @@ public class OverHeat : MonoBehaviour
     {
         get { return _initHeatGage; }
     }
+
+    private float _complementValue = 0.0f;
+    public float ComplementValue
+    {
+        get { return _complementValue; }
+    }
     //オーバーヒート中か否か
     private bool _isOverHeating = false;
     //打つたびにプラス1してゲージに追加。
@@ -42,6 +48,7 @@ public class OverHeat : MonoBehaviour
 
     private void FixedUpdate()
     {
+        _complementValue = _initHeatGage / _maxHeatValue;
         //オバヒゲージが0以上の時に減算していく
         if (_initHeatGage >= 0)
         {
