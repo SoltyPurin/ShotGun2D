@@ -6,6 +6,11 @@ public class EnemyTakeDamage : MonoBehaviour
 {
     [SerializeField, Header("敵のHP")] 
     protected int _enemyHP = 1000;
+    public int EnemyHP
+    {
+        get { return _enemyHP; }
+    }
+
     [SerializeField,Header("ダメージに乗算する値")]
     protected int _damageMultiplier = 499;
     [SerializeField,Header("ノーチャージの時の最低ダメージ")]

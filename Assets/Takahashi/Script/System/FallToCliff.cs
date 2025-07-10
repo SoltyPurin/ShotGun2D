@@ -7,8 +7,13 @@ public class FallToCliff : MonoBehaviour
         if (collision == null) return;
 
         EntityFall entityFall = collision.GetComponent<EntityFall>();
-
         if (entityFall == null) return;
+
+        if (collision.CompareTag("Enemy"))
+        {
+            EnemyTakeDamage enemyTakeDamage = collision.GetComponent<EnemyTakeDamage>();
+            if (enemyTakeDamage == null || enemyTakeDamage.EnemyHP <= 0) return;
+        }
 
         entityFall.Fall();
     }
