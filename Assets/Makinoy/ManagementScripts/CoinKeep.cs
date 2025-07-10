@@ -49,7 +49,12 @@ public class CoinKeep : MonoBehaviour
 
     public void ReduceCoin()
     {
-        if (_usefulCoinCount > 0)
+        if (!this.gameObject.scene.isLoaded)
+        {
+            return;
+        }
+
+        if (_usefulCoinCount > 0 && this.gameObject.activeInHierarchy)
         {
             _usefulCoinCount--;
             _playerCoinDrop.CoinDrop(3);

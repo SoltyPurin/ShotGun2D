@@ -114,9 +114,9 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
-        _playTheSEManager.PlayDropSound();
         if (this.gameObject.activeInHierarchy)
         {
+            _playTheSEManager.PlayDropSound();
             StartCoroutine(FallDeathProtocol());
         }
     }
@@ -126,10 +126,12 @@ public class EnemyTakeDamage : MonoBehaviour
     /// <returns></returns>
     private IEnumerator FallDeathProtocol()
     {
-        if (this.gameObject.scene.isLoaded)
+        if (!this.gameObject.scene.isLoaded)
         {
+            yield break;
+        }
             ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
-            if (counter != null)
+            if (counter != null && this.gameObject.activeInHierarchy)
             {
                 counter.ComboPlus();
                 //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
@@ -144,7 +146,6 @@ public class EnemyTakeDamage : MonoBehaviour
                 Destroy(this.gameObject);
             }
 
-        }
     }
 
     /// <summary>
@@ -169,6 +170,11 @@ public class EnemyTakeDamage : MonoBehaviour
     /// <returns></returns>
     public virtual IEnumerator DeathProtocol(float chargeTime)
     {
+        if (!this.gameObject.scene.isLoaded)
+        {
+            yield break;
+        }
+
         //チャージ時間を死ぬまでの乗算値で割って死亡時間を出す
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
@@ -180,7 +186,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
-        if(_playerCoinDrop != null)
+        if(_playerCoinDrop != null && this.gameObject.activeInHierarchy)
         {
             //コインを落とすアニメーション再生
             _playerCoinDrop.CoinDrop(1);
@@ -194,10 +200,15 @@ public class EnemyTakeDamage : MonoBehaviour
     /// </summary>
     public virtual void ContactStoneMethod()
     {
+        if (!this.gameObject.scene.isLoaded)
+        {
+            return;
+        }
+
         //轢殺音再生
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
-        if (_playerCoinDrop != null)
+        if (_playerCoinDrop != null && this.gameObject.activeInHierarchy)
         {
             _playerCoinDrop.CoinDrop(1);
 

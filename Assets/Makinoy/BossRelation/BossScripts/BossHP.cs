@@ -93,9 +93,9 @@ public class BossHP : EnemyTakeDamage
         _collider.isTrigger = true;
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _fallDamage;
-        _playTheSEManager.PlayDropSound();
         if (this.gameObject.activeInHierarchy)
         {
+            _playTheSEManager.PlayDropSound();
             StartCoroutine(ReturnStage());
         }
     }
