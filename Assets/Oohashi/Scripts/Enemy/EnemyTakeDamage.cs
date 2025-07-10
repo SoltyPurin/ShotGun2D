@@ -115,7 +115,10 @@ public class EnemyTakeDamage : MonoBehaviour
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
         _playTheSEManager.PlayDropSound();
-        StartCoroutine(FallDeathProtocol());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(FallDeathProtocol());
+        }
     }
     /// <summary>
     /// 落下の演出及びコンボ加算
@@ -123,21 +126,25 @@ public class EnemyTakeDamage : MonoBehaviour
     /// <returns></returns>
     private IEnumerator FallDeathProtocol()
     {
-        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
-        counter.ComboPlus();
-        //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
-        yield return new WaitForSeconds(2);
-        _playTheSEManager.PlayMoneyDropSound();
-        _coinKeep.AdditionCoin();
-        Instantiate(_deathObject, transform.position, Quaternion.identity);
-        if (_playerCoinDrop != null)
+        if (this.gameObject.scene.isLoaded)
         {
-            //コインが落ちるアニメーション再生
-            _playerCoinDrop.CoinDrop(1);
+            ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+            if (counter != null)
+            {
+                counter.ComboPlus();
+                //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
+                yield return new WaitForSeconds(2);
+                _playTheSEManager.PlayMoneyDropSound();
+                _coinKeep.AdditionCoin();
+                Instantiate(_deathObject, transform.position, Quaternion.identity);
+                //コインが落ちるアニメーション再生
+                _playerCoinDrop.CoinDrop(1);
+
+                //滅殺
+                Destroy(this.gameObject);
+            }
 
         }
-        //滅殺
-        Destroy(this.gameObject);
     }
 
     /// <summary>

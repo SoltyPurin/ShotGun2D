@@ -15,7 +15,7 @@ public class WaveObj : MonoBehaviour
     {       
         if (gameObject)
         {
-            return false;
+            return this == null || gameObject == null;
         }
 
         return true;

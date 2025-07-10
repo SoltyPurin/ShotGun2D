@@ -55,7 +55,10 @@ public class FallHoleAndCliff : EntityFall
         _animator.SetTrigger(FALLTRIGGER);
         _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
-        StartCoroutine(MoveToRespawnPoint());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(MoveToRespawnPoint());
+        }
     }
 
 

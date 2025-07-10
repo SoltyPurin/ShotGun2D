@@ -94,7 +94,10 @@ public class BossHP : EnemyTakeDamage
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _fallDamage;
         _playTheSEManager.PlayDropSound();
-        StartCoroutine(ReturnStage());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(ReturnStage());
+        }
     }
 
     private IEnumerator ReturnStage()
