@@ -49,12 +49,6 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField, Header("クリティカルショットのノックバックの値")]
     private float _criticalKnockBackValue = 1.8f;
 
-    //[SerializeField, Header("最大チャージを保てる時間、満たしたら徐々にゲージ減る")]
-    //private float _parmissionChargeMaxTimeValue = 2;
-
-    //最大チャージになってから何秒経過したか
-    //private float _initMaxChargetTime = 0.0f;
-
     //チャージ減算した後は最低チャージの値まで下げる
     private bool _canDecChargeValue = false;
 
@@ -110,14 +104,31 @@ public class InputPlayerShot : MonoBehaviour
     }
 
     private const float MAXCHARGEVALUE = 2;
+
+    //生存してるか否か
+    private bool _isAlive = true;
+    public bool IsAlive
+    {
+        get { return _isAlive; }
+    }
     private void Start()
     {
         _criticalGraceTime += MAXCHARGEVALUE;
     }
 
+    public void DeathMethod()
+    {
+        _isAlive = false;
+    }
+
 
     private void Update()
     {
+        //死んでたら処理は行わない
+        if (!_isAlive)
+        {
+            return;
+        }
         //落下中は早期リターンする
         if (_stateManager.PlayerState == PlayerState.Fall) return;
         //MaxChargeDec();
