@@ -116,7 +116,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// ダメージ演出のコルーチン
     /// </summary>
     /// <returns>無敵時間待ってから無敵解除</returns>
-    private IEnumerator DamagePerformance()
+    public IEnumerator DamagePerformance()
     {
         //金を落とす音とダメージ音を再生
         _seManager.PlayMoneyDropSound();
