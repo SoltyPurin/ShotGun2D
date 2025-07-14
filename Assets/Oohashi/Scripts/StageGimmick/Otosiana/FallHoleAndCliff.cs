@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FallHoleAndCliff : MonoBehaviour
+public class FallHoleAndCliff : EntityFall
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField] private Animator _animator;
@@ -37,10 +37,10 @@ public class FallHoleAndCliff : MonoBehaviour
             _playerStateManager.FallState();
             StartCoroutine(MoveToRespawnPoint());
         }
-        else if (collision.gameObject.tag == CLIFFTAGNAME)
-        {
-            FallMethod();
-        }
+        //else if (collision.gameObject.tag == CLIFFTAGNAME)
+        //{
+        //    FallMethod();
+        //}
     }
 
     /// <summary>
@@ -55,7 +55,10 @@ public class FallHoleAndCliff : MonoBehaviour
         _animator.SetTrigger(FALLTRIGGER);
         _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
-        StartCoroutine(MoveToRespawnPoint());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(MoveToRespawnPoint());
+        }
     }
 
 
@@ -73,4 +76,8 @@ public class FallHoleAndCliff : MonoBehaviour
         _playerStateManager.NormalState();
     }
 
+    public override void Fall()
+    {
+        FallMethod();
+    }
 }

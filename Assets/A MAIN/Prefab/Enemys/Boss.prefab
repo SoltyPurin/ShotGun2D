@@ -252,6 +252,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 407526773842159644}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
 --- !u!114 &5066842935737198753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,6 +268,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 407526773842159644}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
   _firstBossMove: {fileID: 407526773842159644}
   _secondBossMove: {fileID: 7634318432869575876}
 --- !u!114 &634808198399846140
@@ -351,7 +353,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}

@@ -155,25 +155,48 @@ public class ShootShape : MonoBehaviour
         float width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
 
 
-        _lenderer.positionCount = 5; //頂点の数、終点と始点をつなげるために5個用意
+        _lenderer.positionCount = 4; //頂点の数、終点と始点をつなげるために4個用意
 
-        Vector3 leftBottom = new Vector3(0, 0, 0);//左下
+        Vector3 bottom = new Vector3(0, 0, 0);//左下
         Vector3 leftTop = new Vector3(-width, radius, 0);//左上
         Vector3 rightTop = new Vector3(width, radius, 0);//右上
-        Vector3 rightBottom = new Vector3(0, 0, 0);//右下
         //プレイヤーの向いてる方に回転
         Quaternion rotation = Quaternion.FromToRotation(Vector3.up, direction);
 
-        leftBottom = rotation * leftBottom + transform.position;
+        bottom = rotation * bottom + transform.position;
         leftTop = rotation * leftTop + transform.position;
         rightTop = rotation * rightTop + transform.position;
-        rightBottom = rotation * rightBottom + transform.position;
 
-        _lenderer.SetPosition(0, leftBottom);
+        _lenderer.SetPosition(0, bottom);
         _lenderer.SetPosition(1, leftTop);
         _lenderer.SetPosition(2, rightTop);
-        _lenderer.SetPosition(3, rightBottom);
-        _lenderer.SetPosition(4, leftBottom); // 戻る
+        _lenderer.SetPosition(3, bottom); // 戻る
+
+        Vector3 localBottom = rotation * Vector3.zero;
+        Vector3 localLeftTop = rotation * new Vector3(-width / 2, radius / 2, 0);
+        Vector3 localRightTop = rotation * new Vector3(width / 2, radius / 2, 0);
+
+        _vertices[0] = localBottom;
+        _vertices[1] = localLeftTop;
+        _vertices[2] = localRightTop;
+
+
+        _innerMesh.vertices = _vertices;
+
+        _innerMesh.subMeshCount = 1;
+
+        _innerMesh.SetTriangles(_triangles, 0);
+
+        _innerMesh.uv = new Vector2[]
+        {
+            _vertices[0],
+            _vertices[1],
+            _vertices[2]
+        };
+
+        _meshRenderer.sharedMaterial = _innerMaterial;
+
+        _meshFilter.sharedMesh = _innerMesh;
 
 
     }
