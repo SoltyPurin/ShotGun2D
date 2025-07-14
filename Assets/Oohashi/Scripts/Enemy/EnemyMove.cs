@@ -19,8 +19,8 @@ public class EnemyMove : MonoBehaviour
     protected GameObject _playerObject = default; //プレイヤーのオブジェクト用の変数
     protected  readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
     //プレイヤー座標を入れるTransform
-    private Transform _target = default;
-    private NavMesh2DAgent _agent; //NavMeshAgent2Dを使用するための変数
+    protected Transform _target = default;
+    protected NavMesh2DAgent _agent; //NavMeshAgent2Dを使用するための変数
     private PlayerStateManager _playerStateManager;
     [SerializeField, Header("盾持ち以外では変更しても意味ない")]
     protected float _moveSpeed = 5;//移動速度

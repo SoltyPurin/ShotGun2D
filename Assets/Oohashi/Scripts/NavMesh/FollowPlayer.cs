@@ -15,6 +15,10 @@ public class FollowPlayer : MonoBehaviour
 
     void Update()
     {
+        if(_target == null)
+        {
+            return;
+        }
         _agent.destination = _target.position; //agentの目的地をtargetの座標にする
         //agent.SetDestination(target.position); //こっちの書き方でもオッケー
     }
