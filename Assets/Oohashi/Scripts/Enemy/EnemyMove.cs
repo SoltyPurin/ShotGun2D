@@ -65,6 +65,10 @@ public class EnemyMove : MonoBehaviour
 
     public virtual void Moving()
     {
+        if(_target == null)
+        {
+            return;
+        }
         _agent.destination = _target.position; //agentの目的地をtargetの座標にする
 
         ////プレイヤーの座標から自分の座標を引くことで方向を取得

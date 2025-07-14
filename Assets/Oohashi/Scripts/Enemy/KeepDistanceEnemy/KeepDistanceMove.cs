@@ -52,6 +52,10 @@ public class KeepDistanceMove : EnemyMove
         {
             case MoveState.Approach:
 
+                if(_target == null)
+                {
+                    return;
+                }
                 _agent.destination = _target.position; //agentの目的地をtargetの座標にする
 
                 if (distance <= _keepDistance) //一定距離まで近づいたら停止

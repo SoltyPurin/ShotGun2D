@@ -38,7 +38,7 @@ public class NavMesh2DAgent : MonoBehaviour
 
         Vector2 corner = path.corners[0];
 
-        if (Vector2.Distance(current, corner) <= 0.05f)
+        if (path.corners.Length > 1 && Vector2.Distance(current, corner) <= 0.05f)
         {
             corner = path.corners[1];
         }
