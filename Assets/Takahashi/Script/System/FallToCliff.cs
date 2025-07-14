@@ -12,9 +12,16 @@ public class FallToCliff : MonoBehaviour
         if (collision.CompareTag("Enemy") || collision.CompareTag("Boss") || collision.CompareTag("MediumArmor"))
         {
             EnemyTakeDamage enemyTakeDamage = collision.GetComponent<EnemyTakeDamage>();
-            if (enemyTakeDamage == null || enemyTakeDamage.EnemyHP <= 0) return;
+            EnemyMove enemyMove = collision.GetComponent<EnemyMove>();
+            if (enemyTakeDamage == null || enemyTakeDamage.EnemyHP < 0 || enemyMove.EnemyState != EnemyState.fall) return;
+            entityFall.Fall();
+        }
+        else if (collision.CompareTag("Player"))
+        {
+            PlayerDamageKnockBack damage = collision.GetComponent<PlayerDamageKnockBack>();
+            damage.StartCoroutine("DamagePerformance");
+            entityFall.Fall();
         }
 
-        entityFall.Fall();
     }
 }
