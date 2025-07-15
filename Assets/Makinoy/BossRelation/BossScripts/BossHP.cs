@@ -23,7 +23,7 @@ public class BossHP : EnemyTakeDamage
     private GameObject[] _enemyObjects2 = default;
     //protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
-    [SerializeField,Header("コライダー登録")]
+    [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
     private PlayBossDeadExplosion _deathExplosion = default;
     [SerializeField, Header("第一形態のスクリプト")]
@@ -45,11 +45,13 @@ public class BossHP : EnemyTakeDamage
 
     private void FixedUpdate()
     {
-        if(_halfFirstHP >= _enemyHP && _canFormChange)
+        if (_halfFirstHP >= _enemyHP && _canFormChange)
         {
             _canFormChange = false;
-            _bossMove.ChangeBossForm();
-            _secondBossMove.ChangeBossForm();
+            //_bossMove.ChangeBossForm();
+            //_secondBossMove.ChangeBossForm();
+            _bossMove.enabled = false;
+            _secondBossMove.enabled = true;
         }
     }
 
@@ -118,7 +120,7 @@ public class BossHP : EnemyTakeDamage
 
     public override IEnumerator DeathProtocol(float chargeTime)
     {
-        float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
+        float timeLeftUntilDeath = chargeTime / _deathTimeMultiplier;
         yield return new WaitForSeconds(timeLeftUntilDeath);
         _playTheSEManager.PlayBossDeathSound();
         _coinKeep.AdditionCoin();

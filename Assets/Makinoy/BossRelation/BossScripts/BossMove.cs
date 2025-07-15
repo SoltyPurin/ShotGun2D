@@ -11,7 +11,7 @@ public class BossMove : EnemyMove
     }
     public enum BossState
     {
-        //Stop,//次の行動を思考
+        Stop,//次の行動を思考
         Approach,//プレイヤーに接近
         Shot,//遠距離攻撃
         JumpAtack,//近距離攻撃
@@ -26,9 +26,8 @@ public class BossMove : EnemyMove
         get { return _currentState; }
     }
 
-    protected float _shotCoolTimer = 2.0f;
-    protected float _actionCoolTimer = 2.0f;
-    protected float _actionCoolTime = 2.0f;
+    protected float _shotCoolTimer;
+    protected float _actionCoolTimer;
     protected bool _isSpecialMovement = false;
     protected bool _canShot = false;
     protected bool _canAction = false;
@@ -41,8 +40,11 @@ public class BossMove : EnemyMove
     [SerializeField, Header("ボスが接近を行う距離")]
     protected float _needApproachDistance = 7;
 
-    [SerializeField, Header("近距離攻撃を行う距離")]
-    protected float _jumpAttackDistance = 5;
+    [SerializeField, Header("ボスがJumpAtackを行う距離")]
+    protected float _jumpAtackDistance = 7;
+
+    [SerializeField, Header("ボスが遠距離攻撃を行う距離")]
+    protected float _shotDistance = 7;
 
     [SerializeField, Header("銃弾のオブジェクトを入れる配列")]
     protected GameObject[] _bulletObject = new GameObject[3];
@@ -50,8 +52,14 @@ public class BossMove : EnemyMove
     [SerializeField, Header("衝撃波のオブジェクト")]
     protected GameObject _shockWave;
 
+    [SerializeField, Header("着地時の当たり判定オブジェクト")]
+    protected GameObject _jumpAtackArea;
+
     [SerializeField, Header("必殺技の銃弾")]
     protected GameObject _specialMoveBullet;
+
+    [SerializeField, Header("各アクション後の隙")]
+    protected float _actionCoolTime = 1.0f;
 
     [SerializeField, Header("遠距離攻撃のクールタイム")]
     protected float _shotCoolTime = 1.0f;
@@ -59,32 +67,31 @@ public class BossMove : EnemyMove
     [SerializeField, Header("接触判定のコライダー")]
     protected CircleCollider2D _circleCollider2D = default;
 
+    [SerializeField, Header("JumpAtackの回数")]
+    protected int _jumpAtackCount;
+
     private PlayTheBombEffect _playTheBombEffect = default;
-
-
-    //[SerializeField] private LineRenderer _lenderer = default;
-    [SerializeField] private float _maxAngle = 60f;  // 扇の角度
 
     private BossHP _bossHP = default;
 
-    [SerializeField,Header("ボスがウルトを撃つHP")]
+    [SerializeField, Header("ボスがウルトを撃つHP")]
     protected int[] _bossHPInts = { 6000, 2000 };
     protected float[] _langeList = { 15, 0, -15 };
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
 
     private int _bossHPIntsNum = 0;
+    protected int _jumpAtackCounter = 0;
     protected float _enemyToPlayerDistance = 0;
 
     protected bool _isDoingSpecialMove = false;
 
     private Coroutine _specialMoveCoroutine;
-
-    [SerializeField] private float _jumpAttackCoolTime = 3.0f;
-    private float _jumpAttackCoolTimer = 0;
-    private bool _canJumpAttack = false;
+    private bool _hasTriggeredFall = false;
 
     protected virtual void Start()
     {
+        _actionCoolTimer=_actionCoolTime;
+        _shotCoolTimer = _shotCoolTime;
         _playTheBombEffect = GameObject.FindWithTag("EffectManager").GetComponent<PlayTheBombEffect>();
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
 
@@ -102,235 +109,329 @@ public class BossMove : EnemyMove
 
     private void FixedUpdate()
     {
+        _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
+            this.transform.position);
 
-        CheckSpecialMoveTrigger();
-        _shotCoolTimer += Time.fixedDeltaTime;
-        _actionCoolTimer += Time.fixedDeltaTime;
+        Debug.Log(_enemyToPlayerDistance);
 
-        _jumpAttackCoolTimer += Time.fixedDeltaTime;
-        if (_jumpAttackCoolTimer >= _jumpAttackCoolTime)
-        {
-            _canJumpAttack = true;
-        }
-        else
-        {
-            _canJumpAttack = false;
-        }
+        _actionCoolTimer += Time.fixedDeltaTime;//アクション後の後隙時間計測
+        
+        #region
+        //CheckSpecialMoveTrigger();
+        //_shotCoolTimer += Time.fixedDeltaTime;
+        //_actionCoolTimer += Time.fixedDeltaTime;
 
-        if (_shotCoolTimer >= _shotCoolTime)
-        {
-            _canShot = true;
+        //_jumpAttackCoolTimer += Time.fixedDeltaTime;
+        //if (_jumpAttackCoolTimer >= _jumpAttackCoolTime)
+        //{
+        //    _canJumpAttack = true;
+        //}
+        //else
+        //{
+        //    _canJumpAttack = false;
+        //}
 
-        }
-        else
-        {
-            _canShot = false;
+        //if (_shotCoolTimer >= _shotCoolTime)
+        //{
+        //    _canShot = true;
 
-        }
+        //}
+        //else
+        //{
+        //    _canShot = false;
 
-        if (_actionCoolTimer >= _actionCoolTime)
-            _canAction = true;
-        else
-            _canAction = false;
+        //}
 
-        // スタン中なら行動停止
-        if (_currentState == BossState.Stun)
-        {
-            StunBoss();
-            return;
-        }
+        //if (_actionCoolTimer >= _actionCoolTime)
+        //    _canAction = true;
+        //else
+        //    _canAction = false;
 
-        //スペシャル攻撃の時は専念させる　
-        if (_currentState == BossState.SpecialMove || _isDoingSpecialMove)
-        {
-            SpecialMoveToPlayer();
-            return;
-        }
+        //// スタン中なら行動停止
+        //if (_currentState == BossState.Stun)
+        //{
+        //    StunBoss();
+        //    return;
+        //}
 
+        ////スペシャル攻撃の時は専念させる　
+        //if (_currentState == BossState.SpecialMove || _isDoingSpecialMove)
+        //{
+        //    SpecialMoveToPlayer();
+        //    return;
+        //}
+        #endregion
+        CoolTimeManegement();
         // 通常の状態処理
-        StateAction();       
-
+        StateAction();
 
     }
 
     protected void StateAction()
     {
-        if (_isDoingSpecialMove)
-        {
-            return;
-        }
-        print(_currentState);
-        _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
-
-        if (_isSpecialMovement)
-        {
-            _currentState = BossState.SpecialMove;
-        }
-        else if (_enemyToPlayerDistance > _needApproachDistance)
-        {
-            _currentState = BossState.Approach;
-        }
-        else if (_enemyToPlayerDistance <= _jumpAttackDistance && _canJumpAttack)
-        {
-            _currentState = BossState.JumpAtack;
-        }
-        else if (_canShot)
-        {
-            _currentState = BossState.Shot;
-        }
-        else
-        {
-            _currentState = BossState.Approach;
-        }
-        //if (_currentState == BossState.Stun)
-        //{
-        //    return;
-        //}
-
-        //if (_isSpecialMovement)
-        //    _currentState = BossState.SpecialMove;
-        //else if (_enemyToPlayerDistance > _needApproachDistance)
-        //    _currentState = BossState.Approach;
-        //else if (_enemyToPlayerDistance <= _jumpAttackDistance && _canAction)
-        //    _currentState = BossState.JumpAtack;
-        //else if (_canShot && _canAction)
-        //    _currentState = BossState.Shot;
-
         switch (_currentState)
         {
-            //case BossState.Stop:
+            case BossState.Stop:
 
-            //    _bossAnimator.ResetTrigger("IsFall");
-            //    _bossAnimator.ResetTrigger("IsSpecialMove");
-
-            //    if (_currentState == BossState.Stun)
-            //    {
-            //        break;
-            //    }
-
-            //    if (_isSpecialMovement && _currentState != BossState.Stun)
-            //        _currentState = BossState.SpecialMove;
-            //    else if (_enemyToPlayerDistance > _needApproachDistance)
-            //        _currentState = BossState.Approach;
-            //    else if (_enemyToPlayerDistance <= _jumpAttackDistance && _canAction)
-            //        _currentState = BossState.JumpAtack;
-            //    else if (_canShot && _canAction)
-            //        _currentState = BossState.Shot;
-
-            //    break;//初期状態
-
-            //case BossState.Approach:
-
-            //    Moving();
-
-            //    if (_canShot)
-            //    {
-            //        ShotToPlayer();
-            //    }
-
-            //    _currentState = BossState.Approach;
-            //    break;//接近
-
-            //case BossState.Shot:
-
-            //    if (_canShot && _canAction)
-            //    {
-            //        ShotToPlayer();
-            //    }
-
-            //    if (_enemyToPlayerDistance > _needApproachDistance && _canAction)
-            //        _currentState = BossState.Approach;
-            //    else if (_canAction)
-            //        _currentState = BossState.Shot;
-            //    break;//遠距離攻撃
-
-            //case BossState.JumpAtack:
-            //    _bossAnimator.SetTrigger("IsFall");
-            //    break;//近距離攻撃
-
-            //case BossState.SpecialMove:
-            //    SpecialMovePoint();
-            //    SpecialMoveToPlayer();
-            //    break;//必殺技
-
-            //case BossState.Stun:
-            //    StunBoss();
-            //    break;
-
-            case BossState.SpecialMove:
-                SpecialMoveToPlayer();
-                break;
-
-            case BossState.Shot:
-                if (_canShot)
+                if (_enemyToPlayerDistance > _needApproachDistance && _canAction)
                 {
-                    ShotToPlayer();
-                    _canShot = false;
-                    _shotCoolTimer = 0;
                     _currentState = BossState.Approach;
                 }
-                break;
+                //else if (_enemyToPlayerDistance > _shotDistance && _canAction)
+                //{
+                //    _currentState = BossState.Shot;
+                //}
+
+
+                
+                break;//初期状態
 
             case BossState.Approach:
                 Moving();
-                break;
+                _shotCoolTimer += Time.fixedDeltaTime;//撃った後の後隙時間計測
+                if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                {
+                    _currentState = BossState.JumpAtack;
+                }
+                //else if (_enemyToPlayerDistance > _shotDistance && _canShot)
+                //{
+                //    ShotToPlayer();
+                //}
+                else
+                {
+                    return;
+                }
+
+                break;//接近
+
+            case BossState.Shot:
+                ShotToPlayer();
+                _currentState = BossState.Stop;
+                break;//遠距離攻撃
 
             case BossState.JumpAtack:
-                _bossAnimator.SetTrigger("IsFall");
-                JumpAtackToPlayer();
-                _canJumpAttack = false;
-                _jumpAttackCoolTimer = 0;
-                _currentState = BossState.Approach;
-                break;
 
+                Moving();
+
+                if (!_hasTriggeredFall)
+                {
+                    JumpAtackToPlayer();
+                }
+                break;//近距離攻撃
+
+            case BossState.SpecialMove:
+                break;//必殺技
+
+            case BossState.Stun:
+                StunBoss();
+                break;
         }
+
+        #region
+        //if (_isDoingSpecialMove)
+        //{
+        //    return;
+        //}
+        //print(_currentState);
+        //_enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
+
+        //if (_isSpecialMovement)
+        //{
+        //    _currentState = BossState.SpecialMove;
+        //}
+        //else if (_enemyToPlayerDistance > _needApproachDistance)
+        //{
+        //    _currentState = BossState.Approach;
+        //}
+        //else if (_enemyToPlayerDistance <= _jumpAttackDistance && _canJumpAttack)
+        //{
+        //    _currentState = BossState.JumpAtack;
+        //}
+        //else if (_canShot)
+        //{
+        //    _currentState = BossState.Shot;
+        //}
+        //else
+        //{
+        //    _currentState = BossState.Approach;
+        //}
+        ////if (_currentState == BossState.Stun)
+        ////{
+        ////    return;
+        ////}
+
+        ////if (_isSpecialMovement)
+        ////    _currentState = BossState.SpecialMove;
+        ////else if (_enemyToPlayerDistance > _needApproachDistance)
+        ////    _currentState = BossState.Approach;
+        ////else if (_enemyToPlayerDistance <= _jumpAttackDistance && _canAction)
+        ////    _currentState = BossState.JumpAtack;
+        ////else if (_canShot && _canAction)
+        ////    _currentState = BossState.Shot;
+
+        //switch (_currentState)
+        //{
+        //    //case BossState.Stop:
+
+        //    //    _bossAnimator.ResetTrigger("IsFall");
+        //    //    _bossAnimator.ResetTrigger("IsSpecialMove");
+
+        //    //    if (_currentState == BossState.Stun)
+        //    //    {
+        //    //        break;
+        //    //    }
+
+        //    //    if (_isSpecialMovement && _currentState != BossState.Stun)
+        //    //        _currentState = BossState.SpecialMove;
+        //    //    else if (_enemyToPlayerDistance > _needApproachDistance)
+        //    //        _currentState = BossState.Approach;
+        //    //    else if (_enemyToPlayerDistance <= _jumpAttackDistance && _canAction)
+        //    //        _currentState = BossState.JumpAtack;
+        //    //    else if (_canShot && _canAction)
+        //    //        _currentState = BossState.Shot;
+
+        //    //    break;//初期状態
+
+        //    //case BossState.Approach:
+
+        //    //    Moving();
+
+        //    //    if (_canShot)
+        //    //    {
+        //    //        ShotToPlayer();
+        //    //    }
+
+        //    //    _currentState = BossState.Approach;
+        //    //    break;//接近
+
+        //    //case BossState.Shot:
+
+        //    //    if (_canShot && _canAction)
+        //    //    {
+        //    //        ShotToPlayer();
+        //    //    }
+
+        //    //    if (_enemyToPlayerDistance > _needApproachDistance && _canAction)
+        //    //        _currentState = BossState.Approach;
+        //    //    else if (_canAction)
+        //    //        _currentState = BossState.Shot;
+        //    //    break;//遠距離攻撃
+
+        //    //case BossState.JumpAtack:
+        //    //    _bossAnimator.SetTrigger("IsFall");
+        //    //    break;//近距離攻撃
+
+        //    //case BossState.SpecialMove:
+        //    //    SpecialMovePoint();
+        //    //    SpecialMoveToPlayer();
+        //    //    break;//必殺技
+
+        //    //case BossState.Stun:
+        //    //    StunBoss();
+        //    //    break;
+
+        //    case BossState.SpecialMove:
+        //        SpecialMoveToPlayer();
+        //        break;
+
+        //    case BossState.Shot:
+        //        if (_canShot)
+        //        {
+        //            ShotToPlayer();
+        //            _canShot = false;
+        //            _shotCoolTimer = 0;
+        //            _currentState = BossState.Approach;
+        //        }
+        //        break;
+
+        //    case BossState.Approach:
+        //        Moving();
+        //        break;
+
+        //    case BossState.JumpAtack:
+        //        _bossAnimator.SetTrigger("IsFall");
+        //        JumpAtackToPlayer();
+        //        _canJumpAttack = false;
+        //        _jumpAttackCoolTimer = 0;
+        //        _currentState = BossState.Approach;
+        //        break;
+
+        //}
+        #endregion
     }
 
     public void JumpAtackToPlayer()
     {
+
+        if (!_hasTriggeredFall)
+        {
+            _bossAnimator.SetTrigger("IsFall");
+            _hasTriggeredFall = true;
+        }
+
         if (EnemyState == EnemyState.knockback)
         {
             return;
         }
 
-        for (int i = 0; i < _shockLangeList.Length; i++)
-        {
-            _direction = (_playerObject.transform.position - transform.position).normalized;
-            Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _direction;
-            EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-            shotBullet.DirectionSetting(rotatedDir);
-        }
+        //for (int i = 0; i < _shockLangeList.Length; i++)
+        //{
+        //    _direction = (_playerObject.transform.position - transform.position).normalized;
+        //    Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _direction;
+        //    EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+        //    shotBullet.DirectionSetting(rotatedDir);
+        //}
 
-        _circleCollider2D.isTrigger = false;
+        _circleCollider2D.isTrigger = true;
     }
 
-    public void JumpAtacked()//ボス自身の当たり判定無効
+    public void JumpLand()//着地時の当たり判定発生
     {
-        _circleCollider2D.isTrigger = true;
+        _jumpAtackArea.SetActive(true);
     }
     public void OnAttackEnd()//Animationの終了後にState遷移
     {
-        _currentState = BossState.Approach;
-        _actionCoolTimer = 0;
+        if (_currentState == BossState.JumpAtack)
+        {
+            _jumpAtackArea.SetActive(false);
+            _jumpAtackCounter++;
+
+            for (int i = 0; i < _shockLangeList.Length; i++)
+            {
+                _direction = (_playerObject.transform.position - transform.position).normalized;
+                Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _direction;
+                EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+                shotBullet.DirectionSetting(rotatedDir);
+            }
+        }
+        _hasTriggeredFall = false;
         _circleCollider2D.isTrigger = false;
+        if (_jumpAtackCounter >= _jumpAtackCount)
+        {
+            _jumpAtackCounter = 0;
+            _actionCoolTimer = 0;//アクション後の後隙時間リセット
+            _currentState = BossState.Stop;
+        }
+
     }
 
-    public virtual void InStop()//各CoolTimeの計算と各boolの切り替え
+    public virtual void CoolTimeManegement()//各CoolTimeの計算と各boolの切り替え
     {
-        _shotCoolTimer += Time.fixedDeltaTime;
-        _actionCoolTimer += Time.fixedDeltaTime;
+        #region
+        //_shotCoolTimer += Time.fixedDeltaTime;
+        //_actionCoolTimer += Time.fixedDeltaTime;
 
+        //if (_shotCoolTimer >= _shotCoolTime)
+        //{
+        //    _canShot = true;
+        //}
+        //else
+        //{
+        //    _canShot = false;
+        //}
+        #endregion
 
-        if (_shotCoolTimer >= _shotCoolTime)
-        {
-            _canShot = true;
-        }
-        else
-        {
-            _canShot = false;
-        }
-
-        if (_actionCoolTimer >= _actionCoolTime)
+        if (_actionCoolTimer > _actionCoolTime)
         {
             _canAction = true;
         }
@@ -339,7 +440,14 @@ public class BossMove : EnemyMove
             _canAction = false;
         }
 
-
+        if (_shotCoolTimer > _shotCoolTime)
+        {
+            _canShot = true;
+        }
+        else
+        {
+            _canShot = false;
+        }
     }
 
     protected void CheckSpecialMoveTrigger()
@@ -369,6 +477,8 @@ public class BossMove : EnemyMove
             EnemyShotBullet shotBullet = Instantiate(_bulletObject[i], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
             shotBullet.DirectionSetting(rotatedDir);
         }
+
+        _shotCoolTimer = 0;
     }
 
     public void SpecialMovePoint()//必殺技発動時のポジション移動
@@ -384,7 +494,7 @@ public class BossMove : EnemyMove
         {
             _isDoingSpecialMove = true;
             _bossAnimator.SetTrigger("IsSpecialMove");
-            if(_specialMoveCoroutine != null)
+            if (_specialMoveCoroutine != null)
             {
                 StopCoroutine(_specialMoveCoroutine);
             }
@@ -425,7 +535,7 @@ public class BossMove : EnemyMove
 
         if (_currentState == BossState.SpecialMove)
         {
-            print("当たった");
+            //print("当たった");
 
             if (_specialMoveCoroutine != null)
             {

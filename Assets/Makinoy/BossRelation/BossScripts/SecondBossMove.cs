@@ -15,50 +15,62 @@ public class SecondBossMove : BossMove
     {
         base.Start();
         _langeList = _attackAngle;
-        _musccleArm.SetActive(false);
+        _musccleArm.SetActive(true);
     }
     private void FixedUpdate()
     {
-        //  最優先でスタン判定
-        if (_currentState == BossState.Stun)
-        {
-            InStop();
-            return;
-        }
+        _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
+            this.transform.position);
 
-        _shotCoolTimer += Time.fixedDeltaTime;
-        _actionCoolTimer += Time.fixedDeltaTime;
+        _actionCoolTimer += Time.fixedDeltaTime;//アクション後の後隙時間計測
 
-        if (_shotCoolTimer >= _shotCoolTime)
-            _canShot = true;
-        else
-            _canShot = false;
+        CoolTimeManegement();
+        StateAction();
 
-        if (_actionCoolTimer >= _actionCoolTime)
-            _canAction = true;
-        else
-            _canAction = false;
+        #region
+        ////  最優先でスタン判定
+        //if (_currentState == BossState.Stun)
+        //{
+        //    InStop();
+        //    return;
+        //}
 
-        //  スタン中ならCheckSpecialMoveTriggerは絶対に呼ばない
-        if (_currentState != BossState.Stun)
-        {
-            CheckSpecialMoveTrigger();
-        }
+        //_shotCoolTimer += Time.fixedDeltaTime;
+        //_actionCoolTimer += Time.fixedDeltaTime;
 
-        if (_initBossForm == BossForm.Second)
-        {
-            if (_actionCoolTime > _secondActionCoolTime)
-            {
-                _actionCoolTime = _secondActionCoolTime;
-            }
+        //if (_shotCoolTimer >= _shotCoolTime)
+        //    _canShot = true;
+        //else
+        //    _canShot = false;
 
-            StateAction();
+        //if (_actionCoolTimer >= _actionCoolTime)
+        //    _canAction = true;
+        //else
+        //    _canAction = false;
 
-            if (!_isChangeFallAreaSize)
-            {
-                _isChangeFallAreaSize = true;
-                _musccleArm.SetActive(true);
-            }
-        }
+        ////  スタン中ならCheckSpecialMoveTriggerは絶対に呼ばない
+        //if (_currentState != BossState.Stun)
+        //{
+        //    CheckSpecialMoveTrigger();
+        //}
+
+        //if (_initBossForm == BossForm.Second)
+        //{
+
+        //    if (_actionCoolTime > _secondActionCoolTime)
+        //    {
+        //        _actionCoolTime = _secondActionCoolTime;
+        //    }
+
+        //    StateAction();
+
+        //    if (!_isChangeFallAreaSize)
+        //    {
+        //        _isChangeFallAreaSize = true;
+        //        _musccleArm.SetActive(true);
+
+        //    }
+        //}
+        #endregion
     }
 }

@@ -33,10 +33,10 @@ public class BossAttackFunction : MonoBehaviour
         _secondBossMove.JumpAtackToPlayer();
     }
 
-    public void JumpAtackStart()
+    public void JumpAtackAreaPop()
     {
-        _bossMove.JumpAtacked();
-        _secondBossMove.JumpAtacked();
+        _bossMove.JumpLand();
+        _secondBossMove.JumpLand();
     }
 
 
@@ -51,5 +51,10 @@ public class BossAttackFunction : MonoBehaviour
     public void ChargeReady()
     {
         _bossMove.SpecialChargeReady();
+    }
+
+    public void TestMethod()
+    {
+        return;
     }
 }
