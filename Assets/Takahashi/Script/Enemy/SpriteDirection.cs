@@ -12,6 +12,12 @@ public class SpriteDirection : MonoBehaviour
         Left,
     }
 
+    private enum FrontBack
+    {
+        Front,
+        Back
+    }
+
     //回転軸をどうするか
     private enum Shaft
     {
@@ -22,15 +28,22 @@ public class SpriteDirection : MonoBehaviour
     [SerializeField, Header("取得系")]
     private PlayerAiming _playerAiming = default;
 
-    [SerializeField, Header("反転させたいオブジェクト")]
-    private GameObject _sprite = default;
+    [SerializeField, Header("正面")]
+    private GameObject _frontSprite = default;
 
-    private Direction _state = Direction.Right;
+    [SerializeField, Header("背面")]
+    private GameObject _backSprite = default;
+
+    private Direction _horizontalState = Direction.Right;
+
+    private FrontBack _verticalState = FrontBack.Front;
     [SerializeField]
     private Shaft _shaft = Shaft.Y;
 
     private Vector3 _rotation = Vector3.zero;
     private Vector3 _rotationRe = Vector3.zero;
+
+    
     void Start()
     {
         //回転軸の変更
@@ -49,40 +62,72 @@ public class SpriteDirection : MonoBehaviour
     {
         //エイム方向を取得
         float direction = Mathf.Sign(_playerAiming.Direction.x);
+        float verticalDirection = Mathf.Sign(_playerAiming.Direction.y);
 
         //エイム方向が現在と反対を向いた時のみスプライトを反転する。
-        switch (_state)
+        switch (_verticalState)
+        {
+            case FrontBack.Front:
+                if (verticalDirection > 0)
+                {
+                    TurnFront();
+                }
+                
+                break;
+            case FrontBack.Back:
+                if (verticalDirection < 0)
+                {
+                    TurnBack();
+                }
+                break;
+        }
+        switch (_horizontalState)
         {
             case Direction.Right:
-                if(direction < 0)
+                if (direction < 0)
                 {
-                    TurnLeft();
+                    TurnFrontLeft();
                 }
                 break;
             case Direction.Left:
-                if(direction > 0)
+                if (direction > 0)
                 {
-                    TurnRight();
+                    TurnFrontRight();
                 }
                 break;
         }
     }
 
+    private void TurnBack()
+    {
+        _frontSprite.SetActive(false);
+        _backSprite.SetActive(true);
+        _verticalState = FrontBack.Front;
+
+    }
+
+    private void TurnFront()
+    {
+        _frontSprite.SetActive(true);
+        _backSprite.SetActive(false);
+        _verticalState = FrontBack.Front;
+    }
+
     /// <summary>
     /// 右を向く用のメソッド
     /// </summary>
-    private void TurnRight()
+    private void TurnFrontRight()
     {
-        _sprite.transform.localRotation = Quaternion.Euler(_rotation);
-        _state = Direction.Right;
+        _frontSprite.transform.localRotation = Quaternion.Euler(_rotation);
+        _horizontalState = Direction.Right;
     }
 
     /// <summary>
     /// 左を向く用のメソッド
     /// </summary>
-    private void TurnLeft()
+    private void TurnFrontLeft()
     {
-        _sprite.transform.localRotation = Quaternion.Euler(_rotationRe);
-        _state = Direction.Left;
+        _frontSprite.transform.localRotation = Quaternion.Euler(_rotationRe);
+        _horizontalState = Direction.Left;
     }
 }
