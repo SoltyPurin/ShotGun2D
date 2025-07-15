@@ -130,6 +130,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _enemyHP -= _enemyHP;
         if (this.gameObject.activeInHierarchy)
         {
+            _playTheSEManager.PlayDropSound();
             StartCoroutine(FallDeathProtocol());
         }
     }

@@ -38,6 +38,7 @@ public class EnemyContactStone : MonoBehaviour
         //岩が吹き飛び状態であれば実行
         if (stoneKnockBack.State == StoneState.KnockBack)
         {
+            Debug.Log("岩に接触");
             _enemyMove.RoadKill();
             //吹き飛ぶ方向をセット
             _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2);

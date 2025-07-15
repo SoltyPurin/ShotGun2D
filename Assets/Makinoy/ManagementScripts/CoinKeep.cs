@@ -54,6 +54,8 @@ public class CoinKeep : MonoBehaviour
             return;
         }
 
+        
+
         if (_usefulCoinCount > 0 && this.gameObject.activeInHierarchy)
         {
             _usefulCoinCount--;
