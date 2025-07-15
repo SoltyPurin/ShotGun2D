@@ -6,7 +6,8 @@ public enum EnemyState
 {
     move,
     fall,
-    knockback
+    knockback,
+    roadKill
 }
 
 public class EnemyMove : MonoBehaviour
@@ -48,6 +49,10 @@ public class EnemyMove : MonoBehaviour
 
     }
 
+    public void RoadKill()
+    {
+        _enemyState = EnemyState.roadKill;
+    }
     private void FixedUpdate()
     {
         _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;

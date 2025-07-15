@@ -24,6 +24,7 @@ public class PlayerHP : MonoBehaviour
     }
     public void TakeDamage()
     {
+        return;
         _hpValue--;
         if (_hpValue <= 0)
         {

@@ -9,12 +9,15 @@ public class EnemyContactStone : MonoBehaviour
     //コンボカウンター
     protected ComboCounter _counter;
 
+    protected EnemyMove _enemyMove = default;
+
     private readonly string COMBOCOUNTERTAGNAME = "ComboCounter";
     private readonly string STONETAGNAME = "Stone";
     private void Start()
     {
         //インスペクターから登録はできないので最初にコンボカウンターを探索する
         _counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+        _enemyMove = GetComponent<EnemyMove>();
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -35,6 +38,7 @@ public class EnemyContactStone : MonoBehaviour
         //岩が吹き飛び状態であれば実行
         if (stoneKnockBack.State == StoneState.KnockBack)
         {
+            _enemyMove.RoadKill();
             //吹き飛ぶ方向をセット
             _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2);
             //岩のダメージ判定を呼び出す

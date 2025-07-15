@@ -1713,7 +1713,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6434221699236034232}
-  - component: {fileID: 5644591006662771020}
+  - component: {fileID: 3304694676900582420}
   m_Layer: 0
   m_Name: Burrel
   m_TagString: Untagged
@@ -1738,7 +1738,7 @@ Transform:
   - {fileID: 533469072914510496}
   m_Father: {fileID: 5148643399998201332}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5644591006662771020
+--- !u!114 &3304694676900582420
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1747,13 +1747,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6933217705799788426}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fb4a30616ae997489a156d4b30712a1, type: 3}
+  m_Script: {fileID: 11500000, guid: bf62e9cde5dcb1848ab7bed0173a30da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _shotGun: {fileID: 8655539475921127093}
   _playerAiming: {fileID: 5217797160776847579}
-  _frontSprite: {fileID: 0}
-  _backSprite: {fileID: 0}
-  _shaft: 0
 --- !u!1 &7309068921978670138
 GameObject:
   m_ObjectHideFlags: 0
@@ -1861,7 +1859,7 @@ LineRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Positions:
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 1}

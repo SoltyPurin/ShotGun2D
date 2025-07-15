@@ -14,6 +14,7 @@ public class HPSprite : MonoBehaviour
 
     public void ReduceHP()
     {
+        return;
         _hpSprites[_initHPValue].SetActive(false);
         _initHPValue--;
     }
