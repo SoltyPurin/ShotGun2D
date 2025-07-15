@@ -75,7 +75,7 @@ public class Wave : MonoBehaviour
         //“G‚ðˆê’U‘S‚Ä–³Œø‰»
         for(int i = 0; i < _objList.Count; i++)
         {
-            if (_objList[i]._waveObj)
+            if (_objList[i]._waveObj != null )
             {
                 _objList[i]._waveObj.gameObject.SetActive(false);
             }

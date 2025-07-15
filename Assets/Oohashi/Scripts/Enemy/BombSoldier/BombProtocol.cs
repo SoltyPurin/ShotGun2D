@@ -32,6 +32,12 @@ public class BombProtocol : MonoBehaviour
 
     private readonly string BOMBTAGNAME = "Bomb";
 
+    private bool _isExplosion = false;
+    public bool IsExplosion
+    {
+        get { return _isExplosion; }
+    }
+
     private void Start()
     {
         GameObject effectManager = GameObject.FindWithTag(EFFECTTAGNAME);
@@ -45,6 +51,7 @@ public class BombProtocol : MonoBehaviour
         //プレイヤーに接触したときの自爆処理
         if (collision.gameObject.CompareTag(PLAYERTAGNAME))
         {
+            _isExplosion = true;
             PlayerDamageKnockBack knockback = collision.gameObject.GetComponent<PlayerDamageKnockBack>();
             if (knockback != null)
             {
@@ -52,10 +59,10 @@ public class BombProtocol : MonoBehaviour
                 Vector3 direction = (collision.transform.position- this.transform.position).normalized;
                 //吹き飛ばしのメソッド呼び出し
                 knockback.SetDirection(direction, _bombPower,this.gameObject);
-                //プレイヤーに接触したときのダメージ判定を呼び出す
-                _takeDamage.PlayerCollision();
                 //爆発のメソッド呼び出し
                 BombCircleCheck();
+                //プレイヤーに接触したときのダメージ判定を呼び出す
+                _takeDamage.PlayerCollision();
             }
         }
         else
@@ -65,6 +72,7 @@ public class BombProtocol : MonoBehaviour
             {
                 //爆発のメソッド呼び出し
                 BombCircleCheck();
+                _isExplosion = true;
                 //通常の死亡のメソッド呼び出し
                 _takeDamage.NormalDeath();
 

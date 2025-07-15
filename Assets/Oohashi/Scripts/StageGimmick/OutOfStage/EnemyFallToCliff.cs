@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyFallToCliff : MonoBehaviour
+public class EnemyFallToCliff : EntityFall
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField] protected Animator _animator;
@@ -23,13 +23,11 @@ public class EnemyFallToCliff : MonoBehaviour
         _bombEffect = GameObject.FindWithTag(EFFECTTAG).GetComponent<PlayTheBombEffect>();
         _seManager = GameObject.FindWithTag(SETAG).GetComponent<SEManager>();
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+
+    public override void Fall()
     {
-        if (collision.gameObject.tag == CLIFFTAGNAME)
-        {
-            FallMethod();
-            _animator.enabled = true;
-        }
+        FallMethod();
+        _animator.enabled = true;
     }
 
     /// <summary>

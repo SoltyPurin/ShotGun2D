@@ -23,7 +23,10 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
         _seManager.PlayDropSound();
         _animator.SetTrigger(FALLTRIGGER);
         _enemyTakeDamage.FallDamage();
-        StartCoroutine(HoleFallMethod());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(HoleFallMethod());
+        }
         if (_armorMove != null)
         {
             _armorMove.ContactWithSomethingDuring();

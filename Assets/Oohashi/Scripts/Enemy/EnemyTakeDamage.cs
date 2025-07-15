@@ -6,6 +6,11 @@ public class EnemyTakeDamage : MonoBehaviour
 {
     [SerializeField, Header("敵のHP")] 
     protected int _enemyHP = 1000;
+    public int EnemyHP
+    {
+        get { return _enemyHP; }
+    }
+
     [SerializeField,Header("ダメージに乗算する値")]
     protected int _damageMultiplier = 499;
     [SerializeField,Header("ノーチャージの時の最低ダメージ")]
@@ -34,6 +39,12 @@ public class EnemyTakeDamage : MonoBehaviour
 
     private readonly string COMBOCOUNTERTAGNAME = "ComboCounter";
 
+    protected bool _isDead = false;
+    public bool IsDead
+    {
+        get { return _isDead; }
+    }
+
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
@@ -60,6 +71,7 @@ public class EnemyTakeDamage : MonoBehaviour
         if(state == PlayerState.Ultimate)
         {
             //体力を速攻0にする
+            _isDead = true;
             _hpUI.UpdateHP(0);
             float delayInSeconds = 1.0f;
             float fakeCharge = delayInSeconds * _deathTimeMultiplier;
@@ -79,6 +91,7 @@ public class EnemyTakeDamage : MonoBehaviour
             //体力が0になったらコルーチン起動
             if (_enemyHP <= 0)
             {
+                _isDead = true;
                 StartCoroutine(DeathProtocol(chargeTime));
             }
         }
@@ -107,10 +120,18 @@ public class EnemyTakeDamage : MonoBehaviour
     /// </summary>
     public virtual void FallDamage()
     {
+        if (_isDead)
+        {
+            return;
+        }
+        Debug.Log("落下死");
+        _isDead = true;
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
-        _playTheSEManager.PlayDropSound();
-        StartCoroutine(FallDeathProtocol());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(FallDeathProtocol());
+        }
     }
     /// <summary>
     /// 落下の演出及びコンボ加算
@@ -118,21 +139,27 @@ public class EnemyTakeDamage : MonoBehaviour
     /// <returns></returns>
     private IEnumerator FallDeathProtocol()
     {
-        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
-        counter.ComboPlus();
-        //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
-        yield return new WaitForSeconds(2);
-        _playTheSEManager.PlayMoneyDropSound();
-        _coinKeep.AdditionCoin();
-        Instantiate(_deathObject, transform.position, Quaternion.identity);
-        if (_playerCoinDrop != null)
+        if (!this.gameObject.scene.isLoaded)
         {
-            //コインが落ちるアニメーション再生
-            _playerCoinDrop.CoinDrop(1);
-
+            yield break;
         }
-        //滅殺
-        Destroy(this.gameObject);
+        _isDead = true;
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+            if (counter != null && this.gameObject.activeInHierarchy)
+            {
+                counter.ComboPlus();
+                //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
+                yield return new WaitForSeconds(2);
+                _playTheSEManager.PlayMoneyDropSound();
+                _coinKeep.AdditionCoin();
+                Instantiate(_deathObject, transform.position, Quaternion.identity);
+                //コインが落ちるアニメーション再生
+                _playerCoinDrop.CoinDrop(1);
+
+                //滅殺
+                Destroy(this.gameObject);
+            }
+
     }
 
     /// <summary>
@@ -146,6 +173,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _hpUI.UpdateHP(_enemyHP);
         if (_enemyHP <= 0)
         {
+            _isDead = true;
             StartCoroutine(DeathProtocol(chargeTime));
         }
     }
@@ -157,6 +185,10 @@ public class EnemyTakeDamage : MonoBehaviour
     /// <returns></returns>
     public virtual IEnumerator DeathProtocol(float chargeTime)
     {
+        if (!this.gameObject.scene.isLoaded)
+        {
+            yield break;
+        }
         //チャージ時間を死ぬまでの乗算値で割って死亡時間を出す
         float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
@@ -168,7 +200,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
-        if(_playerCoinDrop != null)
+        if(_playerCoinDrop != null && this.gameObject.activeInHierarchy)
         {
             //コインを落とすアニメーション再生
             _playerCoinDrop.CoinDrop(1);
@@ -182,10 +214,16 @@ public class EnemyTakeDamage : MonoBehaviour
     /// </summary>
     public virtual void ContactStoneMethod()
     {
+        if (!this.gameObject.scene.isLoaded)
+        {
+            return;
+        }
+
+        _isDead = true;
         //轢殺音再生
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
-        if (_playerCoinDrop != null)
+        if (_playerCoinDrop != null && this.gameObject.activeInHierarchy)
         {
             _playerCoinDrop.CoinDrop(1);
 

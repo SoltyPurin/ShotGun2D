@@ -20,6 +20,7 @@ public class BombTakeDamage : EnemyTakeDamage
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
+            _isDead = true;
             _bombProtocol.BombCircleCheck();
             _coinKeep.AdditionCoin();
             _hasExploted = true;
@@ -34,6 +35,7 @@ public class BombTakeDamage : EnemyTakeDamage
     /// <returns></returns>
     public override IEnumerator DeathProtocol(float chargeTime)
     {
+        _isDead = true;
         float timeLeftUntilDeath = chargeTime / _deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
         yield return new WaitForSeconds(timeLeftUntilDeath);

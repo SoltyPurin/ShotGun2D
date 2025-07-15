@@ -6,7 +6,8 @@ public enum EnemyState
 {
     move,
     fall,
-    knockback
+    knockback,
+    roadKill
 }
 
 public class EnemyMove : MonoBehaviour
@@ -18,10 +19,13 @@ public class EnemyMove : MonoBehaviour
 
     protected GameObject _playerObject = default; //プレイヤーのオブジェクト用の変数
     protected  readonly string PLAYERTAGNAME = "Player";//プレイヤーのタグの名前の変数
+    //プレイヤー座標を入れるTransform
+    protected Transform _target = default;
+    protected NavMesh2DAgent _agent; //NavMeshAgent2Dを使用するための変数
     private PlayerStateManager _playerStateManager;
-    [SerializeField,Header("移動速度")]
+    [SerializeField, Header("盾持ち以外では変更しても意味ない")]
     protected float _moveSpeed = 5;//移動速度
-    [SerializeField,Header("プレイヤーと取る距離")]
+    [SerializeField, Header("プレイヤーと取る距離、ロックオン以外が変えても意味ない")]
     protected float _keepDistance = 0;//プレイヤーと取る距離
     //移動不可能のフラグ
     protected bool _cantMove = false;
@@ -40,8 +44,15 @@ public class EnemyMove : MonoBehaviour
         //プレイヤーのオブジェクトを探索して代入
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _playerStateManager = _playerObject.GetComponent<PlayerStateManager>();
+        _target = _playerObject.transform;
+        _agent = GetComponent<NavMesh2DAgent>(); //agentにNavMeshAgent2Dを取得
+
     }
 
+    public void RoadKill()
+    {
+        _enemyState = EnemyState.roadKill;
+    }
     private void FixedUpdate()
     {
         _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
@@ -59,9 +70,15 @@ public class EnemyMove : MonoBehaviour
 
     public virtual void Moving()
     {
-        //プレイヤーの座標から自分の座標を引くことで方向を取得
-        _direction = (_playerObject.transform.position - transform.position).normalized;
-        //移動方向に速度と時間を掛けて移動させる
-        transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
+        if(_target == null)
+        {
+            return;
+        }
+        _agent.destination = _target.position; //agentの目的地をtargetの座標にする
+
+        ////プレイヤーの座標から自分の座標を引くことで方向を取得
+        //_direction = (_playerObject.transform.position - transform.position).normalized;
+        ////移動方向に速度と時間を掛けて移動させる
+        //transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
     }
 }

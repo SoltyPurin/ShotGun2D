@@ -15,7 +15,10 @@ public class StoneFallToCliff : EnemyFallToCliff
     {
         _seManager.PlayDropSound();
         _animator.SetTrigger(FALLTRIGGER);
-        StartCoroutine(DestroyStone());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(DestroyStone());
+        }
     }
     /// <summary>
     /// ä‚Çè¡Ç∑

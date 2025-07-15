@@ -49,7 +49,6 @@ public class BloomScript : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Debug.Log(_strangthBloomValue);
         if (_canSizeDownUltEffect)
         {
             _bloom.softKnee.value = _strangthBloomValue;

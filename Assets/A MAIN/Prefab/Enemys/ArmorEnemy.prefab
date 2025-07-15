@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 2502901149081779454}
   - component: {fileID: 3411793780569027562}
   - component: {fileID: 1788636156514489193}
+  - component: {fileID: 652653888451679047}
   m_Layer: 6
   m_Name: ArmorEnemy
   m_TagString: Armor
@@ -214,6 +215,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 2664016255502827421}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
   _flont: 60
   _rotateChildren: {fileID: 2200436985500632281}
 --- !u!114 &5577378464611854927
@@ -408,6 +410,19 @@ MonoBehaviour:
   _armorMove: {fileID: 2664016255502827421}
   _mediumTakeDamage: {fileID: 0}
   _armorTakeDamage: {fileID: 5577378464611854927}
+--- !u!114 &652653888451679047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2645171049969206999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9ef6228a14ee94a93986d9b7339d9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 7410509498445707768}
 --- !u!1 &2721772271296352545
 GameObject:
   m_ObjectHideFlags: 0
@@ -1051,7 +1066,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.85858, y: 0.85858, z: 0.85858}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6590755852702157581}
@@ -1098,7 +1113,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: -712631045867808456, guid: b670ab75dde984907b8570040daa08c5, type: 3}
+  m_Sprite: {fileID: -6717884257390833292, guid: 46655d7ba4e2e17438f04d19841e12f2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

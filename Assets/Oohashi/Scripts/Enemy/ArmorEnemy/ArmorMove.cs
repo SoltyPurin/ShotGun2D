@@ -63,6 +63,8 @@ public class ArmorMove : EnemyMove
     [SerializeField, Header("Œã‘ÞŒã‚Ì—­‚ß")]
     private float _reservoirTime = 0.5f;
 
+
+
     //Œã‘ÞŠJŽn‚µ‚Ä‚Ç‚ê‚­‚ç‚¢Œo‰ß‚µ‚½‚©
     private float _initBackTime = 0;
 
