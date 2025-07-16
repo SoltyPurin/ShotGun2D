@@ -41,16 +41,18 @@ public class KeepDistanceMove : EnemyMove
     } 
     public override void Moving()
     {
+
+        if(_target == null)
+        {
+            return;
+        }
         float distance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
 
         switch (_initState)
         {
             case MoveState.Approach:
 
-                //方向を計算
-                _direction = (_playerObject.transform.position - transform.position).normalized;
-                //計算した方向に向かう
-                transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
+                _agent.destination = _target.position; //agentの目的地をtargetの座標にする
 
                 if (distance <= _keepDistance) //一定距離まで近づいたら停止
                 {

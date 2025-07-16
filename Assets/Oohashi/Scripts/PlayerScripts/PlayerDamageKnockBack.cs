@@ -44,7 +44,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private readonly string BOMBTAGNAME = "Bomb";//爆弾のタグの名前
     private readonly string MIRRORBULLETTAGNAME = "MirrorBullet"; //反射弾のタグの名前
     private readonly string MEDIUMARMORTAGNAME = "MediumArmor";//中ボスのタグの名前
+    private readonly string HPSPRITETAGNAME = "HPSprite"; //HPのスプライト管理するタグの名前
 
+    //HPのスプライト
+    private HPSprite _hpSprite = default;
     //効果音のスクリプト
     private SEManager _seManager = default;
     //前のステートを保存
@@ -54,6 +57,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         //タグで探して登録
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
+        _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
         _originForce = _force; //最初のforceを保存
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -123,6 +127,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager.PlayEnemyDamageSound();
         //ダメージのビネットを再生
         _damageVignette.Damage();
+        //hpのスプライトを減らす
+        _hpSprite.ReduceHP();
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;

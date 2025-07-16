@@ -518,6 +518,7 @@ GameObject:
   - component: {fileID: 5781265572620159207}
   - component: {fileID: 7253680547355407263}
   - component: {fileID: 235323412207202290}
+  - component: {fileID: -2404363350064752964}
   m_Layer: 6
   m_Name: Slow
   m_TagString: Enemy
@@ -574,6 +575,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 8993745834543382895}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
 --- !u!114 &200524836940845449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -758,6 +760,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
+--- !u!114 &-2404363350064752964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7256754549358920131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 082ac80cfb81880419ab6502534b8754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _moveSpeed: 3
+  _stoppingDistance: 0
 --- !u!1 &8416660324212134203
 GameObject:
   m_ObjectHideFlags: 0

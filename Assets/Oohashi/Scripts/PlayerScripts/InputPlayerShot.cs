@@ -120,7 +120,6 @@ public class InputPlayerShot : MonoBehaviour
     {
         //落下中は早期リターンする
         if (_stateManager.PlayerState == PlayerState.Fall) return;
-        Debug.Log(_canCriticalShoot);
         //MaxChargeDec();
         //右トリガーから値を取得
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
