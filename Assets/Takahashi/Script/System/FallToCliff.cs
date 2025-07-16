@@ -41,21 +41,27 @@ public class FallToCliff : MonoBehaviour
         }
         else
         {
-            if (_waveManager.CanTransition)
-            {
-                return;
-            }
-            Debug.Log("Šâ‚Ì—Ž‰º");
-            StoneFallToCliff stoneFall = collision.GetComponent<StoneFallToCliff>();
-            stoneFall.FallMethod();
-            entityFall.Fall();
+            
+            StartCoroutine(StoneFall(collision.gameObject, entityFall));
         }
+
+    }
+
+    private IEnumerator StoneFall(GameObject collision,EntityFall entityFall)
+    {
+        yield return new WaitForSeconds(0.1f);
+        if (collision == null || !collision) yield break;
+        Debug.Log("Šâ‚Ì—Ž‰º");
+        StoneFallToCliff stoneFall = collision.GetComponent<StoneFallToCliff>();
+        stoneFall.FallMethod();
+        entityFall.Fall();
 
     }
 
     private IEnumerator DeathCheck(GameObject collision,EntityFall entityFall)
     {
         yield return new WaitForSeconds(0.1f);
+        if (collision == null || !collision) yield break;
         EnemyTakeDamage enemyTakeDamage = collision.GetComponent<EnemyTakeDamage>();
         if(enemyTakeDamage == null)
         {

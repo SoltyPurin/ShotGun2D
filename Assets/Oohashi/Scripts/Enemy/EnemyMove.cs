@@ -7,7 +7,8 @@ public enum EnemyState
     move,
     fall,
     knockback,
-    roadKill
+    roadKill,
+    Wait
 }
 
 public class EnemyMove : MonoBehaviour
@@ -46,7 +47,6 @@ public class EnemyMove : MonoBehaviour
         _playerStateManager = _playerObject.GetComponent<PlayerStateManager>();
         _target = _playerObject.transform;
         _agent = GetComponent<NavMesh2DAgent>(); //agentにNavMeshAgent2Dを取得
-
     }
 
     public void RoadKill()
@@ -55,6 +55,7 @@ public class EnemyMove : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        Debug.Log(this.gameObject.name + "のステートは" + _enemyState);
         _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
         if (_cantMove) //ノックバック中または落下中は移動しないようにする
         {

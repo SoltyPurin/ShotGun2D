@@ -27,6 +27,7 @@ public class AromorContactStone : EnemyContactStone
 
     private void Start()
     {
+        _enemyMove = GetComponent<ArmorMove>();
         GameObject effectManager = GameObject.FindWithTag(EFFECTTAGNAME);
         _playTheBombEffect = effectManager.GetComponent<PlayTheBombEffect>();
         GameObject seManagerObject = GameObject.FindWithTag(SEMANAGERTAGNAME);
