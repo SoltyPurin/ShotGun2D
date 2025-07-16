@@ -94,10 +94,11 @@ public class BossMove : EnemyMove
         _shotCoolTimer = _shotCoolTime;
         _playTheBombEffect = GameObject.FindWithTag("EffectManager").GetComponent<PlayTheBombEffect>();
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);//プレイヤーのオブジェクトを探索して代入
-
+        _target = _playerObject.transform;
         //最初にプレイヤーの方向を計算してみる
         _direction = (_playerObject.transform.position - transform.position).normalized;
         _bossHP = gameObject.GetComponent<BossHP>();
+        _agent = GetComponent<NavMesh2DAgent>(); //agentにNavMeshAgent2Dを取得
 
     }
 
@@ -111,8 +112,6 @@ public class BossMove : EnemyMove
     {
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
             this.transform.position);
-
-        Debug.Log(_moveSpeed);
 
         _actionCoolTimer += Time.fixedDeltaTime;//アクション後の後隙時間計測
         
@@ -187,6 +186,7 @@ public class BossMove : EnemyMove
                 break;//初期状態
 
             case BossState.Approach:
+                Debug.Log("押して参る");
                 Moving();
                 _shotCoolTimer += Time.fixedDeltaTime;//撃った後の後隙時間計測
                 if (_enemyToPlayerDistance <= _jumpAtackDistance)

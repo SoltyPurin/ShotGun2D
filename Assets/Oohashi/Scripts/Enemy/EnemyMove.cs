@@ -46,6 +46,8 @@ public class EnemyMove : MonoBehaviour
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _playerStateManager = _playerObject.GetComponent<PlayerStateManager>();
         _target = _playerObject.transform;
+        print("test"+_target.name);//テスト用清水
+        print("test2");
         _agent = GetComponent<NavMesh2DAgent>(); //agentにNavMeshAgent2Dを取得
     }
 
@@ -76,7 +78,7 @@ public class EnemyMove : MonoBehaviour
             return;
         }
         _agent.destination = _target.position; //agentの目的地をtargetの座標にする
-
+        Debug.Log(_target.name);
         ////プレイヤーの座標から自分の座標を引くことで方向を取得
         //_direction = (_playerObject.transform.position - transform.position).normalized;
         ////移動方向に速度と時間を掛けて移動させる
