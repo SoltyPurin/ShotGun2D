@@ -2050,6 +2050,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 1341120890146899067, guid: b96d0a25ac64bad49b9876fbfb45080f, type: 3}
   m_PrefabInstance: {fileID: 1610425990418586353}
   m_PrefabAsset: {fileID: 0}
+--- !u!212 &2129458469 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 2244750610809991708, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+  m_PrefabInstance: {fileID: 6469740776292521825}
+  m_PrefabAsset: {fileID: 0}
 --- !u!198 &2135648928 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 417761080263594739, guid: 7800b8f6b712bfe49bd663eeb3ebe1e4, type: 3}
@@ -2239,26 +2244,6 @@ PrefabInstance:
     - target: {fileID: 6317730879733630861, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
       propertyPath: m_Name
       value: GridEiji18
-      objectReference: {fileID: 0}
-    - target: {fileID: 7900356576427593446, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7900356576427593446, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7900356576427593446, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7900356576427593446, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8704824028038680541, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2466,6 +2451,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1849030010950464289, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: m_SortingOrder
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942432135264174793, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1986221706274936546, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _toUlt
       value: 
@@ -2482,6 +2475,10 @@ PrefabInstance:
       propertyPath: _toNormalAnim
       value: 
       objectReference: {fileID: 990503559}
+    - target: {fileID: 2244750610809991708, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2585940765749468966, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _flashObject
       value: 
@@ -2494,6 +2491,10 @@ PrefabInstance:
       propertyPath: _flashAnimator
       value: 
       objectReference: {fileID: 1177383432}
+    - target: {fileID: 3304694676900582420, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: _playerSprite
+      value: 
+      objectReference: {fileID: 2129458469}
     - target: {fileID: 3434075954694551364, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _damageVignette
       value: 

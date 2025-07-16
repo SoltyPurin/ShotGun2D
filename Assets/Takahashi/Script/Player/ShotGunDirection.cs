@@ -34,7 +34,7 @@ public class ShotGunDirection : MonoBehaviour
         else
         {
             //‰ºŒü‚«
-            _shotgunMesh.sortingOrder = 3;
+            _shotgunMesh.sortingOrder = _playerSpriteOrderInLayer + 1;
         }
 
         if(horizontalDirection > 0)
