@@ -41,13 +41,11 @@ public class KeepDistanceMove : EnemyMove
     } 
     public override void Moving()
     {
-
         if(_target == null)
         {
             return;
         }
         float distance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
-
         switch (_initState)
         {
             case MoveState.Approach:
