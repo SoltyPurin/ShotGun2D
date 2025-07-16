@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerMove : MonoBehaviour
 {
+    //生存してるかどうか
+    private bool _isAlive = true;
+
     [Header("プレイヤーの移動速度")]
     [SerializeField] private float _playerMoveSpeed = 10f;
 
@@ -36,8 +39,18 @@ public class PlayerMove : MonoBehaviour
         _originPlayerMoveSpeed = _playerMoveSpeed;
     }
 
+    public void DeathMethod()
+    {
+        _isAlive = false;
+    }
+
     private void FixedUpdate()
     {
+        //死亡判定に入ったら操作を一切無効化
+        if (!_isAlive)
+        {
+            return;
+        }
         bool isStateFall = _playerStateManger.PlayerState == PlayerState.Fall;
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
         bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;

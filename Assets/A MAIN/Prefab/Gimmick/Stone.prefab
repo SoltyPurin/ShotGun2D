@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 668448842154306894}
   - component: {fileID: 741393913999129713}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,6 +308,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 0}
+  _minForce: 20
+  _forceMultiplier: 5
+  _decelerationValue: 0.5
   _forceDivision: 0.3
 --- !u!114 &8176478725482217046
 MonoBehaviour:

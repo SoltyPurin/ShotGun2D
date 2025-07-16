@@ -36,8 +36,8 @@ public class DamageVignett : MonoBehaviour
     public void Damage()
     {
         //å≥ÇÃèàóùÅAÇµÇ¡Ç≠ÇËÇ±Ç»Ç©Ç¡ÇΩÇÁñﬂÇ∑
-        //_damageVignette.intensity.value = _sizeOfDamageVignette;
-        _damageVignette.intensity.value += _sizeOfDamageVignette;
+        _damageVignette.intensity.value = _sizeOfDamageVignette;
+        //_damageVignette.intensity.value += _sizeOfDamageVignette;
         _canSizeDownVignette = true;
         _hp.TakeDamage();
     }
@@ -45,16 +45,16 @@ public class DamageVignett : MonoBehaviour
     private void FixedUpdate()
     {
         //å≥ÇÃèàóùÅAÇµÇ¡Ç≠ÇËÇ±Ç»Ç©Ç¡ÇΩÇÁñﬂÇ∑
-        //if (_canSizeDownVignette)
-        //{
-        //    _damageVignette.intensity.value = _sizeOfDamageVignette;
-        //    _sizeOfDamageVignette -= _decDamageVignettValue;
-        //    if (_sizeOfDamageVignette <= 0)
-        //    {
-        //        _canSizeDownVignette = false;
-        //        _sizeOfDamageVignette = _firstVignette;
-        //    }
-        //}
+        if (_canSizeDownVignette)
+        {
+            _damageVignette.intensity.value = _sizeOfDamageVignette;
+            _sizeOfDamageVignette -= _decDamageVignettValue;
+            if (_sizeOfDamageVignette <= 0)
+            {
+                _canSizeDownVignette = false;
+                _sizeOfDamageVignette = _firstVignette;
+            }
+        }
 
     }
 }

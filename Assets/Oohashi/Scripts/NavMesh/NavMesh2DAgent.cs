@@ -36,9 +36,15 @@ public class NavMesh2DAgent : MonoBehaviour
         NavMeshPath path = new NavMeshPath();
         NavMesh.CalculatePath(current, target, NavMesh.AllAreas, path);
 
+        if (path.corners.Length == 0)
+        {
+            return; // Œo˜H‚ª‚È‚¢‚Ì‚Å‰½‚à‚µ‚È‚¢
+        }
+
+
         Vector2 corner = path.corners[0];
 
-        if (Vector2.Distance(current, corner) <= 0.05f)
+        if (path.corners.Length > 1 && Vector2.Distance(current, corner) <= 0.05f)
         {
             corner = path.corners[1];
         }

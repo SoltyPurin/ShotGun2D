@@ -40,6 +40,10 @@ public class PlayerAiming : MonoBehaviour
 
     private void Update()
     {
+        if (!_inputShot.IsAlive)
+        {
+            return;
+        }
         Aiming(); //エイムのメソッド呼び出し
     }
 

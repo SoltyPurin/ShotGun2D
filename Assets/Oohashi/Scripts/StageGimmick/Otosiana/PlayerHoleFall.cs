@@ -57,6 +57,7 @@ public class PlayerHoleFall : EntityFall
         if (this.gameObject.activeInHierarchy)
         {
             StartCoroutine(MoveToRespawnPoint());
+            _animator.ResetTrigger(FALLTRIGGER);
         }
     }
 

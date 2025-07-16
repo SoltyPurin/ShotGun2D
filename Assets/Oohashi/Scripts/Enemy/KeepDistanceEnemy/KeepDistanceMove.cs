@@ -41,17 +41,19 @@ public class KeepDistanceMove : EnemyMove
     } 
     public override void Moving()
     {
-
         if(_target == null)
         {
             return;
         }
         float distance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
-
         switch (_initState)
         {
             case MoveState.Approach:
 
+                if(_target == null)
+                {
+                    return;
+                }
                 _agent.destination = _target.position; //agentの目的地をtargetの座標にする
 
                 if (distance <= _keepDistance) //一定距離まで近づいたら停止
