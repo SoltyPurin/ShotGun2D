@@ -55,6 +55,7 @@ GameObject:
   - component: {fileID: 8431864425449081037}
   - component: {fileID: 1541806618305281365}
   - component: {fileID: 8819204074285814828}
+  - component: {fileID: 642626608985822722}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Boss
@@ -89,7 +90,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85de9455678aea844b9ed55d88059685, type: 3}
   m_Name: 
@@ -116,15 +117,15 @@ MonoBehaviour:
   _moveSpeed: 6
   _keepDistance: 0
   _bossAnimator: {fileID: 2752926525503953099}
-  _needApproachDistance: 7
+  _needApproachDistance: 15
   _jumpAtackDistance: 5
-  _shotDistance: 7
+  _shotDistance: 8
   _bulletObject:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  - {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
+  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _shockWave: {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
-  _jumpAtackArea: {fileID: 0}
+  _jumpAtackArea: {fileID: 5799600748158442091}
   _specialMoveBullet: {fileID: 3209648521010641108, guid: f2ad17bdd9199a440a0dcf38485d2f39, type: 3}
   _actionCoolTime: 1
   _shotCoolTime: 1
@@ -148,7 +149,7 @@ MonoBehaviour:
   _bossAnimator: {fileID: 2752926525503953099}
   _needApproachDistance: 7
   _jumpAtackDistance: 5
-  _shotDistance: 7
+  _shotDistance: 15
   _bulletObject:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
@@ -158,12 +159,12 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _shockWave: {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
-  _jumpAtackArea: {fileID: 0}
+  _jumpAtackArea: {fileID: 5799600748158442091}
   _specialMoveBullet: {fileID: 3209648521010641108, guid: f2ad17bdd9199a440a0dcf38485d2f39, type: 3}
-  _actionCoolTime: 1
+  _actionCoolTime: 2
   _shotCoolTime: 2
   _circleCollider2D: {fileID: 8819204074285814828}
-  _jumpAtackCount: 2
+  _jumpAtackCount: 1
   _bossHPInts: 401f000070170000a00f0000d0070000e8030000
   _attackAngle:
   - 0
@@ -313,7 +314,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 1541806618305281365}
   _enemyTakeDamage: {fileID: 5664278761013691538}
-  _returnAnim: {fileID: 2752926525503953099}
+  _returnAnim: {fileID: 0}
   _armorMove: {fileID: 0}
 --- !u!114 &8431864425449081037
 MonoBehaviour:
@@ -387,6 +388,20 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 1.2}
   m_Radius: 3.0917795
+--- !u!114 &642626608985822722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 082ac80cfb81880419ab6502534b8754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _moveSpeed: 6
+  _stoppingDistance: 0
 --- !u!1 &1220785449671903465
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,7 +956,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2110832095454903832
 Transform:
   m_ObjectHideFlags: 0

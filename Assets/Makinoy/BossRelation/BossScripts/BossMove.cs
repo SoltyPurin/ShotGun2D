@@ -112,7 +112,7 @@ public class BossMove : EnemyMove
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
             this.transform.position);
 
-        Debug.Log(_enemyToPlayerDistance);
+        Debug.Log(_moveSpeed);
 
         _actionCoolTimer += Time.fixedDeltaTime;//アクション後の後隙時間計測
         

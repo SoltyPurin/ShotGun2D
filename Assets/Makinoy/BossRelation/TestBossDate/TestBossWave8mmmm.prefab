@@ -62,14 +62,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
-    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2991768862254151718, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _returnAnim
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.0062
@@ -110,58 +102,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5066842935737198753, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _enemyMove
-      value: 
-      objectReference: {fileID: 8018433801369007032}
-    - target: {fileID: 5066842935737198753, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _firstBossMove
-      value: 
-      objectReference: {fileID: 8018433801369007032}
-    - target: {fileID: 5135607597011005541, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _shotDistance
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5135607597011005541, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _jumpAtackArea
-      value: 
-      objectReference: {fileID: 8682437391839140278}
-    - target: {fileID: 5135607597011005541, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _needApproachDistance
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 5135607597011005541, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: '_bulletObject.Array.data[1]'
-      value: 
-      objectReference: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-    - target: {fileID: 5799600748158442091, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _shotDistance
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _jumpAtackArea
-      value: 
-      objectReference: {fileID: 8682437391839140278}
-    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _actionCoolTime
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _jumpAtackCount
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _jumpAtackDistance
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _needApproachDistance
-      value: 7
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -183,19 +123,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8018433801369007032 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5135607597011005541, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-  m_PrefabInstance: {fileID: 2882977664639353821}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44a3ca6b0177c894085fa8bd1aeec928, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &8682437391839140278 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5799600748158442091, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-  m_PrefabInstance: {fileID: 2882977664639353821}
-  m_PrefabAsset: {fileID: 0}
