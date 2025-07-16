@@ -51,6 +51,11 @@ public class Wave : MonoBehaviour
         _gimmickFrame = 0;
         _objFrame = 0;
         ObjSetFalse();
+        EnemyCountAndCreateTime counter = GameObject.FindWithTag("WaveScore").GetComponent<EnemyCountAndCreateTime>();
+        if(counter != null)
+        {
+            counter.EnemyCount(_objList.Count);
+        }
     }
 
     private void FixedUpdate()
