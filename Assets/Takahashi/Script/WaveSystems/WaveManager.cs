@@ -126,6 +126,7 @@ public class WaveManager : MonoBehaviour
         {
             _startWave = true;
         }
+        _uiManager.ReMoveRank();
         //ウェーブタイプによって挙動を変える
         int waveCount = index + 1;
         //ボスウェーブだった場合、BOSSと表示しBGMを変える。

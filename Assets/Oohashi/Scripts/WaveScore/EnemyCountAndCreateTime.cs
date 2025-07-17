@@ -5,24 +5,83 @@ using UnityEngine;
 
 public class EnemyCountAndCreateTime : MonoBehaviour
 {
-    [SerializeField, Header("基準時間、ボス戦前を30秒と仮定して設定")]
-    private float _expectedClearTime = 30f;
+    [SerializeField, Header("ウェーブマネージャー")]
+    private WaveUIManager _waveUIManager = default;
 
-    [SerializeField, Header("基準となる敵数（例：ボス前は24体）")]
-    private int _referenceEnemyCount = 24;
+    [SerializeField, Header("敵一体倒すのに想定される最大時間")]
+    private float _expectedClearTime = 10;
 
-
-    //敵一体を殺すのにかかると思われる時間
-    private float _baseTimePerEnemy = 0;
-
-    //今回のウェーブの基準時間
+    //今回のウェーブの想定最大時間を代入
     private float _baseTime = 0;
 
-    public void EnemyCount(int count)
-    {
+    //今回のウェーブのSランク時間を代入
+    private float _sRankTime = 0;
 
-        Debug.Log("今回のSランク時間は" + _baseTime);
+    //今回のウェーブのAランク時間を代入
+    private float _aRankTime = 0;
+
+    //今回のウェーブのBランク時間を代入
+    private float _bRankTime = 0;
+
+    //そのウェーブの現在の経過時間
+    private float _initWaveTime = 0;
+
+    private string _rankText = "B";
+
+    private bool _canCountTimer = false;
+
+
+    public void EnemyCount(int count,int difficulty)
+    {
+        _baseTime = count * _expectedClearTime * difficulty;
+
+        _sRankTime = _baseTime * 0.3f;
+
+        _aRankTime = _baseTime * 0.6f;
+
+        _bRankTime = _baseTime;
+
+        StartCoroutine(TimerFlagStart());
     }
 
+    private IEnumerator TimerFlagStart()
+    {
+        yield return new WaitForSeconds(1);
+
+        _canCountTimer = true;
+
+    }
+
+
+    private void FixedUpdate()
+    {
+        if (_canCountTimer)
+        {
+            _initWaveTime += Time.fixedDeltaTime;
+        }
+    }
+
+    public void TimerStop()
+    {
+        _canCountTimer = false;
+
+        if(_initWaveTime <= _sRankTime)
+        {
+            Debug.Log("Sランク");
+            _rankText = "S";
+        }
+        else if (_initWaveTime <= _aRankTime)
+        {
+            Debug.Log("Aランク");
+            _rankText = "A";
+        }
+        else
+        {
+            Debug.Log("Bランク");
+            _rankText = "B";
+        }
+
+        _waveUIManager.PopRank(_rankText);
+    }
 
 }
