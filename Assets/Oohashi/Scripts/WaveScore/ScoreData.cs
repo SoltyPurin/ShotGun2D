@@ -4,14 +4,19 @@ using UnityEngine;
 
 public class ScoreData : MonoBehaviour
 {
-    private float _time = 0;
+    private int _time = 0;
     private int _hitCount = 0;
     private int _combo = 0;
 
-    public ScoreData(float time, int hitCount, int combo)
+    public ScoreData(int timeScore, int hitCount, int combo)
     {
-        _time = time;
+        _time = timeScore;
         _hitCount = hitCount;
         _combo = combo;
+    }
+
+    public void CalcScore()
+    {
+
     }
 }

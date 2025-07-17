@@ -8,8 +8,17 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("ウェーブマネージャー")]
     private WaveUIManager _waveUIManager = default;
 
+    [SerializeField, Header("プレイヤーの被弾スクリプト")]
+    private PlayerDamageKnockBack _playerDamage = default;
+
     [SerializeField, Header("敵一体倒すのに想定される最大時間")]
     private float _expectedClearTime = 10;
+
+    [SerializeField, Header("被弾スコアを出す際に敵の数に掛ける数字")]
+    private float _damageMultiplication = 0.3f;
+
+    //そのウェーブの被弾回数の基準
+    private float _baseRankDamage = 0;
 
     //今回のウェーブの想定最大時間を代入
     private float _baseTime = 0;
@@ -20,15 +29,27 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //今回のウェーブのAランク時間を代入
     private float _aRankTime = 0;
 
-    //今回のウェーブのBランク時間を代入
-    private float _bRankTime = 0;
-
     //そのウェーブの現在の経過時間
     private float _initWaveTime = 0;
 
     private string _rankText = "B";
 
     private bool _canCountTimer = false;
+
+    private const int SRANK = 3;
+
+    private const int ARANK = 2;
+
+    private const int BRANK = 1;
+
+    //時間のランクを入れる
+    private int _timeRank = 0;
+
+    //被弾のランクを入れる
+    private int _damageRank = 0;
+
+    //コンボのランクを入れる
+    private int _comboRank = 0;
 
 
     public void EnemyCount(int count,int difficulty)
@@ -39,7 +60,7 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _aRankTime = _baseTime * 0.6f;
 
-        _bRankTime = _baseTime;
+        _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
 
         StartCoroutine(TimerFlagStart());
     }
@@ -67,21 +88,33 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         if(_initWaveTime <= _sRankTime)
         {
-            Debug.Log("Sランク");
-            _rankText = "S";
+            _timeRank = SRANK;
         }
         else if (_initWaveTime <= _aRankTime)
         {
-            Debug.Log("Aランク");
-            _rankText = "A";
+            _timeRank = ARANK;
         }
         else
         {
-            Debug.Log("Bランク");
-            _rankText = "B";
+            _timeRank = BRANK;
         }
 
-        _waveUIManager.PopRank(_rankText);
+        if(_playerDamage.DamageCount <= _baseRankDamage)
+        {
+            if(_playerDamage.DamageCount == _baseRankDamage)
+            {
+                _damageRank = ARANK;
+            }
+            else
+            {
+                _damageRank = SRANK;
+            }
+        }
+        else
+        {
+            _damageRank = BRANK;
+        }
+        _playerDamage.ResetDamageCount();
     }
 
 }

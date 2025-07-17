@@ -31,6 +31,13 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
 
+    //被弾回数
+    private int _damageCount = 0;
+    public int DamageCount
+    {
+        get { return _damageCount; }
+    }
+
     //無敵時間中かどうかのフラグ
     private bool _isInvincible = false;
     private float _originForce = default;//吹き飛ぶ力を保存する
@@ -130,9 +137,16 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _damageVignette.Damage();
         //hpのスプライトを減らす
         _hpSprite.ReduceHP();
+        //被弾回数をプラス
+        _damageCount++;
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;
+    }
+
+    public void ResetDamageCount()
+    {
+        _damageCount = 0;
     }
 
     /// <summary>
