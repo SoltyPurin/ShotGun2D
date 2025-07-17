@@ -280,7 +280,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _waveUIManager: {fileID: 1108414573}
-  _expectedClearTime: 10
+  _playerDamage: {fileID: 6469740776292521852}
+  _comboCounter: {fileID: 1081967854}
+  _expectedClearTime: 5
+  _damageMultiplication: 0.3
+  _scoreData: {fileID: 98900229}
 --- !u!114 &98900229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,6 +297,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f045deb2dead1724495bfe1f77334e39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _ui: {fileID: 1108414573}
+  _sRankValue: 7
+  _aRankValue: 5
 --- !u!4 &98900230
 Transform:
   m_ObjectHideFlags: 0
@@ -836,6 +843,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1081967854 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 124990275916671499, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+  m_PrefabInstance: {fileID: 1560828028}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a39080a726e1bfd43b182cff42000580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1108414573 stripped
@@ -2801,6 +2819,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ea6e05e5f8d42d348bf52150cbfc67d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6469740776292521852 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3434075954694551364, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+  m_PrefabInstance: {fileID: 6469740776292521825}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6b21571711652042a3b07ed64789e3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &7823848091751709323 stripped

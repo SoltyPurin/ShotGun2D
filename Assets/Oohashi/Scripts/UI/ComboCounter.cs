@@ -40,6 +40,10 @@ public class ComboCounter : MonoBehaviour
 
     //“G‚ğ“|‚µ‚½”
     private int _deathCounter = 0;
+    public int DeathCounter
+    {
+        get { return _deathCounter; }
+    }
 
     //ƒRƒ“ƒ{‚ª“rØ‚ê‚½‚ÉŒ‚”j”‚ğ•Û‘¶‚·‚é’l
     private int _saveDeathCounter = 0;

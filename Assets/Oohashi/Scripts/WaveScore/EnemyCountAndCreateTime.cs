@@ -11,11 +11,17 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("プレイヤーの被弾スクリプト")]
     private PlayerDamageKnockBack _playerDamage = default;
 
+    [SerializeField, Header("コンボカウンター")]
+    private ComboCounter _comboCounter = default;
+
     [SerializeField, Header("敵一体倒すのに想定される最大時間")]
     private float _expectedClearTime = 10;
 
     [SerializeField, Header("被弾スコアを出す際に敵の数に掛ける数字")]
     private float _damageMultiplication = 0.3f;
+
+    [SerializeField, Header("スコアデータ")]
+    private ScoreData _scoreData = default;
 
     //そのウェーブの被弾回数の基準
     private float _baseRankDamage = 0;
@@ -32,7 +38,8 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //そのウェーブの現在の経過時間
     private float _initWaveTime = 0;
 
-    private string _rankText = "B";
+    //コンボ回数を保存する変数
+    private int _comboValue = 0;
 
     private bool _canCountTimer = false;
 
@@ -114,7 +121,27 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         {
             _damageRank = BRANK;
         }
+
+        _comboValue = _comboCounter.DeathCounter;
+        int sCombo = (int)Mathf.Floor(_comboValue / 0.7f);
+        int aCombo = (int)Mathf.Floor(_comboValue / 0.4f);
+
+        if(_comboValue >= sCombo)
+        {
+            _comboRank = SRANK;
+        }
+        else if (_comboValue >= aCombo)
+        {
+            _comboRank = ARANK;
+        }
+        else
+        {
+            _comboRank = BRANK;
+        }
         _playerDamage.ResetDamageCount();
+
+        _scoreData.SetScore(_timeRank, _damageRank, _comboRank);
+
     }
 
 }

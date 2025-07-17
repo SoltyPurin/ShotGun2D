@@ -4,19 +4,34 @@ using UnityEngine;
 
 public class ScoreData : MonoBehaviour
 {
-    private int _time = 0;
-    private int _hitCount = 0;
-    private int _combo = 0;
+    private int _total = 0;
+    [SerializeField, Header("uiのマネージャー")]
+    private WaveUIManager _ui = default;
 
-    public ScoreData(int timeScore, int hitCount, int combo)
-    {
-        _time = timeScore;
-        _hitCount = hitCount;
-        _combo = combo;
-    }
+    [SerializeField, Header("Sランクの点数")]
+    private int _sRankValue = 7;
+    [SerializeField, Header("Aランクの点数")]
+    private int _aRankValue = 5;
 
-    public void CalcScore()
+    public void SetScore(int timeScore, int hitCount, int combo)
     {
 
+        _total = timeScore + hitCount + combo;
+
+        if(_total >= _sRankValue)
+        {
+            _ui.PopRank("S");
+            //Sランク
+        }
+        else if(_total >= _aRankValue)
+        {
+            _ui.PopRank("A");
+            //Aランク
+        }
+        else
+        {
+            _ui.PopRank("B");
+            //Bランク
+        }
     }
 }
