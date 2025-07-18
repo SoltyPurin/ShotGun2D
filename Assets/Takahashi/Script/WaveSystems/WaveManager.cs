@@ -245,6 +245,7 @@ public class WaveManager : MonoBehaviour
             //timerの値が_bossTransitionInterval以上になったらbgmをフェードインさせる。
             else if(_transitionTimer >= _bossTransitionInterval)
             {
+                _respawn.Respawn();
                 _transitionTimer = 0;
                 _bgmControll.BGMFade_In(0, _bgmControll._bgmVolume);
                 StartWave(_waveIndex);
@@ -274,6 +275,7 @@ public class WaveManager : MonoBehaviour
             }
             else if (_transitionTimer >= _transitionInterval)
             {
+                _respawn.Respawn();
                 _transitionTimer = 0;
                 _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
                 StartWave(_waveIndex);
