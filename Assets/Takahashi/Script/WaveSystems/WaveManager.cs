@@ -44,6 +44,9 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private float _bossTransitionInterval = 5.0f;
 
+    [SerializeField, Header("リスポーンを管理するスクリプト")]
+    private PlayerRespawn _respawn = default;
+
     //ウェーブプレハブを格納する用のリスト
     private  List<Wave> _cloneList = new List<Wave>();
     private int _cloneIndex = 0;
@@ -197,6 +200,7 @@ public class WaveManager : MonoBehaviour
             //それぞれの指標をプラスする
             _waveIndex++;
             _cloneIndex++;
+            _respawn.CountUp();
             _canTransition = false;
 
             //StartWave(_waveIndex);

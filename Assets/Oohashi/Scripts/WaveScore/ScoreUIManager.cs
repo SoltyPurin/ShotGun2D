@@ -76,7 +76,6 @@ public class ScoreUIManager : MonoBehaviour
 
     private string CalcRank(int score)
     {
-        Debug.Log("ŒvZ");
         if (score >= 3)
         {
             return "S";
