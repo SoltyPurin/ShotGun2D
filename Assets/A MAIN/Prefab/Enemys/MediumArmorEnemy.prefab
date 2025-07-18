@@ -140,8 +140,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8922762874384042738}
   m_Father: {fileID: 2199527197466060690}
@@ -187,7 +187,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: -712631045867808456, guid: b670ab75dde984907b8570040daa08c5, type: 3}
+  m_Sprite: {fileID: -6717884257390833292, guid: 46655d7ba4e2e17438f04d19841e12f2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -350,7 +350,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.2, z: 0.3}
+  m_LocalScale: {x: 0.32121003, y: 0.21414001, z: 0.32121003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7521208425982659907}
@@ -479,7 +479,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 0.34117648}
   m_FlipX: 0
@@ -834,7 +834,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 1225137096, guid: 7c7bb357e95103846b52d17dbc1b1beb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.8862745}
   m_FlipX: 0
@@ -888,6 +888,7 @@ GameObject:
   - component: {fileID: 4366336990161512593}
   - component: {fileID: 5356080610709457703}
   - component: {fileID: -7290166355595770235}
+  - component: {fileID: 4676538472013787397}
   m_Layer: 6
   m_Name: MediumArmorEnemy
   m_TagString: MediumArmor
@@ -930,9 +931,9 @@ MonoBehaviour:
   _moveSpeed: 50
   _keepDistance: 0
   _armorRotation: {fileID: 8525266786350066813}
-  _recoveryTime: 5
+  _recoveryTime: 3
   _rushTime: 0.5
-  _waitLimitTime: 5
+  _waitLimitTime: 2
   _backSpeed: 40
   _decSpeed: 10
   _backTime: 0.3
@@ -952,6 +953,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 2106976858053371579}
   _minForce: 15
   _forceMultiplier: 4
+  _decelerationValue: 0.5
   _flont: 90
   _rotateChildren: {fileID: 4800929006631463977}
 --- !u!58 &2061886704450368901
@@ -961,7 +963,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9007165033885049428}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1152,6 +1154,19 @@ MonoBehaviour:
   _armorMove: {fileID: 2106976858053371579}
   _mediumTakeDamage: {fileID: 5174406571932695504}
   _armorTakeDamage: {fileID: 0}
+--- !u!114 &4676538472013787397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9007165033885049428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9ef6228a14ee94a93986d9b7339d9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 1620174025693469183}
 --- !u!1001 &1658102665045505838
 PrefabInstance:
   m_ObjectHideFlags: 0

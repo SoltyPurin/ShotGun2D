@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum ArmorState
@@ -14,6 +13,7 @@ public class ArmorMove : EnemyMove
 {
     [SerializeField, Header("方向変換するスクリプト")]
     private ArmorRotation _armorRotation = default;
+    //盾持ちの現在のステート
     private ArmorState _initState = ArmorState.Stop;
     public ArmorState InitState
     {
@@ -42,15 +42,16 @@ public class ArmorMove : EnemyMove
         get { return _initWaitTime; }
     }
     //後隙の経過時間
-    private float _stopTime = 0;
+    private float _initStopTime = 0;
     public float StopTime
     {
-        get { return _stopTime; }
+        get { return _initStopTime; }
     }
 
     [SerializeField, Header("後退する速度")]
     private float _backSpeed = 100;
 
+    //後退速度を保存する変数
     private float _originBackSpeed = 0;
 
     [SerializeField, Header("後退の減算値")]
@@ -62,6 +63,9 @@ public class ArmorMove : EnemyMove
     [SerializeField, Header("後退後の溜め")]
     private float _reservoirTime = 0.5f;
 
+
+
+    //後退開始してどれくらい経過したか
     private float _initBackTime = 0;
 
     public override void Start()
@@ -74,18 +78,23 @@ public class ArmorMove : EnemyMove
         switch (_initState)
         {
             case ArmorState.Stop:
-                _stopTime += Time.fixedDeltaTime;
-                if(_stopTime>= _recoveryTime)
+                //現在の停止時間を測る(後隙)
+                _initStopTime += Time.fixedDeltaTime;
+                //後隙が終わったらまたプレイヤーの方に回転して溜め開始
+                if(_initStopTime>= _recoveryTime)
                 {
                     _initState = ArmorState.Rotate;
-                    _stopTime = 0;
+                    _initStopTime = 0;
                 }
                 break;
             case ArmorState.Rotate:
+                //狙いを定めてる時間を測る(溜め)
                 _initWaitTime += Time.fixedDeltaTime;
-                    //プレイヤーの座標から自分の座標を引くことで方向を取得
-                    _direction = (_playerObject.transform.position - transform.position).normalized;
-                    _armorRotation.ChangeRotate(_direction);
+                //プレイヤーの座標から自分の座標を引くことで方向を取得
+                _direction = (_playerObject.transform.position - transform.position).normalized;
+                //回転させる
+                _armorRotation.ChangeRotate(_direction);
+                //溜め時間が来たら後退させる
                 if(_initWaitTime>= _waitLimitTime)
                 {
                     _initState = ArmorState.Back;
@@ -94,13 +103,17 @@ public class ArmorMove : EnemyMove
                 break;
 
             case ArmorState.Back:
+                //現在の後退した時間が指定の後退時間まで来たら実行
                 if(_initBackTime >= _backTime )
                 {
+                    //ステートをReservoirにして動かないようにする
                     _initState = ArmorState.Reservoir;
+                    //コルーチン作動
                     StartCoroutine(Reservoir());
                 }
                 else
                 {
+                    //後退の処理、徐々に後退速度が下がる
                     transform.position -= (Vector3)_direction * _backSpeed * Time.fixedDeltaTime;
                     _initBackTime += Time.fixedDeltaTime;
                     _backSpeed -= _decSpeed;
@@ -115,7 +128,8 @@ public class ArmorMove : EnemyMove
 
             case ArmorState.Rush:
                 _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
-                if (_cantMove) //ノックバック中または落下中は移動しないようにする
+                //ノックバック中または落下中は移動しないようにする
+                if (_cantMove) 
                 {
                     return;
                 }
@@ -125,20 +139,31 @@ public class ArmorMove : EnemyMove
         }
     }
 
-
+    /// <summary>
+    ///　後退してから少し待って突撃させるコルーチン
+    /// </summary>
+    /// <returns>指定時間分待機</returns>
     private IEnumerator Reservoir()
     {
+        //突撃待機時間分待つ
         yield return new WaitForSeconds(_reservoirTime);
+        //突撃ステートに変更、後退時間及び後退速度を変更
         _initState = ArmorState.Rush;
         _initBackTime = 0;
         _backSpeed = _originBackSpeed;
 
     }
+
+    /// <summary>
+    /// 突撃のメソッド
+    /// </summary>
     public override void Moving()
     {
         //移動方向に速度と時間を掛けて移動させる
         transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
+        //突撃時間計測
         _initRushTime += Time.fixedDeltaTime;
+        //指定時間分突撃したら停止
         if(_initRushTime>= _rushTime)
         {
             _initRushTime = 0;
@@ -146,8 +171,12 @@ public class ArmorMove : EnemyMove
         }
     }
 
+    /// <summary>
+    /// 突撃してるときに落とし穴や岩に触れた時のメソッド
+    /// </summary>
     public void ContactWithSomethingDuring()
     {
+        //突撃時間を強制的に最大にして突進停止
         _initRushTime = _rushTime;
     }
 }

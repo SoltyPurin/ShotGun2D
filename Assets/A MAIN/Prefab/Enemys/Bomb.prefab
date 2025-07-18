@@ -171,6 +171,8 @@ GameObject:
   - component: {fileID: 5399600683567012138}
   - component: {fileID: 971320826774889972}
   - component: {fileID: 5482239809493021916}
+  - component: {fileID: -6189250707861869615}
+  - component: {fileID: 1627306870336948468}
   m_Layer: 6
   m_Name: Bomb
   m_TagString: Bomb
@@ -213,6 +215,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 1739549070750409709}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
   _bombProtocol: {fileID: 1891829249538237538}
 --- !u!114 &1891829249538237538
 MonoBehaviour:
@@ -399,8 +402,8 @@ MonoBehaviour:
   - {fileID: 2564654724493732572}
   _spriteCanvas: {fileID: 341623302704611076}
   _enemyMove: {fileID: 1739549070750409709}
-  _spawnTime: 2
-  _enableColliderTime: 1
+  _spawnTime: 0.5
+  _enableColliderTime: 0.5
   _state: 0
 --- !u!114 &971320826774889972
 MonoBehaviour:
@@ -429,6 +432,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
+--- !u!114 &-6189250707861869615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904257301046165795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 082ac80cfb81880419ab6502534b8754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _moveSpeed: 2
+  _stoppingDistance: 0
+--- !u!114 &1627306870336948468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904257301046165795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92194cbf77d50d443b4ee34c560baff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 6139891478164539777}
 --- !u!1 &2464902442493098196
 GameObject:
   m_ObjectHideFlags: 0
@@ -782,7 +812,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2749905, y: 0.2749905, z: 0.2749905}
+  m_LocalScale: {x: 0.9312553, y: 0.9312553, z: 0.9312553}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 7767234941800496618}
@@ -828,7 +858,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300020, guid: 309ac3eb4cc441349b63128366ca98b6, type: 3}
+  m_Sprite: {fileID: -1483665779731714255, guid: abc2129ece4e6f343bb279d30f715942, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -45,6 +45,10 @@ public class CoinControl : MonoBehaviour
     //Coin(自身)を消す処理
     public void DestroyParent()
     {
+        if(transform.parent.gameObject == null)
+        {
+            return;
+        }
         Destroy(transform.parent.gameObject);
     }
 }

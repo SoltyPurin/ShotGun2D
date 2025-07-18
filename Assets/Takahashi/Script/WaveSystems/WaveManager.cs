@@ -57,7 +57,7 @@ public class WaveManager : MonoBehaviour
     //ウェーブ遷移可能かどうか
     private bool _canTransition = true;
     private bool _startWave = false;
-    //falseだった場合はウェーブ遷移中trueでウェーブ中
+    //falseだった場合はウェーブ中trueでウェーブ遷移中
     public bool CanTransition
     {
         get { return _canTransition; }
@@ -126,7 +126,7 @@ public class WaveManager : MonoBehaviour
         {
             _startWave = true;
         }
-
+        _uiManager.ReMoveRank();
         //ウェーブタイプによって挙動を変える
         int waveCount = index + 1;
         //ボスウェーブだった場合、BOSSと表示しBGMを変える。
@@ -164,7 +164,7 @@ public class WaveManager : MonoBehaviour
     /// </summary>
     private void WaveDelete()
     {
-        for(int i = 0; i < _cloneList.Count; i++)
+        for (int i = 0; i < _cloneList.Count; i++)
         {
             //ウェーブが終了可能だった場合、ウェーブを削除する。
             if(_cloneList[i] && _cloneList[i].IsDelete())
@@ -198,6 +198,7 @@ public class WaveManager : MonoBehaviour
             _waveIndex++;
             _cloneIndex++;
             _canTransition = false;
+
             //StartWave(_waveIndex);
         }
         //残っていないなら終了

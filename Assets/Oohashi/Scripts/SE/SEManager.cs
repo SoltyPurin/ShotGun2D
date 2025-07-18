@@ -71,7 +71,10 @@ public class SEManager : MonoBehaviour
     //その他--------------------------------------------------------------------------------
     public void PlayDropSound()
     {
-        _fall_audioSource.PlayOneShot(_dropSE);
+        if (_dropSE != null && _audioSource != null && gameObject.activeInHierarchy)
+        {
+            _audioSource.PlayOneShot(_dropSE);
+        }
     }
     public void PlayMoneyDropSound()
     {

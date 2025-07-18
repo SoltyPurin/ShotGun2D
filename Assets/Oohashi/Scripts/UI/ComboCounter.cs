@@ -40,6 +40,10 @@ public class ComboCounter : MonoBehaviour
 
     //敵を倒した数
     private int _deathCounter = 0;
+    public int DeathCounter
+    {
+        get { return _deathCounter; }
+    }
 
     //コンボが途切れた時に撃破数を保存する値
     private int _saveDeathCounter = 0;
@@ -65,6 +69,9 @@ public class ComboCounter : MonoBehaviour
         _bonusCharText.gameObject.SetActive(false);
     }
 
+    /// <summary>
+    /// 敵が死んだときにコンボ値をプラスする
+    /// </summary>
     public void ComboPlus()
     {
         _comboLimitTime = _originLimitTime;
@@ -105,7 +112,9 @@ public class ComboCounter : MonoBehaviour
         }
 
     }
-
+    /// <summary>
+    /// ボーナス時間と効果量を計算する
+    /// </summary>
     private void CalcBonusTimeAndEffect()
     {
         if(_deathCounter < _saveDeathCounter)
@@ -124,6 +133,9 @@ public class ComboCounter : MonoBehaviour
         SetBonusChar();
     }
 
+    /// <summary>
+    /// 誉め言葉を設定する
+    /// </summary>
     private void SetBonusChar()
     {
         if(_deathCounter >= 15)
@@ -147,6 +159,10 @@ public class ComboCounter : MonoBehaviour
          StartCoroutine(DisableBonusChar());
     }
 
+    /// <summary>
+    /// 誉め言葉を消すコルーチン
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator DisableBonusChar()
     {
         yield return new WaitForSeconds(_charTime);

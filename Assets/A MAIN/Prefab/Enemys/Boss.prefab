@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5746119416711696227}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25,8 +25,8 @@ Transform:
   m_GameObject: {fileID: 643816728500527601}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.26737, y: -0.25511, z: 0}
+  m_LocalScale: {x: 1.7513, y: 1.7513, z: 1.7513}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1763155009828798489}
@@ -55,7 +55,7 @@ GameObject:
   - component: {fileID: 8431864425449081037}
   - component: {fileID: 1541806618305281365}
   - component: {fileID: 8819204074285814828}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boss
   m_TagString: Boss
   m_Icon: {fileID: 0}
@@ -252,6 +252,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 407526773842159644}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
 --- !u!114 &5066842935737198753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,6 +268,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 407526773842159644}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
   _firstBossMove: {fileID: 407526773842159644}
   _secondBossMove: {fileID: 7634318432869575876}
 --- !u!114 &634808198399846140
@@ -351,7 +353,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -390,7 +392,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7362228602826515537}
   - component: {fileID: 5375039317917605875}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: chikarakobu_0 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -558,7 +560,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2547453913202969159}
   - component: {fileID: 8899052208987868348}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -613,7 +615,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1763155009828798489}
   - component: {fileID: 8972028730562080217}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: chikarakobu_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -698,7 +700,7 @@ GameObject:
   - component: {fileID: 4470798152369595184}
   - component: {fileID: 5926496064639028269}
   - component: {fileID: 3663778663665680832}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -806,7 +808,7 @@ GameObject:
   - component: {fileID: 9041773520295559204}
   - component: {fileID: 2752926525503953099}
   - component: {fileID: 3371607090533896664}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -823,7 +825,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.77903, y: 0.77903, z: 0.77903}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5746119416711696227}
@@ -870,7 +872,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300026, guid: 309ac3eb4cc441349b63128366ca98b6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 658fa07764738ba43bb4df4c07b3c5e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -977,6 +979,10 @@ PrefabInstance:
     - target: {fileID: 4140492610447195185, guid: a81cf958c12b04b42b109b31ddd926cb, type: 3}
       propertyPath: m_Name
       value: DamageEffect
+      objectReference: {fileID: 0}
+    - target: {fileID: 4140492610447195185, guid: a81cf958c12b04b42b109b31ddd926cb, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

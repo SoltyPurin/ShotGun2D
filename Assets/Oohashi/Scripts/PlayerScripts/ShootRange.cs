@@ -1,13 +1,12 @@
 ﻿using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ShootRange : MonoBehaviour
 {
-    [SerializeField] private PlayerAiming _playerAiming = default;
-    [SerializeField] private PlayerStateManager _stateManager = default;
+    [SerializeField,Header("見てる方向のスクリプト")]
+    private PlayerAiming _playerAiming = default;
 
-    [SerializeField] private int _segments = 60;
-
+    [SerializeField,Header("ステートのスクリプト")]
+    private PlayerStateManager _stateManager = default;
 
     [SerializeField, Header("最大射程")]
     private int _maxRange = 15;
@@ -19,18 +18,21 @@ public class ShootRange : MonoBehaviour
 
     [SerializeField, Header("最大チャージの最低射角")]
     private int _minAngle = 15;
-    public int MinAngle
-    {
-        get { return _minAngle; }
-    }
+    [SerializeField, Header("ノーチャージの最大角度")]
+    private float _maxAngle = 90;
 
-    private float _maxAngle = default;
-    public float MaxAngle
+    private float _originMaxAngle = default;
+    //表示用に返す最大角度
+    private float _viewMaxAngle = default;
+    public float ViewAngle
     {
-        get { return _maxAngle; }
+        get { return _viewMaxAngle; }
     }
+    //チャージ時間
     private float _chargeTime = 0f;
-    private float _radius = 0;
+    //射程距離
+    private float _range = 0;
+    //Lerpの補正値
     private float _t = 0;
 
     //横幅
@@ -39,66 +41,88 @@ public class ShootRange : MonoBehaviour
 
     [SerializeField, Header("最大チャージの時の振れ幅、15に足す数字")]
     private float _swingWidth = 5;
-    public float SwingWidth
-    {
-        get { return _swingWidth; }
-    }
 
     [SerializeField, Header("最大チャージの時の揺れる速度")]
     private float _swingTime = 10;
-    public float SwingTime
-    {
-        get { return _swingTime; }
-    }
 
     [SerializeField, Header("弾が消えるエフェクト")]
     private GameObject _destroyEffect = default;
 
+    private readonly string STONETAGNAME = "Stone";
+    private readonly string ARMORTAGNAME = "Armor";
+    private readonly string MEDIUMARMORTAGNAME = "MediumArmor";
+    private readonly string BOSSTAGNAME = "Boss";
+    private readonly string NORMALBULLETTAGNAME = "EnemyBullet";
+    private readonly string MIRRORBULLETTAGNAME = "MirrorBullet";
+
+    private void Start()
+    {
+        _originMaxAngle = _maxAngle;
+    }
+    /// <summary>
+    /// 最大射角及び射程距離を計算するメソッド
+    /// </summary>
+    /// <param name="chargeTime">現在のチャージ時間</param>
+    /// <returns>射角を返す</returns>
     public float CalcChargeAngle(float chargeTime)
     {
+        //チャージ時間を代入
         _chargeTime = chargeTime;
+        //チャージ時間を2で割ってそれを0か1で補正値を代入
         _t = Mathf.Clamp01(chargeTime / 2f);
-        _radius = Mathf.Lerp(7f, _maxRange, _t); //最大距離
+        //射程距離をLerpで変更する
+        _range = Mathf.Lerp(7f, _maxRange, _t); 
         if (chargeTime < 2)
         {
-            _maxAngle = Mathf.Lerp(90f, _minAngle, _t); //最大角
+            //チャージ2秒未満の場合は最大角度から最低角度まで下げていく
+            _maxAngle = Mathf.Lerp(_originMaxAngle, _minAngle, _t); 
         }
         else
         {
+            //2秒以上だったら最低角度をピンポンで大きくしたり小さくしたりする
             _maxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
-            //float blend = Mathf.InverseLerp(1.8f, 2f, chargeTime);
-            //float lerpValue = Mathf.Lerp(15, pingpong, blend);
-            //_maxAngle = lerpValue;
+            //10引くのがちょうどいいのでここは変更するな
+            _viewMaxAngle = _maxAngle - 10;
         }
+        //半分の角度の値を度からラジアンに変換して渡す
         float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
-        _width = Mathf.Tan(halfAngleRad) * _radius;
+        //当たり判定の横幅を設定
+        _width = Mathf.Tan(halfAngleRad) * _range;
         return _maxAngle;
     }
 
+    /// <summary>
+    /// 当たり判定の処理を行う
+    /// </summary>
+    /// <param name="chargeTime">チャージ時間</param>
     public void ShotgunHitCheck(float chargeTime)
     {
-        Vector2 center = (Vector3)transform.position + _playerAiming.Direction.normalized * (_radius / 2);
-        Vector2 size = new Vector2(_width * 2, _radius);
+        //当たり判定の中心
+        Vector2 center = (Vector3)transform.position + _playerAiming.Direction.normalized * (_range / 2);
+        //箱のサイズ
+        Vector2 size = new Vector2(_width * 2, _range);
+        //プレイヤーが見てる方向をの角度(度数)を求める
         float angle = Mathf.Atan2(_playerAiming.Direction.y, _playerAiming.Direction.x) * Mathf.Rad2Deg - 90;
-
+        //当たり判定のボックスの中に入っているオブジェクトを配列に登録
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, angle);
-
+        //コライダー配列の中に入っているオブジェクトを探索
         foreach (Collider2D hit in hits)
         {
+                //ヒットしたオブジェクトを登録
                 GameObject hitObject = hit.gameObject;
-                if (hitObject.CompareTag("Stone"))
+                if (hitObject.CompareTag(STONETAGNAME))
                 {
                     StoneBlowAway(hitObject, chargeTime);
                 }
-                else if (hitObject.CompareTag("Armor") || hitObject.CompareTag("MediumArmor"))
+                else if (hitObject.CompareTag(ARMORTAGNAME) || hitObject.CompareTag(MEDIUMARMORTAGNAME))
                 {
                     ArmorHitObject(hitObject, chargeTime);
                 }
-                else if (hitObject.CompareTag("Boss"))
+                else if (hitObject.CompareTag(BOSSTAGNAME))
                 {
                     BossHitObject(hitObject, chargeTime);
                 }
-                else if (hitObject.CompareTag("EnemyBullet") || hitObject.CompareTag("MirrorBullet"))
+                else if (hitObject.CompareTag(NORMALBULLETTAGNAME) || hitObject.CompareTag(MIRRORBULLETTAGNAME))
                 {
                     MirrorTheBullet(hitObject);
                 }
@@ -107,22 +131,33 @@ public class ShootRange : MonoBehaviour
                     NormalHitObject(hitObject, chargeTime);
                 }
         }
+        //一旦最低角度でリセットすることで不正な値の持ち越しを防止する
         _maxAngle = 15;
     }
-
+    /// <summary>
+    /// 銃弾を撃った時のメソッド、反射弾かどうかで処理が変わる
+    /// </summary>
+    /// <param name="hitObject">当たったオブジェクト</param>
     private void MirrorTheBullet(GameObject hitObject)
     {
         EnemyMirrorBullet mirror = hitObject.GetComponent<EnemyMirrorBullet>();
+        //反射弾だった時の処理
         if (mirror != null)
         {
             mirror.DecBulletHP(_chargeTime, _playerAiming.Direction);
         }
-        else
+        else //反射弾じゃなかったとき
         {
             Instantiate(_destroyEffect, hitObject.transform.position, Quaternion.identity);
             Destroy(hitObject);
         }
     }
+
+    /// <summary>
+    /// 岩を撃った時のメソッド
+    /// </summary>
+    /// <param name="hitObject">渡されたオブジェクト</param>
+    /// <param name="chargeTime">チャージ時間</param>
     private void StoneBlowAway(GameObject hitObject, float chargeTime)
     {
         SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
@@ -131,7 +166,11 @@ public class ShootRange : MonoBehaviour
             stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime);
         }
     }
-
+    /// <summary>
+    /// ボスを撃った時のメソッド
+    /// </summary>
+    /// <param name="hitObject">ボスのオブジェクト</param>
+    /// <param name="chargeTime">チャージ時間</param>
     private void BossHitObject(GameObject hitObject, float chargeTime)
     {
         BossHP bossHP = hitObject.GetComponent<BossHP>();
@@ -142,6 +181,11 @@ public class ShootRange : MonoBehaviour
             bossHP.SetTakeDamege(chargeTime, _stateManager.PlayerState);
         }
     }
+    /// <summary>
+    /// 盾持ちに当たったときのメソッド
+    /// </summary>
+    /// <param name="hitObject">盾持ちのオブジェクト</param>
+    /// <param name="chargeTime">チャージ時間</param>
     private void ArmorHitObject(GameObject hitObject, float chargeTime)
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
@@ -153,6 +197,11 @@ public class ShootRange : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 通常の敵に当たったときのメソッド
+    /// </summary>
+    /// <param name="hitObject">当たったオブジェクト</param>
+    /// <param name="chargeTime">チャージ時間</param>
     private void NormalHitObject(GameObject hitObject, float chargeTime)
     {
         EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
@@ -164,7 +213,9 @@ public class ShootRange : MonoBehaviour
         }
     }
 
-
+    /// <summary>
+    /// デバッグ用に当たり判定表示
+    /// </summary>
     private void OnDrawGizmos()
     {
 
@@ -180,8 +231,8 @@ public class ShootRange : MonoBehaviour
         // 四角形の各頂点
         Vector3 p1 = origin + right * _width;
         Vector3 p2 = origin - right * _width;
-        Vector3 p3 = p2 + forward * _radius;
-        Vector3 p4 = p1 + forward * _radius;
+        Vector3 p3 = p2 + forward * _range;
+        Vector3 p4 = p1 + forward * _range;
 
         Gizmos.color = new Color(1, 0, 0, 0.4f); // 赤色（半透明）
 

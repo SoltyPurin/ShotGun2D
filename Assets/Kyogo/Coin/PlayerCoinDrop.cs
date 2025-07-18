@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerCoinDrop : MonoBehaviour
@@ -9,6 +7,10 @@ public class PlayerCoinDrop : MonoBehaviour
     //CoinDrips Coinが落ちる数
     public void CoinDrop(int CoinDrops)
     {
+        if (!this.gameObject.activeInHierarchy)
+        {
+            return;
+        }
         //10を超えた場合エラーを返す
         if ( CoinDrops < 1 || CoinDrops > 10)
         {

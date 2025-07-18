@@ -159,7 +159,6 @@ public class BossMove : EnemyMove
         {
             return;
         }
-        print(_currentState);
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position, this.transform.position);
 
         if (_isSpecialMovement)

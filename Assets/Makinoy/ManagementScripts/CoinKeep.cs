@@ -49,7 +49,14 @@ public class CoinKeep : MonoBehaviour
 
     public void ReduceCoin()
     {
-        if (_usefulCoinCount > 0)
+        if (!this.gameObject.scene.isLoaded)
+        {
+            return;
+        }
+
+        
+
+        if (_usefulCoinCount > 0 && this.gameObject.activeInHierarchy)
         {
             _usefulCoinCount--;
             _playerCoinDrop.CoinDrop(3);
@@ -62,7 +69,6 @@ public class CoinKeep : MonoBehaviour
         _usefulCoinCount -= NEEDUSEULTIMATECOIN;
         if(_usefulCoinCount < NEEDUSEULTIMATECOIN && _stateManager.PlayerState == PlayerState.Ultimate)
         {
-            Debug.Log("ƒm[ƒ}ƒ‹Ø‚è‘Ö‚¦");
             _stateManager.NormalState();
             _changeState.UltimateActive = false;
         }

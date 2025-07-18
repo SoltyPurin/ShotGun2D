@@ -19,6 +19,7 @@ public class PlayerAiming : MonoBehaviour
     }
     [Header("撃ってないときの向いてる方向表示")]
     [SerializeField] private ShootShape _shape = default;
+    //前見てた方向を保存
     private Vector3 _prevDirection = default;
 
 
@@ -30,6 +31,7 @@ public class PlayerAiming : MonoBehaviour
             return;
         }
         _gamePad = Gamepad.current;//ゲームパッド型の変数に現在のコントローラーを代入
+        //2つの変数に最初の方向を設定
         _direction = Vector3.right; 
         _prevDirection = Vector3.right;
     }
@@ -38,16 +40,18 @@ public class PlayerAiming : MonoBehaviour
 
     private void Update()
     {
-
+        if (!_inputShot.IsAlive)
+        {
+            return;
+        }
         Aiming(); //エイムのメソッド呼び出し
-        //反動がある間はエイムが動かないようにする
-
     }
 
     private void Aiming()
     {
         //右スティックの値を代入
         _rightStickInput = _gamePad.rightStick.ReadValue();
+        //右スティックの入力値がゼロチェック値よりでかければ実行
         if (_rightStickInput.sqrMagnitude > 0.04f) // ゼロチェック（小さい揺れ無視）
         {
             //右スティックのベクトルを角度に変換する
@@ -58,11 +62,14 @@ public class PlayerAiming : MonoBehaviour
             _playerObject.transform.rotation = Quaternion.Lerp(_playerObject.transform.rotation, targetRotation, 0.2f);
             //方向変数に右スティックの入力値を正規化して代入
             _direction = new Vector3(_rightStickInput.x, _rightStickInput.y,0).normalized;
+            //前の見てる方向に現在の見てる方向を代入するs
             _prevDirection = _direction;
+            //射撃方向の設定
             _shape.NotShootTimeDirection = _direction;
         }
         else
         {
+            //なにも入力してないときは前回の方向を設定
             _shape.NotShootTimeDirection = _prevDirection;
         }
     }

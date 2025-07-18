@@ -25,15 +25,19 @@ public class InputChangeState : MonoBehaviour
     [SerializeField, Header("効果音")]
     private PlayerSEControlScript _seScript = default;
 
-    [SerializeField, Header("スクリプト取得")] 
+    [SerializeField, Header("コイン管理のスクリプト取得")] 
     private CoinKeep _coinKeep = default;
-    [SerializeField] 
+    [SerializeField,Header("プレイヤーのステート取得")] 
     private PlayerStateManager _stateManager = default;
-
-    private const int NEEDUSEULTIMATECOIN = 10; //必殺技を使うのに必要なコインの枚数
-    private bool _canUseUltimate = false; //ウルトを使用可能か
+    //必殺技を使うのに必要なコインの枚数
+    private const int NEEDUSEULTIMATECOIN = 10;
+    //ウルトを使用可能か
+    private bool _canUseUltimate = false; 
+    //ウルトのボタン
     private readonly string USEULTIMATEBUTTON = "Ultimate";
+    //ウルトが現在アクティブかどうか
     private bool _ultimateActive = false;
+    //左トリガーを押したかどうか
     private bool _isLeftTriggerPressed = false;
     public bool UltimateActive
     {
@@ -42,6 +46,7 @@ public class InputChangeState : MonoBehaviour
 
     private void Start()
     {
+        //ウルトのオーラを表示する
         if(_ultAura != null)
         {
             _ultAura.SetActive(false);
@@ -55,8 +60,10 @@ public class InputChangeState : MonoBehaviour
 
     private void Update()
     {
+        //現在所有してるコインがウルト使用に必要なコインの枚数を超えてる時に実行
         if (_coinKeep.UsefullCoin >= NEEDUSEULTIMATECOIN)
         {
+            //ウルトを使用してないとき
             if (!_canUseUltimate)
             {
                 _flashAnimator.SetTrigger("Flash");
@@ -64,11 +71,12 @@ public class InputChangeState : MonoBehaviour
             }
             _canUseUltimate = true;
 
+
             if (!_canUltAura.activeInHierarchy && !_ultimateActive)
             {
                 _canUltAura.SetActive(true);
             }
-        }
+        }// ウルト使用可能状態が解除された瞬間の処理(ウルト撃った後にコインがなくなったとき)
         else if(_canUseUltimate)
         {
             _canUseUltimate = false;
@@ -78,15 +86,17 @@ public class InputChangeState : MonoBehaviour
         }
         float leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
         bool isLeftTriggerInput = leftTriggerValue >= 0.9f;
+        //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行
         if ((Input.GetButtonDown(USEULTIMATEBUTTON) || isLeftTriggerInput) && !_isLeftTriggerPressed)
         {
             _isLeftTriggerPressed = true;
+            //ウルトがまだアクティブではなくかつウルトをまだ使ってないとき
             if (!_ultimateActive && _canUseUltimate)
             {
                 _stateManager.UltimateState();
                 _ultimateActive = true;
                 ToUltAnimation();
-            }
+            }//ウルトの判定の時に切り替えボタンを押したときの処理
             else if (_ultimateActive)
             {
                 _stateManager.NormalState();
@@ -95,13 +105,16 @@ public class InputChangeState : MonoBehaviour
             }
 
         }
+        //左トリガーのフラグを切り替え
         if (!isLeftTriggerInput)
         {
             _isLeftTriggerPressed = false;
         }
 
     }
-
+    /// <summary>
+    /// ノーマルのアニメーションに切り替え、ウルトのオーラを非アクティブにするなど
+    /// </summary>
     public void ToNormalAnimation()
     {
         if (_toNormal == null) return;
@@ -110,6 +123,9 @@ public class InputChangeState : MonoBehaviour
         _ultAura.SetActive(false);
     }
 
+    /// <summary>
+    /// ウルトのアニメーションに切り替え、オーラバトラーにする
+    /// </summary>
     public void ToUltAnimation()
     {
         if(_toUlt == null) return;

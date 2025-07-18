@@ -9,6 +9,11 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
 
     [SerializeField, Header("盾持ちのスクリプト登録")]
     private ArmorMove _armorMove = default;
+
+    //---アニメーターのトリガー---//
+    private readonly string FALLTRIGGER = "Fall";
+    private readonly string RETURNFALL = "IsFall";
+
     /// <summary>
     /// 落下処理を行う
     /// </summary>
@@ -16,9 +21,12 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
     public override void FallMethod()
     {
         _seManager.PlayDropSound();
-        _animator.SetTrigger("Fall");
+        _animator.SetTrigger(FALLTRIGGER);
         _enemyTakeDamage.FallDamage();
-        StartCoroutine(HoleFallMethod());
+        if (this.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(HoleFallMethod());
+        }
         if (_armorMove != null)
         {
             _armorMove.ContactWithSomethingDuring();
@@ -35,7 +43,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
         this.transform.position = new Vector2(0, 10);
         if(_returnAnim != null)
         {
-            _returnAnim.SetTrigger("IsFall");
+            _returnAnim.SetTrigger(RETURNFALL);
         }
         _bombEffect.BombEffect(this.transform.position);
 

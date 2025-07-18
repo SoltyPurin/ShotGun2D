@@ -42,6 +42,10 @@ public class EnemySpawnAnim : MonoBehaviour
 
     private void Start()
     {
+        if(_enemyCollider == null)
+        {
+            return;
+        }
         //‰Šú‰»
         _timer = 0.0f;
         

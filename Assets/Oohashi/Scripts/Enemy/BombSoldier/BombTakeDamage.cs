@@ -4,10 +4,15 @@ using UnityEngine;
 
 public class BombTakeDamage : EnemyTakeDamage
 {
-    [Header("爆発プロトコル設定")]
-    [SerializeField] private BombProtocol _bombProtocol = default;
+    [SerializeField,Header("爆発プロトコルのスクリプト")]
+    private BombProtocol _bombProtocol = default;
+    //爆発したかどうかのフラグ
     private bool _hasExploted = false;
 
+    /// <summary>
+    /// 爆発のダメージを設定
+    /// </summary>
+    /// <param name="chargeTime">チャージ時間</param>
     public override void SetExplosionDamgage(float chargeTime)
     {
         if (_hasExploted) return;
@@ -15,6 +20,7 @@ public class BombTakeDamage : EnemyTakeDamage
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
+            _isDead = true;
             _bombProtocol.BombCircleCheck();
             _coinKeep.AdditionCoin();
             _hasExploted = true;
@@ -22,8 +28,14 @@ public class BombTakeDamage : EnemyTakeDamage
         }
     }
 
+    /// <summary>
+    /// 死亡時のコルーチン
+    /// </summary>
+    /// <param name="chargeTime">チャージ時間</param>
+    /// <returns></returns>
     public override IEnumerator DeathProtocol(float chargeTime)
     {
+        _isDead = true;
         float timeLeftUntilDeath = chargeTime / _deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
         yield return new WaitForSeconds(timeLeftUntilDeath);
@@ -35,11 +47,16 @@ public class BombTakeDamage : EnemyTakeDamage
 
     }
 
+    /// <summary>
+    /// プレイヤーに接触
+    /// </summary>
     public void PlayerCollision()
     {
         Destroy(this.gameObject);
     }
-
+    /// <summary>
+    /// 爆発ではない通常の死亡
+    /// </summary>
     public void NormalDeath()
     {
         _coinKeep.AdditionCoin();

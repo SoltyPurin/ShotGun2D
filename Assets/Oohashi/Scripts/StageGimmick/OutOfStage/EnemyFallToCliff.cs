@@ -2,30 +2,32 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyFallToCliff : MonoBehaviour
+public class EnemyFallToCliff : EntityFall
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField] protected Animator _animator;
     [SerializeField] protected EnemyTakeDamage _enemyTakeDamage = default;
-    private readonly string CLIFFTAGNAME = "Cliff";
-    //[SerializeField, Header("リジッドボディを取得")]
-    //private Rigidbody2D _rigidbody2D = default;
     protected SEManager _seManager = default;
     protected PlayTheBombEffect _bombEffect = default; //爆発エフェクト
+
+    //---タグの名前---//
+    private readonly string CLIFFTAGNAME = "Cliff";
+    private readonly string EFFECTTAG = "EffectManager";
+    private readonly string SETAG = "SEManager";
+    //---アニメーターのトリガーの名前---//
+    private readonly string FALLTRIGGER = "Fall";
 
 
     private void Start()
     {
-        _bombEffect = GameObject.FindWithTag("EffectManager").GetComponent<PlayTheBombEffect>();
-        _seManager = GameObject.FindWithTag("SEManager").GetComponent<SEManager>();
+        _bombEffect = GameObject.FindWithTag(EFFECTTAG).GetComponent<PlayTheBombEffect>();
+        _seManager = GameObject.FindWithTag(SETAG).GetComponent<SEManager>();
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+
+    public override void Fall()
     {
-        if (collision.gameObject.tag == CLIFFTAGNAME)
-        {
-            FallMethod();
-            _animator.enabled = true;
-        }
+        FallMethod();
+        _animator.enabled = true;
     }
 
     /// <summary>
@@ -34,7 +36,7 @@ public class EnemyFallToCliff : MonoBehaviour
     public virtual void FallMethod()
     {
         _seManager.PlayDropSound();
-        _animator.SetTrigger("Fall");
+        _animator.SetTrigger(FALLTRIGGER);
         _enemyTakeDamage.FallDamage();
     }
 }

@@ -15,7 +15,9 @@ public class MuzzleFlash : MonoBehaviour
     [SerializeField,Header("プレイヤーのオブジェクト登録")]
     private GameObject _playerObject = default; 
 
-
+    /// <summary>
+    /// マズルフラッシュの座標をバレルに移動、回転をプレイヤーに合わせてエフェクトを再生
+    /// </summary>
     public void PlayTheMuzzleFlash()
     {
         _flashObject.transform.position = _muzzleObject.transform.position;
@@ -23,6 +25,9 @@ public class MuzzleFlash : MonoBehaviour
         _flashAnimator.SetTrigger("Flash");
     }
 
+    /// <summary>
+    /// マズルフラッシュと同じ処理で違うエフェクトを再生
+    /// </summary>
     public void PlayTheUltFlash()
     {
         _flashObject.transform.position = _muzzleObject.transform.position;

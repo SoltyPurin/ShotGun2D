@@ -414,8 +414,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.7565, y: 4.7565, z: 4.7565}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1492867991441486744}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -460,12 +460,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: -7575177474693058202, guid: 787621e13f3693b4e9068c59f1f60d57, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3a88948d4a2e2a249bf3cf5e9c39c7af, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.26, y: 0.26}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -512,6 +512,8 @@ GameObject:
   - component: {fileID: 6463213377930473642}
   - component: {fileID: 7764130131698300351}
   - component: {fileID: 3404136061313684123}
+  - component: {fileID: 931617744319414066}
+  - component: {fileID: 688122199573398117}
   m_Layer: 6
   m_Name: CockRoach
   m_TagString: Enemy
@@ -568,6 +570,7 @@ MonoBehaviour:
   _enemyMove: {fileID: 6609869331133131880}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
 --- !u!114 &8913047580895883711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -659,7 +662,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6051647038802059879}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -722,8 +725,8 @@ MonoBehaviour:
   - {fileID: 5838795178686302065}
   _spriteCanvas: {fileID: 4813212055957425490}
   _enemyMove: {fileID: 6609869331133131880}
-  _spawnTime: 2
-  _enableColliderTime: 1
+  _spawnTime: 0.5
+  _enableColliderTime: 0.5
   _state: 0
 --- !u!114 &3404136061313684123
 MonoBehaviour:
@@ -739,6 +742,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 3888335493632561743}
   _enemyTakeDamage: {fileID: 8913047580895883711}
+--- !u!114 &931617744319414066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051647038802059879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 082ac80cfb81880419ab6502534b8754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _moveSpeed: 5
+  _stoppingDistance: 0
+--- !u!114 &688122199573398117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051647038802059879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92194cbf77d50d443b4ee34c560baff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 5483007869956394414}
 --- !u!1 &7068806518739624090
 GameObject:
   m_ObjectHideFlags: 0

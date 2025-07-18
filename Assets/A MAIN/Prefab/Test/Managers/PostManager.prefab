@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8904514308902565275}
   - component: {fileID: 1079304600924462802}
+  - component: {fileID: 5910407163147089374}
   - component: {fileID: 898903595927095799}
   - component: {fileID: 4718851968452445117}
   - component: {fileID: 6226139135371205801}
@@ -52,6 +53,19 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   priority: 10
+--- !u!114 &5910407163147089374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8286976137321768113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a5b1e52cd6e8be47a337df3403781d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _hpValue: 5
 --- !u!114 &898903595927095799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,8 +79,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _postProcess: {fileID: 1079304600924462802}
-  _sizeOfDamageVignette: 0.5
+  _sizeOfDamageVignette: 0.2
   _decDamageVignettValue: 0.05
+  _hp: {fileID: 5910407163147089374}
 --- !u!114 &4718851968452445117
 MonoBehaviour:
   m_ObjectHideFlags: 0
