@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TwoGateContactEnything : MonoBehaviour
+public class TwoGateContactEnything : MonoBehaviour, EnythingTouchGate
 {
     private bool _isTwoGateContact = false;
     public bool IsTwoGateContact

@@ -21,16 +21,6 @@ public class WaveUIManager : MonoBehaviour
         _animators[count].SetTrigger("Pop");
     }
 
-    /// <summary>
-    /// ƒ‰ƒ“ƒN‚ð•\Ž¦‚·‚é
-    /// </summary>
-    /// <param name="rank">ƒ‰ƒ“ƒN(S,A,B)</param>
-    public void PopRank(string rank)
-    {
-        _waveTexts[2].text += "You're Score Is... " + rank;
-        _animators[0].SetTrigger("Pop");
-    }
-
     public void ReMoveRank()
     {
         _waveTexts[2].text = " ";
