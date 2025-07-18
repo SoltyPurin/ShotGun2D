@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class OneGateContactEnything : MonoBehaviour
+public class OneGateContactEnything : MonoBehaviour,EnythingTouchGate
 {
     private bool _isOneGateContact = false;
     public bool IsContact
@@ -22,7 +22,7 @@ public class OneGateContactEnything : MonoBehaviour
         _oneGateCollisionObject = collision.gameObject;
     }
 
-    public void ResetVarialble()
+    public void ResetVariable()
     {
         _isOneGateContact = false;
         _oneGateCollisionObject = default;

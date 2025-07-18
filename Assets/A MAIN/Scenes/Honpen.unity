@@ -301,8 +301,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _ui: {fileID: 98900231}
   _scoreUIManager: {fileID: 98900231}
-  _sRankValue: 7
-  _aRankValue: 5
 --- !u!4 &98900230
 Transform:
   m_ObjectHideFlags: 0
@@ -344,6 +342,8 @@ MonoBehaviour:
   - Hits Taken...
   - MaxCombo...
   _scoreDisplayTime: 3
+  _sRankValue: 7
+  _aRankValue: 5
 --- !u!114 &200886556 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7877132596363672815, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
@@ -831,6 +831,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a39080a726e1bfd43b182cff42000580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &1117166306
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696737991847508008, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535017135467176978, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
+      propertyPath: m_Name
+      value: STEINS;GATE
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a4179bea61945ef4eb2e6dffd7c0dd0b, type: 3}
 --- !u!114 &1135857274 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5017187967785100346, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
@@ -2846,3 +2903,4 @@ SceneRoots:
   - {fileID: 51833763}
   - {fileID: 2881286285684061043}
   - {fileID: 98900230}
+  - {fileID: 1117166306}
