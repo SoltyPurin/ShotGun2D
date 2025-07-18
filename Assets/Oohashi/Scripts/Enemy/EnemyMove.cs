@@ -46,8 +46,6 @@ public class EnemyMove : MonoBehaviour
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _playerStateManager = _playerObject.GetComponent<PlayerStateManager>();
         _target = _playerObject.transform;
-        print("test"+_target.name);//テスト用清水
-        print("test2");
         _agent = GetComponent<NavMesh2DAgent>(); //agentにNavMeshAgent2Dを取得
     }
 

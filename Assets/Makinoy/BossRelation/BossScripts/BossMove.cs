@@ -99,7 +99,6 @@ public class BossMove : EnemyMove
         _direction = (_playerObject.transform.position - transform.position).normalized;
         _bossHP = gameObject.GetComponent<BossHP>();
         _agent = GetComponent<NavMesh2DAgent>(); //agentにNavMeshAgent2Dを取得
-
     }
 
     public void ChangeBossForm()
@@ -114,7 +113,7 @@ public class BossMove : EnemyMove
             this.transform.position);
 
         _actionCoolTimer += Time.fixedDeltaTime;//アクション後の後隙時間計測
-        
+        _shotCoolTimer += Time.fixedDeltaTime;//撃った後の後隙時間計測
         #region
         //CheckSpecialMoveTrigger();
         //_shotCoolTimer += Time.fixedDeltaTime;
@@ -176,32 +175,25 @@ public class BossMove : EnemyMove
                 {
                     _currentState = BossState.Approach;
                 }
-                //else if (_enemyToPlayerDistance > _shotDistance && _canAction)
-                //{
-                //    _currentState = BossState.Shot;
-                //}
+                else if (_enemyToPlayerDistance > _shotDistance && _canAction)
+                {
+                    _currentState = BossState.Shot;
+                }
 
 
-                
+
                 break;//初期状態
 
             case BossState.Approach:
-                Debug.Log("押して参る");
                 Moving();
-                _shotCoolTimer += Time.fixedDeltaTime;//撃った後の後隙時間計測
                 if (_enemyToPlayerDistance <= _jumpAtackDistance)
                 {
                     _currentState = BossState.JumpAtack;
                 }
-                //else if (_enemyToPlayerDistance > _shotDistance && _canShot)
-                //{
-                //    ShotToPlayer();
-                //}
                 else
                 {
                     return;
                 }
-
                 break;//接近
 
             case BossState.Shot:
