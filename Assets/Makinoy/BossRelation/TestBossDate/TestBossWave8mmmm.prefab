@@ -50,6 +50,7 @@ MonoBehaviour:
   _objList:
   - _generateFrame: 0
     _waveObj: {fileID: 6965201397241112493}
+  _difficulty: 3
 --- !u!1001 &2882977664639353821
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62,6 +63,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 2991768862254151718, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _returnAnim
+      value: 
+      objectReference: {fileID: 4424782347922603656}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.0062
@@ -102,14 +107,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _secondFormSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: fd8f5ad1c1fd91b45afe8ae4e8335e39, type: 3}
+    - target: {fileID: 7634318432869575876, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _secondFormSpriteRenderer
+      value: 
+      objectReference: {fileID: 6158868159692981241}
+    - target: {fileID: 9041773520295559204, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9041773520295559204, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9041773520295559204, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 643816728500527601, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
 --- !u!4 &378893165839232896 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+  m_PrefabInstance: {fileID: 2882977664639353821}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4424782347922603656 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1541806618305281365, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+  m_PrefabInstance: {fileID: 2882977664639353821}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &6158868159692981241 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 9041773520295559204, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 2882977664639353821}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &6965201397241112493 stripped

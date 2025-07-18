@@ -1537,6 +1537,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!212 &1800893204 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 2244750610809991708, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+  m_PrefabInstance: {fileID: 6469740776292521825}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1932448913
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2207,6 +2212,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 41255238566031446, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3471267916968348025, guid: f2ad28bb9e0386649a7c1c17c964438f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2295,6 +2304,10 @@ PrefabInstance:
     - target: {fileID: 4646173039339646986, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: m_Name
       value: Managers
+      objectReference: {fileID: 0}
+    - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+      propertyPath: _waveIndex
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: _waveList.Array.size
@@ -2485,6 +2498,10 @@ PrefabInstance:
       propertyPath: _flashAnimator
       value: 
       objectReference: {fileID: 1177383432}
+    - target: {fileID: 3304694676900582420, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: _playerSprite
+      value: 
+      objectReference: {fileID: 1800893204}
     - target: {fileID: 3434075954694551364, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _damageVignette
       value: 

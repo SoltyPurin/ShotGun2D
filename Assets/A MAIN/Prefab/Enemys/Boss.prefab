@@ -114,11 +114,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44a3ca6b0177c894085fa8bd1aeec928, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 6
+  _moveSpeed: 8
   _keepDistance: 0
   _bossAnimator: {fileID: 2752926525503953099}
-  _needApproachDistance: 15
-  _jumpAtackDistance: 5
+  _needApproachDistance: 8
+  _jumpAtackDistance: 7
   _shotDistance: 8
   _bulletObject:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
@@ -127,7 +127,7 @@ MonoBehaviour:
   _shockWave: {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
   _jumpAtackArea: {fileID: 5799600748158442091}
   _specialMoveBullet: {fileID: 3209648521010641108, guid: f2ad17bdd9199a440a0dcf38485d2f39, type: 3}
-  _actionCoolTime: 1
+  _actionCoolTime: 0.5
   _shotCoolTime: 1
   _circleCollider2D: {fileID: 8819204074285814828}
   _jumpAtackCount: 1
@@ -148,7 +148,7 @@ MonoBehaviour:
   _keepDistance: 0
   _bossAnimator: {fileID: 2752926525503953099}
   _needApproachDistance: 7
-  _jumpAtackDistance: 5
+  _jumpAtackDistance: 6
   _shotDistance: 15
   _bulletObject:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
@@ -400,7 +400,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 082ac80cfb81880419ab6502534b8754, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 6
+  _moveSpeed: 8
   _stoppingDistance: 0
 --- !u!1 &1220785449671903465
 GameObject:

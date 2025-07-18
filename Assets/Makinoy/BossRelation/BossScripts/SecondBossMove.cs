@@ -9,13 +9,16 @@ public class SecondBossMove : BossMove
     [SerializeField, Header("銃弾の方向に加算する数値")]
     private float[] _attackAngle = new float[] { -30, -15, 0, 15, 30 };
 
-    [SerializeField, Header("第二形態をわかりやすくするための腕")]
-    private GameObject _musccleArm = default;
+    [SerializeField, Header("第二形態スプライトRenderer")]
+    private SpriteRenderer _secondFormSpriteRenderer = default;
+
+    [SerializeField, Header("第二形態スプライト")]
+    private Sprite _secondFormSprite = default;
     protected override void Start()
     {
         base.Start();
+        _secondFormSpriteRenderer.sprite = _secondFormSprite;
         _langeList = _attackAngle;
-        _musccleArm.SetActive(true);
     }
     private void FixedUpdate()
     {
