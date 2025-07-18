@@ -32,12 +32,12 @@ public class FallToCliff : MonoBehaviour
         }
         else if (collision.CompareTag("Player"))
         {
-            PlayerDamageKnockBack damage = collision.GetComponent<PlayerDamageKnockBack>();
-            if(damage != null && damage.gameObject.activeInHierarchy)
+            PlayerDamageKnockBack damageKnockBack = collision.GetComponent<PlayerDamageKnockBack>();
+            if (damageKnockBack != null && damageKnockBack.gameObject.activeInHierarchy)
             {
-                damage.StartCoroutine("DamagePerformance");
+                entityFall.Fall();
+                damageKnockBack.StartCoroutine("DamagePerformance");
             }
-            entityFall.Fall();
         }
         else
         {

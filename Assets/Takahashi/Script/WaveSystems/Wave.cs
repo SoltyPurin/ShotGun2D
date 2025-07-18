@@ -29,6 +29,13 @@ public class Wave : MonoBehaviour
         Boss,
     }
 
+    public enum Difficulty
+    {
+        Easy = 3,
+        Normal = 2,
+        Hard = 1
+    }
+
     [Header("ウェーブの属性")]
     public WaveType _waveType = WaveType.Normal;
 
@@ -37,6 +44,11 @@ public class Wave : MonoBehaviour
 
     [SerializeField, Header("敵の格納場所")]
     private List<ObjData> _objList;
+
+    [SerializeField, Header("ウェーブの難易度")]
+    private Difficulty _difficulty = Difficulty.Easy;
+
+    EnemyCountAndCreateTime _counter = default;
 
     //その他変数
     private int _nowGimmick = 0;
@@ -51,6 +63,11 @@ public class Wave : MonoBehaviour
         _gimmickFrame = 0;
         _objFrame = 0;
         ObjSetFalse();
+        _counter = GameObject.FindWithTag("WaveScore").GetComponent<EnemyCountAndCreateTime>();
+        if(_counter != null)
+        {
+            _counter.EnemyCount(_objList.Count, (int)_difficulty);
+        }
     }
 
     private void FixedUpdate()
@@ -203,6 +220,7 @@ public class Wave : MonoBehaviour
                 }
             }
         }
+        _counter.TimerStop();
 
         return _waveEnd;
     }

@@ -10,9 +10,15 @@ public class ShotGunDirection : MonoBehaviour
 
     private SpriteRenderer _shotgunMesh = default;
 
+    [SerializeField, Header("プレイヤーのスプライト")]
+    private SpriteRenderer _playerSprite = default;
+
+    private int _playerSpriteOrderInLayer = default;
+
     private void Start()
     {
         _shotgunMesh = _shotGun.GetComponent<SpriteRenderer>();
+        _playerSpriteOrderInLayer = _playerSprite.sortingOrder;
     }
 
     private void FixedUpdate()
@@ -22,13 +28,13 @@ public class ShotGunDirection : MonoBehaviour
 
         if (verticalDirection > 0)
         {
-            //上
-            _shotgunMesh.sortingOrder = 1;
+            //上向き
+            _shotgunMesh.sortingOrder = _playerSpriteOrderInLayer - 1;
         }
         else
         {
-            //下
-            _shotgunMesh.sortingOrder = 3;
+            //下向き
+            _shotgunMesh.sortingOrder = _playerSpriteOrderInLayer + 1;
         }
 
         if(horizontalDirection > 0)
