@@ -175,10 +175,10 @@ public class BossMove : EnemyMove
                 {
                     _currentState = BossState.Approach;
                 }
-                else if (_enemyToPlayerDistance > _shotDistance && _canAction)
-                {
-                    _currentState = BossState.Shot;
-                }
+                //else if (_enemyToPlayerDistance > _shotDistance && _canAction)
+                //{
+                //    _currentState = BossState.Shot;
+                //}
 
 
 
