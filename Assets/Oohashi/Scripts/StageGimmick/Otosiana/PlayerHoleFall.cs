@@ -22,44 +22,7 @@ public class PlayerHoleFall : EntityFall
 
     //---アニメーターのトリガー---//
     private readonly string FALLTRIGGER = "Fall";
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == HOLETAGNAME)
-        {
-            _rigidbody2D.simulated = false;
-            _seManager.PlayDropSound();
-            _knockBack.Fall();
-            _damageKnockBack.Fall();
-            transform.position = collision.gameObject.transform.position;
-            _animator.SetTrigger(FALLTRIGGER);
-            _coinKeep.ReduceCoin();
-            _playerStateManager.FallState();
-            StartCoroutine(MoveToRespawnPoint());
-        }
-        //else if (collision.gameObject.tag == CLIFFTAGNAME)
-        //{
-        //    FallMethod();
-        //}
-    }
 
-    /// <summary>
-    /// 落下メソッド
-    /// </summary>
-    public void FallMethod()
-    {
-        _rigidbody2D.simulated = false;
-        _seManager.PlayDropSound();
-        _knockBack.Fall();
-        _damageKnockBack.Fall();
-        _animator.SetTrigger(FALLTRIGGER);
-        _coinKeep.ReduceCoin();
-        _playerStateManager.FallState();
-        if (this.gameObject.activeInHierarchy)
-        {
-            StartCoroutine(MoveToRespawnPoint());
-            _animator.ResetTrigger(FALLTRIGGER);
-        }
-    }
 
 
     /// <summary>
@@ -69,15 +32,28 @@ public class PlayerHoleFall : EntityFall
     private IEnumerator MoveToRespawnPoint()
     {
         transform.SetParent(null);
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1.5f);
+        //_animator.ResetTrigger(FALLTRIGGER);
         _rigidbody2D.simulated = true;
         _damageKnockBack.ResetForce();
         _playerObject.transform.position = new Vector3(0, 0);
         _playerStateManager.NormalState();
     }
 
+    /// <summary>
+    /// 落下メソッド
+    /// </summary>
     public override void Fall()
     {
-        FallMethod();
+        //FallMethod();
+        _rigidbody2D.simulated = false;
+        _seManager.PlayDropSound();
+        _knockBack.Fall();
+        _damageKnockBack.Fall();
+        _animator.SetTrigger(FALLTRIGGER);
+        _coinKeep.ReduceCoin();
+        _playerStateManager.FallState();
+        StartCoroutine(MoveToRespawnPoint());
+
     }
 }

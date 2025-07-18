@@ -55,7 +55,6 @@ public class EnemyMove : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        Debug.Log(this.gameObject.name + "のステートは" + _enemyState);
         _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
         if (_cantMove) //ノックバック中または落下中は移動しないようにする
         {
