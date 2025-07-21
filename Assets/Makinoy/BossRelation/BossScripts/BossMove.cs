@@ -14,7 +14,6 @@ public class BossMove : EnemyMove
         Stop,//Ÿ‚Ìs“®‚ğvl
         Approach,//ƒvƒŒƒCƒ„[‚ÉÚ‹ß
         Shot,//‰“‹——£UŒ‚
-
         JumpAtack,//‹ß‹——£UŒ‚
         SpecialMove,//•KE‹Z
         Cooldown,//UŒ‚Œã‚ÌŒãŒ„
@@ -22,7 +21,7 @@ public class BossMove : EnemyMove
         Drop //—‰º’†
     }
     protected BossForm _initBossForm = BossForm.First;
-    protected BossState _currentState = BossState.Approach;
+    protected BossState _currentState = BossState.Cooldown;
     public BossState CurrentState
     {
         get { return _currentState; }
@@ -85,10 +84,9 @@ public class BossMove : EnemyMove
     protected int _jumpAtackCounter = 0;
     protected float _enemyToPlayerDistance = 0;
 
-    protected bool _isDoingSpecialMove = false;
-
     private Coroutine _specialMoveCoroutine;
     private bool _hasTriggeredFall = false;
+    protected bool _hasTriggerSpecialMove = false;
 
     protected virtual void Start()
     {
@@ -112,7 +110,6 @@ public class BossMove : EnemyMove
     {
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
             this.transform.position);
-        print(_currentState);
         _shotCoolTimer += Time.fixedDeltaTime;//Œ‚‚Á‚½Œã‚ÌŒãŒ„ŠÔŒv‘ª
         #region
         //CheckSpecialMoveTrigger();
@@ -167,28 +164,28 @@ public class BossMove : EnemyMove
 
     protected void StateAction()
     {
+        DebugCode();
         switch (_currentState)
         {
             case BossState.Stop:
 
-                //if (_enemyToPlayerDistance > _needApproachDistance && _canAction)
-                //{
-                //    _currentState = BossState.Approach;
-                //}
-                //else if (_enemyToPlayerDistance > _shotDistance && _canAction)
+                //if (_enemyToPlayerDistance > _shotDistance)
                 //{
                 //    _currentState = BossState.Shot;
                 //}
+                //else if (_enemyToPlayerDistance > _needApproachDistance)
+                //{
+                //    _currentState = BossState.Approach;
+                //}
 
-                if (_enemyToPlayerDistance > _shotDistance)
+                if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
                 {
-                    _currentState = BossState.Shot;
+                    _currentState = BossState.SpecialMove;
                 }
                 else if (_enemyToPlayerDistance > _needApproachDistance)
                 {
                     _currentState = BossState.Approach;
                 }
-
                 break;//‰Šúó‘Ô
 
             case BossState.Approach:
@@ -205,10 +202,7 @@ public class BossMove : EnemyMove
 
             case BossState.Shot:
                 ShotToPlayer();
-                if (_canAction)
-                {
-                    _currentState = BossState.Approach;
-                }
+                _currentState = BossState.Cooldown;
                 break;//‰“‹——£UŒ‚
 
             case BossState.JumpAtack:
@@ -222,6 +216,7 @@ public class BossMove : EnemyMove
                 break;//‹ß‹——£UŒ‚
 
             case BossState.SpecialMove:
+                SpecialMoveToPlayer();
                 break;//•KE‹Z
 
             case BossState.Cooldown:
@@ -232,6 +227,7 @@ public class BossMove : EnemyMove
                     _currentState = BossState.Stop;
                 }
                 break;
+
             case BossState.Stun:
                 StunBoss();
                 break;
@@ -415,13 +411,13 @@ public class BossMove : EnemyMove
             }
         }
         _hasTriggeredFall = false;
+        _hasTriggerSpecialMove=false;
         _circleCollider2D.isTrigger = false;
         if (_jumpAtackCounter >= _jumpAtackCount)
         {
             _jumpAtackCounter = 0;
-            _currentState = BossState.Cooldown;
         }
-
+        _currentState = BossState.Cooldown;
     }
 
     public virtual void CoolTimeManegement()//ŠeCoolTime‚ÌŒvZ‚ÆŠebool‚ÌØ‚è‘Ö‚¦
@@ -481,33 +477,44 @@ public class BossMove : EnemyMove
         _shotCoolTimer = 0;
     }
 
-    public void SpecialMovePoint()//•KE‹Z”­“®‚Ìƒ|ƒWƒVƒ‡ƒ“ˆÚ“®
-    {
-        Vector2 specialPosition = new Vector2(10, 9.7f);
-        float speed = 1.0f;
-        transform.position = Vector3.Lerp(transform.position, specialPosition, speed * Time.deltaTime);
-    }
+    //public void SpecialMovePoint()//•KE‹Z”­“®‚Ìƒ|ƒWƒVƒ‡ƒ“ˆÚ“®
+    //{
+    //    Vector2 specialPosition = new Vector2(10, 9.7f);
+    //    float speed = 1.0f;
+    //    transform.position = Vector3.Lerp(transform.position, specialPosition, speed * Time.deltaTime);
+    //}
 
     public void SpecialMoveToPlayer()//•KE‹Z”­“®
     {
-        if (!_isDoingSpecialMove)
+        if (!_hasTriggerSpecialMove)
         {
-            _isDoingSpecialMove = true;
             _bossAnimator.SetTrigger("IsSpecialMove");
-            if (_specialMoveCoroutine != null)
+            _hasTriggerSpecialMove = true;
+            if (_bossHPIntsNum < _bossHPInts.Length)
             {
-                StopCoroutine(_specialMoveCoroutine);
+                _bossHPIntsNum++;
             }
-            _specialMoveCoroutine = StartCoroutine(ResetSpecialMovement());
-
         }
+
+
+        //if (!_isDoingSpecialMove)
+        //{
+        //    _isDoingSpecialMove = true;
+        //    _bossAnimator.SetTrigger("IsSpecialMove");
+        //    if (_specialMoveCoroutine != null)
+        //    {
+        //        StopCoroutine(_specialMoveCoroutine);
+        //    }
+        //    _specialMoveCoroutine = StartCoroutine(ResetSpecialMovement());
+
+        //}
     }
 
     private IEnumerator ResetSpecialMovement()
     {
         yield return new WaitForSeconds(7);
         _isSpecialMovement = false;
-        _isDoingSpecialMove = false;
+        _hasTriggerSpecialMove = false;
         _specialMoveCoroutine = null;
     }
 
@@ -528,6 +535,13 @@ public class BossMove : EnemyMove
         _bossAnimator.SetTrigger("IsStun");
     }
 
+    public void DebugCode()
+    {
+        print(_currentState);
+        print(_bossHP.BossHPVariable);
+        print(_bossHPInts[_bossHPIntsNum]);
+    }
+
     public void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.gameObject.CompareTag("MirrorBullet"))
@@ -544,7 +558,7 @@ public class BossMove : EnemyMove
             }
 
             _isSpecialMovement = false;
-            _isDoingSpecialMove = false;
+            _hasTriggerSpecialMove = false;
 
             _currentState = BossState.Stun;
             _playTheBombEffect.BombEffect(this.transform.position);
