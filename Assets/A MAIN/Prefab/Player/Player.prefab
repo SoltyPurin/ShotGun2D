@@ -403,6 +403,7 @@ GameObject:
   - component: {fileID: 8895027755918675714}
   - component: {fileID: 2244750610809991708}
   - component: {fileID: 6434197884105224698}
+  - component: {fileID: 8024395323352536918}
   m_Layer: 0
   m_Name: FrontSprite
   m_TagString: Untagged
@@ -445,7 +446,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 8e869487602fdd74f9a8d12927f9dfa0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -499,6 +500,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8024395323352536918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924683203893201400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea4ad31e0740a77418c3883acf363522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 2244750610809991708}
+  _damageAnim: {fileID: 6434197884105224698}
 --- !u!1 &1352574616777809253
 GameObject:
   m_ObjectHideFlags: 0
@@ -2115,6 +2130,9 @@ MonoBehaviour:
   _damageVignette: {fileID: 0}
   _invincibleTime: 0.5
   _playerAnim: {fileID: 1116806034787418871}
+  _damageMaterial:
+  - {fileID: 8024395323352536918}
+  - {fileID: 8198421152380137222}
 --- !u!114 &8742357024178393398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3050,6 +3068,7 @@ GameObject:
   - component: {fileID: 4814329230792298490}
   - component: {fileID: 1942432135264174793}
   - component: {fileID: 792759558995403580}
+  - component: {fileID: 8198421152380137222}
   m_Layer: 0
   m_Name: BackSprite
   m_TagString: Untagged
@@ -3092,7 +3111,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 8e869487602fdd74f9a8d12927f9dfa0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3146,6 +3165,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8198421152380137222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9137419643439796164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea4ad31e0740a77418c3883acf363522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 1942432135264174793}
+  _damageAnim: {fileID: 792759558995403580}
 --- !u!1001 &771138635014402264
 PrefabInstance:
   m_ObjectHideFlags: 0
