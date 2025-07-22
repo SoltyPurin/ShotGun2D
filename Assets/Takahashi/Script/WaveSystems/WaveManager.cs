@@ -72,6 +72,13 @@ public class WaveManager : MonoBehaviour
         get { return _isBossWave; }
     }
 
+    //ウェーブが切り替わった瞬間だけtrue
+    private bool _isChangeWaveMoment = false;
+    public bool IsChangeWaveMoment
+    {
+        get { return _isChangeWaveMoment; }
+    }
+
     //各種定数
     private const float CUT_ON_TIME = 1.0f;
     private const float CUT_ON_VALUE = 1000f;
@@ -167,6 +174,7 @@ public class WaveManager : MonoBehaviour
     /// </summary>
     private void WaveDelete()
     {
+        _isChangeWaveMoment = false;
         for (int i = 0; i < _cloneList.Count; i++)
         {
             //ウェーブが終了可能だった場合、ウェーブを削除する。
@@ -279,6 +287,7 @@ public class WaveManager : MonoBehaviour
                 _transitionTimer = 0;
                 _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
                 StartWave(_waveIndex);
+                _isChangeWaveMoment = true;
                 _canTransition = true;
                 switch (_waveType)
                 {

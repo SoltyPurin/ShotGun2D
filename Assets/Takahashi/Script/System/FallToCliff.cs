@@ -20,14 +20,13 @@ public class FallToCliff : MonoBehaviour
 
         if (collision == null) return;
 
-        if (_waveManager.CanTransition)
+        if (_waveManager.IsChangeWaveMoment)
         {
             return;
         }
 
         EntityFall entityFall = collision.GetComponent<EntityFall>();
         if (entityFall == null) return;
-
 
 
         //6”Ô‚ÍEnemy‚ÌƒŒƒCƒ„[”Ô†
