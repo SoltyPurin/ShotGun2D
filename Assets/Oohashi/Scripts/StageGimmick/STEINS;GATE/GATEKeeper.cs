@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class GATEKeeper : MonoBehaviour
 {
+    //OneGateは下に射出、TwoGateは上に射出
     [SerializeField,Header("1つ目のゲート")]
     private MonoBehaviour _gateA;
     [SerializeField,Header("2つ目のゲート")]
@@ -19,6 +20,10 @@ public class GATEKeeper : MonoBehaviour
 
     private TwoGateContactEnything _twoGateScript = default;
 
+    private Vector2 _oneGateDirection = new Vector2(0, -1);
+
+    private Vector2 _twoGateDirection = new Vector2(0, 1);
+
     private bool _canWarp = true;
 
     private void Start()
@@ -32,18 +37,19 @@ public class GATEKeeper : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Debug.Log(_canWarp);
         if (!_canWarp)
         {
             return;
         }
 
+        //oneGateに触れたとき
         if (_oneGateScript.IsContact)
         {
             WarpToTwoGate(_oneGateScript.OneGateCollisionObject);
             _canWarp = false;
         }
 
+        //twoGateに触れたとき
         if (_twoGateScript.IsTwoGateContact)
         {
             WarpToOneGate(_twoGateScript.TwoGateCollisionObject);
@@ -52,18 +58,63 @@ public class GATEKeeper : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// TwoGateに触れたものをOneGateに飛ばす
+    /// </summary>
+    /// <param name="collision">触れたオブジェクト</param>
     private void WarpToOneGate(GameObject collision)
     {
         collision.transform.position = _gateA.transform.position;
-        StartCoroutine(ResetWarp());
+        //敵はレイヤーで判断する
+        if(collision.layer == 6)
+        {
+            EnemyKnockBack knockBack = collision.GetComponent<EnemyKnockBack>();
+            if(knockBack != null)
+            {
+                knockBack.SetWarpDirection(_oneGateDirection);
+            }
+        }else if (collision.CompareTag("Player"))
+        {
+            PlayerDamageKnockBack playerKnockBack = collision.GetComponent<PlayerDamageKnockBack>();
+            if(playerKnockBack != null)
+            {
+                playerKnockBack.SetWarpDirection(_oneGateDirection);
+            }
+        }
+            StartCoroutine(ResetWarp());
     }
 
-    private void WarpToTwoGate(GameObject collsion)
+    /// <summary>
+    /// OneGateに触れたものをTwoGateに飛ばす
+    /// </summary>
+    /// <param name="collsion">触れたオブジェクト</param>
+    private void WarpToTwoGate(GameObject collision)
     {
-        collsion.transform.position = _gateB.transform.position;
+        collision.transform.position = _gateB.transform.position;
+        if (collision.layer == 6)
+        {
+            EnemyKnockBack knockBack = collision.GetComponent<EnemyKnockBack>();
+            if (knockBack != null)
+            {
+                knockBack.SetWarpDirection(_twoGateDirection);
+            }
+        }
+        else if (collision.CompareTag("Player"))
+        {
+            PlayerDamageKnockBack playerKnockBack = collision.GetComponent<PlayerDamageKnockBack>();
+            if (playerKnockBack != null)
+            {
+                playerKnockBack.SetWarpDirection(_twoGateDirection);
+            }
+        }
+
         StartCoroutine(ResetWarp());
     }
 
+    /// <summary>
+    /// ワープのクールタイム、規定秒数待ってからワープできるようにする
+    /// </summary>
+    /// <returns>クールタイム</returns>
     private IEnumerator ResetWarp()
     {
         yield return new WaitForSeconds(_warpWaitTime);

@@ -147,6 +147,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _damageCount = 0;
     }
 
+    public void SetWarpDirection(Vector2 direction)
+    {
+        _contactNormal = direction;
+    }
     /// <summary>
     /// 爆発でノックバックするスクリプト
     /// </summary>
