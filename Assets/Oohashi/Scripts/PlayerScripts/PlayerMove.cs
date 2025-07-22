@@ -23,6 +23,9 @@ public class PlayerMove : MonoBehaviour
 
     [SerializeField] private PlayerStateManager _playerStateManger = default;
 
+    [SerializeField, Header("プレイヤ―アニメ管理取得")]
+    private PlayerAnimation _playerAnimation = default;
+
     [SerializeField, Header("チャージ量を取得する")]
     private InputPlayerShot _inputPlayerShot = default;
 
@@ -82,6 +85,11 @@ public class PlayerMove : MonoBehaviour
         if(input.x !=0 || input.y != 0)
         {
             _playerKnockBack.IsInputLeftStick = true;
+            _playerAnimation.Run(Mathf.Max(Mathf.Abs(input.x), Mathf.Abs(input.y)));
+        }
+        else
+        {
+            _playerAnimation.Wait();
         }
     }
 

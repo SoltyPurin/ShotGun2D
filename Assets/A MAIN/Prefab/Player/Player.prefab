@@ -899,6 +899,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2859889953056008646}
   - component: {fileID: 9101147442790171127}
+  - component: {fileID: 1116806034787418871}
   m_Layer: 0
   m_Name: SpriteManager
   m_TagString: Untagged
@@ -939,6 +940,20 @@ MonoBehaviour:
   _frontSprite: {fileID: 924683203893201400}
   _backSprite: {fileID: 9137419643439796164}
   _shaft: 1
+--- !u!114 &1116806034787418871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217341497461414544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 947c50d6f3dadd94fbeb772ef3125fe8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _frontAnim: {fileID: 6434197884105224698}
+  _backAnim: {fileID: 792759558995403580}
 --- !u!1 &3708528010668760453
 GameObject:
   m_ObjectHideFlags: 0
@@ -2044,6 +2059,7 @@ MonoBehaviour:
   _rigidbody: {fileID: 1249530366437928586}
   _playerKnockBack: {fileID: 4871525604961631533}
   _playerStateManger: {fileID: 5182742445779134991}
+  _playerAnimation: {fileID: 1116806034787418871}
   _inputPlayerShot: {fileID: 8742357024178393398}
   _minMoveSpeed: 0.6
 --- !u!114 &5217797160776847579
@@ -2098,6 +2114,7 @@ MonoBehaviour:
   _collider: {fileID: 4522636124778168893}
   _damageVignette: {fileID: 0}
   _invincibleTime: 0.5
+  _playerAnim: {fileID: 1116806034787418871}
 --- !u!114 &8742357024178393398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3032,6 +3049,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4814329230792298490}
   - component: {fileID: 1942432135264174793}
+  - component: {fileID: 792759558995403580}
   m_Layer: 0
   m_Name: BackSprite
   m_TagString: Untagged
@@ -3106,6 +3124,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &792759558995403580
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9137419643439796164}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 48d0a1b823bb83c459b860ca95d4c638, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &771138635014402264
 PrefabInstance:
   m_ObjectHideFlags: 0
