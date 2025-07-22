@@ -23,6 +23,9 @@ public class ComboCounter : MonoBehaviour
     [SerializeField,Header("チャージ時間のスクリプト")]
     private InputPlayerShot _inputPlayerShot = default;
 
+    [SerializeField, Header("スコアデータ")]
+    private ScoreData _scoreData = default;
+
     [SerializeField,Header("敵一体につきご褒美に加算する数字")]
     private float _bonusValue = 0.01f;
 
@@ -60,6 +63,7 @@ public class ComboCounter : MonoBehaviour
     [SerializeField,Header("誉め言葉を入れるText")]
     private Text _bonusCharText = default;
 
+    private int _maxCombo = 0;
 
     private void Start()
     {
@@ -120,6 +124,11 @@ public class ComboCounter : MonoBehaviour
         if(_deathCounter < _saveDeathCounter)
         {
             return;//前回の討伐数を上回ってなければリターン
+        }
+        if(_maxCombo < _deathCounter)
+        {
+            _maxCombo = _deathCounter;
+            _scoreData.SaveMaxCombo(_maxCombo);
         }
         _playerMove.ResetMoveSpeed();
         _inputPlayerShot.ResetBonusMultiplier();

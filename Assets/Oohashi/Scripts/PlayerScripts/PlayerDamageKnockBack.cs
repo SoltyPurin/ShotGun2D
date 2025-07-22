@@ -30,6 +30,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private DamageVignett _damageVignette = default;
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
+    private ScoreData _scoreData = default;
 
     [SerializeField, Header("プレイヤーのアニメ管理")]
     private PlayerAnimation _playerAnim = default;
@@ -55,6 +56,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private readonly string MIRRORBULLETTAGNAME = "MirrorBullet"; //反射弾のタグの名前
     private readonly string MEDIUMARMORTAGNAME = "MediumArmor";//中ボスのタグの名前
     private readonly string HPSPRITETAGNAME = "HPSprite"; //HPのスプライト管理するタグの名前
+    private readonly string SCOREDATA = "WaveScore";
 
     //HPのスプライト
     private HPSprite _hpSprite = default;
@@ -68,6 +70,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //タグで探して登録
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
+        _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
         _originForce = _force; //最初のforceを保存
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -140,6 +143,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _hpSprite.ReduceHP();
         //被弾回数をプラス
         _damageCount++;
+        _scoreData.TakeDamageCountPlus();
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;

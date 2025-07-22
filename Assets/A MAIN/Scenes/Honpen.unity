@@ -1732,6 +1732,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 124990275916671499, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: _scoreData
+      value: 
+      objectReference: {fileID: 8593243852339664808}
+    - target: {fileID: 124990275916671499, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: _playerMove
       value: 
       objectReference: {fileID: 6469740776292521837}
@@ -3138,6 +3142,10 @@ PrefabInstance:
       propertyPath: _playerDamage
       value: 
       objectReference: {fileID: 6469740776292521852}
+    - target: {fileID: 4648398844901905776, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _waveManager
+      value: 
+      objectReference: {fileID: 340755583}
     - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: _totalScoreText
       value: 
@@ -3215,6 +3223,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+--- !u!114 &8593243852339664808 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4648398844901905776, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+  m_PrefabInstance: {fileID: 8593243852339664807}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f045deb2dead1724495bfe1f77334e39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
