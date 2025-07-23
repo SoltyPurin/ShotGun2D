@@ -76,9 +76,5 @@ public class EnemyMove : MonoBehaviour
         }
         _agent.destination = _target.position; //agentの目的地をtargetの座標にする
 
-        ////プレイヤーの座標から自分の座標を引くことで方向を取得
-        //_direction = (_playerObject.transform.position - transform.position).normalized;
-        ////移動方向に速度と時間を掛けて移動させる
-        //transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
     }
 }
