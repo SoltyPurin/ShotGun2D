@@ -29,6 +29,8 @@ public class EnemyTakeDamage : MonoBehaviour
     protected GameObject _deathObject = default;
     [SerializeField,Header("ダメージエフェクトのアニメーター")]
     protected Animator _damageAnimator = default;
+    [Header("スプライトアニメ管理")]
+    public DamageMaterial _damageMaterial = default;
 
     //プレイヤーのオブジェクト及びそれに付随するスクリプト達
     protected GameObject _playerObject = default;
@@ -66,6 +68,7 @@ public class EnemyTakeDamage : MonoBehaviour
     {
         //ダメージのアニメーション再生
         _damageAnimator.SetTrigger("Damage");
+        _damageMaterial.Damage();
 
         //プレイヤーのステートがウルトの時に実行
         if(state == PlayerState.Ultimate)
