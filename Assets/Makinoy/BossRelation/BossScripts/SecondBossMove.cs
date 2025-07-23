@@ -27,7 +27,6 @@ public class SecondBossMove : BossMove
 
         _actionCoolTimer += Time.fixedDeltaTime;//アクション後の後隙時間計測
 
-        CoolTimeManegement();
         StateAction();
 
         #region
@@ -76,4 +75,5 @@ public class SecondBossMove : BossMove
         //}
         #endregion
     }
+
 }
