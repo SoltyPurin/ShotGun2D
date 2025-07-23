@@ -5,10 +5,17 @@ public class GetScoreManager : MonoBehaviour
     [SerializeField, Header("æ“¾Œn")]
     private ScoreManager _scoreManager = default;
 
-    private int _score = 0;
-    public float Score
+    private int _minuteScore = 0;
+
+    public int Minute
     {
-        get { return _score; }
+        get { return _minuteScore; }
+    }
+
+    private float _secondScore = 0;
+    public float Second
+    {
+        get { return _secondScore; }
     }
 
     private void Awake()
@@ -18,15 +25,16 @@ public class GetScoreManager : MonoBehaviour
 
     private void Start()
     {
-        _score = 0;
+        _minuteScore = 0;
     }
 
     /// <summary>
     /// “n‚³‚ê‚½ƒXƒRƒA‚ğ•Û‘¶‚·‚é(Œ»İ‚ÍintŒ^‚ÌŠÔ)
     /// </summary>
-    /// <param name="score"></param>
-    public void GetScore(int score)
+    /// <param name="minute"></param>
+    public void GetScore(int minute , float seconds)
     {
-        _score = score; 
+        _minuteScore = minute; 
+        _secondScore = seconds;
     }
 }
