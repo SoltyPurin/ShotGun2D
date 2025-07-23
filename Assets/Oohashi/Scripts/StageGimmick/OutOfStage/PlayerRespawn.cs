@@ -13,6 +13,11 @@ public class PlayerRespawn : MonoBehaviour
     [SerializeField, Header("プレイヤーのオブジェクト")]
     private GameObject _playerObject = default;
 
+    private void FixedUpdate()
+    {
+        Debug.Log("現在のウェーブインデックスは" +  _currentRespawnIndex);
+    }
+
     /// <summary>
     /// 現在のウェーブのインデックスを加算
     /// </summary>
