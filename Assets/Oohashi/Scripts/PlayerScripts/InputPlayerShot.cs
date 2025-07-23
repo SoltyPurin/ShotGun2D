@@ -168,12 +168,10 @@ public class InputPlayerShot : MonoBehaviour
                         _knockBackScriput.SetDirection(_playerAiming.Direction, _criticalKnockBackValue);
                         _hitstop.CriticalHitStopMethod();
                         _bloom.UseCritical();
-                        Debug.Log("クリティカル発生");
                     }
                     else
                     {
                         _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
-                        Debug.Log("ノットクリティカル");
                     }
                     //当たり判定上の敵にダメージを与えるメソッドを実行
                     _shootRange.ShotgunHitCheck(_chargeTime);

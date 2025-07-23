@@ -45,6 +45,7 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
             _damage = chargeTime * _damageMultiplier;
             _damage = Mathf.Max(_damage, _minDamage);
             _damageAnimator.SetTrigger(DAMAGEEFFECTTRIGERNAME);
+            _damageMaterial.Damage();
 
         }
         //HPからダメージ分引いて代入、HPバーを更新

@@ -31,6 +31,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
 
+    [SerializeField, Header("プレイヤーのアニメ管理")]
+    private PlayerAnimation _playerAnim = default;
+
     //被弾回数
     private int _damageCount = 0;
     public int DamageCount
@@ -81,7 +84,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             //落とし穴を親オブジェクトとしてそこの場所に位置を移動
             transform.SetParent(collision.gameObject.transform);
-            transform.localPosition = new Vector3(0, 0, 0);
             //ダメージ演出のコルーチンを呼び出す
             StartCoroutine(DamagePerformance());
         }
@@ -129,7 +131,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <returns>無敵時間待ってから無敵解除</returns>
     public IEnumerator DamagePerformance()
     {
-        Debug.Log("ダメージパフォーマンス");
         //金を落とす音とダメージ音を再生
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
@@ -149,6 +150,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _damageCount = 0;
     }
 
+    public void SetWarpDirection(Vector2 direction)
+    {
+        _contactNormal = direction;
+    }
     /// <summary>
     /// 爆発でノックバックするスクリプト
     /// </summary>
@@ -225,6 +230,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ノックバック中だったら処理
         if (_isKnockBacking)
         {
+            _playerAnim.KnockBack();
             //吹き飛び方向に移動させる
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
             //ステートをダメージノックバックにする
@@ -234,6 +240,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
             //吹き飛びが0以下になったら実行
             if (_force <= 0)
             {
+                _playerAnim.Wait();
                 //力を最初のやつにリセット
                 _force = _originForce;
                 //ノックバックのフラグをOFFにする

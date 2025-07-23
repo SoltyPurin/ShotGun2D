@@ -44,6 +44,9 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private float _bossTransitionInterval = 5.0f;
 
+    [SerializeField, Header("リスポーンを管理するスクリプト")]
+    private PlayerRespawn _respawn = default;
+
     //ウェーブプレハブを格納する用のリスト
     private  List<Wave> _cloneList = new List<Wave>();
     private int _cloneIndex = 0;
@@ -67,6 +70,13 @@ public class WaveManager : MonoBehaviour
     public bool IsBossWave
     {
         get { return _isBossWave; }
+    }
+
+    //ウェーブが切り替わった瞬間だけtrue
+    private bool _isChangeWaveMoment = false;
+    public bool IsChangeWaveMoment
+    {
+        get { return _isChangeWaveMoment; }
     }
 
     //各種定数
@@ -164,6 +174,7 @@ public class WaveManager : MonoBehaviour
     /// </summary>
     private void WaveDelete()
     {
+        _isChangeWaveMoment = false;
         for (int i = 0; i < _cloneList.Count; i++)
         {
             //ウェーブが終了可能だった場合、ウェーブを削除する。
@@ -197,6 +208,7 @@ public class WaveManager : MonoBehaviour
             //それぞれの指標をプラスする
             _waveIndex++;
             _cloneIndex++;
+            _respawn.CountUp();
             _canTransition = false;
 
             //StartWave(_waveIndex);
@@ -241,6 +253,7 @@ public class WaveManager : MonoBehaviour
             //timerの値が_bossTransitionInterval以上になったらbgmをフェードインさせる。
             else if(_transitionTimer >= _bossTransitionInterval)
             {
+                _respawn.Respawn();
                 _transitionTimer = 0;
                 _bgmControll.BGMFade_In(0, _bgmControll._bgmVolume);
                 StartWave(_waveIndex);
@@ -270,9 +283,11 @@ public class WaveManager : MonoBehaviour
             }
             else if (_transitionTimer >= _transitionInterval)
             {
+                _respawn.Respawn();
                 _transitionTimer = 0;
                 _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
                 StartWave(_waveIndex);
+                _isChangeWaveMoment = true;
                 _canTransition = true;
                 switch (_waveType)
                 {

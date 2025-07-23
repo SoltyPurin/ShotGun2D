@@ -19,6 +19,8 @@ public class PlayerHoleFall : EntityFall
     private PlayerDamageKnockBack _damageKnockBack = default;
     [SerializeField, Header("SEマネージャー")]
     private SEManager _seManager = default;
+    [SerializeField, Header("リスポーンのスクリプト")]
+    private PlayerRespawn _respawn = default;
 
     //---アニメーターのトリガー---//
     private readonly string FALLTRIGGER = "Fall";
@@ -32,11 +34,11 @@ public class PlayerHoleFall : EntityFall
     private IEnumerator MoveToRespawnPoint()
     {
         transform.SetParent(null);
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(1.6f);
         //_animator.ResetTrigger(FALLTRIGGER);
         _rigidbody2D.simulated = true;
         _damageKnockBack.ResetForce();
-        _playerObject.transform.position = new Vector3(0, 0);
+        _respawn.Respawn();
         _playerStateManager.NormalState();
     }
 

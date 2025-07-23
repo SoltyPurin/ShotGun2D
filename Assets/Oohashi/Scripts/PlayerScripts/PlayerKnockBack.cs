@@ -11,7 +11,7 @@ public class PlayerKnockBack : MonoBehaviour
     [SerializeField] private PlayerMove _playerMove = default;
 
     [SerializeField, Header("ステートを特定するスクリプト")]
-    private PlayerStateManager _playerState = default;
+    private PlayerStateManager _playerState = default;   
 
     private bool _isKnockBacking = false; //ノックバック中か
 
