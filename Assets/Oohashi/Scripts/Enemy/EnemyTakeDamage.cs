@@ -34,7 +34,7 @@ public class EnemyTakeDamage : MonoBehaviour
 
     //プレイヤーのオブジェクト及びそれに付随するスクリプト達
     protected GameObject _playerObject = default;
-    protected CoinKeep _coinKeep = default;
+    protected SoulKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
     //SEのスクリプト
     protected SEManager _playTheSEManager = default;
@@ -50,7 +50,7 @@ public class EnemyTakeDamage : MonoBehaviour
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
-        _coinKeep = _playerObject.GetComponent<CoinKeep>();
+        _coinKeep = _playerObject.GetComponent<SoulKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
         if(_hpUI != null)

@@ -7,7 +7,7 @@ public class ScoreManager : MonoBehaviour
     [SerializeField, Header("Žæ“¾Œn")]
     private WaveManager _waveManager = default;
     [SerializeField]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
     [SerializeField]
     private Text _timeText = default;
 

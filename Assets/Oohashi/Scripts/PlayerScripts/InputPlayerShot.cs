@@ -25,7 +25,7 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField,Header("ウルトのスクリプト")]
     private UltimateShot _ultShot = default;
     [SerializeField,Header("コインを管理するスクリプト")]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
     [SerializeField,Header("プレイヤーのステートを管理")]
     private PlayerStateManager _stateManager = default;
     [SerializeField,Header("銃弾のプール")]

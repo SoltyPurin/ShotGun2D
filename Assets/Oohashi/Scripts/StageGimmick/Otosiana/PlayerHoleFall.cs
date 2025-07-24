@@ -6,7 +6,7 @@ public class PlayerHoleFall : EntityFall
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField] private Animator _animator;
-    [SerializeField] private CoinKeep _coinKeep = default;
+    [SerializeField] private SoulKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _playerStateManager = default;
     [SerializeField] private GameObject _playerObject = default;
     [SerializeField] private GameObject _playerImage = default;

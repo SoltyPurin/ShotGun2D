@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class CoinUI : MonoBehaviour
 {
     [SerializeField, Header("スクリプト取得")] 
-    private CoinKeep _coinScript = default;
+    private SoulKeep _coinScript = default;
 
     [SerializeField, Header("コインのカウンター")] 
     private Text _coinText = default;
@@ -30,8 +30,8 @@ public class CoinUI : MonoBehaviour
 
     private void FixedUpdate()
     {
-        _coinText.text = _coinScript.UsefullCoin.ToString();
-        if(_coinScript.UsefullCoin >= NEEDUSEULTIMATECOIN)
+        _coinText.text = _coinScript.UseFullSoul.ToString();
+        if(_coinScript.UseFullSoul >= NEEDUSEULTIMATECOIN)
         {
             _canUltImage.SetActive(true);
         }
@@ -47,7 +47,7 @@ public class CoinUI : MonoBehaviour
     {
         foreach(var slider in sliders)
         {
-            slider.value = _coinScript.UsefullCoin;
+            slider.value = _coinScript.UseFullSoul;
         }
     }
 }

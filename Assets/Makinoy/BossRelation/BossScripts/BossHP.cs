@@ -36,7 +36,7 @@ public class BossHP : EnemyTakeDamage
         _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
         Scene currentScene = SceneManager.GetActiveScene();
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
-        _coinKeep = _playerObject.GetComponent<CoinKeep>();
+        _coinKeep = _playerObject.GetComponent<SoulKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
         _firstHP = _enemyHP;

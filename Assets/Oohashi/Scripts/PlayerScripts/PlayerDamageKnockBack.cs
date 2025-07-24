@@ -22,7 +22,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField,Header("レバブルのスクリプト")] 
     private ControllerVibelation _viblration = default;
     [SerializeField,Header("コインのスクリプト")]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
 
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
@@ -253,7 +253,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
                 if (_oldState == PlayerState.Ultimate)
                 {
                     //所有してるコインがウルトの必要枚数を下回ってるかどうか確認
-                    if (_coinKeep.UsefullCoin < _coinKeep.NeedUseUltimateCoin)
+                    if (_coinKeep.UseFullSoul < _coinKeep.NeedUseUltimateCoin)
                     {
                         //ステートをノーマルに変更
                         _playerState.NormalState();

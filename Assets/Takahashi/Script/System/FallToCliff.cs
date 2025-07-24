@@ -32,6 +32,7 @@ public class FallToCliff : MonoBehaviour
         //6”Ô‚ÍEnemy‚ÌƒŒƒCƒ„[”Ô†
         if (collision.gameObject.layer == 6)
         {
+            Debug.Log("“G‚Ì—‰º");
             StartCoroutine(DeathCheck(collision.gameObject,entityFall));
         }
         else if (collision.CompareTag("Player"))

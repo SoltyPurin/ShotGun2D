@@ -10,7 +10,7 @@ public class UltimateGage : MonoBehaviour
 
     void Update()//必殺技の使用可能ストック
     {
-        _gageCount = _player.GetComponent<CoinKeep>().UsefullCoin;
+        _gageCount = _player.GetComponent<SoulKeep>().UseFullSoul;
         if (_gageCount >= 5)
         {
             _gage.SetActive(true);
