@@ -26,6 +26,10 @@ public class EnemyMove : MonoBehaviour
     private PlayerStateManager _playerStateManager;
     [SerializeField, Header("盾持ち以外では変更しても意味ない")]
     protected float _moveSpeed = 5;//移動速度
+    public float MoveSpeed
+    {
+        get { return _moveSpeed; }
+    }
     [SerializeField, Header("プレイヤーと取る距離、ロックオン以外が変えても意味ない")]
     protected float _keepDistance = 0;//プレイヤーと取る距離
     //移動不可能のフラグ
@@ -39,6 +43,10 @@ public class EnemyMove : MonoBehaviour
     }
     //向かう方向
     protected Vector2 _direction = default;
+    public Vector2 Direction
+    {
+        get { return _direction; }
+    }
 
     public virtual void Start()
     {

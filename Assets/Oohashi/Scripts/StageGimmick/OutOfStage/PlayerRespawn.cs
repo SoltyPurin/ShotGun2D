@@ -13,11 +13,6 @@ public class PlayerRespawn : MonoBehaviour
     [SerializeField, Header("プレイヤーのオブジェクト")]
     private GameObject _playerObject = default;
 
-    private void FixedUpdate()
-    {
-        Debug.Log("現在のウェーブインデックスは" +  _currentRespawnIndex);
-    }
-
     /// <summary>
     /// 現在のウェーブのインデックスを加算
     /// </summary>
@@ -31,7 +26,6 @@ public class PlayerRespawn : MonoBehaviour
     /// </summary>
     public void Respawn()
     {
-        Debug.Log("リスポーン");
         Vector2 respawnPoint = _respawnPoints[_currentRespawnIndex].transform.position;
         _playerObject.transform.position = respawnPoint;
     }

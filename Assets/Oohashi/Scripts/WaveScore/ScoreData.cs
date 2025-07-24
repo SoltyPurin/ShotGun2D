@@ -52,7 +52,6 @@ public class ScoreData : MonoBehaviour
     private void Start()
     {
         _scoreList = new int[_waveManager.WaveList.Count];
-        Debug.Log(_scoreList.Length);
     }
 
     public void SaveMaxCombo(int maxCombo)
@@ -77,11 +76,6 @@ public class ScoreData : MonoBehaviour
         _initListIndex++;
 
         _total = 0;
-
-        for(int i = 0; i < _scoreList.Length; i++)
-        {
-            Debug.Log(_scoreList[i]);
-        }
 
     }
 }

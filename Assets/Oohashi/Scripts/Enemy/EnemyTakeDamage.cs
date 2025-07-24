@@ -127,7 +127,6 @@ public class EnemyTakeDamage : MonoBehaviour
         {
             return;
         }
-        Debug.Log("落下死");
         _isDead = true;
         _enemyMove.EnemyState = EnemyState.fall;
         _enemyHP -= _enemyHP;
