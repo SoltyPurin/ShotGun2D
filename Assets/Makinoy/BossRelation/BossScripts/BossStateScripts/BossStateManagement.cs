@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class BossStateManagement : EnemyMove
 {
+    #region
     public enum BossState
     {
         Stop,//次の行動を思考
@@ -15,7 +16,11 @@ public class BossStateManagement : EnemyMove
         Stun,//スタン状態
         Drop //落下中
     }
-    protected BossState _currentState = BossState.Cooldown;
+    internal BossState _currentState = BossState.Cooldown;
+    public BossState CurrentState
+    {
+        get { return _currentState; }
+    }
 
     [SerializeField, Header("ボスが接近を行う距離")]
     protected float _needApproachDistance = 7;
@@ -24,35 +29,66 @@ public class BossStateManagement : EnemyMove
     [SerializeField, Header("ボスがJumpAtackを行う距離")]
     protected float _jumpAtackDistance = 7;
 
-    protected float _enemyToPlayerDistance = 0;
     protected float _actionCoolTimer = 0;
     protected int[] _bossHPInts = { 6000, 2000, -10000 };
+    private float _enemyToPlayerDistance = 0;
     private int _bossHPIntsNum = 0;
     private bool _hasTriggeredFall = false;
     private BossHP _bossHP = default;
+    private BossAnimeManager _bossAtackAnimeManager = default;
+    private BossJumpAtack _jumpAtack = default;
+
+    public GameObject Player
+    {
+        get { return _playerObject; }
+    }
+
+    #endregion
 
     public override void Start()
     {
         base.Start();
+
+        _bossHP = gameObject.GetComponent<BossHP>();
+
+        //agentにNavMeshAgent2Dを取得
+        _agent = GetComponent<NavMesh2DAgent>();
+
+        //Bossの攻撃用Animationを取得
+        _bossAtackAnimeManager= GetComponent<BossAnimeManager>();
+
+        //JumpAtack処理のスクリプトを取得
+        _jumpAtack=GetComponent<BossJumpAtack>();
     }
     public void FixedUpdate()
     {
+        
+        _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
+           this.transform.position);
+
+        BossStateChange();
+
+    }
+
+    private void BossStateChange()
+    {
         switch (_currentState)
         {
+            //初期状態
             case BossState.Stop:
 
-                if (_bossHP.BossHPVariable < _bossHPInts[_bossHPIntsNum])
-                {
-                    _currentState = BossState.SpecialMove;
-                }
-                else if (_enemyToPlayerDistance > _needApproachDistance)
+                if (_enemyToPlayerDistance > _needApproachDistance)
                 {
                     _currentState = BossState.Approach;
                 }
-                break;//初期状態
 
+                break;
+
+            //接近
             case BossState.Approach:
+
                 Moving();
+
                 if (_enemyToPlayerDistance <= _jumpAtackDistance)
                 {
                     _currentState = BossState.JumpAtack;
@@ -61,32 +97,43 @@ public class BossStateManagement : EnemyMove
                 {
                     return;
                 }
-                break;//接近
+                break;
 
+            //遠距離攻撃
             case BossState.Shot:
                 _currentState = BossState.Cooldown;
-                break;//遠距離攻撃
+                break;
 
+            //近距離攻撃
             case BossState.JumpAtack:
-                Moving();
-
 
                 if (!_hasTriggeredFall)
                 {
-                    
+                    _bossAtackAnimeManager.PlayJumpAtack();
+                    _jumpAtack.JumpAtackToPlayer();
+                    _hasTriggeredFall = true;
                 }
-                break;//近距離攻撃
 
+                break;
+
+            //必殺技
             case BossState.SpecialMove:
-                Moving();
-                break;//必殺技
+                break;
 
             case BossState.Cooldown:
-                _actionCoolTimer += Time.fixedDeltaTime;//アクション後の後隙時間計測
+
+                //アクション後の後隙時間計測
+                _actionCoolTimer += Time.fixedDeltaTime;
                 if (_actionCoolTimer > _actionCoolTime)
                 {
-                    _actionCoolTimer = 0;//アクション後の後隙時間リセット
+                    //アクション後の後隙時間リセット
+                    _actionCoolTimer = 0;
                     _currentState = BossState.Stop;
+                }
+
+                if (_hasTriggeredFall)
+                {
+                    _hasTriggeredFall = false;
                 }
 
                 break;

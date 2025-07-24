@@ -14,14 +14,17 @@ public class BossAttackFunction : MonoBehaviour
 
     [SerializeField, Header("Bossのコライダー取得")]
     private Collider2D _bossCollider = default;
-    
+
+    [SerializeField, Header("BossMoveを取得")]
+    private BossAtackAnimeEnd _atackEnd = default;
     /// <summary>
     /// 近接攻撃全体を終了させるメソッド
     /// </summary>
     public void AttackEnd()
     {
-        _bossMove.OnAttackEnd();
-        _secondBossMove.OnAttackEnd();
+        _atackEnd.OnAttackEnd();
+        //_bossMove.OnAttackEnd();
+        //_secondBossMove.OnAttackEnd();
     }
 
     /// <summary>
@@ -53,8 +56,4 @@ public class BossAttackFunction : MonoBehaviour
         _bossMove.SpecialChargeReady();
     }
 
-    public void TestMethod()
-    {
-        return;
-    }
 }

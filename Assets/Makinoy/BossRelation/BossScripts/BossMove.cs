@@ -27,6 +27,8 @@ public class BossMove : EnemyMove
         get { return _currentState; }
     }
 
+    
+
     protected float _shotCoolTimer;
     protected float _actionCoolTimer = 0;
     protected bool _isSpecialMovement = false;
@@ -143,10 +145,13 @@ public class BossMove : EnemyMove
                 {
                     _currentState = BossState.Approach;
                 }
+
                 break;//èâä˙èÛë‘
 
             case BossState.Approach:
+
                 Moving();
+
                 if (_enemyToPlayerDistance <= _jumpAtackDistance)
                 {
                     _currentState = BossState.JumpAtack;
@@ -155,6 +160,7 @@ public class BossMove : EnemyMove
                 {
                     return;
                 }
+
                 break;//ê⁄ãﬂ
 
             case BossState.Shot:
@@ -163,7 +169,9 @@ public class BossMove : EnemyMove
                 break;//âìãóó£çUåÇ
 
             case BossState.JumpAtack:
+
                 _isFollow = true;
+
                 if (_isFollow)
                 {
                     Moving();
@@ -303,7 +311,6 @@ public class BossMove : EnemyMove
         //}
         #endregion
     }
-
     private IEnumerator ResetSpecialMovement()
     {
         yield return new WaitForSeconds(7);

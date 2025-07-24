@@ -1,0 +1,43 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class BossAtackAnimeEnd : MonoBehaviour
+{
+    #region
+    [SerializeField, Header("衝撃波のオブジェクト")]
+    protected GameObject _shockWave;
+    [SerializeField] private GameObject _jumpAtackArea;
+
+    private BossJumpAtack _bossJumpAtack = default;
+    private BossStateManagement _stateManagement = default;
+
+    protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
+    protected Vector2 _jumpAtackWaveDirection;
+
+    #endregion
+
+    private void Start()
+    {
+        _stateManagement = GetComponent<BossStateManagement>();
+        _bossJumpAtack = GetComponent<BossJumpAtack>();
+    }
+
+    //Animationの終了後にState遷移
+    public void OnAttackEnd()
+    {
+        if (_stateManagement._currentState == BossStateManagement.BossState.JumpAtack)
+        {
+            _jumpAtackArea.SetActive(false);
+            for (int i = 0; i < _shockLangeList.Length; i++)
+            {
+                _jumpAtackWaveDirection = (_stateManagement.Player.transform.position - transform.position).normalized;
+                Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
+                EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+                shotBullet.DirectionSetting(rotatedDir);
+            }
+        }
+        _bossJumpAtack._bossCollider.isTrigger = false;
+        _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
+    }
+}

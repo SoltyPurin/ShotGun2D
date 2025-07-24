@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5746119416711696227}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56,7 +56,7 @@ GameObject:
   - component: {fileID: 1541806618305281365}
   - component: {fileID: 8819204074285814828}
   - component: {fileID: 642626608985822722}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boss
   m_TagString: Boss
   m_Icon: {fileID: 0}
@@ -131,7 +131,6 @@ MonoBehaviour:
   _shotCoolTime: 1
   _circleCollider2D: {fileID: 8819204074285814828}
   _jumpAtackCount: 1
-  _bossHPInts: 70170000
 --- !u!114 &7634318432869575876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,7 +164,6 @@ MonoBehaviour:
   _shotCoolTime: 2
   _circleCollider2D: {fileID: 8819204074285814828}
   _jumpAtackCount: 1
-  _bossHPInts: d007000018fcffff
   _attackAngle:
   - 0
   - 15
@@ -198,6 +196,7 @@ MonoBehaviour:
   _playerCoinDrop: {fileID: 0}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 7823556101798294662}
+  _damageMaterial: {fileID: 0}
   _ultMultiplier: 1500
   _fallDamage: 1000
   _stoneDamage: 700
@@ -360,7 +359,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -413,7 +412,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7362228602826515537}
   - component: {fileID: 5375039317917605875}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: chikarakobu_0 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -581,7 +580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2547453913202969159}
   - component: {fileID: 8899052208987868348}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636,7 +635,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1763155009828798489}
   - component: {fileID: 8972028730562080217}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: chikarakobu_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -721,7 +720,7 @@ GameObject:
   - component: {fileID: 4470798152369595184}
   - component: {fileID: 5926496064639028269}
   - component: {fileID: 3663778663665680832}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -829,7 +828,7 @@ GameObject:
   - component: {fileID: 9041773520295559204}
   - component: {fileID: 2752926525503953099}
   - component: {fileID: 3371607090533896664}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -951,7 +950,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2110832095454903832}
   - component: {fileID: 5669118387954026892}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: JumpAtackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1069,6 +1068,10 @@ PrefabInstance:
     - target: {fileID: 4140492610447195185, guid: a81cf958c12b04b42b109b31ddd926cb, type: 3}
       propertyPath: m_Name
       value: DamageEffect
+      objectReference: {fileID: 0}
+    - target: {fileID: 4140492610447195185, guid: a81cf958c12b04b42b109b31ddd926cb, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
