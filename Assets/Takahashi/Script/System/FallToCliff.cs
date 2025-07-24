@@ -32,7 +32,6 @@ public class FallToCliff : MonoBehaviour
         //6î‘ÇÕEnemyÇÃÉåÉCÉÑÅ[î‘çÜ
         if (collision.gameObject.layer == 6)
         {
-            Debug.Log("ìGÇÃóéâ∫");
             StartCoroutine(DeathCheck(collision.gameObject,entityFall));
         }
         else if (collision.CompareTag("Player"))
@@ -56,7 +55,6 @@ public class FallToCliff : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f);
         if (collision == null || !collision) yield break;
-        Debug.Log("ä‚ÇÃóéâ∫");
         StoneFallToCliff stoneFall = collision.GetComponent<StoneFallToCliff>();
         stoneFall.FallMethod();
         entityFall.Fall();
