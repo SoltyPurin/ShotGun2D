@@ -88,6 +88,7 @@ public class BossStateManagement : EnemyMove
             case BossState.Approach:
 
                 Moving();
+                _bossAtackAnimeManager.PlayWalk();
 
                 if (_enemyToPlayerDistance <= _jumpAtackDistance)
                 {
