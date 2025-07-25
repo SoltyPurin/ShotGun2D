@@ -32,8 +32,14 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private float _invincibleTime = 0.5f;
     private ScoreData _scoreData = default;
 
+    private PlayerCoinDrop _coinDrop = default;
+    private SoulKeep _soul = default;
+
     [SerializeField, Header("プレイヤーのアニメ管理")]
     private PlayerAnimation _playerAnim = default;
+
+    [SerializeField, Header("ダメージを食らったときに落とすコイン")]
+    private GameObject _dropCoinObject = default;
 
     //被弾回数
     private int _damageCount = 0;
@@ -71,6 +77,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
         _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
+        _coinDrop = GetComponent<PlayerCoinDrop>();
+        _soul = GetComponent<SoulKeep>();
         _originForce = _force; //最初のforceを保存
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -144,6 +152,36 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //被弾回数をプラス
         _damageCount++;
         _scoreData.TakeDamageCountPlus();
+        int ultSoul = _soul.VStock;
+        int soul = _soul.UseFullSoul;
+
+        int dropCoinCount = 0;
+
+        if(ultSoul >= 1)
+        {
+            if(soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+            else
+            {
+                dropCoinCount = 10;
+            }
+        }
+        else
+        {
+            if(soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+        }
+
+        _coinDrop.CoinDrop(dropCoinCount);
+        for (int i = 0; i <= dropCoinCount; i++)
+        {
+            Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+        }
+
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;

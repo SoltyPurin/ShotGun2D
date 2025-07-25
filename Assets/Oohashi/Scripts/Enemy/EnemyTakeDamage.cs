@@ -23,7 +23,7 @@ public class EnemyTakeDamage : MonoBehaviour
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
-    private DeathSoulMoveing _deathSoulMoveing = default;
+    private PlayerCoinDrop _coinControl = default;
     [SerializeField,Header("アニメーションのオブジェクト")]
     protected GameObject _deathObject = default;
     [SerializeField,Header("ダメージエフェクトのアニメーター")]
@@ -52,7 +52,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _coinKeep = _playerObject.GetComponent<SoulKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
-        _deathSoulMoveing = GetComponent<DeathSoulMoveing>();   
+        _coinControl = GetComponent<PlayerCoinDrop>();   
         if(_hpUI != null)
         {
             //最初にHP表示のバーに最大hpを設定
@@ -157,7 +157,7 @@ public class EnemyTakeDamage : MonoBehaviour
                 _coinKeep.AdditionCoin();
                 Instantiate(_deathObject, transform.position, Quaternion.identity);
             //ソウルが落ちるアニメーション再生
-            _deathSoulMoveing.DeathProtocol();
+            _coinControl.CoinDrop(1);
 
                 //滅殺
                 Destroy(this.gameObject);
@@ -203,7 +203,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
-        _deathSoulMoveing.DeathProtocol();
+        _coinControl.CoinDrop(1);
 
         Destroy(this.gameObject);
     }
@@ -222,7 +222,7 @@ public class EnemyTakeDamage : MonoBehaviour
         //轢殺音再生
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
-        _deathSoulMoveing.DeathProtocol();
+        _coinControl.CoinDrop(1);
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
