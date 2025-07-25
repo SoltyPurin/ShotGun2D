@@ -22,7 +22,7 @@ public class BossAttackFunction : MonoBehaviour
     /// </summary>
     public void AttackEnd()
     {
-        _atackEnd.OnAttackEnd();
+        _atackEnd.JumpAttackEnd();
         //_bossMove.OnAttackEnd();
         //_secondBossMove.OnAttackEnd();
     }

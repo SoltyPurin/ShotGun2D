@@ -55,14 +55,14 @@ public class BossStateManagement : EnemyMove
         _agent = GetComponent<NavMesh2DAgent>();
 
         //Bossの攻撃用Animationを取得
-        _bossAtackAnimeManager= GetComponent<BossAnimeManager>();
+        _bossAtackAnimeManager = GetComponent<BossAnimeManager>();
 
         //JumpAtack処理のスクリプトを取得
-        _jumpAtack=GetComponent<BossJumpAtack>();
+        _jumpAtack = GetComponent<BossJumpAtack>();
     }
     public void FixedUpdate()
     {
-        
+
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
 
@@ -81,7 +81,10 @@ public class BossStateManagement : EnemyMove
                 {
                     _currentState = BossState.Approach;
                 }
-
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                {
+                    _currentState = BossState.JumpAtack;
+                }
                 break;
 
             //接近
@@ -111,6 +114,7 @@ public class BossStateManagement : EnemyMove
                 if (!_hasTriggeredFall)
                 {
                     _bossAtackAnimeManager.PlayJumpAtack();
+                    _bossAtackAnimeManager.StopWalk();
                     _jumpAtack.JumpAtackToPlayer();
                     _hasTriggeredFall = true;
                 }

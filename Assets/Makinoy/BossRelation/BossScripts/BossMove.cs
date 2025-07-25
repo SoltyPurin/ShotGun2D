@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 public class BossMove : EnemyMove
 {
+    #region
     public enum BossForm
     {
         First,
@@ -89,6 +90,7 @@ public class BossMove : EnemyMove
     private Coroutine _specialMoveCoroutine;
     private bool _hasTriggeredFall = false;
     protected bool _hasTriggerSpecialMove = false;
+    #endregion
 
     protected virtual void Start()
     {

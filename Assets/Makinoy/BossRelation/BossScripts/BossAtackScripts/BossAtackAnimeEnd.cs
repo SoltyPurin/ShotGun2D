@@ -8,6 +8,7 @@ public class BossAtackAnimeEnd : MonoBehaviour
     [SerializeField, Header("衝撃波のオブジェクト")]
     protected GameObject _shockWave;
     [SerializeField] private GameObject _jumpAtackArea;
+    [SerializeField] private Sprite _bulletSprite;
 
     private BossJumpAtack _bossJumpAtack = default;
     private BossStateManagement _stateManagement = default;
@@ -24,7 +25,7 @@ public class BossAtackAnimeEnd : MonoBehaviour
     }
 
     //Animationの終了後にState遷移
-    public void OnAttackEnd()
+    public void JumpAttackEnd()
     {
         if (_stateManagement._currentState == BossStateManagement.BossState.JumpAtack)
         {
@@ -34,6 +35,9 @@ public class BossAtackAnimeEnd : MonoBehaviour
                 _jumpAtackWaveDirection = (_stateManagement.Player.transform.position - transform.position).normalized;
                 Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
                 EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+                shotBullet.transform.localScale = new Vector3(3, 3, 1);
+                SpriteRenderer shotRenderer = shotBullet.GetComponent<SpriteRenderer>();
+                shotRenderer.sprite = _bulletSprite;
                 shotBullet.DirectionSetting(rotatedDir);
             }
         }
