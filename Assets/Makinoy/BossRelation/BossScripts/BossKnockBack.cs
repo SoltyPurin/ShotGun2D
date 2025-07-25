@@ -5,11 +5,11 @@ using UnityEngine;
 public class BossKnockBack : EnemyKnockBack
 {
     [SerializeField, Header("ボスの現在のステートを取得するためのスクリプト")]
-    private BossMove _firstBossMove = default;
-    [SerializeField] private SecondBossMove _secondBossMove = default;
+    private BossStateManagement _firstBossMove = default;
+    
     public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime)
     {
-        bool cantKnockBack = _firstBossMove.CurrentState == BossMove.BossState.JumpAtack || _secondBossMove.CurrentState == BossMove.BossState.JumpAtack;
+        bool cantKnockBack = _firstBossMove.CurrentState == BossStateManagement.BossState.JumpAtack;
         if (cantKnockBack)
         {
             return; //ジャンプ中とかだったら吹き飛ばしの処理をしない

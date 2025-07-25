@@ -50,6 +50,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
         }
         _bombEffect.BombEffect(this.transform.position);
 
+        this.transform.rotation = Quaternion.identity;
     }
 
 }

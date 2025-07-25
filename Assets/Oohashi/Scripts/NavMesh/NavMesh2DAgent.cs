@@ -4,7 +4,7 @@ using UnityEngine.AI;
 public class NavMesh2DAgent : MonoBehaviour
 {
     [SerializeField,Header("ˆÚ“®‘¬“x")]
-    private float _moveSpeed = 1.0f;
+    internal float _moveSpeed = 1.0f;
     [SerializeField,Header("‚Ç‚ê‚­‚ç‚¢‹ß‚Ã‚¢‚½‚çŽ~‚Ü‚é‚©")]
     private float _stoppingDistance = 0;
 

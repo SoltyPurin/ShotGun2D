@@ -23,14 +23,13 @@ public class BossHP : EnemyTakeDamage
     private GameObject[] _enemyObjects2 = default;
     //protected CoinKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
-    [SerializeField,Header("コライダー登録")]
+    [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
     private PlayBossDeadExplosion _deathExplosion = default;
-    [SerializeField, Header("第一形態のスクリプト")]
-    private BossMove _bossMove = default;
-    [SerializeField, Header("第二形態のスクリプト")]
-    private SecondBossMove _secondBossMove = default;
+    internal bool _secondForm = false;
 
+    [SerializeField, Header("BossのState管理のスクリプト")]
+    private BossStateManagement _stateManagement = default;
     private void Start()
     {
         _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
@@ -41,15 +40,14 @@ public class BossHP : EnemyTakeDamage
         _playTheSEManager = seManager.GetComponent<SEManager>();
         _firstHP = _enemyHP;
         _halfFirstHP = _firstHP / 2;
+        _stateManagement = GetComponent<BossStateManagement>();
     }
 
     private void FixedUpdate()
     {
-        if(_halfFirstHP >= _enemyHP && _canFormChange)
+        if (_halfFirstHP >= _enemyHP && !_secondForm)
         {
-            _canFormChange = false;
-            _bossMove.ChangeBossForm();
-            _secondBossMove.ChangeBossForm();
+            _secondForm = true;
         }
     }
 
@@ -121,7 +119,7 @@ public class BossHP : EnemyTakeDamage
 
     public override IEnumerator DeathProtocol(float chargeTime)
     {
-        float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
+        float timeLeftUntilDeath = chargeTime / _deathTimeMultiplier;
         yield return new WaitForSeconds(timeLeftUntilDeath);
         _playTheSEManager.PlayBossDeathSound();
         _coinKeep.AdditionCoin();
