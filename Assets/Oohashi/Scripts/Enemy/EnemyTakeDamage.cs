@@ -38,7 +38,7 @@ public class EnemyTakeDamage : MonoBehaviour
     //SEのスクリプト
     protected SEManager _playTheSEManager = default;
 
-    private readonly string COMBOCOUNTERTAGNAME = "ComboCounter";
+    protected readonly string COMBOCOUNTER_TAGNAME = "ComboCounter";
 
     protected bool _isDead = false;
     public bool IsDead
@@ -147,7 +147,7 @@ public class EnemyTakeDamage : MonoBehaviour
             yield break;
         }
         _isDead = true;
-        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
             if (counter != null && this.gameObject.activeInHierarchy)
             {
                 counter.ComboPlus();
@@ -197,7 +197,7 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager.PlayEnemyDeathSound();
         //死亡時間待つ
         yield return new WaitForSeconds(timeLeftUntilDeath);
-        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
         //コンボカウンターにプラス
         counter.ComboPlus();
         _playTheSEManager.PlayMoneyDropSound();

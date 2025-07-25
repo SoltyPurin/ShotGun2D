@@ -177,15 +177,22 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
 
         _coinDrop.CoinDrop(dropCoinCount);
-        for (int i = 0; i <= dropCoinCount; i++)
+        for (int i = 0; i < dropCoinCount; i++)
         {
-            Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            coin.GetComponent<BoxCollider2D>().enabled = false;
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if (moveCoin != null)
+            {
+                moveCoin.MoveStart();
+            }
         }
 
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //ñ≥ìGâèú
         _isInvincible = false;
     }
+
 
     public void ResetDamageCount()
     {

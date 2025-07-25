@@ -105,10 +105,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8abdd5d1289201f46b65adc40c9bfdf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _movePlusLimit: 2
-  _moveMinusLimit: -2
+  _movePlusLimit: 6
+  _moveMinusLimit: -6
+  _maxMoveSpeed: 5
+  _minMoveSpeed: 4
   _speedDecMinLimit: 0.1
-  _speedDecMaxLimit: 1
+  _speedDecMaxLimit: 0.2
+  _colliderActiveTime: 0.5
+  _flictionValue: 0.1
+  _spriteRenderer: {fileID: 2617686455376860529}
 --- !u!1 &5356512922499773872
 GameObject:
   m_ObjectHideFlags: 0
