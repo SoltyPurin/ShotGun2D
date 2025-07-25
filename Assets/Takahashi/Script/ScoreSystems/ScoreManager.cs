@@ -21,7 +21,7 @@ public class ScoreManager : MonoBehaviour
     public float _scoreTimer = 0;
 
     private const int SCORE_MULTIPLE = 30;
-    private float _minute = 0;
+    private int _minute = 0;
     private float _second = 0;
     private float _oldSecond = 0;
     private float _timer = 0;
@@ -131,7 +131,6 @@ public class ScoreManager : MonoBehaviour
     /// <returns>スコアをそのまま返します。現在はタイマーの値をそのまま返しますよ</returns>
     public void ScoreCalculation()
     {
-        int score = Mathf.FloorToInt(_timer);
-        _getScoreManager.GetScore(score);
+        _getScoreManager.GetScore(_minute,_second);
     }
 }

@@ -19,6 +19,10 @@ public class WaveManager : MonoBehaviour
 
     [SerializeField, Header("ウェーブリスト")]
     private List<Wave> _waveList;
+    public List<Wave> WaveList
+    {
+        get { return _waveList; }
+    }
 
     [SerializeField, Min(0), Header("ウェーブの番号")]
     private int _waveIndex = 0;

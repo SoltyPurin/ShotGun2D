@@ -26,7 +26,6 @@ public class PlayerRespawn : MonoBehaviour
     /// </summary>
     public void Respawn()
     {
-        Debug.Log("ÉäÉXÉ|Å[Éì");
         Vector2 respawnPoint = _respawnPoints[_currentRespawnIndex].transform.position;
         _playerObject.transform.position = respawnPoint;
     }

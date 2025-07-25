@@ -40,10 +40,8 @@ public class EnemyContactStone : MonoBehaviour
         {
             if(_enemyMove == null)
             {
-                Debug.Log("スクリプト取得ならず");
                 return;
             }
-            Debug.Log("岩に接触");
             _enemyMove.RoadKill();
             //吹き飛ぶ方向をセット
             _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2);

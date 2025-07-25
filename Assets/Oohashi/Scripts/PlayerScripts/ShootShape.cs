@@ -65,6 +65,11 @@ public class ShootShape : MonoBehaviour
         get { return _bottom; }
     }
 
+    private void Awake()
+    {
+        _innerMesh = new Mesh();
+    }
+
     private void Update()
     {
         if(_playerState.PlayerState == PlayerState.Ultimate)

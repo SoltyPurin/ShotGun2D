@@ -26,6 +26,10 @@ public class EnemyMove : MonoBehaviour
     private PlayerStateManager _playerStateManager;
     [SerializeField, Header("盾持ち以外では変更しても意味ない")]
     protected float _moveSpeed = 5;//移動速度
+    public float MoveSpeed
+    {
+        get { return _moveSpeed; }
+    }
     [SerializeField, Header("プレイヤーと取る距離、ロックオン以外が変えても意味ない")]
     protected float _keepDistance = 0;//プレイヤーと取る距離
     //移動不可能のフラグ
@@ -39,6 +43,10 @@ public class EnemyMove : MonoBehaviour
     }
     //向かう方向
     protected Vector2 _direction = default;
+    public Vector2 Direction
+    {
+        get { return _direction; }
+    }
 
     public virtual void Start()
     {
@@ -75,10 +83,6 @@ public class EnemyMove : MonoBehaviour
             return;
         }
         _agent.destination = _target.position; //agentの目的地をtargetの座標にする
-        Debug.Log(_target.name);
-        ////プレイヤーの座標から自分の座標を引くことで方向を取得
-        //_direction = (_playerObject.transform.position - transform.position).normalized;
-        ////移動方向に速度と時間を掛けて移動させる
-        //transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
+
     }
 }
