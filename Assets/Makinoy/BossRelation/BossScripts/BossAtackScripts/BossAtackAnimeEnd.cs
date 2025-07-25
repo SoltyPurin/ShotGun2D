@@ -27,19 +27,16 @@ public class BossAtackAnimeEnd : MonoBehaviour
     //AnimationÇÃèIóπå„Ç…StateëJà⁄
     public void JumpAttackEnd()
     {
-        if (_stateManagement._currentState == BossStateManagement.BossState.JumpAtack)
+        _jumpAtackArea.SetActive(false);
+        for (int i = 0; i < _shockLangeList.Length; i++)
         {
-            _jumpAtackArea.SetActive(false);
-            for (int i = 0; i < _shockLangeList.Length; i++)
-            {
-                _jumpAtackWaveDirection = (_stateManagement.Player.transform.position - transform.position).normalized;
-                Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
-                EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-                shotBullet.transform.localScale = new Vector3(3, 3, 1);
-                SpriteRenderer shotRenderer = shotBullet.GetComponent<SpriteRenderer>();
-                shotRenderer.sprite = _bulletSprite;
-                shotBullet.DirectionSetting(rotatedDir);
-            }
+            _jumpAtackWaveDirection = (_stateManagement.Player.transform.position - transform.position).normalized;
+            Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
+            EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+            shotBullet.transform.localScale = new Vector3(3, 3, 1);
+            SpriteRenderer shotRenderer = shotBullet.GetComponent<SpriteRenderer>();
+            shotRenderer.sprite = _bulletSprite;
+            shotBullet.DirectionSetting(rotatedDir);
         }
         _bossJumpAtack._bossCollider.isTrigger = false;
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;

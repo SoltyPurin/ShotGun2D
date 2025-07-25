@@ -26,11 +26,10 @@ public class BossHP : EnemyTakeDamage
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
     private PlayBossDeadExplosion _deathExplosion = default;
-    [SerializeField, Header("第一形態のスクリプト")]
-    private BossMove _bossMove = default;
-    [SerializeField, Header("第二形態のスクリプト")]
-    private SecondBossMove _secondBossMove = default;
+    internal bool _secondForm = false;
 
+    [SerializeField, Header("BossのState管理のスクリプト")]
+    private BossStateManagement _stateManagement = default;
     private void Start()
     {
         _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
@@ -41,17 +40,14 @@ public class BossHP : EnemyTakeDamage
         _playTheSEManager = seManager.GetComponent<SEManager>();
         _firstHP = _enemyHP;
         _halfFirstHP = _firstHP / 2;
+        _stateManagement = GetComponent<BossStateManagement>();
     }
 
     private void FixedUpdate()
     {
-        if (_halfFirstHP >= _enemyHP && _canFormChange)
+        if (_halfFirstHP >= _enemyHP && !_secondForm)
         {
-            _canFormChange = false;
-            //_bossMove.ChangeBossForm();
-            //_secondBossMove.ChangeBossForm();
-            _bossMove.enabled = false;
-            _secondBossMove.enabled = true;
+            _secondForm = true;
         }
     }
 

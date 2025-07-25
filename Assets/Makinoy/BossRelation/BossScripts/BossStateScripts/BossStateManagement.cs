@@ -31,9 +31,10 @@ public class BossStateManagement : EnemyMove
 
     protected float _actionCoolTimer = 0;
     protected int[] _bossHPInts = { 6000, 2000, -10000 };
-    private float _enemyToPlayerDistance = 0;
+    internal float _enemyToPlayerDistance = 0;
     private int _bossHPIntsNum = 0;
     private bool _hasTriggeredFall = false;
+    private bool _changed = false;
     private BossHP _bossHP = default;
     private BossAnimeManager _bossAtackAnimeManager = default;
     private BossJumpAtack _jumpAtack = default;
@@ -65,12 +66,17 @@ public class BossStateManagement : EnemyMove
 
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
-
+        
         BossStateChange();
 
+        if (_bossHP._secondForm&& !_changed)
+        {
+            _changed = true;
+            ToBeSecondForm();
+        }
     }
 
-    private void BossStateChange()
+    protected void BossStateChange()
     {
         switch (_currentState)
         {
@@ -146,5 +152,10 @@ public class BossStateManagement : EnemyMove
             case BossState.Stun:
                 break;
         }
+    }
+
+    private void ToBeSecondForm()
+    {
+        _agent._moveSpeed = 15;
     }
 }
