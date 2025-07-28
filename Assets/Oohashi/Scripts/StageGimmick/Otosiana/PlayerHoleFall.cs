@@ -54,7 +54,13 @@ public class PlayerHoleFall : EntityFall
         _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
         StartCoroutine(MoveToRespawnPoint());
-        for (int i = 0; i < 10; i++)
+        int dropCoin = _coinKeep.UseFullSoul;
+        if (_coinKeep.VStock >= 1)
+        {
+            dropCoin = 10;
+            Debug.Log("ƒRƒCƒ“—Ž‚¿‚½" + "–‡");
+        }
+        for (int i = 0; i < dropCoin; i++)
         {
             GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
             coin.GetComponent<BoxCollider2D>().enabled = false;
