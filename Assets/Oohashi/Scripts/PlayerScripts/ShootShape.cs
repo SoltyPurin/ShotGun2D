@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class ShootShape : MonoBehaviour
@@ -28,6 +29,12 @@ public class ShootShape : MonoBehaviour
 
     [SerializeField,Header("メッシュレンダラー")]
     private MeshRenderer _meshRenderer = default;
+
+    [SerializeField,Header("光るアニメーター")]
+    private Animator _animator = default;
+
+    //最大チャージ一回だけを判定
+    private bool _isOnceMaterialFlash = false;
 
     private Vector3[] _vertices = new Vector3[3];
 
@@ -70,6 +77,7 @@ public class ShootShape : MonoBehaviour
         _innerMesh = new Mesh();
     }
 
+
     private void Update()
     {
         if(_playerState.PlayerState == PlayerState.Ultimate)
@@ -80,7 +88,7 @@ public class ShootShape : MonoBehaviour
         float blueValue = Mathf.Lerp(MAXBLUEVALUE, 0, _overHeat.ComplementValue);
         float greenValue = Mathf.Lerp(MAXGREENVALUE, 0, _overHeat.ComplementValue);
 
-        _lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue, 255);
+        //_lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue,20);
 
 
         _lenderer.startWidth = 0.1f;//線の幅
@@ -97,12 +105,20 @@ public class ShootShape : MonoBehaviour
         {
             //大小のピンポン
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.ViewAngle / 2));
+            if (!_isOnceMaterialFlash)
+            {
+                _isOnceMaterialFlash = true;
+
+                _animator.SetTrigger("Flash");
+
+            }
 
         }
         else
         {
             //徐々に横幅を変える
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
+            _isOnceMaterialFlash = false;
         }
 
 
@@ -149,6 +165,16 @@ public class ShootShape : MonoBehaviour
         _meshRenderer.sharedMaterial = _innerMaterial;
 
         _meshFilter.sharedMesh = _innerMesh;
+
+    }
+    
+    private IEnumerator ReturnMaterial()
+    {
+        yield return new WaitForSeconds(0.5f);
+        Color32 color = _innerMaterial.color;
+        color.a = 20; 
+        _innerMaterial.color = color;
+
     }
 
     public void UltShape(Vector3 direction)
