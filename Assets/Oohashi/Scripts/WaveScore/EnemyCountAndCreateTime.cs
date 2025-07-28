@@ -149,6 +149,8 @@ public class EnemyCountAndCreateTime : MonoBehaviour
             _playerDamage.ResetDamageCount();
 
         _scoreData.SetScore(_timeRank, _damageRank, _comboRank);
+
+        _initWaveTime = 0;
     }
 
 }

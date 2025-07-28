@@ -79,7 +79,6 @@ public class ArmorMove : EnemyMove
     }
     private void FixedUpdate()
     {
-        Debug.Log(_initState);
         switch (_initState)
         {
             case ArmorState.Stop:

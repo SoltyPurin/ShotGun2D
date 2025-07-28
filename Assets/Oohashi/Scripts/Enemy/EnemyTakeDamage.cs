@@ -151,8 +151,8 @@ public class EnemyTakeDamage : MonoBehaviour
             if (counter != null && this.gameObject.activeInHierarchy)
             {
                 counter.ComboPlus();
-                //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
-                yield return new WaitForSeconds(2);
+                //落下のアニメーション再生が終わるまで待つ
+                yield return new WaitForSeconds(1.8f);
                 _playTheSEManager.PlayMoneyDropSound();
                 _coinKeep.AdditionCoin();
                 Instantiate(_deathObject, transform.position, Quaternion.identity);

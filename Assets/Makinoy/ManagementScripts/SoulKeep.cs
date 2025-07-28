@@ -11,6 +11,9 @@ public class SoulKeep : MonoBehaviour
     [SerializeField, Header("VStockの所持上限")]
     private const int VSTOCK_LIMIT = 3;
 
+    //vストックが3つあるかどうかを判断する
+    private bool _isVStockMax = false;
+
 
     private const int ONE_VSTOCK_NEED_SOUL = 10; //Vストックが1つ溜まるのに必要なソウルの数
     private int _initPossesionSoul = 0;
@@ -53,12 +56,27 @@ public class SoulKeep : MonoBehaviour
             _vStock = Mathf.Clamp(_vStock, 0, VSTOCK_LIMIT);
             _initPossesionSoul = 0;
         }
+        if(_vStock <= VSTOCK_LIMIT)
+        {
+            _isVStockMax = false;
+        }
+        else
+        {
+            _isVStockMax = true;
+        }
     }
 
     public void AdditionCoin()
     {
-
+        if (!_isVStockMax)
+        {
             _initPossesionSoul++;
+        }
+        else
+        {
+            _initPossesionSoul++;
+            _initPossesionSoul = Mathf.Clamp(_initPossesionSoul, 0, 9);
+        }
     }
 
     public void ReduceCoin()
@@ -93,8 +111,8 @@ public class SoulKeep : MonoBehaviour
     public void UseUltimate()
     {
 
-        _initPossesionSoul -= ONE_VSTOCK_NEED_SOUL;
-        if(_initPossesionSoul < ONE_VSTOCK_NEED_SOUL && _stateManager.PlayerState == PlayerState.Ultimate)
+        _vStock--;
+        if(_vStock <=0 && _stateManager.PlayerState == PlayerState.Ultimate)
         {
             _stateManager.NormalState();
             _changeState.UltimateActive = false;

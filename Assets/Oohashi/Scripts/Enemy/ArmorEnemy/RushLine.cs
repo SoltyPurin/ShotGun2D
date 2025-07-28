@@ -61,7 +61,8 @@ public class RushLine : MonoBehaviour
         switch (_armorMove.InitState)
         {
             case ArmorState.Stop:
-
+                transform.localPosition = Vector3.zero;
+                _meshRenderer.enabled = false;
                 break;
 
             case ArmorState.Rotate:

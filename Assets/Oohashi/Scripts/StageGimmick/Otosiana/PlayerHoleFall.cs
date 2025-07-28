@@ -10,7 +10,7 @@ public class PlayerHoleFall : EntityFall
     [SerializeField] private PlayerStateManager _playerStateManager = default;
     [SerializeField] private GameObject _playerObject = default;
     [SerializeField] private GameObject _playerImage = default;
-    private readonly string HOLETAGNAME = "Hole";
+    [SerializeField] private GameObject _dropCoinObject = default;
     [SerializeField, Header("リジッドボディを取得")]
     private Rigidbody2D _rigidbody2D = default;
     [SerializeField, Header("ショットガンの吹き飛び")]
@@ -46,7 +46,6 @@ public class PlayerHoleFall : EntityFall
     /// </summary>
     public override void Fall()
     {
-        //FallMethod();
         _rigidbody2D.simulated = false;
         _seManager.PlayDropSound();
         _knockBack.Fall();
@@ -55,6 +54,16 @@ public class PlayerHoleFall : EntityFall
         _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
         StartCoroutine(MoveToRespawnPoint());
+        for (int i = 0; i < 10; i++)
+        {
+            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            coin.GetComponent<BoxCollider2D>().enabled = false;
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if (moveCoin != null)
+            {
+                moveCoin.MoveStart();
+            }
+        }
 
     }
 }

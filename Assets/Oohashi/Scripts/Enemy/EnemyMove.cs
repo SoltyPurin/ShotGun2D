@@ -68,11 +68,6 @@ public class EnemyMove : MonoBehaviour
         {
             return;
         }
-        //プレイヤーが落下中はつられて落ちないように早期リターン
-        if(_playerStateManager.PlayerState == PlayerState.Fall)
-        {
-            return;
-        }
         Moving();//移動のメソッド呼び出し
     }
 
@@ -82,7 +77,8 @@ public class EnemyMove : MonoBehaviour
         {
             return;
         }
-        _agent.destination = _target.position; //agentの目的地をtargetの座標にする
+
+            _agent.destination = _target.position; //agentの目的地をtargetの座標にする
 
     }
 }

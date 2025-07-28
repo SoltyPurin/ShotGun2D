@@ -573,8 +573,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1492867991441486744}
   - component: {fileID: 6609869331133131880}
+  - component: {fileID: 2040394349023934675}
   - component: {fileID: 8985418835486967215}
-  - component: {fileID: 8913047580895883711}
   - component: {fileID: 4996883208768088244}
   - component: {fileID: 3888335493632561743}
   - component: {fileID: 4587969157990157101}
@@ -584,6 +584,7 @@ GameObject:
   - component: {fileID: 3404136061313684123}
   - component: {fileID: 931617744319414066}
   - component: {fileID: 688122199573398117}
+  - component: {fileID: 7797040116908329731}
   m_Layer: 6
   m_Name: CockRoach
   m_TagString: Enemy
@@ -625,23 +626,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 5
   _keepDistance: 0
---- !u!114 &8985418835486967215
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6051647038802059879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1e1365c95c720d438b6bd9f95d5e04b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemyMove: {fileID: 6609869331133131880}
-  _minForce: 20
-  _forceMultiplier: 5
-  _decelerationValue: 0.5
---- !u!114 &8913047580895883711
+--- !u!114 &2040394349023934675
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -660,10 +645,25 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 6609869331133131880}
   _hpUI: {fileID: 8992606518701216231}
-  _playerCoinDrop: {fileID: 0}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
-  _damageAnimator: {fileID: 6276495482927192508}
+  _damageAnimator: {fileID: 1121624883477907252}
   _damageMaterial: {fileID: 5345539763795548001}
+--- !u!114 &8985418835486967215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051647038802059879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1e1365c95c720d438b6bd9f95d5e04b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyMove: {fileID: 6609869331133131880}
+  _minForce: 20
+  _forceMultiplier: 5
+  _decelerationValue: 0.5
 --- !u!114 &4996883208768088244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -775,7 +775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyKnockBack: {fileID: 8985418835486967215}
-  _takeDamage: {fileID: 8913047580895883711}
+  _takeDamage: {fileID: 2040394349023934675}
 --- !u!114 &7764130131698300351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -812,7 +812,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 3888335493632561743}
-  _enemyTakeDamage: {fileID: 8913047580895883711}
+  _enemyTakeDamage: {fileID: 0}
 --- !u!114 &931617744319414066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -840,6 +840,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sprite: {fileID: 1978972821491169227}
+--- !u!114 &7797040116908329731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051647038802059879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6cab3b03ecebf4bbb10469fd71e009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
 --- !u!1 &7068806518739624090
 GameObject:
   m_ObjectHideFlags: 0
@@ -1096,10 +1109,5 @@ PrefabInstance:
 --- !u!4 &1750830451496522446 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3583973466752442633, guid: a81cf958c12b04b42b109b31ddd926cb, type: 3}
-  m_PrefabInstance: {fileID: 3022170324613952455}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &6276495482927192508 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 9145245717503109755, guid: a81cf958c12b04b42b109b31ddd926cb, type: 3}
   m_PrefabInstance: {fileID: 3022170324613952455}
   m_PrefabAsset: {fileID: 0}
