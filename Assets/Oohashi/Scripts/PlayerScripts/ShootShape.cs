@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class ShootShape : MonoBehaviour
@@ -32,6 +33,9 @@ public class ShootShape : MonoBehaviour
 
     [SerializeField,Header("光るアニメーター")]
     private Animator _animator = default;
+
+    [SerializeField, Header("光らせる時間")]
+    private float _flashTime = 0.05f;
 
     //最大チャージ一回だけを判定
     private bool _isOnceMaterialFlash = false;
@@ -110,12 +114,14 @@ public class ShootShape : MonoBehaviour
                 _isOnceMaterialFlash = true;
 
                 _animator.SetTrigger("Flash");
+                StartCoroutine(ReturnMaterial());
 
             }
 
         }
         else
         {
+            _isOnceMaterialFlash = false;
             //徐々に横幅を変える
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
             _isOnceMaterialFlash = false;
@@ -168,12 +174,15 @@ public class ShootShape : MonoBehaviour
 
     }
     
+    /// <summary>
+    /// 照準の塗りつぶしを解除
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator ReturnMaterial()
     {
-        yield return new WaitForSeconds(0.5f);
-        Color32 color = _innerMaterial.color;
-        color.a = 20; 
-        _innerMaterial.color = color;
+        yield return new WaitForSeconds(_flashTime);
+        _animator.ResetTrigger("Flash");
+        _animator.SetTrigger("Return");
 
     }
 
