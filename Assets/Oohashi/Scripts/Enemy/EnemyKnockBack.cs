@@ -64,6 +64,12 @@ public class EnemyKnockBack : MonoBehaviour
         _force = 0;
     }
 
+    public void CollisionWall()
+    {
+        _force = 0;
+
+    }
+
     /// <summary>
     /// ノックバックするメソッド
     /// </summary>
