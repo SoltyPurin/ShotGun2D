@@ -11,7 +11,9 @@ public class PlayerKnockBack : MonoBehaviour
     [SerializeField] private PlayerMove _playerMove = default;
 
     [SerializeField, Header("ステートを特定するスクリプト")]
-    private PlayerStateManager _playerState = default;   
+    private PlayerStateManager _playerState = default;
+
+    private Rigidbody2D _rigidBody = default;
 
     private bool _isKnockBacking = false; //ノックバック中か
 
@@ -27,6 +29,11 @@ public class PlayerKnockBack : MonoBehaviour
     public bool IsInputLeftStick
     {
         set { _isInputLeftStick = value; }
+    }
+
+    private void Start()
+    {
+        _rigidBody = GetComponent<Rigidbody2D>();
     }
 
     public void SetDirection(Vector3 direction,float chargeTime)
@@ -67,6 +74,7 @@ public class PlayerKnockBack : MonoBehaviour
     {
         //見てる方向と反対方向に力を加える
         transform.position += _minusDiretion * _force * Time.fixedDeltaTime;
+        _playerMove.SaveDirection = _minusDiretion * _force;
         switch (_isInputLeftStick)
         {
             case true:

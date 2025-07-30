@@ -8,6 +8,8 @@ public class NavMesh2DAgent : MonoBehaviour
     [SerializeField,Header("どれくらい近づいたら止まるか")]
     private float _stoppingDistance = 0;
 
+    private EnemyMove _enemyMove = default;
+
     [HideInInspector]//常にUnityエディタから非表示
     private Vector2 trace_area = Vector2.zero;
     public Vector2 destination
@@ -19,6 +21,11 @@ public class NavMesh2DAgent : MonoBehaviour
             Trace(transform.position, value);
         }
     }
+
+    private void Start()
+    {
+        _enemyMove = GetComponent<EnemyMove>();
+    }
     public bool SetDestination(Vector2 target)
     {
         destination = target;
@@ -28,6 +35,10 @@ public class NavMesh2DAgent : MonoBehaviour
     private void Trace(Vector2 current, Vector2 target)
     {
         if (Vector2.Distance(current, target) <= _stoppingDistance)
+        {
+            return;
+        }
+        if (_enemyMove.IsFloating)
         {
             return;
         }
