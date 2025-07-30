@@ -11,6 +11,9 @@ public class SoulKeep : MonoBehaviour
     [SerializeField, Header("VStockの所持上限")]
     private const int VSTOCK_LIMIT = 3;
 
+    [SerializeField,Header("ソウルのメーターを表示するスクリプト")]
+    private SoulMeter _soulMeter = default;
+
     //vストックが3つあるかどうかを判断する
     private bool _isVStockMax = false;
 
@@ -55,6 +58,7 @@ public class SoulKeep : MonoBehaviour
             _vStock++;
             _vStock = Mathf.Clamp(_vStock, 0, VSTOCK_LIMIT);
             _initPossesionSoul = 0;
+            _soulMeter.ResetMeter();
         }
         if(_vStock <= VSTOCK_LIMIT)
         {
@@ -71,6 +75,7 @@ public class SoulKeep : MonoBehaviour
         if (!_isVStockMax)
         {
             _initPossesionSoul++;
+            _soulMeter.AddMeter(_initPossesionSoul);
         }
         else
         {
