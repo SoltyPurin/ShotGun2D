@@ -132,6 +132,16 @@ public class InputPlayerShot : MonoBehaviour
         //落下中は早期リターンする
         if (_stateManager.PlayerState == PlayerState.Fall) return;
         //MaxChargeDec();
+        if(Gamepad.current == null)
+        {
+            return;
+        }
+            PadShot();
+
+    }
+
+    private void PadShot()
+    {
         //右トリガーから値を取得
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
         //入力が0.9以上であれば実行判定に移す
@@ -155,7 +165,7 @@ public class InputPlayerShot : MonoBehaviour
                 else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
                 {
                     _initChargeTime = 0;
-                   _canDecChargeValue = false;
+                    _canDecChargeValue = false;
                     //_initMaxChargetTime = 0;
                     //オーバーヒートの値を加算するメソッド実行
                     _overHeat.ShotCountPlus();
@@ -180,7 +190,7 @@ public class InputPlayerShot : MonoBehaviour
                     //マズルフラッシュのアニメーション再生メソッドを実行
                     _muzzleFlashAnimation.PlayTheMuzzleFlash();
                     //銃弾(当たり判定無し)の表示
-                    _bulletPool.ActiveBullet(_playerAiming.Direction, this.transform.position,_chargeTime);
+                    _bulletPool.ActiveBullet(_playerAiming.Direction, this.transform.position, _chargeTime);
                 }
                 break;
 
@@ -204,22 +214,10 @@ public class InputPlayerShot : MonoBehaviour
 
                 break;
 
-                case PlayerState.Fall:
+            case PlayerState.Fall:
                 //落下中はなにもできない
                 break;
         }
-
-
-        //最大チャージ後数秒経過してチャージ値が減るメソッドを呼び出す処理
-        //if(_chargeTime >= 2 && _isPushShootButton)
-        //{
-        //    _initMaxChargetTime += Time.deltaTime;
-        //    if(_initMaxChargetTime >= _parmissionChargeMaxTimeValue)
-        //    {
-        //        Debug.Log("最大チャージ");
-        //        _canDecChargeValue = true;
-        //    }
-        //}
 
     }
 

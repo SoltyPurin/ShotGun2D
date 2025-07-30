@@ -49,6 +49,10 @@ public class PlayerAiming : MonoBehaviour
 
     private void Aiming()
     {
+        if(_gamePad == null)
+        {
+            return;
+        }
         //右スティックの値を代入
         _rightStickInput = _gamePad.rightStick.ReadValue();
         //右スティックの入力値がゼロチェック値よりでかければ実行

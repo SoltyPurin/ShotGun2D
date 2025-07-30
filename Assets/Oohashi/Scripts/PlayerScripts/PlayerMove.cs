@@ -90,6 +90,10 @@ public class PlayerMove : MonoBehaviour
 
     private void Move()
     {
+        if(_gamePad == null)
+        {
+            return;
+        }
         //左スティック取得
         Vector2 input = _gamePad.leftStick.ReadValue();
         //Vector3型に変換
