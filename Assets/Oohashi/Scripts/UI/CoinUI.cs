@@ -6,13 +6,16 @@ using UnityEngine.UI;
 
 public class CoinUI : MonoBehaviour
 {
-    [SerializeField, Header("スクリプト取得")] 
-    private CoinKeep _coinScript = default;
+    [SerializeField, Header("スクリプト取得")]
+    private SoulKeep _coinScript = default;
 
-    [SerializeField, Header("コインのカウンター")] 
+    [SerializeField, Header("コインのカウンター")]
     private Text _coinText = default;
 
-    [SerializeField, Header("ウルト発動可能UI")] 
+    [SerializeField, Header("VStockのカウンター")]
+    private Text _stockText = default;
+
+    [SerializeField, Header("ウルト発動可能UI")]
     private GameObject _canUltImage = default;
 
     [SerializeField, Header("スライダー")]
@@ -22,7 +25,7 @@ public class CoinUI : MonoBehaviour
 
     private void Start()
     {
-        foreach (var slider in sliders)
+        foreach (Slider slider in sliders)
         {
             slider.maxValue = NEEDUSEULTIMATECOIN;
         }
@@ -30,8 +33,9 @@ public class CoinUI : MonoBehaviour
 
     private void FixedUpdate()
     {
-        _coinText.text = _coinScript.UsefullCoin.ToString();
-        if(_coinScript.UsefullCoin >= NEEDUSEULTIMATECOIN)
+        _coinText.text = _coinScript.UseFullSoul.ToString();
+        _stockText.text = _coinScript.VStock.ToString();
+        if (_coinScript.UseFullSoul >= NEEDUSEULTIMATECOIN)
         {
             _canUltImage.SetActive(true);
         }
@@ -45,9 +49,10 @@ public class CoinUI : MonoBehaviour
 
     private void ChangeValue()
     {
-        foreach(var slider in sliders)
+        foreach (Slider slider in sliders)
         {
-            slider.value = _coinScript.UsefullCoin;
+            slider.value = _coinScript.UseFullSoul;
         }
     }
+
 }

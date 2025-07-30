@@ -14,7 +14,7 @@ public class Tutorial_4 : TutorialCountUpper
     private State _state = State.Tutorial;
 
     [SerializeField, Header("コイン増量サービス")]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
 
     [SerializeField, Header("敵の数")]
     private int _enemyCount = 0;
@@ -37,7 +37,7 @@ public class Tutorial_4 : TutorialCountUpper
     void Start()
     {
         //各種数値の初期化＋スクリプトの取得
-        _coinKeep = GameObject.FindGameObjectWithTag("Player").GetComponent<CoinKeep>();
+        _coinKeep = GameObject.FindGameObjectWithTag("Player").GetComponent<SoulKeep>();
         _enemyCounter = _enemyCount;
         _timer = 0.0f;
         _slider.maxValue = _enemyCounter;
@@ -50,7 +50,7 @@ public class Tutorial_4 : TutorialCountUpper
         switch (_state)
         {
             case State.Tutorial:
-                if(_coinKeep.UsefullCoin < 10)
+                if(_coinKeep.UseFullSoul < 10)
                 {
                     _coinKeep.AdditionCoin();
                 }

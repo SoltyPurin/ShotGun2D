@@ -5,9 +5,6 @@ using UnityEngine;
 
 public class EnemyCountAndCreateTime : MonoBehaviour
 {
-    [SerializeField, Header("ウェーブマネージャー")]
-    private WaveUIManager _waveUIManager = default;
-
     [SerializeField, Header("プレイヤーの被弾スクリプト")]
     private PlayerDamageKnockBack _playerDamage = default;
 
@@ -22,6 +19,11 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     [SerializeField, Header("スコアデータ")]
     private ScoreData _scoreData = default;
+
+    [SerializeField,Header("コンボのS判定を出すときに乗算する数字")]
+    private float _comboSMultiplier = 0.7f;
+    [SerializeField, Header("コンボのA判定を出すときに乗算する数字")]
+    private float _comboAMultiplier = 0.4f;
 
     //そのウェーブの被弾回数の基準
     private float _baseRankDamage = 0;
@@ -58,10 +60,14 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //コンボのランクを入れる
     private int _comboRank = 0;
 
+    private int _enemyCount = 0;
+
 
     public void EnemyCount(int count,int difficulty)
     {
         _baseTime = count * _expectedClearTime * difficulty;
+        
+        _enemyCount = count;
 
         _sRankTime = _baseTime * 0.3f;
 
@@ -122,15 +128,17 @@ public class EnemyCountAndCreateTime : MonoBehaviour
             _damageRank = BRANK;
         }
 
-        _comboValue = _comboCounter.DeathCounter;
-        int sCombo = (int)Mathf.Floor(_comboValue / 0.7f);
-        int aCombo = (int)Mathf.Floor(_comboValue / 0.4f);
 
-        if(_comboValue >= sCombo)
+        _comboValue = _comboCounter.DeathCounter;
+
+        float sThreshold = _enemyCount * _comboSMultiplier;
+        float aThreshold = _enemyCount * _comboAMultiplier;
+
+        if (_comboValue >= sThreshold)
         {
             _comboRank = SRANK;
         }
-        else if (_comboValue >= aCombo)
+        else if (_comboValue >= aThreshold)
         {
             _comboRank = ARANK;
         }
@@ -138,10 +146,11 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         {
             _comboRank = BRANK;
         }
-        _playerDamage.ResetDamageCount();
+            _playerDamage.ResetDamageCount();
 
         _scoreData.SetScore(_timeRank, _damageRank, _comboRank);
 
+        _initWaveTime = 0;
     }
 
 }

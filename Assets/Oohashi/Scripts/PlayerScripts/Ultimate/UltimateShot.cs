@@ -9,7 +9,7 @@ public class UltimateShot : MonoBehaviour
     [SerializeField,Header("狙ってる方向のスクリプト")]
     private PlayerAiming _playerAiming = default;
     [SerializeField,Header("所有してるコインのスクリプト")]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
     [SerializeField,Header("プレイヤーのステート")] 
     private PlayerStateManager _stateManager = default;
     [SerializeField,Header("ヒットストップのスクリプト")]

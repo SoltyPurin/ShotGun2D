@@ -117,7 +117,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9051386027695066225}
   - component: {fileID: 9118240062128797120}
-  - component: {fileID: 4447176491179510263}
+  - component: {fileID: 9012588523451778374}
   - component: {fileID: 5721305426698585824}
   - component: {fileID: 580824177659037380}
   - component: {fileID: 6668849836135156640}
@@ -174,7 +174,7 @@ MonoBehaviour:
   - {fileID: 7256754549358920131, guid: ff4a2ca87682717429a58049636dc4bc, type: 3}
   _enemyPopTime: 10
   _enemyPopPos: 7
---- !u!114 &4447176491179510263
+--- !u!114 &9012588523451778374
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -183,21 +183,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 1703492488744440557}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06406e26251977e449047a4b2e1a574f, type: 3}
+  m_Script: {fileID: 11500000, guid: 44a3ca6b0177c894085fa8bd1aeec928, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 6
+  _moveSpeed: 5
   _keepDistance: 0
-  _bossAnimator: {fileID: 1578664423539786961}
-  _needApproachDistance: 6
-  _jumpAttackDistance: 10
+  _bossAnimator: {fileID: 0}
+  _needApproachDistance: 7
+  _jumpAttackDistance: 5
   _bulletObject:
-  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  _shotCoolTime: 2
-  _secondBossMOve: {fileID: 5721305426698585824}
-  _circleCollider2D: {fileID: 7728338758008227328}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _shockWave: {fileID: 0}
+  _specialMoveBullet: {fileID: 0}
+  _shotCoolTime: 1
+  _circleCollider2D: {fileID: 0}
+  _maxAngle: 60
+  _bossHPInts: 70170000d0070000
+  _jumpAttackCoolTime: 3
 --- !u!114 &5721305426698585824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223,9 +227,13 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  _shockWave: {fileID: 0}
+  _specialMoveBullet: {fileID: 0}
   _shotCoolTime: 0.5
-  _secondBossMOve: {fileID: 5721305426698585824}
   _circleCollider2D: {fileID: 7728338758008227328}
+  _maxAngle: 60
+  _bossHPInts: 70170000d0070000
+  _jumpAttackCoolTime: 3
   _attackAngle:
   - 0
   - 15
@@ -252,15 +260,16 @@ MonoBehaviour:
   _minDamage: 200
   _explosionMultiplier: 500
   _deathTimeMultiplier: 2.5
-  _enemyMove: {fileID: 4447176491179510263}
+  _enemyMove: {fileID: 0}
   _hpUI: {fileID: 0}
+  _playerCoinDrop: {fileID: 0}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 3464389760425374773}
   _ultMultiplier: 1500
   _fallDamage: 1000
   _stoneDamage: 700
   _collider: {fileID: 7728338758008227328}
-  _bossMove: {fileID: 4447176491179510263}
+  _bossMove: {fileID: 0}
   _secondBossMove: {fileID: 5721305426698585824}
 --- !u!50 &6668849836135156640
 Rigidbody2D:
@@ -314,9 +323,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1e1365c95c720d438b6bd9f95d5e04b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyMove: {fileID: 4447176491179510263}
+  _enemyMove: {fileID: 0}
   _minForce: 20
   _forceMultiplier: 5
+  _decelerationValue: 0.5
 --- !u!114 &4278444244154415232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329,10 +339,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16791523663a1304abc5c08865a0a9bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyMove: {fileID: 4447176491179510263}
+  _enemyMove: {fileID: 0}
   _minForce: 20
   _forceMultiplier: 5
-  _firstBossMove: {fileID: 4447176491179510263}
+  _decelerationValue: 0.5
+  _firstBossMove: {fileID: 0}
   _secondBossMove: {fileID: 5721305426698585824}
 --- !u!114 &5108000403101461144
 MonoBehaviour:
@@ -353,7 +364,7 @@ MonoBehaviour:
   - {fileID: 7391382803303381127}
   - {fileID: 3384594515565158601}
   _spriteCanvas: {fileID: 0}
-  _enemyMove: {fileID: 4447176491179510263}
+  _enemyMove: {fileID: 0}
   _spawnTime: 2
   _enableColliderTime: 1
   _state: 0
@@ -372,6 +383,7 @@ MonoBehaviour:
   _animator: {fileID: 1851880423385653274}
   _enemyTakeDamage: {fileID: 580824177659037380}
   _returnAnim: {fileID: 1578664423539786961}
+  _armorMove: {fileID: 0}
 --- !u!114 &7741206326258340668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -766,7 +778,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b7d02467d35ef4418bbd0749c533dd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bossMove: {fileID: 4447176491179510263}
+  _bossMove: {fileID: 0}
   _secondBossMove: {fileID: 5721305426698585824}
   _bossCollider: {fileID: 7728338758008227328}
 --- !u!1 &7376511305332419346

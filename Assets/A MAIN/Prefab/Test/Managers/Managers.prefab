@@ -187,15 +187,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _transitionInterval
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _waveList.Array.size
-      value: 8
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _bossTransitionInterval
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: _sceneTransitionManager
@@ -204,31 +204,31 @@ PrefabInstance:
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[0]'
       value: 
-      objectReference: {fileID: 4488695613238839114, guid: 385647f334569e5448ebe30220d5bce4, type: 3}
+      objectReference: {fileID: 8040145471762432446, guid: 82d0852d80de370419d93eac52414340, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[1]'
       value: 
-      objectReference: {fileID: 4345024845493737114, guid: d3816541995e5124d8913655ac1f0c11, type: 3}
+      objectReference: {fileID: 6712552373652446869, guid: ddff69f67b80c1948b9a6ad1de36d461, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[2]'
       value: 
-      objectReference: {fileID: 4518593156009070897, guid: bb861ec7ba9e1a5438bab194c85f2201, type: 3}
+      objectReference: {fileID: 1777896031348892627, guid: f0042650bf5292e439355bfb4160ee9a, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[3]'
       value: 
-      objectReference: {fileID: 1777896031348892627, guid: 08fa0d9a19e7a114a9d378c753341b24, type: 3}
+      objectReference: {fileID: 7007337045382877353, guid: d98d537adc79f674b81582b3f60986b1, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[4]'
       value: 
-      objectReference: {fileID: 7007337045382877353, guid: d98d537adc79f674b81582b3f60986b1, type: 3}
+      objectReference: {fileID: 232265274260777928, guid: 541a83ab4b5bc7f40bf5df2656a541e1, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[5]'
       value: 
-      objectReference: {fileID: 5239215953190140021, guid: 05d0a41221404eb47b69d88b33db7bc4, type: 3}
+      objectReference: {fileID: 798049783679337448, guid: a8b36df4a4a656441978eff0d8c311ef, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[6]'
       value: 
-      objectReference: {fileID: 3851272922397923193, guid: d925b15ecfd43a94f983872b8678280f, type: 3}
+      objectReference: {fileID: 6830500197335345985, guid: 25f2d5e8eaa1ef44d8d99cb5a69b9813, type: 3}
     - target: {fileID: 4857914789793552881, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: '_waveList.Array.data[7]'
       value: 
@@ -236,6 +236,14 @@ PrefabInstance:
     - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       propertyPath: m_Name
       value: WaveManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: m_TagString
+      value: WaveManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071517967618440093, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      propertyPath: _waveTexts.Array.size
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -583,6 +591,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7863666968594424861}
     m_Modifications:
+    - target: {fileID: 2863237539367109888, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3603691758159452518, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 6147555179690524133, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
       propertyPath: _breakStoneParticle
       value: 
@@ -661,6 +677,10 @@ PrefabInstance:
     - target: {fileID: 790976077786937445, guid: a7c3399fc335a2949a519dff917fbeb2, type: 3}
       propertyPath: m_Name
       value: StartManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3030271492308043136, guid: a7c3399fc335a2949a519dff917fbeb2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7133521802905253743, guid: a7c3399fc335a2949a519dff917fbeb2, type: 3}
       propertyPath: m_LocalPosition.x

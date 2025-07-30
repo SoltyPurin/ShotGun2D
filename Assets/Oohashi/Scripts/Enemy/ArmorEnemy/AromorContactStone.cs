@@ -65,7 +65,5 @@ public class AromorContactStone : EnemyContactStone
             //ç€E
             Destroy(collision.gameObject);
         }
-        //ÅI“I‚Éç€E
-        Destroy(collision.gameObject);
     }
 }

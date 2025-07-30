@@ -42,6 +42,11 @@ public class EnemyKnockBack : MonoBehaviour
         _canKnockBack = true;
     }
 
+    public void SetWarpDirection(Vector2 direction)
+    {
+        _blowAwayDirection = direction;
+    }
+
     private void FixedUpdate()
     {
         //ノックバック中だったら処理しない
@@ -57,6 +62,12 @@ public class EnemyKnockBack : MonoBehaviour
     public virtual void Fall()
     {
         _force = 0;
+    }
+
+    public void CollisionWall()
+    {
+        _force = 0;
+
     }
 
     /// <summary>

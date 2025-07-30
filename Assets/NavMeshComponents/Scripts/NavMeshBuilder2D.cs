@@ -48,6 +48,11 @@ public class NavMeshBuilder2D : MonoBehaviour
 #endif
         if (shouldUpdate)
             RebuildNavmesh(updateAsync);
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            GetComponent<NavMeshBuilder2D>().RebuildNavmesh(false);
+        }
     }
 
     private void FixedUpdate()
@@ -63,11 +68,11 @@ public class NavMeshBuilder2D : MonoBehaviour
 
         buildOperation = null;
 
-        var totalBounds = new Bounds();
+        Bounds totalBounds = new Bounds();
         NavMeshSourceTag2D.Collect(ref buildSources, ref totalBounds);
-        var buildSettings = NavMesh.GetSettingsByID(0);
-        var totalBoundsReversed = new Bounds(Plane2DRotationInverse * totalBounds.center, Plane2DRotationInverse * totalBounds.size); // We need to reverse the rotation that's going to be used for baking to get proper bounds
-        var buildBounds = new Bounds(Vector3.zero, Vector3.one * float.MaxValue); //Using enclosing and empty bounds is bugged at the moment - use arbitrarily big one 
+        NavMeshBuildSettings buildSettings = NavMesh.GetSettingsByID(0);
+        Bounds totalBoundsReversed = new Bounds(Plane2DRotationInverse * totalBounds.center, Plane2DRotationInverse * totalBounds.size); // We need to reverse the rotation that's going to be used for baking to get proper bounds
+        Bounds buildBounds = new Bounds(Vector3.zero, Vector3.one * float.MaxValue); //Using enclosing and empty bounds is bugged at the moment - use arbitrarily big one 
         if (!data)
         {
             data = NavMeshBuilder.BuildNavMeshData(buildSettings, buildSources, buildBounds, totalBounds.center, Plane2DRotation);

@@ -6,11 +6,11 @@ public class PlayerHoleFall : EntityFall
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField] private Animator _animator;
-    [SerializeField] private CoinKeep _coinKeep = default;
+    [SerializeField] private SoulKeep _coinKeep = default;
     [SerializeField] private PlayerStateManager _playerStateManager = default;
     [SerializeField] private GameObject _playerObject = default;
     [SerializeField] private GameObject _playerImage = default;
-    private readonly string HOLETAGNAME = "Hole";
+    [SerializeField] private GameObject _dropCoinObject = default;
     [SerializeField, Header("リジッドボディを取得")]
     private Rigidbody2D _rigidbody2D = default;
     [SerializeField, Header("ショットガンの吹き飛び")]
@@ -19,6 +19,8 @@ public class PlayerHoleFall : EntityFall
     private PlayerDamageKnockBack _damageKnockBack = default;
     [SerializeField, Header("SEマネージャー")]
     private SEManager _seManager = default;
+    [SerializeField, Header("リスポーンのスクリプト")]
+    private PlayerRespawn _respawn = default;
 
     //---アニメーターのトリガー---//
     private readonly string FALLTRIGGER = "Fall";
@@ -32,11 +34,10 @@ public class PlayerHoleFall : EntityFall
     private IEnumerator MoveToRespawnPoint()
     {
         transform.SetParent(null);
-        yield return new WaitForSeconds(1.5f);
-        //_animator.ResetTrigger(FALLTRIGGER);
+        yield return new WaitForSeconds(1.8f);
         _rigidbody2D.simulated = true;
         _damageKnockBack.ResetForce();
-        _playerObject.transform.position = new Vector3(0, 0);
+        _respawn.Respawn();
         _playerStateManager.NormalState();
     }
 
@@ -45,7 +46,6 @@ public class PlayerHoleFall : EntityFall
     /// </summary>
     public override void Fall()
     {
-        //FallMethod();
         _rigidbody2D.simulated = false;
         _seManager.PlayDropSound();
         _knockBack.Fall();
@@ -54,6 +54,22 @@ public class PlayerHoleFall : EntityFall
         _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
         StartCoroutine(MoveToRespawnPoint());
+        int dropCoin = _coinKeep.UseFullSoul;
+        if (_coinKeep.VStock >= 1)
+        {
+            dropCoin = 10;
+            Debug.Log("コイン落ちた" + "枚");
+        }
+        for (int i = 0; i < dropCoin; i++)
+        {
+            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            coin.GetComponent<BoxCollider2D>().enabled = false;
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if (moveCoin != null)
+            {
+                moveCoin.MoveStart();
+            }
+        }
 
     }
 }

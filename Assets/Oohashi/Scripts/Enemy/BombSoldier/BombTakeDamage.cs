@@ -38,6 +38,9 @@ public class BombTakeDamage : EnemyTakeDamage
         _isDead = true;
         float timeLeftUntilDeath = chargeTime / _deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
+        //コンボカウンターにプラス
+        counter.ComboPlus();
         yield return new WaitForSeconds(timeLeftUntilDeath);
         _bombProtocol.BombCircleCheck();
         _playTheSEManager.PlayMoneyDropSound();

@@ -22,7 +22,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField,Header("レバブルのスクリプト")] 
     private ControllerVibelation _viblration = default;
     [SerializeField,Header("コインのスクリプト")]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
 
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
@@ -30,6 +30,16 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private DamageVignett _damageVignette = default;
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
+    private ScoreData _scoreData = default;
+
+    private PlayerCoinDrop _coinDrop = default;
+    private SoulKeep _soul = default;
+
+    [SerializeField, Header("プレイヤーのアニメ管理")]
+    private PlayerAnimation _playerAnim = default;
+
+    [SerializeField, Header("ダメージを食らったときに落とすコイン")]
+    private GameObject _dropCoinObject = default;
 
     //被弾回数
     private int _damageCount = 0;
@@ -52,6 +62,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private readonly string MIRRORBULLETTAGNAME = "MirrorBullet"; //反射弾のタグの名前
     private readonly string MEDIUMARMORTAGNAME = "MediumArmor";//中ボスのタグの名前
     private readonly string HPSPRITETAGNAME = "HPSprite"; //HPのスプライト管理するタグの名前
+    private readonly string SCOREDATA = "WaveScore";
 
     //HPのスプライト
     private HPSprite _hpSprite = default;
@@ -65,6 +76,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //タグで探して登録
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
+        _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
+        _coinDrop = GetComponent<PlayerCoinDrop>();
+        _soul = GetComponent<SoulKeep>();
         _originForce = _force; //最初のforceを保存
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -81,7 +95,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             //落とし穴を親オブジェクトとしてそこの場所に位置を移動
             transform.SetParent(collision.gameObject.transform);
-            transform.localPosition = new Vector3(0, 0, 0);
             //ダメージ演出のコルーチンを呼び出す
             StartCoroutine(DamagePerformance());
         }
@@ -129,7 +142,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <returns>無敵時間待ってから無敵解除</returns>
     public IEnumerator DamagePerformance()
     {
-        Debug.Log("ダメージパフォーマンス");
         //金を落とす音とダメージ音を再生
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
@@ -139,16 +151,67 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _hpSprite.ReduceHP();
         //被弾回数をプラス
         _damageCount++;
+        _scoreData.TakeDamageCountPlus();
+        int ultSoul = _soul.VStock;
+        int soul = _soul.UseFullSoul;
+
+        int dropCoinCount = 0;
+
+        if(ultSoul >= 1)
+        {
+            if(soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+            else
+            {
+                dropCoinCount = 10;
+            }
+        }
+        else
+        {
+            if(soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+        }
+
+        _coinDrop.CoinDrop(dropCoinCount);
+        for (int i = 0; i < dropCoinCount; i++)
+        {
+            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            coin.GetComponent<BoxCollider2D>().enabled = false;
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if (moveCoin != null)
+            {
+                moveCoin.MoveStart();
+            }
+        }
+
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;
     }
+    /// <summary>
+    /// 壁にぶつかった時に力を0にする
+    /// </summary>
+    public void CollisionWall()
+    {
+        _force = 0;
+    }
 
+    /// <summary>
+    /// 被弾回数をリセット
+    /// </summary>
     public void ResetDamageCount()
     {
         _damageCount = 0;
     }
 
+    public void SetWarpDirection(Vector2 direction)
+    {
+        _contactNormal = direction;
+    }
     /// <summary>
     /// 爆発でノックバックするスクリプト
     /// </summary>
@@ -225,6 +288,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ノックバック中だったら処理
         if (_isKnockBacking)
         {
+            _playerAnim.KnockBack();
             //吹き飛び方向に移動させる
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
             //ステートをダメージノックバックにする
@@ -234,6 +298,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
             //吹き飛びが0以下になったら実行
             if (_force <= 0)
             {
+                _playerAnim.Wait();
                 //力を最初のやつにリセット
                 _force = _originForce;
                 //ノックバックのフラグをOFFにする
@@ -242,7 +307,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
                 if (_oldState == PlayerState.Ultimate)
                 {
                     //所有してるコインがウルトの必要枚数を下回ってるかどうか確認
-                    if (_coinKeep.UsefullCoin < _coinKeep.NeedUseUltimateCoin)
+                    if (_coinKeep.UseFullSoul < _coinKeep.NeedUseUltimateCoin)
                     {
                         //ステートをノーマルに変更
                         _playerState.NormalState();

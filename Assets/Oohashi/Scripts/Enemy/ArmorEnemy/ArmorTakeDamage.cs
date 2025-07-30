@@ -44,6 +44,7 @@ public class ArmorTakeDamage : EnemyTakeDamage
             _damage = chargeTime * _damageMultiplier;
             _damage = Mathf.Max(_damage, _minDamage);
             _damageAnimator.SetTrigger("Damage");
+            _damageMaterial.Damage();
             
         }
         //hp‚©‚çƒ_ƒ[ƒW•ªˆø‚­

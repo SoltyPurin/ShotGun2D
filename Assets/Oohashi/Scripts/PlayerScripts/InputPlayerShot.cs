@@ -25,7 +25,7 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField,Header("ウルトのスクリプト")]
     private UltimateShot _ultShot = default;
     [SerializeField,Header("コインを管理するスクリプト")]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
     [SerializeField,Header("プレイヤーのステートを管理")]
     private PlayerStateManager _stateManager = default;
     [SerializeField,Header("銃弾のプール")]
@@ -168,12 +168,10 @@ public class InputPlayerShot : MonoBehaviour
                         _knockBackScriput.SetDirection(_playerAiming.Direction, _criticalKnockBackValue);
                         _hitstop.CriticalHitStopMethod();
                         _bloom.UseCritical();
-                        Debug.Log("クリティカル発生");
                     }
                     else
                     {
                         _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
-                        Debug.Log("ノットクリティカル");
                     }
                     //当たり判定上の敵にダメージを与えるメソッドを実行
                     _shootRange.ShotgunHitCheck(_chargeTime);

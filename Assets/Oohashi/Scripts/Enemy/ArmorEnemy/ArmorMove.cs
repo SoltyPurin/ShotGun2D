@@ -27,6 +27,10 @@ public class ArmorMove : EnemyMove
     }
     [SerializeField, Header("“Ëi‚·‚éŠÔ")]
     private float _rushTime = 2;
+    public float RushTime
+    {
+        get { return _rushTime; }
+    }
     [SerializeField, Header("“ËŒ‚‚·‚é‚Ü‚Å‚Ì‘Ò‹@ŠÔ")]
     private float _waitLimitTime = 5;
     public float WaitLimitTime
