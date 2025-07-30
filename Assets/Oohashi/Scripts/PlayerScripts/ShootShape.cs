@@ -34,9 +34,6 @@ public class ShootShape : MonoBehaviour
     [SerializeField,Header("光るアニメーター")]
     private Animator _animator = default;
 
-    [SerializeField, Header("光らせる時間")]
-    private float _flashTime = 0.05f;
-
     //最大チャージ一回だけを判定
     private bool _isOnceMaterialFlash = false;
 
@@ -173,18 +170,6 @@ public class ShootShape : MonoBehaviour
         _meshFilter.sharedMesh = _innerMesh;
 
     }
-    
-    /// <summary>
-    /// 照準の塗りつぶしを解除
-    /// </summary>
-    /// <returns></returns>
-    //private IEnumerator ReturnMaterial()
-    //{
-    //    yield return new WaitForSeconds(_flashTime);
-    //    _animator.ResetTrigger("Flash");
-    //    _animator.SetTrigger("Return");
-
-    //}
 
     public void UltShape(Vector3 direction)
     {
