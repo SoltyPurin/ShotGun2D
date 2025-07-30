@@ -89,7 +89,7 @@ public class ShootShape : MonoBehaviour
         float blueValue = Mathf.Lerp(MAXBLUEVALUE, 0, _overHeat.ComplementValue);
         float greenValue = Mathf.Lerp(MAXGREENVALUE, 0, _overHeat.ComplementValue);
 
-        //_lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue,20);
+        _lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue, 255);
 
 
         _lenderer.startWidth = 0.1f;//ê¸ÇÃïù
