@@ -112,19 +112,19 @@ public class ShootShape : MonoBehaviour
             if (!_isOnceMaterialFlash)
             {
                 _isOnceMaterialFlash = true;
-
                 _animator.SetTrigger("Flash");
-                StartCoroutine(ReturnMaterial());
-
             }
 
         }
         else
         {
-            _isOnceMaterialFlash = false;
+            if (_isOnceMaterialFlash)
+            {
+                _isOnceMaterialFlash = false;
+                _animator.SetTrigger("Return");
+            }
             //™X‚É‰¡•‚ğ•Ï‚¦‚é
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
-            _isOnceMaterialFlash = false;
         }
 
 
@@ -178,13 +178,13 @@ public class ShootShape : MonoBehaviour
     /// Æ€‚Ì“h‚è‚Â‚Ô‚µ‚ğ‰ğœ
     /// </summary>
     /// <returns></returns>
-    private IEnumerator ReturnMaterial()
-    {
-        yield return new WaitForSeconds(_flashTime);
-        _animator.ResetTrigger("Flash");
-        _animator.SetTrigger("Return");
+    //private IEnumerator ReturnMaterial()
+    //{
+    //    yield return new WaitForSeconds(_flashTime);
+    //    _animator.ResetTrigger("Flash");
+    //    _animator.SetTrigger("Return");
 
-    }
+    //}
 
     public void UltShape(Vector3 direction)
     {
