@@ -24,8 +24,8 @@ public class TitleFadeOut : MonoBehaviour
     {
         set {  _canFadeStart = value; }
     }
-
-    private readonly string MOVIESCENE_NAME = "MovieScene";
+    [SerializeField,Header("移行するシーンの名前")]
+    private string _moveScene = "MovieScene";
 
     private void Update()
     {
@@ -68,6 +68,6 @@ public class TitleFadeOut : MonoBehaviour
 
         _fadeOutImage.color = new Color(0, 0, 0, 1);
         _fadeOutImage.raycastTarget = true;
-        SceneManager.LoadScene(MOVIESCENE_NAME);
+        SceneManager.LoadScene(_moveScene);
     }
 }

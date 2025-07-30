@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class TitleButtonManager : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class TitleButtonManager : MonoBehaviour
 
     [SerializeField, Header("オプション画面で最初に選択されるボタン")]
     private GameObject _optionFirstSelectButton = default;
+
+    [SerializeField,Header("最初の画面で最初に選択されるボタン")]
+    private GameObject _firstTitleSelectButton = default;
+
     public void GameStart()
     {
         _moveScene.LoadHonpen();
@@ -24,10 +29,18 @@ public class TitleButtonManager : MonoBehaviour
     {
         _firstButtons.SetActive(false);
         _optionButtons.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(_optionFirstSelectButton);
     }
 
-    public void ExitButton()
+    public void FirstExitButton()
     {
         Application.Quit();
+    }
+
+    public void OptionExitButton()
+    {
+        _firstButtons.SetActive(true);
+        _optionButtons.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(_firstTitleSelectButton);
     }
 }
