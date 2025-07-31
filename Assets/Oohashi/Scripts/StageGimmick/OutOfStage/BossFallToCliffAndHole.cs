@@ -42,7 +42,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
     /// <returns></returns>
     public IEnumerator HoleFallMethod()
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(2f);
         this.transform.position = _returnPointTransform.position;
         if(_returnAnim != null)
         {

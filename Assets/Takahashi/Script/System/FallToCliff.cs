@@ -55,7 +55,6 @@ public class FallToCliff : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f);
         if (collision == null || !collision) yield break;
-        Debug.Log("Šâ‚Ì—Ž‰º");
         StoneFallToCliff stoneFall = collision.GetComponent<StoneFallToCliff>();
         stoneFall.FallMethod();
         entityFall.Fall();

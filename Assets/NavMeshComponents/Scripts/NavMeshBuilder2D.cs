@@ -48,6 +48,11 @@ public class NavMeshBuilder2D : MonoBehaviour
 #endif
         if (shouldUpdate)
             RebuildNavmesh(updateAsync);
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            GetComponent<NavMeshBuilder2D>().RebuildNavmesh(false);
+        }
     }
 
     private void FixedUpdate()

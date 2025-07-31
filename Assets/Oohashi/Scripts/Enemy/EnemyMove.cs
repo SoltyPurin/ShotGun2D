@@ -47,6 +47,18 @@ public class EnemyMove : MonoBehaviour
     {
         get { return _direction; }
     }
+    private bool _isFloating = false;
+    public bool IsFloating
+    {
+        get { return _isFloating; }
+    }
+
+    private Rigidbody2D _rigidBody = default;
+
+    private Vector2 _saveDirection = Vector2.zero;
+
+    [SerializeField, Header("滑る力")]
+    private float _inertiaStrangth = 4;
 
     public virtual void Start()
     {
@@ -55,6 +67,12 @@ public class EnemyMove : MonoBehaviour
         _playerStateManager = _playerObject.GetComponent<PlayerStateManager>();
         _target = _playerObject.transform;
         _agent = GetComponent<NavMesh2DAgent>(); //agentにNavMeshAgent2Dを取得
+        _rigidBody = GetComponent<Rigidbody2D>();
+    }
+
+    public void ChangeFloat(bool value)
+    {
+        _isFloating = value;
     }
 
     public void RoadKill()
@@ -68,11 +86,6 @@ public class EnemyMove : MonoBehaviour
         {
             return;
         }
-        //プレイヤーが落下中はつられて落ちないように早期リターン
-        if(_playerStateManager.PlayerState == PlayerState.Fall)
-        {
-            return;
-        }
         Moving();//移動のメソッド呼び出し
     }
 
@@ -82,7 +95,18 @@ public class EnemyMove : MonoBehaviour
         {
             return;
         }
-        _agent.destination = _target.position; //agentの目的地をtargetの座標にする
+        if(_isFloating)
+        {
+            Debug.Log("あっ滑るッ！");
+            float t = Time.fixedDeltaTime * _inertiaStrangth;
+            _rigidBody.velocity = Vector2.Lerp(_rigidBody.velocity,_saveDirection, t);
+
+        }
+        else
+        {
+            _agent.destination = _target.position; //agentの目的地をtargetの座標にする
+            _saveDirection = (_target.position - transform.position) * _moveSpeed;
+        }
 
     }
 }

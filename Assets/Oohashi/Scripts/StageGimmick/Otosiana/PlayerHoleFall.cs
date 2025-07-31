@@ -6,11 +6,11 @@ public class PlayerHoleFall : EntityFall
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField] private Animator _animator;
-    [SerializeField] private CoinKeep _coinKeep = default;
+    [SerializeField] private SoulKeep _soul = default;
     [SerializeField] private PlayerStateManager _playerStateManager = default;
     [SerializeField] private GameObject _playerObject = default;
     [SerializeField] private GameObject _playerImage = default;
-    private readonly string HOLETAGNAME = "Hole";
+    [SerializeField] private GameObject _dropCoinObject = default;
     [SerializeField, Header("リジッドボディを取得")]
     private Rigidbody2D _rigidbody2D = default;
     [SerializeField, Header("ショットガンの吹き飛び")]
@@ -24,6 +24,11 @@ public class PlayerHoleFall : EntityFall
 
     //---アニメーターのトリガー---//
     private readonly string FALLTRIGGER = "Fall";
+
+    private void Start()
+    {
+        _soul = GetComponent<SoulKeep>();
+    }
 
 
 
@@ -46,15 +51,52 @@ public class PlayerHoleFall : EntityFall
     /// </summary>
     public override void Fall()
     {
-        //FallMethod();
+        Debug.Log("落下");
         _rigidbody2D.simulated = false;
         _seManager.PlayDropSound();
         _knockBack.Fall();
         _damageKnockBack.Fall();
         _animator.SetTrigger(FALLTRIGGER);
-        _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
         StartCoroutine(MoveToRespawnPoint());
+        int ultSoul = _soul.VStock;
+        int soul = _soul.UseFullSoul;
+
+        int dropCoinCount = 0;
+
+        if (ultSoul >= 1)
+        {
+            Debug.Log("vストックあり");
+            if (soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+            else
+            {
+                dropCoinCount = 10;
+            }
+        }
+        else
+        {
+            Debug.Log("vストックなし");
+            if (soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+        }
+        for (int i = 0; i < dropCoinCount; i++)
+        {
+            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            coin.GetComponent<BoxCollider2D>().enabled = false;
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if (moveCoin != null)
+            {
+                moveCoin.MoveStart();
+            }
+        }
+
+        _soul.ReduceCoin();
+
 
     }
 }

@@ -4,51 +4,99 @@ using UnityEngine;
 
 public class CoinControl : MonoBehaviour
 {
-    /*
-    crrent  
-    target  
-    speed   
-    */
-    float current = 0f;
-    float target = 1f;
-    float speed = 2f;
+    private enum CoinState
+    {
+        Up,
+        Wait,
+        Move
+    }
+    private CoinState _coinState = CoinState.Up;
+    [SerializeField, Header("上昇値")]
+    private float _increasedValue = 0.5f;
+    [SerializeField, Header("最大上昇量")]
+    private float _maxUpValue = 2f;
+    [SerializeField, Header("飛び上がって何秒待つ？")]
+    private float _waitLimitTime = 3f;
+    [SerializeField,Header("プレイヤーに向かう速度")]
+    private float _absorbSpeed = 5;
 
+    [SerializeField, Header("上昇値をだんだん小さくしていく値")]
+    private float _risePowerDecay = 0.8f;
+
+    [SerializeField, Header("どれくらい近づいたら消える？")]
+    private float _disappearDistance = 0.1f;
+
+    private float _initIncreasedValue = 0f;
+    private float _initWaitTime = 0f;
     /*
-    startPos    最初のPosition
-    startPos    移動後のPosition
-    */
-    Vector3 startPos;
-    Vector3 targetPos;
+     _playerObj プレイヤー
+    _targetDirection 向かう方向
+     */
+    private GameObject _playerObj = default;
+    private Vector2 _targetDirection = default;
+
+    private readonly string PLAYER_TAGNAME = "Player";
 
     void Start()
     {
-        // 現在位置を記録
-        startPos = transform.position;
-
-        // ランダムなX軸の位置を設定
-        float random_XPosition = Random.Range(-2f, 2f);
-
-        //Vector3形式に変換
-        targetPos = startPos + new Vector3(random_XPosition, 0f, 0f);
+        _playerObj = GameObject.FindWithTag(PLAYER_TAGNAME);
     }
 
     //左右に移動させる処理
     void Update()
     {
-        //mathfで計算
-        current = Mathf.Lerp(current, target, Time.deltaTime * speed);
-
-        //mathfで計算した結果
-        transform.position = Vector3.Lerp(startPos, targetPos, current);
-    }
-
-    //Coin(自身)を消す処理
-    public void DestroyParent()
-    {
-        if(transform.parent.gameObject == null)
+        switch( _coinState )
         {
-            return;
+            case CoinState.Up:
+                UpMethod();
+                break;
+
+            case CoinState.Wait:
+                WaitMethod();
+                break;
+
+            case CoinState.Move:
+                MoveMethod();
+                break;
         }
-        Destroy(transform.parent.gameObject);
+        Debug.Log(_coinState);
     }
+
+    private void UpMethod()
+    {
+        if(_initIncreasedValue <= _maxUpValue)
+        {
+            Vector3 initPos = transform.position;
+            initPos.y += _increasedValue;
+            transform.position = initPos;
+            _increasedValue *= _risePowerDecay;
+            _initIncreasedValue += _increasedValue;
+        }
+        else
+        {
+            _coinState = CoinState.Wait;
+        }
+    }
+
+    private void WaitMethod()
+    {
+        _initWaitTime += Time.deltaTime;
+        if( _waitLimitTime <= _initWaitTime)
+        {
+            _coinState = CoinState.Move;
+        }
+    }
+
+    private void MoveMethod()
+    {
+        Vector3 direction = _playerObj.transform.position - this.transform.position;
+        transform.position += direction * _absorbSpeed * Time.deltaTime;
+
+        float distance = Vector3.Distance(_playerObj.transform.position, this.transform.position);
+        if(distance <= _disappearDistance)
+        {
+            Destroy(this.gameObject);
+        }
+    }
+
 }

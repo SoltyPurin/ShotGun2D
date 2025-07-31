@@ -18,6 +18,9 @@ public class EnemyShotBullet : MonoBehaviour
     [SerializeField, Header("銃弾の吹っ飛び")]
     private float _bulletBlowAway = 2f;
 
+    [SerializeField, Header("銃弾のスプライト")]
+    private GameObject _bullet = default;
+
     /// <summary>
     /// プレイヤーのいる方向に飛ばすために回転させる
     /// </summary>
@@ -25,6 +28,8 @@ public class EnemyShotBullet : MonoBehaviour
     public void DirectionSetting(Vector2 bulletDirection)
     {
         _direction = bulletDirection;
+        float angle = Mathf.Atan2(bulletDirection.y, bulletDirection.x) * Mathf.Rad2Deg;
+        _bullet.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         _canMove = true;
     }
     public virtual void FixedUpdate()

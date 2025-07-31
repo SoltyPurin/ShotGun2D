@@ -26,15 +26,13 @@ public class InputChangeState : MonoBehaviour
     private PlayerSEControlScript _seScript = default;
 
     [SerializeField, Header("コイン管理のスクリプト取得")] 
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _soulKeep = default;
     [SerializeField,Header("プレイヤーのステート取得")] 
     private PlayerStateManager _stateManager = default;
-    //必殺技を使うのに必要なコインの枚数
-    private const int NEEDUSEULTIMATECOIN = 10;
     //ウルトを使用可能か
     private bool _canUseUltimate = false; 
     //ウルトのボタン
-    private readonly string USEULTIMATEBUTTON = "Ultimate";
+    private readonly string USE_ULTIMATE_BUTTON = "Ultimate";
     //ウルトが現在アクティブかどうか
     private bool _ultimateActive = false;
     //左トリガーを押したかどうか
@@ -60,8 +58,8 @@ public class InputChangeState : MonoBehaviour
 
     private void Update()
     {
-        //現在所有してるコインがウルト使用に必要なコインの枚数を超えてる時に実行
-        if (_coinKeep.UsefullCoin >= NEEDUSEULTIMATECOIN)
+        //Vストックが1個以上の時にウルト使用可能
+        if (_soulKeep.VStock >= 1)
         {
             //ウルトを使用してないとき
             if (!_canUseUltimate)
@@ -84,10 +82,14 @@ public class InputChangeState : MonoBehaviour
             _canUltAura.SetActive(false);
             ToNormalAnimation();
         }
+        if(Gamepad.current == null)
+        {
+            return;
+        }
         float leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
         bool isLeftTriggerInput = leftTriggerValue >= 0.9f;
         //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行
-        if ((Input.GetButtonDown(USEULTIMATEBUTTON) || isLeftTriggerInput) && !_isLeftTriggerPressed)
+        if ((Input.GetButtonDown(USE_ULTIMATE_BUTTON) || isLeftTriggerInput) && !_isLeftTriggerPressed)
         {
             _isLeftTriggerPressed = true;
             //ウルトがまだアクティブではなくかつウルトをまだ使ってないとき

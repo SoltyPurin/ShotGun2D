@@ -23,8 +23,7 @@ public class EnemyTakeDamage : MonoBehaviour
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
-    [SerializeField, Header("コイン落とすスクリプト")]
-    private PlayerCoinDrop _playerCoinDrop = default;
+    private PlayerCoinDrop _coinControl = default;
     [SerializeField,Header("アニメーションのオブジェクト")]
     protected GameObject _deathObject = default;
     [SerializeField,Header("ダメージエフェクトのアニメーター")]
@@ -34,12 +33,12 @@ public class EnemyTakeDamage : MonoBehaviour
 
     //プレイヤーのオブジェクト及びそれに付随するスクリプト達
     protected GameObject _playerObject = default;
-    protected CoinKeep _coinKeep = default;
+    protected SoulKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
     //SEのスクリプト
     protected SEManager _playTheSEManager = default;
 
-    private readonly string COMBOCOUNTERTAGNAME = "ComboCounter";
+    protected readonly string COMBOCOUNTER_TAGNAME = "ComboCounter";
 
     protected bool _isDead = false;
     public bool IsDead
@@ -50,9 +49,10 @@ public class EnemyTakeDamage : MonoBehaviour
     private void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
-        _coinKeep = _playerObject.GetComponent<CoinKeep>();
+        _coinKeep = _playerObject.GetComponent<SoulKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
+        _coinControl = GetComponent<PlayerCoinDrop>();   
         if(_hpUI != null)
         {
             //最初にHP表示のバーに最大hpを設定
@@ -147,17 +147,17 @@ public class EnemyTakeDamage : MonoBehaviour
             yield break;
         }
         _isDead = true;
-        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
             if (counter != null && this.gameObject.activeInHierarchy)
             {
                 counter.ComboPlus();
-                //落下のアニメーション再生が終わるのが2秒かかるのでそれからいろいろやる
-                yield return new WaitForSeconds(2);
+                //落下のアニメーション再生が終わるまで待つ
+                yield return new WaitForSeconds(1.8f);
                 _playTheSEManager.PlayMoneyDropSound();
                 _coinKeep.AdditionCoin();
                 Instantiate(_deathObject, transform.position, Quaternion.identity);
-                //コインが落ちるアニメーション再生
-                _playerCoinDrop.CoinDrop(1);
+            //ソウルが落ちるアニメーション再生
+            _coinControl.CoinDrop(1);
 
                 //滅殺
                 Destroy(this.gameObject);
@@ -197,18 +197,14 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager.PlayEnemyDeathSound();
         //死亡時間待つ
         yield return new WaitForSeconds(timeLeftUntilDeath);
-        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
         //コンボカウンターにプラス
         counter.ComboPlus();
         _playTheSEManager.PlayMoneyDropSound();
         _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
-        if(_playerCoinDrop != null && this.gameObject.activeInHierarchy)
-        {
-            //コインを落とすアニメーション再生
-            _playerCoinDrop.CoinDrop(1);
+        _coinControl.CoinDrop(1);
 
-        }
         Destroy(this.gameObject);
     }
 
@@ -226,11 +222,7 @@ public class EnemyTakeDamage : MonoBehaviour
         //轢殺音再生
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
-        if (_playerCoinDrop != null && this.gameObject.activeInHierarchy)
-        {
-            _playerCoinDrop.CoinDrop(1);
-
-        }
+        _coinControl.CoinDrop(1);
         _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }

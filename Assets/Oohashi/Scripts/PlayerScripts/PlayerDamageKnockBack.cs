@@ -22,7 +22,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField,Header("レバブルのスクリプト")] 
     private ControllerVibelation _viblration = default;
     [SerializeField,Header("コインのスクリプト")]
-    private CoinKeep _coinKeep = default;
+    private SoulKeep _coinKeep = default;
 
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
@@ -31,9 +31,13 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
     private ScoreData _scoreData = default;
+    private SoulKeep _soul = default;
 
     [SerializeField, Header("プレイヤーのアニメ管理")]
     private PlayerAnimation _playerAnim = default;
+
+    [SerializeField, Header("ダメージを食らったときに落とすコイン")]
+    private GameObject _dropCoinObject = default;
 
     //被弾回数
     private int _damageCount = 0;
@@ -71,6 +75,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
         _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
+        _soul = GetComponent<SoulKeep>();
         _originForce = _force; //最初のforceを保存
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -144,11 +149,58 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //被弾回数をプラス
         _damageCount++;
         _scoreData.TakeDamageCountPlus();
+        int ultSoul = _soul.VStock;
+        int soul = _soul.UseFullSoul;
+
+        int dropCoinCount = 0;
+
+        if(ultSoul >= 1)
+        {
+            Debug.Log("vストックあり");
+            if (soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+            else
+            {
+                dropCoinCount = 10;
+            }
+        }
+        else
+        {
+            Debug.Log("vストックなし");
+            if (soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+        }
+
+        for (int i = 0; i < dropCoinCount; i++)
+        {
+            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            coin.GetComponent<BoxCollider2D>().enabled = false;
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if (moveCoin != null)
+            {
+                moveCoin.MoveStart();
+            }
+        }
+
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;
     }
+    /// <summary>
+    /// 壁にぶつかった時に力を0にする
+    /// </summary>
+    public void CollisionWall()
+    {
+        _force = 0;
+    }
 
+    /// <summary>
+    /// 被弾回数をリセット
+    /// </summary>
     public void ResetDamageCount()
     {
         _damageCount = 0;
@@ -253,7 +305,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
                 if (_oldState == PlayerState.Ultimate)
                 {
                     //所有してるコインがウルトの必要枚数を下回ってるかどうか確認
-                    if (_coinKeep.UsefullCoin < _coinKeep.NeedUseUltimateCoin)
+                    if (_coinKeep.UseFullSoul < _coinKeep.NeedUseUltimateCoin)
                     {
                         //ステートをノーマルに変更
                         _playerState.NormalState();
