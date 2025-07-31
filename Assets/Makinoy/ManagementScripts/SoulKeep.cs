@@ -11,6 +11,9 @@ public class SoulKeep : MonoBehaviour
     [SerializeField, Header("VStockの所持上限")]
     private const int VSTOCK_LIMIT = 3;
 
+    [SerializeField,Header("ソウルのメーターを表示するスクリプト")]
+    private SoulMeter _soulMeter = default;
+
     //vストックが3つあるかどうかを判断する
     private bool _isVStockMax = false;
 
@@ -43,6 +46,9 @@ public class SoulKeep : MonoBehaviour
         get { return ONE_VSTOCK_NEED_SOUL; }
     }
 
+    /// <summary>
+    /// 所持ソウルが規定数を超えたらvストックを1個貯める
+    /// </summary>
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
@@ -55,6 +61,8 @@ public class SoulKeep : MonoBehaviour
             _vStock++;
             _vStock = Mathf.Clamp(_vStock, 0, VSTOCK_LIMIT);
             _initPossesionSoul = 0;
+            _soulMeter.ResetMeter();
+            _soulMeter.ActiveVStock();
         }
         if(_vStock <= VSTOCK_LIMIT)
         {
@@ -71,11 +79,7 @@ public class SoulKeep : MonoBehaviour
         if (!_isVStockMax)
         {
             _initPossesionSoul++;
-        }
-        else
-        {
-            _initPossesionSoul++;
-            _initPossesionSoul = Mathf.Clamp(_initPossesionSoul, 0, 9);
+            _soulMeter.AddMeter(_initPossesionSoul);
         }
     }
 
@@ -100,6 +104,7 @@ public class SoulKeep : MonoBehaviour
             else
             {
                 _vStock--;
+                _soulMeter.DeActiveVStock();
             }
         }
         else
@@ -112,6 +117,7 @@ public class SoulKeep : MonoBehaviour
     {
 
         _vStock--;
+        _soulMeter.DeActiveVStock();
         if(_vStock <=0 && _stateManager.PlayerState == PlayerState.Ultimate)
         {
             _stateManager.NormalState();
