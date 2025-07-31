@@ -30,14 +30,16 @@ public class BossStateManagement : EnemyMove
     protected float _jumpAtackDistance = 7;
 
     protected float _actionCoolTimer = 0;
-    protected int[] _bossHPInts = { 6000, 2000, -10000 };
+    protected int[] _bossHPInts = { 10000, 6000, 2000, -10000 };
     internal float _enemyToPlayerDistance = 0;
-    private int _bossHPIntsNum = 0;
+    internal int _bossHPIntsNum = 0;
     private bool _hasTriggeredFall = false;
+    private bool _hasTriggeredSpecialMove = false;
     private bool _changed = false;
     private BossHP _bossHP = default;
     private BossAnimeManager _bossAtackAnimeManager = default;
     private BossJumpAtack _jumpAtack = default;
+    private BossSpecialMove _specialMove = default;
 
     public GameObject Player
     {
@@ -60,16 +62,19 @@ public class BossStateManagement : EnemyMove
 
         //JumpAtack処理のスクリプトを取得
         _jumpAtack = GetComponent<BossJumpAtack>();
+        //SpecialMove処理のスクリプトを取得
+        _specialMove = GetComponent<BossSpecialMove>();
     }
     public void FixedUpdate()
     {
 
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
-        
+
+        print(_hasTriggeredSpecialMove);
         BossStateChange();
 
-        if (_bossHP._secondForm&& !_changed)
+        if (_bossHP._secondForm && !_changed)
         {
             _changed = true;
             ToBeSecondForm();
@@ -78,12 +83,18 @@ public class BossStateManagement : EnemyMove
 
     protected void BossStateChange()
     {
+
         switch (_currentState)
         {
             //初期状態
             case BossState.Stop:
-
-                if (_enemyToPlayerDistance > _needApproachDistance)
+                //if(_bossHPIntsNum<_bossHPInts.Length)
+                //_currentState = BossState.SpecialMove;
+                if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                {
+                    _currentState = BossState.SpecialMove;
+                }
+                else if (_enemyToPlayerDistance > _needApproachDistance)
                 {
                     _currentState = BossState.Approach;
                 }
@@ -129,6 +140,12 @@ public class BossStateManagement : EnemyMove
 
             //必殺技
             case BossState.SpecialMove:
+                if (!_hasTriggeredSpecialMove)
+                {
+                    _bossAtackAnimeManager.PlaySpecialMove();
+                    _specialMove.SpecialMoveToPlayer();
+                    _hasTriggeredSpecialMove = true;
+                }
                 break;
 
             case BossState.Cooldown:
@@ -146,7 +163,10 @@ public class BossStateManagement : EnemyMove
                 {
                     _hasTriggeredFall = false;
                 }
-
+                if (_hasTriggeredSpecialMove)
+                {
+                    _hasTriggeredSpecialMove = false;
+                }
                 break;
 
             case BossState.Stun:

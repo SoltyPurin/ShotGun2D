@@ -2,12 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BossAtackAnimeEnd : MonoBehaviour
+public class BossAtackAnimeEnd : BossColliderTriggerSW
 {
     #region
     [SerializeField, Header("衝撃波のオブジェクト")]
     protected GameObject _shockWave;
     [SerializeField] private GameObject _jumpAtackArea;
+    [SerializeField] private GameObject _camera;
     [SerializeField] private Sprite _bulletSprite;
 
     private BossJumpAtack _bossJumpAtack = default;
@@ -27,6 +28,7 @@ public class BossAtackAnimeEnd : MonoBehaviour
     //Animationの終了後にState遷移
     public void JumpAttackEnd()
     {
+
         _jumpAtackArea.SetActive(false);
         for (int i = 0; i < _shockLangeList.Length; i++)
         {
@@ -38,7 +40,12 @@ public class BossAtackAnimeEnd : MonoBehaviour
             shotRenderer.sprite = _bulletSprite;
             shotBullet.DirectionSetting(rotatedDir);
         }
-        _bossJumpAtack._bossCollider.isTrigger = false;
+        _bossCollider.isTrigger = false;
+        _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
+    }
+    public void SpecialMoveEnd()
+    {
+        _bossCollider.isTrigger = false;
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
 }
