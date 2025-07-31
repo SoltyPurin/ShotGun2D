@@ -31,8 +31,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
     private ScoreData _scoreData = default;
-
-    private PlayerCoinDrop _coinDrop = default;
     private SoulKeep _soul = default;
 
     [SerializeField, Header("プレイヤーのアニメ管理")]
@@ -77,7 +75,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
         _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
-        _coinDrop = GetComponent<PlayerCoinDrop>();
         _soul = GetComponent<SoulKeep>();
         _originForce = _force; //最初のforceを保存
     }
@@ -152,41 +149,18 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //被弾回数をプラス
         _damageCount++;
         _scoreData.TakeDamageCountPlus();
-        int ultSoul = _soul.VStock;
-        int soul = _soul.UseFullSoul;
 
-        int dropCoinCount = 0;
 
-        if(ultSoul >= 1)
-        {
-            if(soul >= 1)
-            {
-                dropCoinCount = soul;
-            }
-            else
-            {
-                dropCoinCount = 10;
-            }
-        }
-        else
-        {
-            if(soul >= 1)
-            {
-                dropCoinCount = soul;
-            }
-        }
-
-        _coinDrop.CoinDrop(dropCoinCount);
-        for (int i = 0; i < dropCoinCount; i++)
-        {
-            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
-            coin.GetComponent<BoxCollider2D>().enabled = false;
-            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
-            if (moveCoin != null)
-            {
-                moveCoin.MoveStart();
-            }
-        }
+        //for (int i = 0; i < dropCoinCount; i++)
+        //{
+        //    GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+        //    coin.GetComponent<BoxCollider2D>().enabled = false;
+        //    MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+        //    if (moveCoin != null)
+        //    {
+        //        moveCoin.MoveStart();
+        //    }
+        //}
 
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
