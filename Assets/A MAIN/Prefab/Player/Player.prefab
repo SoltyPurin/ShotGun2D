@@ -1998,6 +1998,7 @@ MonoBehaviour:
   _meshFilter: {fileID: 4150802383538812060}
   _innerMesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
   _meshRenderer: {fileID: 5264884934047697551}
+  _animator: {fileID: 0}
 --- !u!1 &7818330625537861996
 GameObject:
   m_ObjectHideFlags: 0
@@ -2027,7 +2028,6 @@ GameObject:
   - component: {fileID: 5881697272432050811}
   - component: {fileID: 5805054188001678532}
   - component: {fileID: 6556513743430600266}
-  - component: {fileID: 7400905808707408290}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2077,6 +2077,7 @@ MonoBehaviour:
   _playerAnimation: {fileID: 1116806034787418871}
   _inputPlayerShot: {fileID: 8742357024178393398}
   _minMoveSpeed: 0.6
+  _inertiaStrangth: 10
 --- !u!114 &5217797160776847579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2272,7 +2273,8 @@ MonoBehaviour:
   _stateManager: {fileID: 5182742445779134991}
   _changeState: {fileID: 1986221706274936546}
   _seScript: {fileID: 6530212548726006469}
-  _playerCoinDrop: {fileID: 7400905808707408290}
+  _playerCoinDrop: {fileID: 0}
+  _soulMeter: {fileID: 0}
 --- !u!114 &6839498717324275558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2546,19 +2548,6 @@ MonoBehaviour:
   _overHeatSubstructionMultiplier: 4
   _overHeatAnimator: {fileID: 153867301247437113}
   _seScript: {fileID: 6530212548726006469}
---- !u!114 &7400905808707408290
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7818330625537861996}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a6cab3b03ecebf4bbb10469fd71e009, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Coin: {fileID: 7710591009316209668, guid: e6e11fcddb633f9468c5548d6cfa901b, type: 3}
 --- !u!1 &7941919494106184781
 GameObject:
   m_ObjectHideFlags: 0

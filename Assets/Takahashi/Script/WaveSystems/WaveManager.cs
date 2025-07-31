@@ -212,7 +212,10 @@ public class WaveManager : MonoBehaviour
             //それぞれの指標をプラスする
             _waveIndex++;
             _cloneIndex++;
-            _respawn.CountUp();
+            if (_respawn != null)
+            {
+                _respawn.CountUp();
+            }
             _canTransition = false;
 
             //StartWave(_waveIndex);
@@ -287,7 +290,10 @@ public class WaveManager : MonoBehaviour
             }
             else if (_transitionTimer >= _transitionInterval)
             {
-                _respawn.Respawn();
+                if(_respawn != null)
+                {
+                    _respawn.Respawn();
+                }
                 _transitionTimer = 0;
                 _bgmControll.HiCutOff(22000f, CUT_OFF_TIME);
                 StartWave(_waveIndex);
