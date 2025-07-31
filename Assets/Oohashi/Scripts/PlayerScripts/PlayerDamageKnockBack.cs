@@ -31,8 +31,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
     private ScoreData _scoreData = default;
-
-    private PlayerCoinDrop _coinDrop = default;
     private SoulKeep _soul = default;
 
     [SerializeField, Header("プレイヤーのアニメ管理")]
@@ -77,7 +75,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
         _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
-        _coinDrop = GetComponent<PlayerCoinDrop>();
         _soul = GetComponent<SoulKeep>();
         _originForce = _force; //最初のforceを保存
     }
@@ -159,7 +156,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
         if(ultSoul >= 1)
         {
-            if(soul >= 1)
+            Debug.Log("vストックあり");
+            if (soul >= 1)
             {
                 dropCoinCount = soul;
             }
@@ -170,13 +168,13 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         else
         {
-            if(soul >= 1)
+            Debug.Log("vストックなし");
+            if (soul >= 1)
             {
                 dropCoinCount = soul;
             }
         }
 
-        _coinDrop.CoinDrop(dropCoinCount);
         for (int i = 0; i < dropCoinCount; i++)
         {
             GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
