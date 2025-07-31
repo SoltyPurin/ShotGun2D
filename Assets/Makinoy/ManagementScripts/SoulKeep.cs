@@ -59,10 +59,18 @@ public class SoulKeep : MonoBehaviour
         if(_initPossesionSoul >= ONE_VSTOCK_NEED_SOUL)
         {
             _vStock++;
-            _vStock = Mathf.Clamp(_vStock, 0, VSTOCK_LIMIT);
-            _initPossesionSoul = 0;
-            _soulMeter.ResetMeter();
-            _soulMeter.ActiveVStock();
+            if (_vStock < 3)
+            {
+                _vStock = Mathf.Clamp(_vStock, 0, VSTOCK_LIMIT);
+                _initPossesionSoul = 0;
+                _soulMeter.ResetMeter();
+                _soulMeter.ActiveVStock();
+            }
+            else
+            {
+                _initPossesionSoul = 0;
+                _soulMeter.ActiveVStock();
+            }
         }
         if(_vStock <= VSTOCK_LIMIT)
         {
