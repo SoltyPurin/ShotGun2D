@@ -103,7 +103,6 @@ public class SoulMeter : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("現在のVストックのインデックス" + _initActiveVstockIndex);
         Vector2 soulPos = _soulObject.transform.localPosition;
 
         if ((soulPos.y <= _maxCeil))

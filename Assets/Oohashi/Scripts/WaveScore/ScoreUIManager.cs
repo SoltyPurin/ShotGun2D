@@ -46,11 +46,14 @@ public class ScoreUIManager : MonoBehaviour
     /// <param name="total">‡Œv‚Ìƒ‰ƒ“ƒN</param>
     public void PopText(int time,int damage,int combo,int total)
     {
+        if(_itemText == null)
+        {
+            return;
+        }
         for (int i = 0; i < _itemText.Length; i++)
         {
             _itemText[i].text = _itemTextContent[i];
         }
-
         _scoreText[0].text = CalcRank(time);
         _scoreText[1].text = CalcRank(damage);
         _scoreText[2].text = CalcRank(combo);
