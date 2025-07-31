@@ -46,6 +46,9 @@ public class SoulKeep : MonoBehaviour
         get { return ONE_VSTOCK_NEED_SOUL; }
     }
 
+    /// <summary>
+    /// 所持ソウルが規定数を超えたらvストックを1個貯める
+    /// </summary>
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
@@ -59,6 +62,7 @@ public class SoulKeep : MonoBehaviour
             _vStock = Mathf.Clamp(_vStock, 0, VSTOCK_LIMIT);
             _initPossesionSoul = 0;
             _soulMeter.ResetMeter();
+            _soulMeter.ActiveVStock();
         }
         if(_vStock <= VSTOCK_LIMIT)
         {
@@ -76,11 +80,6 @@ public class SoulKeep : MonoBehaviour
         {
             _initPossesionSoul++;
             _soulMeter.AddMeter(_initPossesionSoul);
-        }
-        else
-        {
-            _initPossesionSoul++;
-            _initPossesionSoul = Mathf.Clamp(_initPossesionSoul, 0, 9);
         }
     }
 
@@ -105,6 +104,7 @@ public class SoulKeep : MonoBehaviour
             else
             {
                 _vStock--;
+                _soulMeter.DeActiveVStock();
             }
         }
         else
@@ -117,6 +117,7 @@ public class SoulKeep : MonoBehaviour
     {
 
         _vStock--;
+        _soulMeter.DeActiveVStock();
         if(_vStock <=0 && _stateManager.PlayerState == PlayerState.Ultimate)
         {
             _stateManager.NormalState();
