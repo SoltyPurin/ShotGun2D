@@ -192,8 +192,17 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //–³“G‰ğœ
         _isInvincible = false;
     }
+    /// <summary>
+    /// •Ç‚É‚Ô‚Â‚©‚Á‚½‚É—Í‚ğ0‚É‚·‚é
+    /// </summary>
+    public void CollisionWall()
+    {
+        _force = 0;
+    }
 
-
+    /// <summary>
+    /// ”í’e‰ñ”‚ğƒŠƒZƒbƒg
+    /// </summary>
     public void ResetDamageCount()
     {
         _damageCount = 0;

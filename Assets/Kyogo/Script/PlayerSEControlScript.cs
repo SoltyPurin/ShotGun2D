@@ -93,6 +93,10 @@ public class PlayerSEControlScript : MonoBehaviour
     void Update()
     {
         //ボタン管理--------------------------------------------------------------------------------
+        if(Gamepad.current == null)
+        {
+            return;
+        }
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();//ゲームパッドのRTの押し込み具合を見ている
         bool isrightTriggerInput = rightTriggerValue >= 0.9f;//RTが強く（90%以上)押されているのかを判定する
         bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中

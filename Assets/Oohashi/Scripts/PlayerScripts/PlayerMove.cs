@@ -32,6 +32,21 @@ public class PlayerMove : MonoBehaviour
     [SerializeField, Header("最低移動速度")]
     private float _minMoveSpeed = 0.1f;
     private float _chargeMoveMultiplier = 1;
+
+    [SerializeField, Header("どれくらい滑らせるか")]
+    private float _inertiaStrangth = 10f;
+
+    private bool _isFloating = false;
+    public bool IsFloating
+    {
+        set { _isFloating = value; }
+    }
+
+    private Vector2 _saveDirection = Vector2.zero;
+    public Vector2 SaveDirection
+    {
+        set { _saveDirection = value; } 
+    }
     private void Start()
     {
         if(Gamepad.current == null)//コントローラーがない場合はリターン
@@ -72,17 +87,43 @@ public class PlayerMove : MonoBehaviour
         Move();//移動のメソッド呼び出し
     }
 
+
     private void Move()
     {
+        if(_gamePad == null)
+        {
+            return;
+        }
         //左スティック取得
         Vector2 input = _gamePad.leftStick.ReadValue();
         //Vector3型に変換
-        Vector3 moveDirection = new Vector3(input.x, input.y, 0f);
-        float limit = Mathf.Clamp(_playerMoveSpeed * _chargeMoveMultiplier, _playerMoveSpeed, _playerMoveSpeedMaxLimit);
-        ////ベロシティを移動方向*スピードで直接変更
-        _rigidbody.velocity = moveDirection * _playerMoveSpeed * _chargeMoveMultiplier;
+        Vector2 moveDirection = new Vector3(input.x, input.y);
+        float limit = Mathf.Clamp(_playerMoveSpeed * _chargeMoveMultiplier,
+                                  _playerMoveSpeed, _playerMoveSpeedMaxLimit);
 
-        if(input.x !=0 || input.y != 0)
+
+        ////ベロシティを移動方向*スピードで直接変更
+        Vector2 targetVelocity = moveDirection * _playerMoveSpeed * _chargeMoveMultiplier;
+        if(moveDirection != Vector2.zero)
+        {
+            _saveDirection = _rigidbody.velocity;
+        }
+
+        if (_isFloating)
+        {
+            float t = Time.fixedDeltaTime * _inertiaStrangth;
+            _rigidbody.velocity = Vector2.Lerp(_rigidbody.velocity, targetVelocity,t);
+            if(moveDirection == Vector2.zero)
+            {
+                _rigidbody.velocity = Vector2.Lerp(_rigidbody.velocity,_saveDirection,t);
+            }
+        }
+        else
+        {
+            _rigidbody.velocity = targetVelocity;
+        }
+
+        if (input.x != 0 || input.y != 0)
         {
             _playerKnockBack.IsInputLeftStick = true;
             _playerAnimation.Run(Mathf.Max(Mathf.Abs(input.x), Mathf.Abs(input.y)));

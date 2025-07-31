@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class ShootShape : MonoBehaviour
@@ -28,6 +30,12 @@ public class ShootShape : MonoBehaviour
 
     [SerializeField,Header("メッシュレンダラー")]
     private MeshRenderer _meshRenderer = default;
+
+    [SerializeField,Header("光るアニメーター")]
+    private Animator _animator = default;
+
+    //最大チャージ一回だけを判定
+    private bool _isOnceMaterialFlash = false;
 
     private Vector3[] _vertices = new Vector3[3];
 
@@ -70,6 +78,7 @@ public class ShootShape : MonoBehaviour
         _innerMesh = new Mesh();
     }
 
+
     private void Update()
     {
         if(_playerState.PlayerState == PlayerState.Ultimate)
@@ -97,10 +106,20 @@ public class ShootShape : MonoBehaviour
         {
             //大小のピンポン
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.ViewAngle / 2));
+            if (!_isOnceMaterialFlash)
+            {
+                _isOnceMaterialFlash = true;
+                _animator.SetTrigger("Flash");
+            }
 
         }
         else
         {
+            if (_isOnceMaterialFlash)
+            {
+                _isOnceMaterialFlash = false;
+                _animator.SetTrigger("Return");
+            }
             //徐々に横幅を変える
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
         }
@@ -149,6 +168,7 @@ public class ShootShape : MonoBehaviour
         _meshRenderer.sharedMaterial = _innerMaterial;
 
         _meshFilter.sharedMesh = _innerMesh;
+
     }
 
     public void UltShape(Vector3 direction)
