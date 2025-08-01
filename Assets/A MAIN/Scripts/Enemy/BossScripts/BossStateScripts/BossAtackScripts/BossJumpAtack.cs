@@ -1,0 +1,74 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+public class BossJumpAtack : BossColliderTriggerSW
+{
+    [SerializeField, Header("衝撃波のオブジェクト")]
+    protected GameObject _shockWave;
+    [SerializeField, Header("地割れ")]
+    protected GameObject _shockHole;
+    [SerializeField]
+    private GameObject _jumpAtackArea = default;
+    [SerializeField]
+    private BossStateManagement _stateManagement = default;
+    private GameObject _mainCamera=default;
+    private BossJumpAtackShake _mainCameraShake = default;
+
+    protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
+    private float _speed = 1.0f;
+    protected Vector2 _jumpAtackWaveDirection;
+
+    private void Start()
+    {
+        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+        _mainCameraShake=_mainCamera.GetComponent<BossJumpAtackShake>();
+    }
+    public void JumpAtackToPlayer()
+    {
+        _bossCollider.isTrigger = true;
+    }
+
+    public void JumpLand()//着地時の当たり判定発生
+    {
+        _mainCameraShake._beShake = true;
+        _jumpAtackArea.SetActive(true);
+        Vector3 shockHolePos = new Vector3(transform.position.x, transform.position.y - 2, 0);
+        Instantiate(_shockHole, shockHolePos, Quaternion.identity);
+
+        _jumpAtackArea.SetActive(false);
+        for (int i = 0; i < _shockLangeList.Length; i++)
+        {
+            _jumpAtackWaveDirection = (_stateManagement.Player.transform.position - transform.position).normalized;
+            Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
+            EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+            shotBullet.transform.localScale = new Vector3(3, 3, 1);
+            shotBullet.DirectionSetting(rotatedDir);
+        }
+        _bossCollider.isTrigger = false;
+    }
+
+    public void JumpAttackEnd()
+    {
+        _mainCameraShake._beShake = false;
+        _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
+    }
+
+    public void MoveToJumpAtackPosition()
+    {
+        Vector3 targetPosition = new Vector3(_stateManagement.Player.transform.position.x,
+            _stateManagement.Player.transform.position.y,
+            transform.position.z);
+        transform.position = Vector3.Lerp(transform.position, targetPosition, 0.1f);
+
+    }
+    public void AimStart()
+    {
+        _stateManagement._aimFall = false;
+    }
+    public void AimEnd()
+    {
+        _stateManagement._aimFall = true;
+    }
+}

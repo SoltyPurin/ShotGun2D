@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1673868314979653122}
   - component: {fileID: 1951691338035842005}
   - component: {fileID: 3755758624251659298}
+  - component: {fileID: 3711533468339188831}
   - component: {fileID: 3258470081741133015}
   - component: {fileID: 3895588634140582923}
   - component: {fileID: 4351741003453847833}
@@ -69,6 +70,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 5
   _keepDistance: 0
+  _inertiaStrangth: 4
   _needApproachDistance: 9
   _actionCoolTime: 1
   _jumpAtackDistance: 7
@@ -89,9 +91,8 @@ MonoBehaviour:
   _minDamage: 200
   _explosionMultiplier: 500
   _deathTimeMultiplier: 2.5
-  _enemyMove: {fileID: 0}
+  _enemyMove: {fileID: 1443986990884562278}
   _hpUI: {fileID: 0}
-  _playerCoinDrop: {fileID: 0}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 7823556101798294662}
   _damageMaterial: {fileID: 0}
@@ -132,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bossCollider: {fileID: 8819204074285814828}
-  _shockWave: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
+  _shockWave: {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
   _shockHole: {fileID: 4940889591895875471, guid: c473a3fce8f71fa4fb235594f0314387, type: 3}
   _jumpAtackArea: {fileID: 5799600748158442091}
   _bulletSprite: {fileID: 21300000, guid: 12b30a0baa0a2a14da332a95b8d4b59f, type: 3}
@@ -153,6 +154,19 @@ MonoBehaviour:
   _stateManagement: {fileID: 1443986990884562278}
   _specialMoveBullet: {fileID: 3209648521010641108, guid: f2ad17bdd9199a440a0dcf38485d2f39, type: 3}
   _bossSprite: {fileID: 5419467288907341210}
+--- !u!114 &3711533468339188831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9fa8c9f6b2f74469f78614842655ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _stateManagement: {fileID: 1443986990884562278}
 --- !u!114 &3258470081741133015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -777,6 +791,7 @@ MonoBehaviour:
   _stateManagement: {fileID: 1443986990884562278}
   _jumpAtack: {fileID: 1951691338035842005}
   _specialMove: {fileID: 3755758624251659298}
+  _beStun: {fileID: 3711533468339188831}
   _bossCollider: {fileID: 8819204074285814828}
 --- !u!1 &5799600748158442091
 GameObject:

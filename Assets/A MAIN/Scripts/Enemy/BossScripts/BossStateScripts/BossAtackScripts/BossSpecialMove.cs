@@ -19,19 +19,19 @@ public class BossSpecialMove : BossColliderTriggerSW
 
     public void SpecialShot()//ïKéEãZî≠éÀ
     {
-        Vector2 bossSpecialBulletPotision = new Vector2(_bossSprite.transform.position.x,
-            _bossSprite.transform.position.y + 10);
+        Vector3 bossSpecialBulletPotision = new Vector3(_bossSprite.transform.position.x,
+            _bossSprite.transform.position.y + 10,
+            0);
 
         EnemyShotBullet shotBullet = Instantiate(_specialMoveBullet,
             bossSpecialBulletPotision,
             Quaternion.identity).GetComponent<EnemyShotBullet>();
 
-        _specialShotDirection = (_stateManagement.Player.transform.position - _bossSprite.transform.position).normalized;
+        _specialShotDirection = (_stateManagement.Player.transform.position - bossSpecialBulletPotision/*_bossSprite.transform.position).normalized*/);
         shotBullet.transform.localScale = new Vector3(20, 20, 1);
         SpriteRenderer renderer = shotBullet.GetComponent<SpriteRenderer>();
         renderer.color = Color.red; // ê‘Ç…Ç∑ÇÈ
         shotBullet.DirectionSetting(_specialShotDirection);
-        print(_stateManagement.Player.transform.position);
     }
     public void SpecialMoveEnd()
     {

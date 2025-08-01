@@ -63,14 +63,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
-    - target: {fileID: 1443986990884562278, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _actionCoolTime
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1951691338035842005, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _stateManagement
-      value: 
-      objectReference: {fileID: 4325837656098563771}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.7
@@ -111,18 +103,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3755758624251659298, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _bossCollider
+    - target: {fileID: 3371607090533896664, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _beStun
       value: 
-      objectReference: {fileID: 5937573382660626417}
-    - target: {fileID: 3755758624251659298, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _stateManagement
-      value: 
-      objectReference: {fileID: 4325837656098563771}
-    - target: {fileID: 5664278761013691538, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _enemyMove
-      value: 
-      objectReference: {fileID: 4325837656098563771}
+      objectReference: {fileID: 1981690416401119106}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -133,22 +117,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 2882977664639353821}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4325837656098563771 stripped
+--- !u!114 &1981690416401119106 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1443986990884562278, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3711533468339188831, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 2882977664639353821}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6ff68c6732202f42900b151208dfffa, type: 3}
+  m_Script: {fileID: 11500000, guid: fa9fa8c9f6b2f74469f78614842655ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!58 &5937573382660626417 stripped
-CircleCollider2D:
-  m_CorrespondingSourceObject: {fileID: 8819204074285814828, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-  m_PrefabInstance: {fileID: 2882977664639353821}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6965201397241112493 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5236341858051466352, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}

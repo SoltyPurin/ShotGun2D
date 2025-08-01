@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// ボスの行動管理用のスクリプト
+/// お触り厳禁
+/// </summary>
 public class BossStateManagement : EnemyMove
 {
     #region
@@ -34,12 +37,14 @@ public class BossStateManagement : EnemyMove
     internal float _enemyToPlayerDistance = 0;
     internal int _bossHPIntsNum = 0;
     private bool _hasTriggeredFall = false;
+    internal bool _aimFall = true;
     private bool _hasTriggeredSpecialMove = false;
     private bool _changed = false;
     private BossHP _bossHP = default;
     private BossAnimeManager _bossAtackAnimeManager = default;
     private BossJumpAtack _jumpAtack = default;
     private BossSpecialMove _specialMove = default;
+    private ToBeStun _toBeStun = default;
 
     public GameObject Player
     {
@@ -64,6 +69,8 @@ public class BossStateManagement : EnemyMove
         _jumpAtack = GetComponent<BossJumpAtack>();
         //SpecialMove処理のスクリプトを取得
         _specialMove = GetComponent<BossSpecialMove>();
+        //Stun処理のスクリプトを取得
+        _toBeStun = GetComponent<ToBeStun>();
     }
     public void FixedUpdate()
     {
@@ -88,8 +95,7 @@ public class BossStateManagement : EnemyMove
         {
             //初期状態
             case BossState.Stop:
-                //if(_bossHPIntsNum<_bossHPInts.Length)
-                //_currentState = BossState.SpecialMove;
+
                 if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
                 {
                     _currentState = BossState.SpecialMove;
@@ -102,13 +108,14 @@ public class BossStateManagement : EnemyMove
                 {
                     _currentState = BossState.JumpAtack;
                 }
+
                 break;
 
             //接近
             case BossState.Approach:
 
-                Moving();
                 _bossAtackAnimeManager.PlayWalk();
+                Moving();
 
                 if (_enemyToPlayerDistance <= _jumpAtackDistance)
                 {
@@ -118,6 +125,7 @@ public class BossStateManagement : EnemyMove
                 {
                     return;
                 }
+
                 break;
 
             //遠距離攻撃
@@ -127,7 +135,8 @@ public class BossStateManagement : EnemyMove
 
             //近距離攻撃
             case BossState.JumpAtack:
-
+                if (!_aimFall)
+                    _jumpAtack.MoveToJumpAtackPosition();
                 if (!_hasTriggeredFall)
                 {
                     _bossAtackAnimeManager.PlayJumpAtack();
@@ -140,12 +149,14 @@ public class BossStateManagement : EnemyMove
 
             //必殺技
             case BossState.SpecialMove:
+
                 if (!_hasTriggeredSpecialMove)
                 {
                     _bossAtackAnimeManager.PlaySpecialMove();
                     _specialMove.SpecialMoveToPlayer();
                     _hasTriggeredSpecialMove = true;
                 }
+
                 break;
 
             case BossState.Cooldown:
@@ -163,13 +174,19 @@ public class BossStateManagement : EnemyMove
                 {
                     _hasTriggeredFall = false;
                 }
+
                 if (_hasTriggeredSpecialMove)
                 {
                     _hasTriggeredSpecialMove = false;
                 }
+
                 break;
 
             case BossState.Stun:
+
+                _bossAtackAnimeManager.PlayStun();
+                _toBeStun.BeStun();
+
                 break;
         }
     }

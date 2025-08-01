@@ -12,6 +12,8 @@ public class BossAttackFunction : MonoBehaviour
     private BossJumpAtack _jumpAtack = default;
     [SerializeField, Header("SpecialMoveを取得")]
     private BossSpecialMove _specialMove = default;
+    [SerializeField, Header("ToBeStunを取得")]
+    private ToBeStun _beStun = default;
     [SerializeField, Header("Bossのコライダー取得")]
     private Collider2D _bossCollider = default;
 
@@ -24,6 +26,8 @@ public class BossAttackFunction : MonoBehaviour
             _jumpAtack.JumpAttackEnd();
         else if (_stateManagement._currentState == BossStateManagement.BossState.SpecialMove)
             _specialMove.SpecialMoveEnd();
+        else if (_stateManagement._currentState == BossStateManagement.BossState.Stun)
+            _beStun.BeStun();
     }
     /// <summary>
     /// プレイヤーへの攻撃判定を出現させるメソッド
@@ -32,6 +36,15 @@ public class BossAttackFunction : MonoBehaviour
     public void JumpAtackAreaPop()
     {
         _jumpAtack.JumpLand();
+    }
+
+    public void JumpAimStart()
+    {
+        _jumpAtack.AimStart();
+    }
+    public void JumpAimEnd()
+    {
+        _jumpAtack.AimEnd();
     }
 
     public void SpecialShot()
