@@ -7,7 +7,6 @@ public class SpecialMoveMirrorBullet : EnemyMirrorBullet
 
     private PlayTheBombEffect _bombEffect = default;
 
-    Color _decreaseColor = new Color(0.2f, 0, 0);
     Color _plusColor = new Color(0, 0.2f, 0.2f);
 
     //“ñ‰ñŒ‚‚½‚ê‚½‚ç”½ŽË‚·‚é
@@ -22,12 +21,12 @@ public class SpecialMoveMirrorBullet : EnemyMirrorBullet
     public override void DecBulletHP(float chargeTime, Vector2 playerDirection)
     {
         Color currentColor = _sprite.color;
-        _sprite.color = currentColor - _decreaseColor + _plusColor;
+        _sprite.color = currentColor + _plusColor;
 
         _bulletHP -= chargeTime;
         if (_bulletHP <= 0)
         {
-            _sprite.color = new Color32(25, 210, 180, 255);
+            _sprite.color = new Color(1, 1, 1);
             Mirror(2, playerDirection);
         }
 
