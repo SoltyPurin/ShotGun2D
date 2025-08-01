@@ -17,7 +17,7 @@ public class GetTimeScore : MonoBehaviour
             _getScoreManager = _scoreKeeper.GetComponent<GetScoreManager>();
             int minute = _getScoreManager.Minute;
             float seconds = _getScoreManager.Second;
-            _timeText.text = minute + " : " +seconds;
+            _timeText.text = minute + " : " +seconds.ToString("F2");
             Destroy(_scoreKeeper);
         }
 

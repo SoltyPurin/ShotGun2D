@@ -20,13 +20,6 @@ public class ScoreUIManager : MonoBehaviour
     private float _scoreDisplayTime = 3.0f;
 
 
-    [SerializeField, Header("合計Sランクの点数")]
-    private int _sRankValue = 7;
-    [SerializeField, Header("合計Aランクの点数")]
-    private int _aRankValue = 5;
-
-
-
 
     private void Start()
     {
@@ -44,7 +37,7 @@ public class ScoreUIManager : MonoBehaviour
     /// <param name="damage">緋弾のランク</param>
     /// <param name="combo">コンボのランク</param>
     /// <param name="total">合計のランク</param>
-    public void PopText(int time,int damage,int combo,int total)
+    public void PopText(int time,int damage,int combo,string total)
     {
         if(_itemText == null)
         {
@@ -57,24 +50,9 @@ public class ScoreUIManager : MonoBehaviour
         _scoreText[0].text = CalcRank(time);
         _scoreText[1].text = CalcRank(damage);
         _scoreText[2].text = CalcRank(combo);
-        _totalScoreText.text = CalcTotal(total);
+        _totalScoreText.text = total;
 
         StartCoroutine(HiddenText());
-    }
-
-    private string CalcTotal(int total)
-    {
-        if(total >= _sRankValue)
-        {
-            return "S";
-        }else if (total >= _aRankValue)
-        {
-            return "A";
-        }
-        else
-        {
-            return "B";
-        }
     }
 
     private string CalcRank(int score)

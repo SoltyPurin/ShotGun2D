@@ -6,8 +6,6 @@ public class SoulKeep : MonoBehaviour
     [SerializeField] private InputChangeState _changeState = default;
     [SerializeField, Header("効果音")]
     private PlayerSEControlScript _seScript = default;
-    [SerializeField, Header("コインドロップ")]
-    private PlayerCoinDrop _playerCoinDrop = default;
     [SerializeField, Header("VStockの所持上限")]
     private const int VSTOCK_LIMIT = 3;
 
