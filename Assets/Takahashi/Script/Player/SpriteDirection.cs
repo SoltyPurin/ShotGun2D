@@ -23,10 +23,10 @@ public class SpriteDirection : MonoBehaviour
     private PlayerAiming _playerAiming = default;
 
     [SerializeField, Header("ê≥ñ ")]
-    private GameObject _frontSprite = default;
+    private SpriteRenderer _frontSprite = default;
 
     [SerializeField, Header("îwñ ")]
-    private GameObject _backSprite = default;
+    private SpriteRenderer _backSprite = default;
 
     [SerializeField]
     private Shaft _shaft = Shaft.Y;
@@ -81,15 +81,15 @@ public class SpriteDirection : MonoBehaviour
 
     private void TurnBack()
     {
-        _frontSprite.SetActive(false);
-        _backSprite.SetActive(true);
+        _frontSprite.enabled = false;
+        _backSprite.enabled = true;
 
     }
 
     private void TurnFront()
     {
-        _frontSprite.SetActive(true);
-        _backSprite.SetActive(false);
+        _frontSprite.enabled = true;
+        _backSprite.enabled = false;
     }
 
     /// <summary>

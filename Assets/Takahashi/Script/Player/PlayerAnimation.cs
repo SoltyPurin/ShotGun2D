@@ -1,14 +1,24 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAnimation : MonoBehaviour
 {
+    private enum View
+    {
+        Front,
+        Back,
+    }
+
     [SerializeField, Header("正面のアニメーター")]
     private Animator _frontAnim = default;
 
     [SerializeField, Header("背面のアニメーター")]
     private Animator _backAnim = default;
+
+    [SerializeField, Header("ソウルゲット時のエフェクト")]
+    private Animator _soulGetEffect = default;
 
     private void Start()
     {
@@ -40,5 +50,12 @@ public class PlayerAnimation : MonoBehaviour
     {
         _frontAnim.SetBool("KnockBack", true);
         _backAnim.SetBool("KnockBack", true);
+    }
+
+    public void SoulGet()
+    {
+        _soulGetEffect.SetTrigger("Get");
+        _frontAnim.SetTrigger("Damage");
+        _backAnim.SetTrigger("Damage");
     }
 }
