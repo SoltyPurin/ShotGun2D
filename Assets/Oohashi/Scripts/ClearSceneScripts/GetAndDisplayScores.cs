@@ -7,6 +7,12 @@ public class GetAndDisplayScores : MonoBehaviour
 {
     [SerializeField, Header("細かいスコアを表示するスクリプト")]
     private CreateWavesTexts _nextScores = default;
+    [SerializeField, Header("Sランクのイラスト")]
+    private GameObject _sRankImage = default;
+    [SerializeField,Header("Aランクのイラスト")]
+    private GameObject _aRankImage =default;
+    [SerializeField,Header("Bランクのイラスト")]
+    private GameObject _bRankImage = default;
 
     [SerializeField, Header("最初に表示するスコア")]
     private GameObject _firstScores = default;
@@ -57,14 +63,17 @@ public class GetAndDisplayScores : MonoBehaviour
         if(_totalScore >= _sRankValue)
         {
             _totalScoreShowText.text = "S";
+            _sRankImage.SetActive(true);
         }
         else if( _totalScore >= _aRankValue)
         {
             _totalScoreShowText.text = "A";
+            _aRankImage.SetActive(true);
         }
         else
         {
             _totalScoreShowText.text = "B";
+            _bRankImage.SetActive(true);
         }
 
         _hitsTakenText.text = _scoreData.DamageTakenCount.ToString();
