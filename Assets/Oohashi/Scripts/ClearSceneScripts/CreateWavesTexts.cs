@@ -18,7 +18,7 @@ public class CreateWavesTexts : MonoBehaviour
     public void CreateWaves(int waves, string[] scoreData)
     {
         Debug.Log("各ウェーブスコア生成");
-        for(int i = 1;  i < waves; i++)
+        for(int i = 1;  i < waves+1; i++)
         {
             GameObject waveText = Instantiate(_waveObj, transform.position, Quaternion.identity,_parent);
             Vector3 textPos = waveText.transform.position;
