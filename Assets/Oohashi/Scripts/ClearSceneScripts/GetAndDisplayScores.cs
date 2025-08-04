@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class GetAndDisplayScores : MonoBehaviour
@@ -34,6 +35,9 @@ public class GetAndDisplayScores : MonoBehaviour
 
     [SerializeField,Header("戻るボタン")]
     private GameObject _returnButton = default;
+
+    [SerializeField,Header("詳細を表示するボタン")]
+    private GameObject _showDetailButton = default; 
 
     private int _maxPoint = 9;
     private ScoreData _scoreData = default;
@@ -90,6 +94,7 @@ public class GetAndDisplayScores : MonoBehaviour
         _returnButton.SetActive(true);
         _firstScores.SetActive(false);
         _nextScores.ShowWaveScores();
+        EventSystem.current.SetSelectedGameObject(_returnButton);
     }
 
     /// <summary>
@@ -101,5 +106,6 @@ public class GetAndDisplayScores : MonoBehaviour
         _returnButton.SetActive(false);
         _firstScores.SetActive(true);
         _nextScores.HideWaveScores();
+        EventSystem.current.SetSelectedGameObject(_showDetailButton);
     }
 }
