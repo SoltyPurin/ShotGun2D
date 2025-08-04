@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ScoreUIManager : MonoBehaviour
@@ -19,10 +21,29 @@ public class ScoreUIManager : MonoBehaviour
     [SerializeField,Header("スコアを表示する時間")]
     private float _scoreDisplayTime = 3.0f;
 
+    [SerializeField, Header("フェードアウトのイメージ")]
+    private Image _fadeImage = default;
 
+    [SerializeField, Header("フェードアウトにかかる時間")]
+    private float _fadeDuration = 1.0f;
+
+    [SerializeField, Header("ウェーブ移行時のフェードインにかかる時間")]
+    private float _fadeInDuration = 2f;
+
+    [SerializeField, Header("スコアを表示しているときのアルファ値")]
+    private float _scoreShowingAlphaValue = 125.0f;
+
+    private PlayerMove _playerMove = default;
+
+    private float _originFadeOutTIme = 0;
+
+    private bool _canFadeOut = false;
 
     private void Start()
     {
+        GameObject playerObj = GameObject.FindWithTag("Player");
+        _playerMove = playerObj.GetComponent<PlayerMove>();
+        _originFadeOutTIme = _fadeDuration;
         for(int i = 0; i < _itemText.Length; i++)
         {
             _itemText[i].text = " ";
@@ -52,6 +73,14 @@ public class ScoreUIManager : MonoBehaviour
         _scoreText[2].text = CalcRank(combo);
         _totalScoreText.text = total;
 
+        Color32 initColor = _fadeImage.color;
+
+        initColor.a = (byte)_scoreShowingAlphaValue;
+
+        _fadeImage.color = initColor;
+
+        _playerMove.IsFadeing = true;
+
         StartCoroutine(HiddenText());
     }
 
@@ -79,5 +108,55 @@ public class ScoreUIManager : MonoBehaviour
             _scoreText[i].text = " ";
         }
         _totalScoreText.text = " ";
+
+        StartCoroutine(FadeOut());
+    }
+
+    /// <summary>
+    /// ウェーブが変わった時にフェードアウトさせる
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator FadeOut()
+    {
+        float elapsedTime = 0.0f;                 // 経過時間を初期化
+        Color startColor = _fadeImage.color;       // フェードパネルの開始色を取得
+        Color endColor = new Color(startColor.r, startColor.g, startColor.b, 1.0f); // フェードパネルの最終色を設定
+
+        // フェードアウトアニメーションを実行
+        while (elapsedTime < _fadeDuration)
+        {
+            elapsedTime += Time.deltaTime;                        // 経過時間を増やす
+            float t = Mathf.Clamp01(elapsedTime / _fadeDuration);  // フェードの進行度を計算
+            _fadeImage.color = Color.Lerp(startColor, endColor, t); // パネルの色を変更してフェードアウト
+            yield return null;                                     // 1フレーム待機
+        }
+
+        _fadeImage.color = endColor;  // フェードが完了したら最終色に設定
+        StartCoroutine(FadeIn());
+    }
+
+    /// <summary>
+    /// ウェーブが変わった後にフェードインさせる
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator FadeIn()
+    {
+        yield return new WaitForSeconds(_fadeInDuration);
+        Debug.Log("フェードイン");
+        float elapsedTime = 0.0f;                 // 経過時間を初期化
+        Color startColor = _fadeImage.color;       // フェードパネルの開始色を取得
+        Color endColor = new Color(startColor.r, startColor.g, startColor.b, 0f); // フェードパネルの最終色を設定
+
+        // フェードアウトアニメーションを実行
+        while (elapsedTime < _fadeDuration)
+        {
+            elapsedTime += Time.deltaTime;                        // 経過時間を増やす
+            float t = Mathf.Clamp01(elapsedTime / _fadeDuration);  // フェードの進行度を計算
+            _fadeImage.color = Color.Lerp(startColor, endColor, t); // パネルの色を変更してフェードアウト
+            yield return null;                                     // 1フレーム待機
+        }
+
+        _fadeImage.color = endColor;  // フェードが完了したら最終色に設定
+        _playerMove.IsFadeing = false;
     }
 }
