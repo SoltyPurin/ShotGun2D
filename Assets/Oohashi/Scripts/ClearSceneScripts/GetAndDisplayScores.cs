@@ -1,12 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class GetAndDisplayScores : MonoBehaviour
 {
     [SerializeField, Header("細かいスコアを表示するスクリプト")]
     private CreateWavesTexts _nextScores = default;
+    [SerializeField, Header("Sランクのイラスト")]
+    private GameObject _sRankImage = default;
+    [SerializeField,Header("Aランクのイラスト")]
+    private GameObject _aRankImage =default;
+    [SerializeField,Header("Bランクのイラスト")]
+    private GameObject _bRankImage = default;
 
     [SerializeField, Header("最初に表示するスコア")]
     private GameObject _firstScores = default;
@@ -28,6 +35,9 @@ public class GetAndDisplayScores : MonoBehaviour
 
     [SerializeField,Header("戻るボタン")]
     private GameObject _returnButton = default;
+
+    [SerializeField,Header("詳細を表示するボタン")]
+    private GameObject _showDetailButton = default; 
 
     private int _maxPoint = 9;
     private ScoreData _scoreData = default;
@@ -57,14 +67,17 @@ public class GetAndDisplayScores : MonoBehaviour
         if(_totalScore >= _sRankValue)
         {
             _totalScoreShowText.text = "S";
+            _sRankImage.SetActive(true);
         }
         else if( _totalScore >= _aRankValue)
         {
             _totalScoreShowText.text = "A";
+            _aRankImage.SetActive(true);
         }
         else
         {
             _totalScoreShowText.text = "B";
+            _bRankImage.SetActive(true);
         }
 
         _hitsTakenText.text = _scoreData.DamageTakenCount.ToString();
@@ -81,6 +94,7 @@ public class GetAndDisplayScores : MonoBehaviour
         _returnButton.SetActive(true);
         _firstScores.SetActive(false);
         _nextScores.ShowWaveScores();
+        EventSystem.current.SetSelectedGameObject(_returnButton);
     }
 
     /// <summary>
@@ -92,5 +106,6 @@ public class GetAndDisplayScores : MonoBehaviour
         _returnButton.SetActive(false);
         _firstScores.SetActive(true);
         _nextScores.HideWaveScores();
+        EventSystem.current.SetSelectedGameObject(_showDetailButton);
     }
 }

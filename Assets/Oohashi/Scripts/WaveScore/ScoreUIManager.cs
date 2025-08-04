@@ -1,14 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Rendering.LookDev;
+//using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ScoreUIManager : MonoBehaviour
 {
+    [SerializeField, Header("ウェーブマネージャー")]
+    private WaveManager _waveManager = default;
+
     [SerializeField,Header("合計スコア表示テキスト")]
     private Text _totalScoreText = default;
+
     [SerializeField,Header("項目用テキスト")]
     private Text[] _itemText = new Text[3];
 
@@ -35,15 +39,11 @@ public class ScoreUIManager : MonoBehaviour
 
     private PlayerMove _playerMove = default;
 
-    private float _originFadeOutTIme = 0;
-
-    private bool _canFadeOut = false;
 
     private void Start()
     {
         GameObject playerObj = GameObject.FindWithTag("Player");
         _playerMove = playerObj.GetComponent<PlayerMove>();
-        _originFadeOutTIme = _fadeDuration;
         for(int i = 0; i < _itemText.Length; i++)
         {
             _itemText[i].text = " ";
@@ -72,6 +72,7 @@ public class ScoreUIManager : MonoBehaviour
         _scoreText[1].text = CalcRank(damage);
         _scoreText[2].text = CalcRank(combo);
         _totalScoreText.text = total;
+
 
         Color32 initColor = _fadeImage.color;
 
@@ -109,7 +110,10 @@ public class ScoreUIManager : MonoBehaviour
         }
         _totalScoreText.text = " ";
 
-        StartCoroutine(FadeOut());
+        if (!_waveManager.IsBossWave)
+        {
+            StartCoroutine(FadeOut());
+        }
     }
 
     /// <summary>

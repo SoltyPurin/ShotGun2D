@@ -256,6 +256,7 @@ public class WaveManager : MonoBehaviour
                 _uiManager.PopText("WAVE CLEAR", 0);
                 _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
                 _scoreManager.TextAlpha(true);
+
             }
             //timerの値が_bossTransitionInterval以上になったらbgmをフェードインさせる。
             else if(_transitionTimer >= _bossTransitionInterval)
@@ -266,6 +267,7 @@ public class WaveManager : MonoBehaviour
                 StartWave(_waveIndex);
                 _canTransition = true;
                 _scoreManager.TextAlpha(false);
+                _isChangeWaveMoment = true;
             }
 
             if (!_canTransition)
