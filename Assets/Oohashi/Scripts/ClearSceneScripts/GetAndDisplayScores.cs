@@ -5,30 +5,92 @@ using UnityEngine.UI;
 
 public class GetAndDisplayScores : MonoBehaviour
 {
-    private ScoreData _scoreData = default;
+    [SerializeField, Header("細かいスコアを表示するスクリプト")]
+    private CreateWavesTexts _nextScores = default;
 
+    [SerializeField, Header("最初に表示するスコア")]
+    private GameObject _firstScores = default;
+    //sランクを取るのに必要な点数、ウェーブ数から求める
+    private int _sRankValue = 0;
+    //aランクを取るのに必要な点数
+    private int _aRankValue = 0;
+    [SerializeField, Header("Sランクを取るのに必要な割合")]
+    private float _sRankRatio = 7;
+    [SerializeField,Header("Aランクを取るのに必要な割合")]
+    private float _aRankRatio = 4;
+
+    [SerializeField, Header("スコア表示をするテキスト")]
+    private Text _totalScoreShowText = default;
+    [SerializeField, Header("被弾数を表示するテキスト")]
+    private Text _hitsTakenText = default;
+    [SerializeField,Header("コンボ数を表示するテキスト")]
+    private Text _maxComboText = default;
+
+    [SerializeField,Header("戻るボタン")]
+    private GameObject _returnButton = default;
+
+    private int _maxPoint = 9;
+    private ScoreData _scoreData = default;
     private readonly string SCOREDATA = "WaveScore";
 
-    [SerializeField,Header("ウェーブのテキストを入れる配列")]
-    private List<Text> _waveScores = new List<Text>();
+    private int _scoreSize = 0;
 
+    private int _totalScore = 0;
+
+    /// <summary>
+    /// 1ゲームの合計スコアを計算、それと各ウェーブのスコアを表示するスクリプトに生成命令を出す
+    /// </summary>
     private void Start()
     {
+        _sRankRatio *= 0.1f;
+        _aRankRatio *= 0.1f;
         _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
-        for(int i =0; i < _waveScores.Count; i++)
+        _scoreSize = _scoreData.ScoreList.Length;
+        _sRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _sRankRatio);
+        _aRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _aRankRatio);
+        _nextScores.CreateWaves(_scoreSize, _scoreData.ScoreCharList);
+        for (int i =0; i < _scoreSize; i++)
         {
-            if (_scoreData.ScoreList[i] >= 7)
-            {
-                _waveScores[i].text = "S";
-            }
-            else if (_scoreData.ScoreList[i] >= 5)
-            {
-                _waveScores[i].text = "A";
-            }
-            else
-            {
-                _waveScores[i].text = "B";
-            }
+            _totalScore += _scoreData.ScoreList[i];
         }
+
+        if(_totalScore >= _sRankValue)
+        {
+            _totalScoreShowText.text = "S";
+        }
+        else if( _totalScore >= _aRankValue)
+        {
+            _totalScoreShowText.text = "A";
+        }
+        else
+        {
+            _totalScoreShowText.text = "B";
+        }
+
+        _hitsTakenText.text = _scoreData.DamageTakenCount.ToString();
+
+        _maxComboText.text = _scoreData.MaxCombo.ToString();
+    }
+
+    /// <summary>
+    /// ボタンを押したら実行。
+    /// 各ウェーブのスコア表示を行う、最初に表示してるやつらを非表示にして詳細情報を表示する
+    /// </summary>
+    public void NextScoreShow()
+    {
+        _returnButton.SetActive(true);
+        _firstScores.SetActive(false);
+        _nextScores.ShowWaveScores();
+    }
+
+    /// <summary>
+    /// ボタンを押したら実行。
+    /// 各ウェーブのスコアを非表示にして最初のトータルスコアを表示
+    /// </summary>
+    public void FirstScoreShow()
+    {
+        _returnButton.SetActive(false);
+        _firstScores.SetActive(true);
+        _nextScores.HideWaveScores();
     }
 }

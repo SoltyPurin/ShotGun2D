@@ -1,0 +1,198 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+/// <summary>
+/// ボスの行動管理用のスクリプト
+/// お触り厳禁
+/// </summary>
+public class BossStateManagement : EnemyMove
+{
+    #region
+    public enum BossState
+    {
+        Stop,//次の行動を思考
+        Approach,//プレイヤーに接近
+        Shot,//遠距離攻撃
+        JumpAtack,//近距離攻撃
+        SpecialMove,//必殺技
+        Cooldown,//攻撃後の後隙
+        Stun,//スタン状態
+        Drop //落下中
+    }
+    internal BossState _currentState = BossState.Cooldown;
+    public BossState CurrentState
+    {
+        get { return _currentState; }
+    }
+
+    [SerializeField, Header("ボスが接近を行う距離")]
+    protected float _needApproachDistance = 7;
+    [SerializeField, Header("各アクション後の隙")]
+    protected float _actionCoolTime = 1.0f;
+    [SerializeField, Header("ボスがJumpAtackを行う距離")]
+    protected float _jumpAtackDistance = 7;
+
+    protected float _actionCoolTimer = 0;
+    protected int[] _bossHPInts = { 10000, 6000, 2000, -10000 };
+    internal float _enemyToPlayerDistance = 0;
+    internal int _bossHPIntsNum = 0;
+    private bool _hasTriggeredFall = false;
+    internal bool _aimFall = true;
+    private bool _hasTriggeredSpecialMove = false;
+    private bool _changed = false;
+    private BossHP _bossHP = default;
+    private BossAnimeManager _bossAtackAnimeManager = default;
+    private BossJumpAtack _jumpAtack = default;
+    private BossSpecialMove _specialMove = default;
+    private ToBeStun _toBeStun = default;
+
+    public GameObject Player
+    {
+        get { return _playerObject; }
+    }
+
+    #endregion
+
+    public override void Start()
+    {
+        base.Start();
+
+        _bossHP = gameObject.GetComponent<BossHP>();
+
+        //agentにNavMeshAgent2Dを取得
+        _agent = GetComponent<NavMesh2DAgent>();
+
+        //Bossの攻撃用Animationを取得
+        _bossAtackAnimeManager = GetComponent<BossAnimeManager>();
+
+        //JumpAtack処理のスクリプトを取得
+        _jumpAtack = GetComponent<BossJumpAtack>();
+        //SpecialMove処理のスクリプトを取得
+        _specialMove = GetComponent<BossSpecialMove>();
+        //Stun処理のスクリプトを取得
+        _toBeStun = GetComponent<ToBeStun>();
+    }
+    public void FixedUpdate()
+    {
+
+        _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
+           this.transform.position);
+
+        print(_hasTriggeredSpecialMove);
+        BossStateChange();
+
+        if (_bossHP._secondForm && !_changed)
+        {
+            _changed = true;
+            ToBeSecondForm();
+        }
+    }
+
+    protected void BossStateChange()
+    {
+
+        switch (_currentState)
+        {
+            //初期状態
+            case BossState.Stop:
+
+                if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                {
+                    _currentState = BossState.SpecialMove;
+                }
+                else if (_enemyToPlayerDistance > _needApproachDistance)
+                {
+                    _currentState = BossState.Approach;
+                }
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                {
+                    _currentState = BossState.JumpAtack;
+                }
+
+                break;
+
+            //接近
+            case BossState.Approach:
+
+                _bossAtackAnimeManager.PlayWalk();
+                Moving();
+
+                if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                {
+                    _currentState = BossState.JumpAtack;
+                }
+                else
+                {
+                    return;
+                }
+
+                break;
+
+            //遠距離攻撃
+            case BossState.Shot:
+                _currentState = BossState.Cooldown;
+                break;
+
+            //近距離攻撃
+            case BossState.JumpAtack:
+                if (!_aimFall)
+                    _jumpAtack.MoveToJumpAtackPosition();
+                if (!_hasTriggeredFall)
+                {
+                    _bossAtackAnimeManager.PlayJumpAtack();
+                    _bossAtackAnimeManager.StopWalk();
+                    _jumpAtack.JumpAtackToPlayer();
+                    _hasTriggeredFall = true;
+                }
+
+                break;
+
+            //必殺技
+            case BossState.SpecialMove:
+
+                if (!_hasTriggeredSpecialMove)
+                {
+                    _bossAtackAnimeManager.PlaySpecialMove();
+                    _specialMove.SpecialMoveToPlayer();
+                    _hasTriggeredSpecialMove = true;
+                }
+
+                break;
+
+            case BossState.Cooldown:
+
+                //アクション後の後隙時間計測
+                _actionCoolTimer += Time.fixedDeltaTime;
+                if (_actionCoolTimer > _actionCoolTime)
+                {
+                    //アクション後の後隙時間リセット
+                    _actionCoolTimer = 0;
+                    _currentState = BossState.Stop;
+                }
+
+                if (_hasTriggeredFall)
+                {
+                    _hasTriggeredFall = false;
+                }
+
+                if (_hasTriggeredSpecialMove)
+                {
+                    _hasTriggeredSpecialMove = false;
+                }
+
+                break;
+
+            case BossState.Stun:
+
+                _bossAtackAnimeManager.PlayStun();
+                _toBeStun.BeStun();
+
+                break;
+        }
+    }
+
+    private void ToBeSecondForm()
+    {
+        _agent._moveSpeed = 15;
+    }
+}

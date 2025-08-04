@@ -47,6 +47,14 @@ public class PlayerMove : MonoBehaviour
     {
         set { _saveDirection = value; } 
     }
+
+    //フェード中かどうかを判断する
+    private bool _isFadeing = false;
+    public bool IsFadeing
+    {
+        set { _isFadeing = value; }
+    }
+
     private void Start()
     {
         if(Gamepad.current == null)//コントローラーがない場合はリターン
@@ -83,6 +91,11 @@ public class PlayerMove : MonoBehaviour
         else
         {
             _chargeMoveMultiplier = 1;
+        }
+        //フェード中は移動させない
+        if(_isFadeing)
+        {
+            return;
         }
         Move();//移動のメソッド呼び出し
     }

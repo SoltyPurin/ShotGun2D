@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -63,8 +64,12 @@ public class Wave : MonoBehaviour
         _gimmickFrame = 0;
         _objFrame = 0;
         ObjSetFalse();
-        _counter = GameObject.FindWithTag("WaveScore").GetComponent<EnemyCountAndCreateTime>();
-        if(_counter != null)
+        GameObject count = GameObject.FindWithTag("WaveScore");
+        if ((count != null))
+        {
+            _counter = count.GetComponent<EnemyCountAndCreateTime>();
+        }
+        if (_counter != null)
         {
             _counter.EnemyCount(_objList.Count, (int)_difficulty);
         }
@@ -220,7 +225,10 @@ public class Wave : MonoBehaviour
                 }
             }
         }
-        _counter.TimerStop();
+        if(_counter != null)
+        {
+            _counter.TimerStop();
+        }
 
         return _waveEnd;
     }

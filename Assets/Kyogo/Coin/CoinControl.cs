@@ -59,7 +59,6 @@ public class CoinControl : MonoBehaviour
                 MoveMethod();
                 break;
         }
-        Debug.Log(_coinState);
     }
 
     private void UpMethod()

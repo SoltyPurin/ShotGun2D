@@ -22,7 +22,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField,Header("レバブルのスクリプト")] 
     private ControllerVibelation _viblration = default;
     [SerializeField,Header("コインのスクリプト")]
-    private SoulKeep _coinKeep = default;
+    private SoulKeep _soulKeep = default;
+    [SerializeField,Header("メーターのスクリプト")]
+    private SoulMeter _soulMeter = default;
 
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
@@ -31,7 +33,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("無敵時間")]
     private float _invincibleTime = 0.5f;
     private ScoreData _scoreData = default;
-    private SoulKeep _soul = default;
 
     [SerializeField, Header("プレイヤーのアニメ管理")]
     private PlayerAnimation _playerAnim = default;
@@ -74,8 +75,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //タグで探して登録
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
-        _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
-        _soul = GetComponent<SoulKeep>();
+        GameObject score = GameObject.FindWithTag(SCOREDATA);
+        if(score != null)
+        {
+            _scoreData = score.GetComponent<ScoreData>();
+        }
         _originForce = _force; //最初のforceを保存
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -142,6 +146,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //金を落とす音とダメージ音を再生
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
+        _soulMeter.ResetMeter();
         //ダメージのビネットを再生
         _damageVignette.Damage();
         //hpのスプライトを減らす
@@ -149,14 +154,13 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //被弾回数をプラス
         _damageCount++;
         _scoreData.TakeDamageCountPlus();
-        int ultSoul = _soul.VStock;
-        int soul = _soul.UseFullSoul;
+        int ultSoul = _soulKeep.VStock;
+        int soul = _soulKeep.UseFullSoul;
 
         int dropCoinCount = 0;
 
         if(ultSoul >= 1)
         {
-            Debug.Log("vストックあり");
             if (soul >= 1)
             {
                 dropCoinCount = soul;
@@ -168,7 +172,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         else
         {
-            Debug.Log("vストックなし");
             if (soul >= 1)
             {
                 dropCoinCount = soul;
@@ -226,7 +229,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ダメージの演出コルーチン呼び出し
         StartCoroutine(DamagePerformance());
         //所有コイン減算メソッド呼び出し
-        _coinKeep.ReduceCoin();
+        _soulKeep.ReduceCoin();
         //ノックバック中でなければ処理
         if (!_isKnockBacking)
         {
@@ -305,7 +308,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
                 if (_oldState == PlayerState.Ultimate)
                 {
                     //所有してるコインがウルトの必要枚数を下回ってるかどうか確認
-                    if (_coinKeep.UseFullSoul < _coinKeep.NeedUseUltimateCoin)
+                    if (_soulKeep.UseFullSoul < _soulKeep.NeedUseUltimateCoin)
                     {
                         //ステートをノーマルに変更
                         _playerState.NormalState();
