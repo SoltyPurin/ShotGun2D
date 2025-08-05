@@ -5,11 +5,11 @@ using System.Collections.Generic;
 
 public class FallToCliff : MonoBehaviour
 {
-    private WaveManager _waveManager = default;
+    private WaveTransition _waveTransition = default;
 
     private void Start()
     {
-        _waveManager = GameObject.FindWithTag("WaveManager").GetComponent<WaveManager>();
+        _waveTransition = GameObject.FindWithTag("WaveManager").GetComponent<WaveTransition>();
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
@@ -20,7 +20,7 @@ public class FallToCliff : MonoBehaviour
 
         if (collision == null) return;
 
-        if (_waveManager.IsChangeWaveMoment)
+        if (_waveTransition.IsWaveChangeMoment)
         {
             return;
         }

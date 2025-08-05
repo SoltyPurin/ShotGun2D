@@ -12,15 +12,19 @@ public class Wave : MonoBehaviour
     [System.Serializable]
     private struct GimmickData
     {
-        public int _generateFrame; //ギミックが出現するまでの時間
-        public WaveGimmick _waveGimmick; //WaveGimmickを継承したギミックを設定
+        [Tooltip("ギミック出現までの時間（フレーム）")]
+        public int _generateFrame;
+        [Tooltip("WaveGimmickを継承したギミックを入れる場所")]
+        public WaveGimmick _waveGimmick;
     }
 
     [System.Serializable]
     private struct ObjData
     {
-        public int _generateFrame; //オブジェクトが出現するまでの時間
-        public WaveObj _waveObj; //WaveObjを継承した敵を設定
+        [Tooltip("敵出現までの時間（フレーム）")]
+        public int _generateFrame;
+        [Tooltip("WaveObjを継承した敵を入れる場所")]
+        public WaveObj _waveObj;
     }
     #endregion
 
@@ -76,6 +80,15 @@ public class Wave : MonoBehaviour
     public bool AutoTransition
     {
         get { return _autoTransition; }
+    }
+
+    
+    [SerializeField, Header("ウェーブ開始時に表示したいテキスト"),
+        Tooltip("何も書かない場合は「Wave（その時のウェーブ数）」と表示されます。")]
+    private string _waveStartText = default;
+    public string WaveStartText
+    {
+        get { return _waveStartText; }
     }
 
     //各ウェーブのスコアを計算するスクリプトを取得
