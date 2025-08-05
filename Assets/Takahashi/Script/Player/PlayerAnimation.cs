@@ -1,27 +1,25 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// プレイヤーのアニメーションを管理するスクリプト
+/// </summary>
 public class PlayerAnimation : MonoBehaviour
 {
-    private enum View
-    {
-        Front,
-        Back,
-    }
-
     [SerializeField, Header("正面のアニメーター")]
     private Animator _frontAnim = default;
 
     [SerializeField, Header("背面のアニメーター")]
     private Animator _backAnim = default;
 
+    [SerializeField, Header("スプライトマネージャーのアニメータ")]
+    private Animator _spriteManagerAnim = default;
+
     [SerializeField, Header("ソウルゲット時のエフェクト")]
     private Animator _soulGetEffect = default;
 
     private void Start()
     {
+        //アニメーションBoolの初期化
         _frontAnim.SetBool("KnockBack", false);
         _frontAnim.SetBool("Run", false);
         _frontAnim.SetBool("Wait", false);
@@ -30,6 +28,9 @@ public class PlayerAnimation : MonoBehaviour
         _backAnim.SetBool("Wait", false);
     }
 
+    /// <summary>
+    /// 待機状態のアニメーション遷移
+    /// </summary>
     public void Wait()
     {
         _frontAnim.SetBool("Run", false);
@@ -38,6 +39,10 @@ public class PlayerAnimation : MonoBehaviour
         _backAnim.SetBool("KnockBack", false);
     }
 
+    /// <summary>
+    /// 走るアニメーションの遷移
+    /// </summary>
+    /// <param name="Speed">アニメーションスピードを代入０～１</param>
     public void Run(float Speed)
     {
         _frontAnim.SetBool("Run", true);
@@ -46,16 +51,21 @@ public class PlayerAnimation : MonoBehaviour
         _backAnim.SetFloat("RunSpeed", Speed);
     }
 
+    /// <summary>
+    /// ノックバック状態のアニメーション遷移
+    /// </summary>
     public void KnockBack()
     {
         _frontAnim.SetBool("KnockBack", true);
         _backAnim.SetBool("KnockBack", true);
     }
 
+    /// <summary>
+    /// ソウルゲット時のアニメーション遷移
+    /// </summary>
     public void SoulGet()
     {
         _soulGetEffect.SetTrigger("Get");
-        _frontAnim.SetTrigger("Damage");
-        _backAnim.SetTrigger("Damage");
+        _spriteManagerAnim.SetTrigger("Flash");
     }
 }
