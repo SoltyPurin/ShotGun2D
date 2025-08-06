@@ -71,6 +71,11 @@ public class SceneTransitionManager : MonoBehaviour
         }
     }
 
+    public void StartSceneTransition()
+    {
+        _state = TransitionState.FadeOut;
+    }
+
     /// <summary>
     /// ウェーブ終了からフェードアウトまでの管理用のメソッド
     /// </summary>

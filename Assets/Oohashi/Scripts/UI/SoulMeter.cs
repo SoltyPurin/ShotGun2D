@@ -13,6 +13,15 @@ public class SoulMeter : MonoBehaviour
     [SerializeField, Header("液体の上がり幅")]
     private int _soulUpValue = 1;
 
+    [SerializeField, Header("ボトル前面の発光イメージ")]
+    private GameObject _bottleFlash = default;
+
+    [SerializeField, Header("液体の発光イメージのアニメータ")]
+    private Animator _soulFlashAnimator = default;
+
+    [SerializeField, Header("ソウル取得時のエフェクト")]
+    private Animator _getSoulEffect = default;
+
     [SerializeField, Header("ウルトがない状態の見た目")]
     private Sprite _unAssignSoulImage = default;
 
@@ -21,6 +30,9 @@ public class SoulMeter : MonoBehaviour
 
     [SerializeField,Header("Vstockのリスト")]
     private List<Image> _vstockList = new List<Image>();
+
+    [SerializeField,Header("Vstockの発光アニメータ")]
+    private List<GameObject> _vstockFlash = new List<GameObject>();
 
     //現在アクティブになってるVストックのインデックス
     private int _initActiveVstockIndex = 0;
@@ -37,6 +49,10 @@ public class SoulMeter : MonoBehaviour
 
     private readonly string PLAYER_TAGNAME = "Player";
 
+    //ストックの透明度変更用変数
+    private readonly Color _activeColor = new Color(1f, 1f, 1f, 1f);
+    private readonly Color _hideColor = new Color(1f, 1f, 1f, 0.5f);
+
     private void Start()
     {
         _maxCeil = _soulFirstPos;
@@ -51,6 +67,8 @@ public class SoulMeter : MonoBehaviour
     public void AddMeter(int count)
     {
         _maxCeil = _soulFirstPos+ count * _upValue;
+        _soulFlashAnimator.SetTrigger("Flash");
+        _getSoulEffect.SetTrigger("Get");
     }
 
     /// <summary>
@@ -60,11 +78,14 @@ public class SoulMeter : MonoBehaviour
     {
         if(_initActiveVstockIndex < 2)
         {
+            _vstockList[_initActiveVstockIndex].color = _activeColor;
             _vstockList[_initActiveVstockIndex].sprite = _assignSoulImage;
+            _vstockFlash[_initActiveVstockIndex].SetActive(true);
         }
         else
         {
             _maxCeil = _soulMaxPos;
+            _bottleFlash.SetActive(true);
         }
         _initActiveVstockIndex++;
     }
@@ -77,7 +98,9 @@ public class SoulMeter : MonoBehaviour
         _initActiveVstockIndex--;
         if ( _initActiveVstockIndex < 2)
         {
+            _vstockList[_initActiveVstockIndex].color = _hideColor;
             _vstockList[_initActiveVstockIndex].sprite = _unAssignSoulImage;
+            _vstockFlash[_initActiveVstockIndex].SetActive(false);
         }
         else
         {
@@ -85,6 +108,7 @@ public class SoulMeter : MonoBehaviour
             soulPos.y = _soulFirstPos;
             _soulRect.localPosition = soulPos;
             _maxCeil = _soulFirstPos;
+            _bottleFlash.SetActive(false);
 
         }
     }

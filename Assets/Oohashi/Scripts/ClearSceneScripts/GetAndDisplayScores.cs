@@ -54,7 +54,8 @@ public class GetAndDisplayScores : MonoBehaviour
     {
         _sRankRatio *= 0.1f;
         _aRankRatio *= 0.1f;
-        _scoreData = GameObject.FindWithTag(SCOREDATA).GetComponent<ScoreData>();
+        GameObject scoreObject = GameObject.FindWithTag(SCOREDATA);
+        _scoreData = scoreObject.GetComponent<ScoreData>();
         _scoreSize = _scoreData.ScoreList.Length;
         _sRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _sRankRatio);
         _aRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _aRankRatio);
@@ -83,6 +84,8 @@ public class GetAndDisplayScores : MonoBehaviour
         _hitsTakenText.text = _scoreData.DamageTakenCount.ToString();
 
         _maxComboText.text = _scoreData.MaxCombo.ToString();
+
+        Destroy(scoreObject);
     }
 
     /// <summary>

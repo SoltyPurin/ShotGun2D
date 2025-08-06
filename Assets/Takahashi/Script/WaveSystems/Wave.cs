@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -8,34 +7,61 @@ using UnityEngine;
 /// </summary>
 public class Wave : MonoBehaviour
 {
-    #region structs
+    #region 【Structs】
+
     [System.Serializable]
     private struct GimmickData
     {
-        public int _generateFrame; //ギミックが出現するまでの時間
-        public WaveGimmick _waveGimmick; //WaveGimmickを継承したギミックを設定
+        [Tooltip("ギミック出現までの時間（フレーム）")]
+        public int _generateFrame;
+        [Tooltip("WaveGimmickを継承したギミックを入れる場所")]
+        public WaveGimmick _waveGimmick;
     }
 
     [System.Serializable]
     private struct ObjData
     {
-        public int _generateFrame; //オブジェクトが出現するまでの時間
-        public WaveObj _waveObj; //WaveObjを継承した敵を設定
+        [Tooltip("敵出現までの時間（フレーム）")]
+        public int _generateFrame;
+        [Tooltip("WaveObjを継承した敵を入れる場所")]
+        public WaveObj _waveObj;
     }
     #endregion
 
+    #region 【Enums】
+
+    /// <summary>
+    /// ウェーブの種類
+    /// </summary>
     public enum WaveType
     {
         Normal,
         Boss,
     }
 
+    /// <summary>
+    /// 難易度
+    /// </summary>
     public enum Difficulty
     {
         Easy = 3,
         Normal = 2,
         Hard = 1
     }
+
+    /// <summary>
+    /// ウェーブの状態遷移
+    /// </summary>
+    private enum Transition
+    {
+        Wait,
+        Gimmick,
+        Enemy,
+        End,
+    }
+    #endregion
+
+    #region 【各種変数】
 
     [Header("ウェーブの属性")]
     public WaveType _waveType = WaveType.Normal;
@@ -49,35 +75,88 @@ public class Wave : MonoBehaviour
     [SerializeField, Header("ウェーブの難易度")]
     private Difficulty _difficulty = Difficulty.Easy;
 
-    EnemyCountAndCreateTime _counter = default;
+    [SerializeField, Header("自動遷移させるかどうか")]
+    private bool _autoTransition = true;
+    public bool AutoTransition
+    {
+        get { return _autoTransition; }
+    }
+
+    
+    [SerializeField, Header("ウェーブ開始時に表示したいテキスト"),
+        Tooltip("何も書かない場合は「Wave（その時のウェーブ数）」と表示されます。")]
+    private string _waveStartText = default;
+    public string WaveStartText
+    {
+        get { return _waveStartText; }
+    }
+
+    //各ウェーブのスコアを計算するスクリプトを取得
+    private EnemyCountAndCreateTime _counter = default;
+
+    //現在のウェーブの状態
+    private Transition _nowState = Transition.Wait;
 
     //その他変数
     private int _nowGimmick = 0;
     private int _nowObj = 0;
     private int _gimmickFrame = 0;
     private int _objFrame = 0;
-    private bool _gimmickSet = false;
     private bool _waveEnd = false;
+
+    #endregion
 
     private void Start()
     {
+        //各種変数の初期化
         _gimmickFrame = 0;
         _objFrame = 0;
+
         ObjSetFalse();
+
+        //ウェーブスコアを取得
         GameObject count = GameObject.FindWithTag("WaveScore");
+
+        //スコアカウントオブジェが存在するならGetConponent
         if ((count != null))
         {
             _counter = count.GetComponent<EnemyCountAndCreateTime>();
         }
+
+        //スコアカウンター内に敵数と難易度を送信
         if (_counter != null)
         {
             _counter.EnemyCount(_objList.Count, (int)_difficulty);
+        }
+
+        //自動スタートが有効ならウェーブの状態を変更しスタート可能に
+        if (_autoTransition)
+        {
+            _nowState = Transition.Gimmick;
         }
     }
 
     private void FixedUpdate()
     {
-        GimmickSetTrue();
+        //現在のウェーブの状態に応じ処理を変更する。
+        switch (_nowState)
+        {
+            case Transition.Gimmick:
+                GimmickSetTrue();
+                break;
+
+            case Transition.Enemy:
+                ObjSetTrue();
+                break;
+        }
+    }
+
+    /// <summary>
+    /// ウェーブ生成を開始させるメソッド
+    /// </summary>
+    public void StartWave()
+    {
+        _nowState = Transition.Gimmick;
     }
 
     /// <summary>
@@ -109,14 +188,14 @@ public class Wave : MonoBehaviour
     /// </summary>
     private void GimmickSetTrue()
     {
-        //ギミックが無い、もしくは有効化完了したら敵の有効化へ
-        if(_gimmickList.Count <= 0 || _gimmickSet)
+        //ギミックが存在しないならステートを変更し早期リターン
+        if(_gimmickList.Count <= 0)
         {
-            //敵の有効化メソッドを実行
-            ObjSetTrue();
+            _nowState = Transition.Enemy;
             return;
         }
 
+        //タイマーを加算
         _gimmickFrame++;
 
         //generateFrame分時間が経ったら有効化して次へ
@@ -132,7 +211,7 @@ public class Wave : MonoBehaviour
             //次のギミックへ移動
             NextGimmick();
 
-            if (_gimmickSet)
+            if (_nowState != Transition.Gimmick)
             {
                 break;
             }
@@ -144,12 +223,15 @@ public class Wave : MonoBehaviour
     /// </summary>
     private void ObjSetTrue()
     {
-        //オブジェクトが存在しない、もしくはウェーブ終了が有効ならリターン
-        if(_objList.Count <= 0 || _waveEnd)
+        //敵が存在しないならウェーブ終了可能、ステートを変更し早期リターン
+        if( _objList.Count <= 0)
         {
+            _waveEnd = true;
+            _nowState = Transition.End;
             return;
         }
 
+        //タイマーを加算
         _objFrame++;
 
         //generateFrame以上の時間が経ったらオブジェクトを有効化
@@ -162,10 +244,10 @@ public class Wave : MonoBehaviour
                 _objList[_nowObj]._waveObj.PopAnim();
             }
 
-            //次のギミックへ移動
+            //次の敵へ移動
             NextObj();
 
-            if (_waveEnd)
+            if (_nowState != Transition.Enemy)
             {
                 break;
             }
@@ -186,12 +268,12 @@ public class Wave : MonoBehaviour
         else
         {
             //ギミックセット完了を通達
-            _gimmickSet = true;
+            _nowState = Transition.Enemy;
         }
     }
 
     /// <summary>
-    /// 次に有効化するオブジェクトの位置に遷移するメソッド
+    /// 次に有効化する敵の位置に遷移するメソッド
     /// </summary>
     private void NextObj()
     {
@@ -206,25 +288,30 @@ public class Wave : MonoBehaviour
         {
             //敵配置完了を通達
             _waveEnd = true;
+            _nowState = Transition.End;
         }
     }
 
     /// <summary>
     /// ウェーブが終了できるかどうかの判定をするメソッド
     /// </summary>
-    /// <returns>全てのオブジェクトが有効なら終了</returns>
+    /// <returns>全ての敵が有効なら終了</returns>
     public bool IsEnd()
     {
+        //for文でリスト内でまだ出現していない敵を判別
         for(int i = 0; i < _objList.Count; ++i)
         {
             if (_objList[i]._waveObj != null)
             {
+                //出現完了していない敵がいたらfalseを返す。
                 if (!_objList[i]._waveObj.IsEnd())
                 {
                     return false;
                 }
             }
         }
+
+        //カウンターのタイマーをストップ
         if(_counter != null)
         {
             _counter.TimerStop();
@@ -234,9 +321,9 @@ public class Wave : MonoBehaviour
     }
 
     /// <summary>
-    /// 全てのオブジェクトが消えたかどうかの判定用メソッド
+    /// 全ての敵が消えたかどうかの判定用メソッド
     /// </summary>
-    /// <returns>オブジェクトがまだ存在するならfalse,しなかったらtrue</returns>
+    /// <returns>敵がまだ存在するならfalse,しなかったらtrue</returns>
     public bool IsDelete()
     {
         for(int i = 0; i < _objList.Count; i++)

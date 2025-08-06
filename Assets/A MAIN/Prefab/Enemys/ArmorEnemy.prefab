@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 3411793780569027562}
   - component: {fileID: 1788636156514489193}
   - component: {fileID: 652653888451679047}
+  - component: {fileID: 4192971796535414226}
   m_Layer: 6
   m_Name: ArmorEnemy
   m_TagString: Armor
@@ -193,6 +194,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 20
   _keepDistance: 0
+  _inertiaStrangth: 4
   _armorRotation: {fileID: 817009997125686460}
   _recoveryTime: 3
   _rushTime: 1
@@ -424,6 +426,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sprite: {fileID: 7410509498445707768}
+--- !u!114 &4192971796535414226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2645171049969206999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d93213976433782489ea1a719a3b837e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2721772271296352545
 GameObject:
   m_ObjectHideFlags: 0

@@ -173,6 +173,7 @@ GameObject:
   - component: {fileID: 5482239809493021916}
   - component: {fileID: -6189250707861869615}
   - component: {fileID: 1627306870336948468}
+  - component: {fileID: 3152673849807732637}
   m_Layer: 6
   m_Name: Bomb
   m_TagString: Bomb
@@ -247,6 +248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 2
   _keepDistance: 0
+  _inertiaStrangth: 4
 --- !u!114 &6640406907337609652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266,7 +268,6 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 1739549070750409709}
   _hpUI: {fileID: 4741810351564404544}
-  _playerCoinDrop: {fileID: 5482239809493021916}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 5756996673205923764}
   _damageMaterial: {fileID: 6300922667773326509}
@@ -460,6 +461,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sprite: {fileID: 1674702491592094548}
+--- !u!114 &3152673849807732637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904257301046165795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d93213976433782489ea1a719a3b837e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1674702491592094548
 GameObject:
   m_ObjectHideFlags: 0
