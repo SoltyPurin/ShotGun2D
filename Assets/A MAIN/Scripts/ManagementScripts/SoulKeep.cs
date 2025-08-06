@@ -12,6 +12,9 @@ public class SoulKeep : MonoBehaviour
     [SerializeField,Header("ソウルのメーターを表示するスクリプト")]
     private SoulMeter _soulMeter = default;
 
+    [SerializeField, Header("プレイヤーアニメ管理")]
+    private PlayerAnimation _playerAnimation = default;
+
     //vストックが3つあるかどうかを判断する
     private bool _isVStockMax = false;
 
@@ -86,6 +89,7 @@ public class SoulKeep : MonoBehaviour
         {
             _initPossesionSoul++;
             _soulMeter.AddMeter(_initPossesionSoul);
+            _playerAnimation.SoulGet();
         }
     }
 

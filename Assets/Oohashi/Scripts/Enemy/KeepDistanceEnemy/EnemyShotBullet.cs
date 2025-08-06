@@ -21,6 +21,9 @@ public class EnemyShotBullet : MonoBehaviour
     [SerializeField, Header("銃弾のスプライト")]
     private GameObject _bullet = default;
 
+    [SerializeField, Header("弾消滅時のエフェクト")]
+    private GameObject _deathEffect = default;
+
     /// <summary>
     /// プレイヤーのいる方向に飛ばすために回転させる
     /// </summary>
@@ -40,6 +43,7 @@ public class EnemyShotBullet : MonoBehaviour
             _lifetime += Time.fixedDeltaTime;
             if(_lifetime >= _bulletLifeLimitTime)
             {
+                Instantiate(_deathEffect, transform.position, Quaternion.identity);
                 Destroy(this.gameObject);
             }
         }
@@ -51,6 +55,7 @@ public class EnemyShotBullet : MonoBehaviour
         {
             PlayerDamageKnockBack damageKnockBack = collision.GetComponent<PlayerDamageKnockBack>();
             damageKnockBack.SetDirection(_direction, _bulletBlowAway, this.gameObject);
+            Instantiate(_deathEffect, transform.position, Quaternion.identity);
             Destroy(this.gameObject);
         }
     }
