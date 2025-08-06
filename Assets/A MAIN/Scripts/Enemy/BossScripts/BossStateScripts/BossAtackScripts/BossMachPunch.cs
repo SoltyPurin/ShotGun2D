@@ -4,15 +4,8 @@ using UnityEngine;
 
 public class BossMachPunch : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public void MachPunch()
     {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
