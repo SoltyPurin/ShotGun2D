@@ -29,9 +29,10 @@ public class Tutorial_2 : MonoBehaviour
     [SerializeField, Header("’B¬‚©‚ç‘JˆÚ‚É‚©‚©‚éŽžŠÔ")]
     private float _transitionTime = 2.0f;
 
+    private CreateGround _createGround = default;
+
     private float _timer = 0.0f;
     private Gamepad _gamepad = default;
-    private bool _isInputStick = false;
 
 
     void Start()
@@ -105,6 +106,7 @@ public class Tutorial_2 : MonoBehaviour
         if (_timer >= _transitionTime)
         {
             _timer = 0.0f;
+            _createGround.GenerateGroundTile();
             Destroy(_decoy);
             return;
         }
