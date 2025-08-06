@@ -153,7 +153,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _hpSprite.ReduceHP();
         //”í’e‰ñ”‚ğƒvƒ‰ƒX
         _damageCount++;
-        _scoreData.TakeDamageCountPlus();
+        if(_scoreData != null)
+        {
+            _scoreData.TakeDamageCountPlus();
+        }
         int ultSoul = _soulKeep.VStock;
         int soul = _soulKeep.UseFullSoul;
 
