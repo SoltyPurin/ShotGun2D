@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5664278761013691538}
   - component: {fileID: 1673868314979653122}
   - component: {fileID: 1951691338035842005}
+  - component: {fileID: 6312797784455878236}
   - component: {fileID: 3755758624251659298}
   - component: {fileID: 3711533468339188831}
   - component: {fileID: 3258470081741133015}
@@ -55,6 +56,7 @@ Transform:
   - {fileID: 4470798152369595184}
   - {fileID: 2577324202706993140}
   - {fileID: 2110832095454903832}
+  - {fileID: 3928074144971081470}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1443986990884562278
@@ -137,6 +139,20 @@ MonoBehaviour:
   _shockWave: {fileID: 8398158926763634828, guid: d96435d7079f1074697ba65e6dab5220, type: 3}
   _shockHole: {fileID: 4940889591895875471, guid: c473a3fce8f71fa4fb235594f0314387, type: 3}
   _jumpAtackArea: {fileID: 5799600748158442091}
+  _stateManagement: {fileID: 1443986990884562278}
+--- !u!114 &6312797784455878236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9c883709497de4ab7a90bfa36fdb7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _punchArea: {fileID: 1991681381894418910}
   _stateManagement: {fileID: 1443986990884562278}
 --- !u!114 &3755758624251659298
 MonoBehaviour:
@@ -518,6 +534,75 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1991681381894418910
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3928074144971081470}
+  - component: {fileID: 1630341082063168979}
+  m_Layer: 6
+  m_Name: PunchArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &3928074144971081470
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991681381894418910}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 3.99, y: 3.69, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3260744371818818653}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!70 &1630341082063168979
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991681381894418910}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 3, y: 6}
+  m_Direction: 0
 --- !u!1 &3144455058963434899
 GameObject:
   m_ObjectHideFlags: 0
@@ -803,6 +888,7 @@ MonoBehaviour:
   _stateManagement: {fileID: 1443986990884562278}
   _jumpAtack: {fileID: 1951691338035842005}
   _specialMove: {fileID: 3755758624251659298}
+  _machPunch: {fileID: 0}
   _beStun: {fileID: 3711533468339188831}
   _bossCollider: {fileID: 8819204074285814828}
 --- !u!1 &5799600748158442091

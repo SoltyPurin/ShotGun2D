@@ -12,6 +12,8 @@ public class BossAttackFunction : MonoBehaviour
     private BossJumpAtack _jumpAtack = default;
     [SerializeField, Header("SpecialMoveを取得")]
     private BossSpecialMove _specialMove = default;
+    [SerializeField, Header("MachPunchを取得")]
+    private BossMachPunch _machPunch = default;
     [SerializeField, Header("ToBeStunを取得")]
     private ToBeStun _beStun = default;
     [SerializeField, Header("Bossのコライダー取得")]
@@ -24,6 +26,8 @@ public class BossAttackFunction : MonoBehaviour
     {
         if (_stateManagement._currentState == BossStateManagement.BossState.JumpAtack)
             _jumpAtack.JumpAttackEnd();
+        else if(_stateManagement._currentState==BossStateManagement.BossState.Punch)
+            _machPunch.PunchEnd();
         else if (_stateManagement._currentState == BossStateManagement.BossState.SpecialMove)
             _specialMove.SpecialMoveEnd();
         else if (_stateManagement._currentState == BossStateManagement.BossState.Stun)
@@ -47,6 +51,10 @@ public class BossAttackFunction : MonoBehaviour
         _jumpAtack.AimEnd();
     }
 
+    public void StartPunch()
+    {
+        _machPunch.MachPunch();
+    }
     public void SpecialShot()
     {
         _specialMove.SpecialShot();

@@ -12,7 +12,7 @@ public class BossStateManagement : EnemyMove
     {
         Stop,//ŽŸ‚Ìs“®‚ðŽvl
         Approach,//ƒvƒŒƒCƒ„[‚ÉÚ‹ß
-        Shot,//‰“‹——£UŒ‚
+        Punch,//‰“‹——£UŒ‚
         JumpAtack,//‹ß‹——£UŒ‚
         SpecialMove,//•KŽE‹Z
         Cooldown,//UŒ‚Œã‚ÌŒãŒ„
@@ -100,14 +100,18 @@ public class BossStateManagement : EnemyMove
                 {
                     _currentState = BossState.SpecialMove;
                 }
-                else if (_enemyToPlayerDistance > _needApproachDistance)
+                else
                 {
-                    _currentState = BossState.Approach;
+                    _currentState= BossState.Punch;
                 }
-                else if (_enemyToPlayerDistance <= _jumpAtackDistance)
-                {
-                    _currentState = BossState.JumpAtack;
-                }
+                //else if (_enemyToPlayerDistance > _needApproachDistance)
+                //{
+                //    _currentState = BossState.Approach;
+                //}
+                //else if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                //{
+                //    _currentState = BossState.JumpAtack;
+                //}
 
                 break;
 
@@ -129,8 +133,8 @@ public class BossStateManagement : EnemyMove
                 break;
 
             //‰“‹——£UŒ‚
-            case BossState.Shot:
-                _currentState = BossState.Cooldown;
+            case BossState.Punch:
+                _bossAtackAnimeManager.PlayMachPunch();
                 break;
 
             //‹ß‹——£UŒ‚
