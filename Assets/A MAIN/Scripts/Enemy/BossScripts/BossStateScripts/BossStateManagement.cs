@@ -41,12 +41,15 @@ public class BossStateManagement : EnemyMove
     internal bool _isPunch = true;
     private bool _hasTriggeredSpecialMove = false;
     private bool _changed = false;
+    private float _randamRange = 0;
     private BossHP _bossHP = default;
     private BossAnimeManager _bossAtackAnimeManager = default;
     private BossJumpAtack _jumpAtack = default;
     private BossSpecialMove _specialMove = default;
     private BossMachPunch _machPunch = default;
     private ToBeStun _toBeStun = default;
+    private GameObject _mainCamera = default;
+    private BossJumpAtackShake _mainCameraShake = default;
 
     public GameObject Player
     {
@@ -63,6 +66,9 @@ public class BossStateManagement : EnemyMove
 
         //agent‚ÉNavMeshAgent2D‚ğæ“¾
         _agent = GetComponent<NavMesh2DAgent>();
+        //ƒJƒƒ‰æ“¾
+        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+        _mainCameraShake = _mainCamera.GetComponent<BossJumpAtackShake>();
 
         //Boss‚ÌUŒ‚—pAnimation‚ğæ“¾
         _bossAtackAnimeManager = GetComponent<BossAnimeManager>();
@@ -81,7 +87,6 @@ public class BossStateManagement : EnemyMove
 
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
-
         print(_currentState);
         BossStateChange();
 
@@ -99,39 +104,45 @@ public class BossStateManagement : EnemyMove
         {
             //‰Šúó‘Ô
             case BossState.Stop:
-                _currentState = BossState.SpecialMove;
-                //if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
-                //{
-                //    _currentState = BossState.SpecialMove;
-                //}
-                //else
-                //{
-                //    _currentState= BossState.Punch;
-                //}
-                //else if (_enemyToPlayerDistance > _needApproachDistance)
-                //{
-                //    _currentState = BossState.Approach;
-                //}
-                //else if (_enemyToPlayerDistance <= _jumpAtackDistance)
-                //{
-                //    _currentState = BossState.JumpAtack;
-                //}
+                if (_mainCameraShake._beShake != false)
+                {
+                    _mainCameraShake._beShake = false;
+                }
+                //_currentState = BossState.SpecialMove;
+                RandamAtackLange();
+                if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                {
+                    _currentState = BossState.SpecialMove;
+                }
+                else if (_enemyToPlayerDistance > _needApproachDistance)
+                {
+                    _currentState = BossState.Approach;
+                }
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange < 0.5f)
+                {
+                    _currentState = BossState.JumpAtack;
+                }
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange >= 0.5f)
+                {
+                    _currentState = BossState.Punch;
+                }
 
                 break;
 
             //Ú‹ß
             case BossState.Approach:
-
+                _bossAtackAnimeManager.ResetAllTriggers();
                 _bossAtackAnimeManager.PlayWalk();
                 Moving();
+                RandamAtackLange();
 
-                if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange < 0.5f)
                 {
                     _currentState = BossState.JumpAtack;
                 }
-                else
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange >= 0.5f)
                 {
-                    return;
+                    _currentState = BossState.Punch;
                 }
 
                 break;
@@ -206,5 +217,10 @@ public class BossStateManagement : EnemyMove
     private void ToBeSecondForm()
     {
         _agent._moveSpeed = 15;
+    }
+
+    private void RandamAtackLange()
+    {
+        _randamRange = Random.value;
     }
 }

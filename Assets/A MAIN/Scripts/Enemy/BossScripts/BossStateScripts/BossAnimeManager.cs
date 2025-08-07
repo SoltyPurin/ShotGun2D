@@ -16,6 +16,6 @@ public class BossAnimeManager : MonoBehaviour
     {
         _bossAnimator.ResetTrigger("IsFall");
         _bossAnimator.ResetTrigger("IsSpecialMove");
-        _bossAnimator.ResetTrigger("IsStun");
+        _bossAnimator.ResetTrigger("IsPunch");
     }
 }

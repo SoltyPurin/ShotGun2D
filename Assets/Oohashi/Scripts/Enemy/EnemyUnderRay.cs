@@ -24,12 +24,12 @@ public class EnemyUnderRay : MonoBehaviour
         //z方向にレイを出す、1はレイの長さで3はステージのレイヤー番号
         if (!Physics.Raycast(transform.position,Vector3.forward,out _hit, 1,groundLayer))
         {
-            Debug.Log("地面");
+            //Debug.Log("地面");
         }
         else
         {
             _damage.FallDamage();
-            Debug.Log("NOT地面");
+            //Debug.Log("NOT地面");
         }
     }
 }
