@@ -40,12 +40,14 @@ public class CreateGround : MonoBehaviour
         {
             Vector3Int cellPos = _tileMap.WorldToCell(_firstGenPos[i]);
             _tileMap.SetTile(cellPos, _genTileBases);
+
         }
         for(int j =0; j < _secondGenPos.Count; j++)
         {
             Vector3Int cellPos = _tileMap.WorldToCell(_secondGenPos[j]);
             _tileMap.SetTile(cellPos, _genTileBases);
         }
+        Debug.Log("タイルマップ生成完了");
         StartCoroutine(GennavMesh());
     }
 
