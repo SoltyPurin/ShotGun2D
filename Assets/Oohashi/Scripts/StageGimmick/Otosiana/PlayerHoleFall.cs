@@ -6,7 +6,7 @@ public class PlayerHoleFall : EntityFall
 {
     //落とし穴に落ちたら操作不可能＋初期地点(0,0)に移動
     [SerializeField] private Animator _animator;
-    [SerializeField] private SoulKeep _coinKeep = default;
+    [SerializeField] private SoulKeep _soul = default;
     [SerializeField] private PlayerStateManager _playerStateManager = default;
     [SerializeField] private GameObject _playerObject = default;
     [SerializeField] private GameObject _playerImage = default;
@@ -24,6 +24,11 @@ public class PlayerHoleFall : EntityFall
 
     //---アニメーターのトリガー---//
     private readonly string FALLTRIGGER = "Fall";
+
+    private void Start()
+    {
+        _soul = GetComponent<SoulKeep>();
+    }
 
 
 
@@ -46,21 +51,40 @@ public class PlayerHoleFall : EntityFall
     /// </summary>
     public override void Fall()
     {
+        Debug.Log("落下");
         _rigidbody2D.simulated = false;
         _seManager.PlayDropSound();
         _knockBack.Fall();
         _damageKnockBack.Fall();
         _animator.SetTrigger(FALLTRIGGER);
-        _coinKeep.ReduceCoin();
         _playerStateManager.FallState();
         StartCoroutine(MoveToRespawnPoint());
-        int dropCoin = _coinKeep.UseFullSoul;
-        if (_coinKeep.VStock >= 1)
+        int ultSoul = _soul.VStock;
+        int soul = _soul.UseFullSoul;
+
+        int dropCoinCount = 0;
+
+        if (ultSoul >= 1)
         {
-            dropCoin = 10;
-            Debug.Log("コイン落ちた" + "枚");
+            Debug.Log("vストックあり");
+            if (soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+            else
+            {
+                dropCoinCount = 10;
+            }
         }
-        for (int i = 0; i < dropCoin; i++)
+        else
+        {
+            Debug.Log("vストックなし");
+            if (soul >= 1)
+            {
+                dropCoinCount = soul;
+            }
+        }
+        for (int i = 0; i < dropCoinCount; i++)
         {
             GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
             coin.GetComponent<BoxCollider2D>().enabled = false;
@@ -70,6 +94,9 @@ public class PlayerHoleFall : EntityFall
                 moveCoin.MoveStart();
             }
         }
+
+        _soul.ReduceCoin();
+
 
     }
 }

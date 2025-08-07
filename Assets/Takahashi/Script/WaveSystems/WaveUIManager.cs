@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class WaveUIManager : MonoBehaviour
 {
     [SerializeField, Header("表示用テキスト")]
-    private Text[] _waveTexts = new Text[2];
+    private Text[] _waveTexts = new Text[3];
 
     [SerializeField, Header("テキストのアニメータ")]
     private Animator[] _animators = new Animator[2];
@@ -44,5 +44,10 @@ public class WaveUIManager : MonoBehaviour
     public void FadeInImage()
     {
         _fadeAnimator.SetTrigger("FadeIn");
+    }
+
+    public void BossMoveName()
+    {
+
     }
 }

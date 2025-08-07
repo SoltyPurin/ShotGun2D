@@ -34,9 +34,6 @@ public class ShootShape : MonoBehaviour
     [SerializeField,Header("光るアニメーター")]
     private Animator _animator = default;
 
-    [SerializeField, Header("光らせる時間")]
-    private float _flashTime = 0.05f;
-
     //最大チャージ一回だけを判定
     private bool _isOnceMaterialFlash = false;
 
@@ -92,7 +89,7 @@ public class ShootShape : MonoBehaviour
         float blueValue = Mathf.Lerp(MAXBLUEVALUE, 0, _overHeat.ComplementValue);
         float greenValue = Mathf.Lerp(MAXGREENVALUE, 0, _overHeat.ComplementValue);
 
-        //_lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue,20);
+        _lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue, 255);
 
 
         _lenderer.startWidth = 0.1f;//線の幅
@@ -112,19 +109,19 @@ public class ShootShape : MonoBehaviour
             if (!_isOnceMaterialFlash)
             {
                 _isOnceMaterialFlash = true;
-
                 _animator.SetTrigger("Flash");
-                StartCoroutine(ReturnMaterial());
-
             }
 
         }
         else
         {
-            _isOnceMaterialFlash = false;
+            if (_isOnceMaterialFlash)
+            {
+                _isOnceMaterialFlash = false;
+                _animator.SetTrigger("Return");
+            }
             //徐々に横幅を変える
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
-            _isOnceMaterialFlash = false;
         }
 
 
@@ -171,18 +168,6 @@ public class ShootShape : MonoBehaviour
         _meshRenderer.sharedMaterial = _innerMaterial;
 
         _meshFilter.sharedMesh = _innerMesh;
-
-    }
-    
-    /// <summary>
-    /// 照準の塗りつぶしを解除
-    /// </summary>
-    /// <returns></returns>
-    private IEnumerator ReturnMaterial()
-    {
-        yield return new WaitForSeconds(_flashTime);
-        _animator.ResetTrigger("Flash");
-        _animator.SetTrigger("Return");
 
     }
 

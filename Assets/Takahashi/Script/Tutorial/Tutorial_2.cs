@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -29,9 +30,10 @@ public class Tutorial_2 : MonoBehaviour
     [SerializeField, Header("íBê¨Ç©ÇÁëJà⁄Ç…Ç©Ç©ÇÈéûä‘")]
     private float _transitionTime = 2.0f;
 
+    private CreateGround _createGround = default;
+
     private float _timer = 0.0f;
     private Gamepad _gamepad = default;
-    private bool _isInputStick = false;
 
 
     void Start()
@@ -41,7 +43,7 @@ public class Tutorial_2 : MonoBehaviour
         {
             _gamepad = Gamepad.current;
         }
-
+        _createGround = GetComponent<CreateGround>();
         //äeéÌêîílÇèâä˙âª
         _timer = 0.0f;
         _slider.maxValue = _checkInputTime;
@@ -105,10 +107,17 @@ public class Tutorial_2 : MonoBehaviour
         if (_timer >= _transitionTime)
         {
             _timer = 0.0f;
-            Destroy(_decoy);
+            _createGround.GenerateGroundTile();
+            StartCoroutine(DecoyDestroy());
             return;
         }
 
         _timer += Time.deltaTime;
+    }
+
+    private IEnumerator DecoyDestroy()
+    {
+        yield return new WaitForSeconds(0.1f);
+        Destroy(_decoy);
     }
 }

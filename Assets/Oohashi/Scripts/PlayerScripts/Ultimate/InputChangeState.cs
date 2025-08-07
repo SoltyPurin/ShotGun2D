@@ -82,6 +82,10 @@ public class InputChangeState : MonoBehaviour
             _canUltAura.SetActive(false);
             ToNormalAnimation();
         }
+        if(Gamepad.current == null)
+        {
+            return;
+        }
         float leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
         bool isLeftTriggerInput = leftTriggerValue >= 0.9f;
         //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行

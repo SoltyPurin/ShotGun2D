@@ -2,10 +2,10 @@
 
 public class ShootRange : MonoBehaviour
 {
-    [SerializeField,Header("見てる方向のスクリプト")]
+    [SerializeField, Header("見てる方向のスクリプト")]
     private PlayerAiming _playerAiming = default;
 
-    [SerializeField,Header("ステートのスクリプト")]
+    [SerializeField, Header("ステートのスクリプト")]
     private PlayerStateManager _stateManager = default;
 
     [SerializeField, Header("最大射程")]
@@ -48,6 +48,8 @@ public class ShootRange : MonoBehaviour
     [SerializeField, Header("弾が消えるエフェクト")]
     private GameObject _destroyEffect = default;
 
+    private GameObject _boss = default;
+
     private readonly string STONETAGNAME = "Stone";
     private readonly string ARMORTAGNAME = "Armor";
     private readonly string MEDIUMARMORTAGNAME = "MediumArmor";
@@ -71,11 +73,11 @@ public class ShootRange : MonoBehaviour
         //チャージ時間を2で割ってそれを0か1で補正値を代入
         _t = Mathf.Clamp01(chargeTime / 2f);
         //射程距離をLerpで変更する
-        _range = Mathf.Lerp(7f, _maxRange, _t); 
+        _range = Mathf.Lerp(7f, _maxRange, _t);
         if (chargeTime < 2)
         {
             //チャージ2秒未満の場合は最大角度から最低角度まで下げていく
-            _maxAngle = Mathf.Lerp(_originMaxAngle, _minAngle, _t); 
+            _maxAngle = Mathf.Lerp(_originMaxAngle, _minAngle, _t);
         }
         else
         {
@@ -108,28 +110,35 @@ public class ShootRange : MonoBehaviour
         //コライダー配列の中に入っているオブジェクトを探索
         foreach (Collider2D hit in hits)
         {
-                //ヒットしたオブジェクトを登録
-                GameObject hitObject = hit.gameObject;
-                if (hitObject.CompareTag(STONETAGNAME))
-                {
-                    StoneBlowAway(hitObject, chargeTime);
-                }
-                else if (hitObject.CompareTag(ARMORTAGNAME) || hitObject.CompareTag(MEDIUMARMORTAGNAME))
-                {
-                    ArmorHitObject(hitObject, chargeTime);
-                }
-                else if (hitObject.CompareTag(BOSSTAGNAME))
+            //ヒットしたオブジェクトを登録
+            GameObject hitObject = hit.gameObject;
+            if (hitObject.CompareTag(STONETAGNAME))
+            {
+                StoneBlowAway(hitObject, chargeTime);
+            }
+            else if (hitObject.CompareTag(ARMORTAGNAME) || hitObject.CompareTag(MEDIUMARMORTAGNAME))
+            {
+                ArmorHitObject(hitObject, chargeTime);
+            }
+            else if (hitObject.CompareTag(BOSSTAGNAME))
+            {
+                GameObject boss = hitObject;
+                BossStateManagement bossStateManagement = boss.GetComponent<BossStateManagement>();
+
+                if (bossStateManagement._currentState != BossStateManagement.BossState.JumpAtack 
+                    && bossStateManagement._currentState != BossStateManagement.BossState.SpecialMove)
                 {
                     BossHitObject(hitObject, chargeTime);
                 }
-                else if (hitObject.CompareTag(NORMALBULLETTAGNAME) || hitObject.CompareTag(MIRRORBULLETTAGNAME))
-                {
-                    MirrorTheBullet(hitObject);
-                }
-                else
-                {
-                    NormalHitObject(hitObject, chargeTime);
-                }
+            }
+            else if (hitObject.CompareTag(NORMALBULLETTAGNAME) || hitObject.CompareTag(MIRRORBULLETTAGNAME))
+            {
+                MirrorTheBullet(hitObject);
+            }
+            else
+            {
+                NormalHitObject(hitObject, chargeTime);
+            }
         }
         //一旦最低角度でリセットすることで不正な値の持ち越しを防止する
         _maxAngle = 15;

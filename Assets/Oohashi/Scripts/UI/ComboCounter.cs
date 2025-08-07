@@ -71,6 +71,7 @@ public class ComboCounter : MonoBehaviour
         _timeSlider.maxValue = _originLimitTime;
         _timeSlider.value = 0;
         _bonusCharText.gameObject.SetActive(false);
+        _contText.text = "";
     }
 
     /// <summary>
@@ -85,14 +86,16 @@ public class ComboCounter : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!_waveManager.CanTransition)
+        if (_waveManager.NowTransitionState == WaveManager.TransitionState.Transition)
         {
             return; //ウェーブ移行中は全ての動作を停止するため早期リターン
         }
-        _contText.text = _deathCounter.ToString();
-        _timeSlider.value = _comboLimitTime;
-        if (_isContinuation && _waveManager.CanTransition)
+
+        CounterChange();
+
+        if (_isContinuation/* && _waveManager.CanTransition*/)
         {
+            _timeSlider.value = _comboLimitTime;
             _comboLimitTime -= Time.fixedDeltaTime;
             if (_comboLimitTime <=0)
             {
@@ -112,9 +115,7 @@ public class ComboCounter : MonoBehaviour
                 _isContinuationBonus = false;
                 _deathCounter = 0;
             }
-
         }
-
     }
     /// <summary>
     /// ボーナス時間と効果量を計算する
@@ -176,6 +177,18 @@ public class ComboCounter : MonoBehaviour
     {
         yield return new WaitForSeconds(_charTime);
         _bonusCharText.gameObject.SetActive(false);
+    }
+
+    private void CounterChange()
+    {
+        if (_deathCounter <= 0)
+        {
+            _contText.text = "";
+        }
+        else
+        {
+            _contText.text = _deathCounter.ToString();
+        }
     }
 
 }
