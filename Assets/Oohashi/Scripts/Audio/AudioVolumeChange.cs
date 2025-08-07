@@ -56,7 +56,8 @@ public class AudioVolumeChange : MonoBehaviour
 
     private void ApplySEVolume(int value)
     {
-        float db = Mathf.Lerp(-80f, 0f, value / 100f);
+        float t = value / 100f;
+        float db = -80f + Mathf.Pow(t, 0.5f) * 80f;
         _seText.text = value.ToString();
         _audioMixer.SetFloat("SE", db);
         _shotMixer.SetFloat("SE", db);
@@ -64,7 +65,8 @@ public class AudioVolumeChange : MonoBehaviour
 
     private void ApplyBGMVolume(int value)
     {
-        float db = Mathf.Lerp(-80f, 0f, value / 100f);
+        float t = value / 100f;
+        float db = -80f + Mathf.Pow(t, 0.5f) * 80f;
         _bgmText.text = value.ToString();
         _audioMixer.SetFloat("BGM", db);
     }

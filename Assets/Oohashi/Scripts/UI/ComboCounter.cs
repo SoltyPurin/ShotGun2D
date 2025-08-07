@@ -86,14 +86,14 @@ public class ComboCounter : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!_waveManager.CanTransition)
+        if (_waveManager.NowTransitionState == WaveManager.TransitionState.Transition)
         {
             return; //ウェーブ移行中は全ての動作を停止するため早期リターン
         }
 
         CounterChange();
 
-        if (_isContinuation && _waveManager.CanTransition)
+        if (_isContinuation/* && _waveManager.CanTransition*/)
         {
             _timeSlider.value = _comboLimitTime;
             _comboLimitTime -= Time.fixedDeltaTime;

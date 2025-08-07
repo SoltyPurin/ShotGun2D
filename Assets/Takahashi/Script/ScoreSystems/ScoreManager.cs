@@ -75,7 +75,7 @@ public class ScoreManager : MonoBehaviour
     private void TimerChange()
     {
         //ウェーブ遷移中でない、もしくはウェーブが終わっていない間は時間を計測しテキストを変更
-        if (_waveManager.CanTransition && !_waveManager.ListEnd)
+        if (_waveManager.NowTransitionState == WaveManager.TransitionState.Wave && !_waveManager.ListEnd)
         {
             _scoreTimer += Time.deltaTime;
             _timer += Time.deltaTime;
