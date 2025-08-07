@@ -12,7 +12,7 @@ public class BossStateManagement : EnemyMove
     {
         Stop,//次の行動を思考
         Approach,//プレイヤーに接近
-        Shot,//遠距離攻撃
+        Punch,//遠距離攻撃
         JumpAtack,//近距離攻撃
         SpecialMove,//必殺技
         Cooldown,//攻撃後の後隙
@@ -38,13 +38,18 @@ public class BossStateManagement : EnemyMove
     internal int _bossHPIntsNum = 0;
     private bool _hasTriggeredFall = false;
     internal bool _aimFall = true;
+    internal bool _isPunch = true;
     private bool _hasTriggeredSpecialMove = false;
     private bool _changed = false;
+    private float _randamRange = 0;
     private BossHP _bossHP = default;
     private BossAnimeManager _bossAtackAnimeManager = default;
     private BossJumpAtack _jumpAtack = default;
     private BossSpecialMove _specialMove = default;
+    private BossMachPunch _machPunch = default;
     private ToBeStun _toBeStun = default;
+    private GameObject _mainCamera = default;
+    private BossJumpAtackShake _mainCameraShake = default;
 
     public GameObject Player
     {
@@ -61,12 +66,17 @@ public class BossStateManagement : EnemyMove
 
         //agentにNavMeshAgent2Dを取得
         _agent = GetComponent<NavMesh2DAgent>();
+        //カメラ取得
+        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+        _mainCameraShake = _mainCamera.GetComponent<BossJumpAtackShake>();
 
         //Bossの攻撃用Animationを取得
         _bossAtackAnimeManager = GetComponent<BossAnimeManager>();
 
         //JumpAtack処理のスクリプトを取得
         _jumpAtack = GetComponent<BossJumpAtack>();
+        //MachPunch処理のスクリプトを取得
+        _machPunch = GetComponent<BossMachPunch>();
         //SpecialMove処理のスクリプトを取得
         _specialMove = GetComponent<BossSpecialMove>();
         //Stun処理のスクリプトを取得
@@ -77,8 +87,6 @@ public class BossStateManagement : EnemyMove
 
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
-
-        print(_hasTriggeredSpecialMove);
         BossStateChange();
 
         if (_bossHP._secondForm && !_changed)
@@ -95,7 +103,11 @@ public class BossStateManagement : EnemyMove
         {
             //初期状態
             case BossState.Stop:
-
+                if (_mainCameraShake._beShake != false)
+                {
+                    _mainCameraShake._beShake = false;
+                }
+                RandamAtackLange();
                 if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
                 {
                     _currentState = BossState.SpecialMove;
@@ -104,33 +116,42 @@ public class BossStateManagement : EnemyMove
                 {
                     _currentState = BossState.Approach;
                 }
-                else if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange < 0.5f)
                 {
                     _currentState = BossState.JumpAtack;
+                }
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange >= 0.5f)
+                {
+                    _currentState = BossState.Punch;
                 }
 
                 break;
 
             //接近
             case BossState.Approach:
-
+                _bossAtackAnimeManager.ResetAllTriggers();
                 _bossAtackAnimeManager.PlayWalk();
                 Moving();
+                RandamAtackLange();
 
-                if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange < 0.5f)
                 {
                     _currentState = BossState.JumpAtack;
                 }
-                else
+                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange >= 0.5f)
                 {
-                    return;
+                    _currentState = BossState.Punch;
                 }
 
                 break;
 
             //遠距離攻撃
-            case BossState.Shot:
-                _currentState = BossState.Cooldown;
+            case BossState.Punch:
+                if (_isPunch)
+                {
+                    _bossAtackAnimeManager.PlayMachPunch();
+                    _machPunch.PunchToPlayer();
+                }
                 break;
 
             //近距離攻撃
@@ -194,5 +215,10 @@ public class BossStateManagement : EnemyMove
     private void ToBeSecondForm()
     {
         _agent._moveSpeed = 15;
+    }
+
+    private void RandamAtackLange()
+    {
+        _randamRange = Random.value;
     }
 }
