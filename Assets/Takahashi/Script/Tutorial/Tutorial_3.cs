@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 /// <summary>
 /// 三番目のチュートリアル用のスクリプト
@@ -28,6 +29,8 @@ public class Tutorial_3 : TutorialCountUpper
     [SerializeField, Header("達成から遷移にかかる時間")]
     private float _transitionTime = 2.0f;
 
+    private CreateGround _createGround = default;
+
     private float _timer = 0.0f;
     private int _enemyCounter = 0;
 
@@ -38,6 +41,7 @@ public class Tutorial_3 : TutorialCountUpper
         _timer = 0.0f;   
         _slider.maxValue = _enemyCounter;
         _check.SetActive(false);
+        _createGround = GetComponent<CreateGround>();
     }
 
     private void FixedUpdate()
@@ -77,10 +81,18 @@ public class Tutorial_3 : TutorialCountUpper
         if (_timer >= _transitionTime)
         {
             _timer = 0.0f;
-            Destroy(_decoy);
+            _createGround.GenerateGroundTile();
+            StartCoroutine(DecoyDestroy());
             return;
         }
 
         _timer += Time.deltaTime;
     }
+
+    private IEnumerator DecoyDestroy()
+    {
+        yield return new WaitForSeconds(0.1f);
+        Destroy(_decoy);
+    }
+
 }

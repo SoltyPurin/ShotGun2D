@@ -1,20 +1,19 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 /// <summary>
 /// 四番目のチュートリアル用のスクリプト
 /// </summary>
 public class Tutorial_4 : TutorialCountUpper
 {
-    private enum State
+    protected enum State
     {
         Tutorial,
         Transition,
     }
-    private State _state = State.Tutorial;
+    protected State _state = State.Tutorial;
 
-    [SerializeField, Header("コイン増量サービス")]
-    private SoulKeep _coinKeep = default;
 
     [SerializeField, Header("敵の数")]
     private int _enemyCount = 0;
@@ -31,34 +30,27 @@ public class Tutorial_4 : TutorialCountUpper
     [SerializeField, Header("達成から遷移にかかる時間")]
     private float _transitionTime = 2.0f;
 
+    private CreateGround _createGround = default;
+
+
     private float _timer = 0.0f;
     private int _enemyCounter = 0;
 
     void Start()
     {
         //各種数値の初期化＋スクリプトの取得
-        _coinKeep = GameObject.FindGameObjectWithTag("Player").GetComponent<SoulKeep>();
         _enemyCounter = _enemyCount;
         _timer = 0.0f;
         _slider.maxValue = _enemyCounter;
         _check.SetActive(false);
+        _createGround = GetComponent<CreateGround>();
     }
 
     private void FixedUpdate()
     {
-        //switchで状態を管理
-        switch (_state)
+        if(_state == State.Transition)
         {
-            case State.Tutorial:
-                if(_coinKeep.UseFullSoul < 10)
-                {
-                    _coinKeep.AdditionCoin();
-                }
-                break;
-
-            case State.Transition:
-                Transition();
-                break;
+            Transition();
         }
     }
 
@@ -80,15 +72,22 @@ public class Tutorial_4 : TutorialCountUpper
     /// <summary>
     /// タスククリア後次のチュートリアルに遷移するまでを管理するメソッド
     /// </summary>
-    private void Transition()
+    protected void Transition()
     {
         if (_timer >= _transitionTime)
         {
             _timer = 0.0f;
-            Destroy(_decoy);
+            _createGround.GenerateGroundTile();
+            StartCoroutine(DecoyDestroy());
             return;
         }
 
         _timer += Time.deltaTime;
+    }
+
+    private IEnumerator DecoyDestroy()
+    {
+        yield return new WaitForSeconds(0.1f);
+        Destroy(_decoy);
     }
 }

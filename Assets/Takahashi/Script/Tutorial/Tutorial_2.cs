@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -42,7 +43,7 @@ public class Tutorial_2 : MonoBehaviour
         {
             _gamepad = Gamepad.current;
         }
-
+        _createGround = GetComponent<CreateGround>();
         //Šeí”’l‚ğ‰Šú‰»
         _timer = 0.0f;
         _slider.maxValue = _checkInputTime;
@@ -107,10 +108,16 @@ public class Tutorial_2 : MonoBehaviour
         {
             _timer = 0.0f;
             _createGround.GenerateGroundTile();
-            Destroy(_decoy);
+            StartCoroutine(DecoyDestroy());
             return;
         }
 
         _timer += Time.deltaTime;
+    }
+
+    private IEnumerator DecoyDestroy()
+    {
+        yield return new WaitForSeconds(0.1f);
+        Destroy(_decoy);
     }
 }
