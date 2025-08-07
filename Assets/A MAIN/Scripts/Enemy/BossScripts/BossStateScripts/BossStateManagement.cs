@@ -87,7 +87,6 @@ public class BossStateManagement : EnemyMove
 
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
-        print(_currentState);
         BossStateChange();
 
         if (_bossHP._secondForm && !_changed)
@@ -108,7 +107,6 @@ public class BossStateManagement : EnemyMove
                 {
                     _mainCameraShake._beShake = false;
                 }
-                //_currentState = BossState.SpecialMove;
                 RandamAtackLange();
                 if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
                 {

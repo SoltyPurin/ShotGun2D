@@ -31,6 +31,7 @@ GameObject:
   - component: {fileID: 8104424340517015094}
   - component: {fileID: 1541806618305281365}
   - component: {fileID: -4684870887539929373}
+  - component: {fileID: 1455205865108463246}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Boss
@@ -74,7 +75,7 @@ MonoBehaviour:
   _keepDistance: 0
   _inertiaStrangth: 4
   _needApproachDistance: 9
-  _actionCoolTime: 1
+  _actionCoolTime: 2
   _jumpAtackDistance: 7
 --- !u!114 &5664278761013691538
 MonoBehaviour:
@@ -110,7 +111,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85de9455678aea844b9ed55d88059685, type: 3}
   m_Name: 
@@ -450,6 +451,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d93213976433782489ea1a719a3b837e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1455205865108463246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c785a1df4c6158c48b3f68c95e98a149, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1895828143457320218
 GameObject:
   m_ObjectHideFlags: 0
@@ -779,7 +792,7 @@ GameObject:
   - component: {fileID: 3371607090533896664}
   m_Layer: 6
   m_Name: Sprite
-  m_TagString: Untagged
+  m_TagString: BossSprite
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
