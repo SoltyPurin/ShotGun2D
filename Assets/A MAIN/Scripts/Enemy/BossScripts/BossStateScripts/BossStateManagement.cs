@@ -38,12 +38,14 @@ public class BossStateManagement : EnemyMove
     internal int _bossHPIntsNum = 0;
     private bool _hasTriggeredFall = false;
     internal bool _aimFall = true;
+    internal bool _isPunch = true;
     private bool _hasTriggeredSpecialMove = false;
     private bool _changed = false;
     private BossHP _bossHP = default;
     private BossAnimeManager _bossAtackAnimeManager = default;
     private BossJumpAtack _jumpAtack = default;
     private BossSpecialMove _specialMove = default;
+    private BossMachPunch _machPunch = default;
     private ToBeStun _toBeStun = default;
 
     public GameObject Player
@@ -67,6 +69,8 @@ public class BossStateManagement : EnemyMove
 
         //JumpAtack処理のスクリプトを取得
         _jumpAtack = GetComponent<BossJumpAtack>();
+        //MachPunch処理のスクリプトを取得
+        _machPunch = GetComponent<BossMachPunch>();
         //SpecialMove処理のスクリプトを取得
         _specialMove = GetComponent<BossSpecialMove>();
         //Stun処理のスクリプトを取得
@@ -78,7 +82,7 @@ public class BossStateManagement : EnemyMove
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
 
-        print(_hasTriggeredSpecialMove);
+        print(_currentState);
         BossStateChange();
 
         if (_bossHP._secondForm && !_changed)
@@ -95,15 +99,15 @@ public class BossStateManagement : EnemyMove
         {
             //初期状態
             case BossState.Stop:
-
-                if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
-                {
-                    _currentState = BossState.SpecialMove;
-                }
-                else
-                {
-                    _currentState= BossState.Punch;
-                }
+                _currentState = BossState.SpecialMove;
+                //if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                //{
+                //    _currentState = BossState.SpecialMove;
+                //}
+                //else
+                //{
+                //    _currentState= BossState.Punch;
+                //}
                 //else if (_enemyToPlayerDistance > _needApproachDistance)
                 //{
                 //    _currentState = BossState.Approach;
@@ -134,7 +138,11 @@ public class BossStateManagement : EnemyMove
 
             //遠距離攻撃
             case BossState.Punch:
-                _bossAtackAnimeManager.PlayMachPunch();
+                if (_isPunch)
+                {
+                    _bossAtackAnimeManager.PlayMachPunch();
+                    _machPunch.PunchToPlayer();
+                }
                 break;
 
             //近距離攻撃

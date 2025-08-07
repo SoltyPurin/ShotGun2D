@@ -55,6 +55,10 @@ public class BossAttackFunction : MonoBehaviour
     {
         _machPunch.MachPunch();
     }
+    public void EndPunchTargeting()
+    {
+        _machPunch.EndTargrting();
+    }
     public void SpecialShot()
     {
         _specialMove.SpecialShot();

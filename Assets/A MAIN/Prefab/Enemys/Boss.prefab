@@ -56,7 +56,6 @@ Transform:
   - {fileID: 4470798152369595184}
   - {fileID: 2577324202706993140}
   - {fileID: 2110832095454903832}
-  - {fileID: 3928074144971081470}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1443986990884562278
@@ -111,7 +110,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85de9455678aea844b9ed55d88059685, type: 3}
   m_Name: 
@@ -154,6 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _punchArea: {fileID: 1991681381894418910}
   _stateManagement: {fileID: 1443986990884562278}
+  _agent: {fileID: 642626608985822722}
 --- !u!114 &3755758624251659298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325,7 +325,7 @@ MonoBehaviour:
   _enemyTakeDamage: {fileID: 5664278761013691538}
   _returnAnim: {fileID: 1541806618305281365}
   _armorMove: {fileID: 0}
-  _returnPointTransform: {fileID: 0}
+  _returnPointTransform: {fileID: 4470798152369595184}
 --- !u!114 &5236341858051466352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -559,12 +559,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1991681381894418910}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 3.99, y: 3.69, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.50091714, y: 0.12332225, z: 0}
+  m_LocalScale: {x: 0.12713633, y: 0.12713633, z: 0.12713633}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3260744371818818653}
+  m_Father: {fileID: 2780832350646107464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!70 &1630341082063168979
 CapsuleCollider2D:
@@ -796,7 +796,8 @@ Transform:
   m_LocalPosition: {x: 0.05, y: 2.72, z: 0}
   m_LocalScale: {x: 7.8655725, y: 7.8655725, z: 7.8655725}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3928074144971081470}
   m_Father: {fileID: 2547453913202969159}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &9041773520295559204
@@ -888,7 +889,7 @@ MonoBehaviour:
   _stateManagement: {fileID: 1443986990884562278}
   _jumpAtack: {fileID: 1951691338035842005}
   _specialMove: {fileID: 3755758624251659298}
-  _machPunch: {fileID: 0}
+  _machPunch: {fileID: 6312797784455878236}
   _beStun: {fileID: 3711533468339188831}
   _bossCollider: {fileID: 8819204074285814828}
 --- !u!1 &5799600748158442091
