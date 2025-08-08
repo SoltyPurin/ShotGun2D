@@ -216,6 +216,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         _contactNormal = direction;
     }
+
     /// <summary>
     /// 爆発でノックバックするスクリプト
     /// </summary>
@@ -264,7 +265,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
             _contactNormal = newDirection;
         }
     }
-
 
     /// <summary>
     /// 落下中に吹き飛ばないように力をリセット
