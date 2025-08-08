@@ -15,6 +15,8 @@ public class Tutorial_2 : MonoBehaviour
     }
     private State _state = State.Tutorial;
 
+    private GameObject _wall = default;
+
     [SerializeField, Header("デコイ")]
     private GameObject _decoy = default;
 
@@ -30,8 +32,6 @@ public class Tutorial_2 : MonoBehaviour
     [SerializeField, Header("達成から遷移にかかる時間")]
     private float _transitionTime = 2.0f;
 
-    private CreateGround _createGround = default;
-
     private float _timer = 0.0f;
     private Gamepad _gamepad = default;
 
@@ -43,11 +43,11 @@ public class Tutorial_2 : MonoBehaviour
         {
             _gamepad = Gamepad.current;
         }
-        _createGround = GetComponent<CreateGround>();
         //各種数値を初期化
         _timer = 0.0f;
         _slider.maxValue = _checkInputTime;
         _check.SetActive(false);
+        _wall = GameObject.FindWithTag("Wall");
     }
 
     void Update()
@@ -107,7 +107,6 @@ public class Tutorial_2 : MonoBehaviour
         if (_timer >= _transitionTime)
         {
             _timer = 0.0f;
-            _createGround.GenerateGroundTile();
             StartCoroutine(DecoyDestroy());
             return;
         }
@@ -118,6 +117,7 @@ public class Tutorial_2 : MonoBehaviour
     private IEnumerator DecoyDestroy()
     {
         yield return new WaitForSeconds(0.1f);
+        Destroy(_wall);
         Destroy(_decoy);
     }
 }
