@@ -27,11 +27,11 @@ GameObject:
   - component: {fileID: 2991768862254151718}
   - component: {fileID: 5236341858051466352}
   - component: {fileID: 642626608985822722}
+  - component: {fileID: -4684870887539929373}
+  - component: {fileID: 1455205865108463246}
   - component: {fileID: 8819204074285814828}
   - component: {fileID: 8104424340517015094}
   - component: {fileID: 1541806618305281365}
-  - component: {fileID: -4684870887539929373}
-  - component: {fileID: 1455205865108463246}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Boss
@@ -77,6 +77,7 @@ MonoBehaviour:
   _needApproachDistance: 9
   _actionCoolTime: 2
   _jumpAtackDistance: 7
+  _bossAnimator: {fileID: 2752926525503953099}
 --- !u!114 &5664278761013691538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111,7 +112,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85de9455678aea844b9ed55d88059685, type: 3}
   m_Name: 
@@ -339,7 +340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemySpawnAnim: {fileID: 634808198399846140}
+  _enemySpawnAnim: {fileID: 0}
 --- !u!114 &642626608985822722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -354,6 +355,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 10
   _stoppingDistance: 0
+--- !u!114 &-4684870887539929373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d93213976433782489ea1a719a3b837e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1455205865108463246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c785a1df4c6158c48b3f68c95e98a149, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!58 &8819204074285814828
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -439,30 +464,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &-4684870887539929373
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d93213976433782489ea1a719a3b837e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1455205865108463246
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c785a1df4c6158c48b3f68c95e98a149, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1895828143457320218
 GameObject:
   m_ObjectHideFlags: 0

@@ -25,6 +25,7 @@ public class BossMachPunch : MonoBehaviour
     public void PunchEnd()
     {
         _agent._moveSpeed = _previousSpeed;
+        _stateManagement._hasDecidedNextAction = false;
         _punchArea.SetActive(false);
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }

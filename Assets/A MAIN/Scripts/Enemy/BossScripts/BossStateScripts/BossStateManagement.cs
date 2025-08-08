@@ -31,6 +31,9 @@ public class BossStateManagement : EnemyMove
     protected float _actionCoolTime = 1.0f;
     [SerializeField, Header("ボスがJumpAtackを行う距離")]
     protected float _jumpAtackDistance = 7;
+    [SerializeField] private Animator _bossAnimator;
+
+    AnimatorStateInfo _stateInfo = default;
 
     protected float _actionCoolTimer = 0;
     protected int[] _bossHPInts = { 10000, 6000, 2000, -10000 };
@@ -41,12 +44,14 @@ public class BossStateManagement : EnemyMove
     internal bool _isPunch = true;
     private bool _hasTriggeredSpecialMove = false;
     private bool _changed = false;
+    internal bool _hasDecidedNextAction = false;
     private float _randamRange = 0;
     private BossHP _bossHP = default;
     private BossAnimeManager _bossAtackAnimeManager = default;
     private BossJumpAtack _jumpAtack = default;
     private BossSpecialMove _specialMove = default;
     private BossMachPunch _machPunch = default;
+    private BossStateStop _stateStop = default;
     private ToBeStun _toBeStun = default;
     private GameObject _mainCamera = default;
     private BossJumpAtackShake _mainCameraShake = default;
@@ -73,6 +78,8 @@ public class BossStateManagement : EnemyMove
         //Bossの攻撃用Animationを取得
         _bossAtackAnimeManager = GetComponent<BossAnimeManager>();
 
+        //Stop処理のスクリプトを取得
+        _stateStop = GetComponent<BossStateStop>();
         //JumpAtack処理のスクリプトを取得
         _jumpAtack = GetComponent<BossJumpAtack>();
         //MachPunch処理のスクリプトを取得
@@ -88,7 +95,7 @@ public class BossStateManagement : EnemyMove
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
         BossStateChange();
-
+        Debug.Log(_hasDecidedNextAction);
         if (_bossHP._secondForm && !_changed)
         {
             _changed = true;
@@ -103,44 +110,59 @@ public class BossStateManagement : EnemyMove
         {
             //初期状態
             case BossState.Stop:
-                if (_mainCameraShake._beShake != false)
+                if (!_hasDecidedNextAction)
                 {
-                    _mainCameraShake._beShake = false;
-                }
-                RandamAtackLange();
-                if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
-                {
-                    _currentState = BossState.SpecialMove;
-                }
-                else if (_enemyToPlayerDistance > _needApproachDistance)
-                {
-                    _currentState = BossState.Approach;
-                }
-                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange < 0.5f)
-                {
-                    _currentState = BossState.JumpAtack;
-                }
-                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange >= 0.5f)
-                {
-                    _currentState = BossState.Punch;
+                    RandamAtackLange();
+
+                    if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                    {
+                        _bossAtackAnimeManager.PlaySpecialMove();
+                        _currentState = BossState.SpecialMove;
+                    }
+                    else if (_enemyToPlayerDistance > _needApproachDistance)
+                    {
+                        _bossAtackAnimeManager.PlayWalk();
+                        _currentState = BossState.Approach;
+                    }
+                    else if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                    {
+
+                        if (_randamRange < 0.5f)
+                        {
+                            _bossAtackAnimeManager.PlayJumpAtack();
+                            _currentState = BossState.JumpAtack;
+                        }
+                        else
+                        {
+                            _bossAtackAnimeManager.PlayMachPunch();
+                            _currentState = BossState.Punch;
+                        }
+                    }
+
+                    _hasDecidedNextAction = true;
                 }
 
                 break;
 
             //接近
             case BossState.Approach:
-                _bossAtackAnimeManager.ResetAllTriggers();
-                _bossAtackAnimeManager.PlayWalk();
                 Moving();
-                RandamAtackLange();
 
-                if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange < 0.5f)
+                if (_enemyToPlayerDistance <= _jumpAtackDistance)
                 {
-                    _currentState = BossState.JumpAtack;
-                }
-                else if (_enemyToPlayerDistance <= _jumpAtackDistance && _randamRange >= 0.5f)
-                {
-                    _currentState = BossState.Punch;
+
+                    if (_randamRange < 0.5f)
+                    {
+                        _bossAtackAnimeManager.StopWalk();
+                        _bossAtackAnimeManager.PlayJumpAtack();
+                        _currentState = BossState.JumpAtack;
+                    }
+                    else
+                    {
+                        _bossAtackAnimeManager.StopWalk();
+                        _bossAtackAnimeManager.PlayMachPunch();
+                        _currentState = BossState.Punch;
+                    }
                 }
 
                 break;
@@ -149,7 +171,6 @@ public class BossStateManagement : EnemyMove
             case BossState.Punch:
                 if (_isPunch)
                 {
-                    _bossAtackAnimeManager.PlayMachPunch();
                     _machPunch.PunchToPlayer();
                 }
                 break;
@@ -160,8 +181,6 @@ public class BossStateManagement : EnemyMove
                     _jumpAtack.MoveToJumpAtackPosition();
                 if (!_hasTriggeredFall)
                 {
-                    _bossAtackAnimeManager.PlayJumpAtack();
-                    _bossAtackAnimeManager.StopWalk();
                     _jumpAtack.JumpAtackToPlayer();
                     _hasTriggeredFall = true;
                 }
@@ -173,21 +192,23 @@ public class BossStateManagement : EnemyMove
 
                 if (!_hasTriggeredSpecialMove)
                 {
-                    _bossAtackAnimeManager.PlaySpecialMove();
                     _specialMove.SpecialMoveToPlayer();
                     _hasTriggeredSpecialMove = true;
                 }
 
                 break;
-
             case BossState.Cooldown:
-
+                if (_mainCameraShake._beShake != false)
+                {
+                    _mainCameraShake._beShake = false;
+                }
                 //アクション後の後隙時間計測
                 _actionCoolTimer += Time.fixedDeltaTime;
                 if (_actionCoolTimer > _actionCoolTime)
                 {
                     //アクション後の後隙時間リセット
                     _actionCoolTimer = 0;
+                    _hasDecidedNextAction = false;
                     _currentState = BossState.Stop;
                 }
 

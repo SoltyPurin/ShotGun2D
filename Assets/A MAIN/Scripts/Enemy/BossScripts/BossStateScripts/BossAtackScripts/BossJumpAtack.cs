@@ -13,7 +13,7 @@ public class BossJumpAtack : BossColliderTriggerSW
     private GameObject _jumpAtackArea = default;
     [SerializeField]
     private BossStateManagement _stateManagement = default;
-    private GameObject _mainCamera=default;
+    private GameObject _mainCamera = default;
     private BossJumpAtackShake _mainCameraShake = default;
 
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
@@ -23,7 +23,7 @@ public class BossJumpAtack : BossColliderTriggerSW
     private void Start()
     {
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
-        _mainCameraShake=_mainCamera.GetComponent<BossJumpAtackShake>();
+        _mainCameraShake = _mainCamera.GetComponent<BossJumpAtackShake>();
     }
     public void JumpAtackToPlayer()
     {
@@ -52,6 +52,7 @@ public class BossJumpAtack : BossColliderTriggerSW
     public void JumpAttackEnd()
     {
         _mainCameraShake._beShake = false;
+        _stateManagement._hasDecidedNextAction = false;
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
 
