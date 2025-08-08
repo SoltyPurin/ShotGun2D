@@ -19,9 +19,13 @@ public class BombProtocol : MonoBehaviour
     private float _weekDamage = 4;
     [Header("ダメージ処理を行うスクリプト")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
+    [SerializeField, Header("実際に拡大させるオブジェクト")]
+    private GameObject _scaleObj = default;
 
     //プレイヤーに触れたときに爆発するまでの猶予時間
     private float _bombWaitTime = 1;
+
+    private float _initTime = 0;
 
     private bool _isColPlayer = false;
 
@@ -102,28 +106,25 @@ public class BombProtocol : MonoBehaviour
     private void ColPlayerBomb()
     {
         _bombWaitTime -= Time.deltaTime;
+        _initTime += Time.deltaTime;
         float speed = 1 / Mathf.Max(_bombWaitTime, 0.1f);
         ScaleChange(speed);
 
         if (_bombWaitTime <= 0)
         {
             //プレイヤーを吹き飛ばす方向を計算
-            Vector3 direction = (_collision.transform.position - this.transform.position).normalized;
-            PlayerDamageKnockBack knockback = _collision.gameObject.GetComponent<PlayerDamageKnockBack>();
-            //吹き飛ばしのメソッド呼び出し
-            knockback.SetDirection(direction, _bombPower, this.gameObject);
             //爆発のメソッド呼び出し
             BombCircleCheck();
-            //プレイヤーに接触したときのダメージ判定を呼び出す
-            _takeDamage.PlayerCollision();
+            _takeDamage.NormalDeath();
         }
     }
 
     private void ScaleChange(float speed)
     {
-        float t = Mathf.PingPong(Time.time * speed, 1f);
-        Vector2 size = transform.localScale * t;    
-        transform.localScale = size;
+        float waveSpeed = 3.0f; // 高いほど速く変化する
+        float t = Mathf.InverseLerp(speed, 0, _initTime);
+        float scale = 1.0f + Mathf.Sin(t * Mathf.PI * waveSpeed) * 0.5f; // 揺れ幅も調整
+        _scaleObj.transform.localScale = Vector3.one * scale;
     }
 
     /// <summary>
@@ -146,11 +147,21 @@ public class BombProtocol : MonoBehaviour
             Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
             Vector2 forward = Vector2.right;
             float angle = Vector2.Angle(forward, directionToTarget);
-                GameObject hitObject = hit.gameObject;
+            GameObject hitObject = hit.gameObject;
             if (hit.gameObject.CompareTag(BOMBTAGNAME))
             {
                 BombTakeDamage bombTakedamage = hitObject.GetComponent<BombTakeDamage>();
                 bombTakedamage.NormalDeath();
+            }
+            else if (hit.gameObject.CompareTag("Player"))
+            {
+                //プレイヤーに接触したときのダメージ判定を呼び出す
+                _takeDamage.PlayerCollision();
+                Vector3 direction = (_collision.transform.position - this.transform.position).normalized;
+                PlayerDamageKnockBack knockback = _collision.gameObject.GetComponent<PlayerDamageKnockBack>();
+                //吹き飛ばしのメソッド呼び出し
+                knockback.SetDirection(direction, _bombPower, this.gameObject);
+
             }
             else
             {
@@ -169,7 +180,6 @@ public class BombProtocol : MonoBehaviour
 
             }
         }
-    
     }
 
 
