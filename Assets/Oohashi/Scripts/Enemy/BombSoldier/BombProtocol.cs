@@ -20,6 +20,19 @@ public class BombProtocol : MonoBehaviour
     [Header("ダメージ処理を行うスクリプト")]
     [SerializeField] private BombTakeDamage _takeDamage = default;
 
+    //プレイヤーに触れたときに爆発するまでの猶予時間
+    private float _bombWaitTime = 1;
+
+    private bool _isColPlayer = false;
+
+    private GameObject _collision = default;
+
+    private SpriteRenderer _spriteRenderer = default;
+
+    private NavMesh2DAgent _agent = default;
+
+    private Material _material = default;
+
     private PlayTheBombEffect _playTheBombEffect = default;
 
     private SEManager _playeTheSEManager = default;
@@ -44,6 +57,17 @@ public class BombProtocol : MonoBehaviour
         _playTheBombEffect = effectManager.GetComponent<PlayTheBombEffect>();
         GameObject seManager = GameObject.FindWithTag(SETAGNAME);
         _playeTheSEManager = seManager.GetComponent<SEManager>();
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _material = _spriteRenderer.material;
+        _agent = GetComponent<NavMesh2DAgent>();
+    }
+
+    private void Update()
+    {
+        if (_isColPlayer)
+        {
+            ColPlayerBomb();
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -51,19 +75,10 @@ public class BombProtocol : MonoBehaviour
         //プレイヤーに接触したときの自爆処理
         if (collision.gameObject.CompareTag(PLAYERTAGNAME))
         {
+            _isColPlayer = true;
+            _collision = collision.gameObject;
             _isExplosion = true;
-            PlayerDamageKnockBack knockback = collision.gameObject.GetComponent<PlayerDamageKnockBack>();
-            if (knockback != null)
-            {
-                //プレイヤーを吹き飛ばす方向を計算
-                Vector3 direction = (collision.transform.position- this.transform.position).normalized;
-                //吹き飛ばしのメソッド呼び出し
-                knockback.SetDirection(direction, _bombPower,this.gameObject);
-                //爆発のメソッド呼び出し
-                BombCircleCheck();
-                //プレイヤーに接触したときのダメージ判定を呼び出す
-                _takeDamage.PlayerCollision();
-            }
+            _agent.Stop();
         }
         else
         {
@@ -79,6 +94,36 @@ public class BombProtocol : MonoBehaviour
             }
         }
 
+    }
+
+    /// <summary>
+    /// プレイヤーに触れた時に入れる演出、すぐに爆発はしない
+    /// </summary>
+    private void ColPlayerBomb()
+    {
+        _bombWaitTime -= Time.deltaTime;
+        float speed = 1 / Mathf.Max(_bombWaitTime, 0.1f);
+        ScaleChange(speed);
+
+        if (_bombWaitTime <= 0)
+        {
+            //プレイヤーを吹き飛ばす方向を計算
+            Vector3 direction = (_collision.transform.position - this.transform.position).normalized;
+            PlayerDamageKnockBack knockback = _collision.gameObject.GetComponent<PlayerDamageKnockBack>();
+            //吹き飛ばしのメソッド呼び出し
+            knockback.SetDirection(direction, _bombPower, this.gameObject);
+            //爆発のメソッド呼び出し
+            BombCircleCheck();
+            //プレイヤーに接触したときのダメージ判定を呼び出す
+            _takeDamage.PlayerCollision();
+        }
+    }
+
+    private void ScaleChange(float speed)
+    {
+        float t = Mathf.PingPong(Time.time * speed, 1f);
+        Vector2 size = transform.localScale * t;    
+        transform.localScale = size;
     }
 
     /// <summary>

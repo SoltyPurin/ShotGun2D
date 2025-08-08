@@ -22,7 +22,6 @@ public class BombTakeDamage : EnemyTakeDamage
         {
             _isDead = true;
             _bombProtocol.BombCircleCheck();
-            _coinKeep.AdditionCoin();
             _hasExploted = true;
             Destroy(this.gameObject);
         }
@@ -44,7 +43,6 @@ public class BombTakeDamage : EnemyTakeDamage
         yield return new WaitForSeconds(timeLeftUntilDeath);
         _bombProtocol.BombCircleCheck();
         _playTheSEManager.PlayMoneyDropSound();
-        _coinKeep.AdditionCoin();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
 
@@ -62,7 +60,6 @@ public class BombTakeDamage : EnemyTakeDamage
     /// </summary>
     public void NormalDeath()
     {
-        _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
 }
