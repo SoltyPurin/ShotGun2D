@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5664278761013691538}
   - component: {fileID: 1673868314979653122}
   - component: {fileID: 1951691338035842005}
+  - component: {fileID: 6312797784455878236}
   - component: {fileID: 3755758624251659298}
   - component: {fileID: 3711533468339188831}
   - component: {fileID: 3258470081741133015}
@@ -30,6 +31,7 @@ GameObject:
   - component: {fileID: 8104424340517015094}
   - component: {fileID: 1541806618305281365}
   - component: {fileID: -4684870887539929373}
+  - component: {fileID: 1455205865108463246}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Boss
@@ -73,7 +75,7 @@ MonoBehaviour:
   _keepDistance: 0
   _inertiaStrangth: 4
   _needApproachDistance: 9
-  _actionCoolTime: 1
+  _actionCoolTime: 2
   _jumpAtackDistance: 7
 --- !u!114 &5664278761013691538
 MonoBehaviour:
@@ -138,6 +140,21 @@ MonoBehaviour:
   _shockHole: {fileID: 4940889591895875471, guid: c473a3fce8f71fa4fb235594f0314387, type: 3}
   _jumpAtackArea: {fileID: 5799600748158442091}
   _stateManagement: {fileID: 1443986990884562278}
+--- !u!114 &6312797784455878236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9c883709497de4ab7a90bfa36fdb7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _punchArea: {fileID: 1991681381894418910}
+  _stateManagement: {fileID: 1443986990884562278}
+  _agent: {fileID: 642626608985822722}
 --- !u!114 &3755758624251659298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -309,7 +326,7 @@ MonoBehaviour:
   _enemyTakeDamage: {fileID: 5664278761013691538}
   _returnAnim: {fileID: 1541806618305281365}
   _armorMove: {fileID: 0}
-  _returnPointTransform: {fileID: 0}
+  _returnPointTransform: {fileID: 4470798152369595184}
 --- !u!114 &5236341858051466352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,6 +451,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d93213976433782489ea1a719a3b837e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1455205865108463246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c785a1df4c6158c48b3f68c95e98a149, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1895828143457320218
 GameObject:
   m_ObjectHideFlags: 0
@@ -518,6 +547,75 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1991681381894418910
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3928074144971081470}
+  - component: {fileID: 1630341082063168979}
+  m_Layer: 6
+  m_Name: PunchArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &3928074144971081470
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991681381894418910}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.50091714, y: 0.12332225, z: 0}
+  m_LocalScale: {x: 0.12713633, y: 0.12713633, z: 0.12713633}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2780832350646107464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!70 &1630341082063168979
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991681381894418910}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 3, y: 6}
+  m_Direction: 0
 --- !u!1 &3144455058963434899
 GameObject:
   m_ObjectHideFlags: 0
@@ -694,7 +792,7 @@ GameObject:
   - component: {fileID: 3371607090533896664}
   m_Layer: 6
   m_Name: Sprite
-  m_TagString: Untagged
+  m_TagString: BossSprite
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -711,7 +809,8 @@ Transform:
   m_LocalPosition: {x: 0.05, y: 2.72, z: 0}
   m_LocalScale: {x: 7.8655725, y: 7.8655725, z: 7.8655725}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3928074144971081470}
   m_Father: {fileID: 2547453913202969159}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &9041773520295559204
@@ -803,6 +902,7 @@ MonoBehaviour:
   _stateManagement: {fileID: 1443986990884562278}
   _jumpAtack: {fileID: 1951691338035842005}
   _specialMove: {fileID: 3755758624251659298}
+  _machPunch: {fileID: 6312797784455878236}
   _beStun: {fileID: 3711533468339188831}
   _bossCollider: {fileID: 8819204074285814828}
 --- !u!1 &5799600748158442091

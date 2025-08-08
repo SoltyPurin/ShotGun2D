@@ -22,4 +22,8 @@ public class SpecialMoveBulletAnimationManager : MonoBehaviour
         _bulletCollider.enabled = true;
 
     }
+    public void DestroyBall()
+    {
+        Destroy(this.gameObject);
+    }
 }

@@ -29,6 +29,7 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
         if (this.gameObject.activeInHierarchy)
         {
             StartCoroutine(HoleFallMethod());
+            transform.rotation = Quaternion.identity;
         }
         if (_armorMove != null)
         {
