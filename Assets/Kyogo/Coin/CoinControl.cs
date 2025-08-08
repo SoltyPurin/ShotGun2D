@@ -94,6 +94,8 @@ public class CoinControl : MonoBehaviour
         float distance = Vector3.Distance(_playerObj.transform.position, this.transform.position);
         if(distance <= _disappearDistance)
         {
+            SoulKeep soul = _playerObj.GetComponent<SoulKeep>();
+            soul.AdditionCoin();
             Destroy(this.gameObject);
         }
     }

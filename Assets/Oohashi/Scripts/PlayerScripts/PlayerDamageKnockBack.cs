@@ -62,6 +62,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private readonly string MEDIUMARMORTAGNAME = "MediumArmor";//中ボスのタグの名前
     private readonly string HPSPRITETAGNAME = "HPSprite"; //HPのスプライト管理するタグの名前
     private readonly string SCOREDATA = "WaveScore";
+    private readonly string WALL_TAG_NAME = "Wall";
 
     //HPのスプライト
     private HPSprite _hpSprite = default;
@@ -92,6 +93,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             return;
         }
+        else if (collision.gameObject.CompareTag(WALL_TAG_NAME))
+        {
+            return;
+        }
         else if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
         {
             //落とし穴を親オブジェクトとしてそこの場所に位置を移動
@@ -99,7 +104,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
             //ダメージ演出のコルーチンを呼び出す
             StartCoroutine(DamagePerformance());
         }
-        else if(collision.gameObject.CompareTag(MIRRORBULLETTAGNAME))
+        else if (collision.gameObject.CompareTag(MIRRORBULLETTAGNAME))
         {
             //吹き飛ぶ方向のメソッド呼び出し
             SetDirection(_contactNormal, _bossMirrorBulletForce, collision.gameObject);
