@@ -26,6 +26,11 @@ public class NavMesh2DAgent : MonoBehaviour
     {
         _enemyMove = GetComponent<EnemyMove>();
     }
+
+    public void Stop()
+    {
+        _moveSpeed = 0;
+    }
     public bool SetDestination(Vector2 target)
     {
         destination = target;

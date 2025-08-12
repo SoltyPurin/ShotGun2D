@@ -154,7 +154,6 @@ public class EnemyTakeDamage : MonoBehaviour
                 //落下のアニメーション再生が終わるまで待つ
                 yield return new WaitForSeconds(1.8f);
                 _playTheSEManager.PlayMoneyDropSound();
-                _coinKeep.AdditionCoin();
                 Instantiate(_deathObject, transform.position, Quaternion.identity);
             //ソウルが落ちるアニメーション再生
             _coinControl.CoinDrop(1);
@@ -201,7 +200,6 @@ public class EnemyTakeDamage : MonoBehaviour
         //コンボカウンターにプラス
         counter.ComboPlus();
         _playTheSEManager.PlayMoneyDropSound();
-        _coinKeep.AdditionCoin();
         Instantiate(_deathObject,transform.position, Quaternion.identity);
         _coinControl.CoinDrop(1);
 
@@ -223,7 +221,6 @@ public class EnemyTakeDamage : MonoBehaviour
         _playTheSEManager.PlayRoadKill();
         Instantiate(_deathObject, transform.position, Quaternion.identity);
         _coinControl.CoinDrop(1);
-        _coinKeep.AdditionCoin();
         Destroy(this.gameObject);
     }
 }

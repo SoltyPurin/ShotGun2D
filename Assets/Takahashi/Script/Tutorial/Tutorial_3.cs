@@ -29,8 +29,6 @@ public class Tutorial_3 : TutorialCountUpper
     [SerializeField, Header("’B¬‚©‚ç‘JˆÚ‚É‚©‚©‚éŠÔ")]
     private float _transitionTime = 2.0f;
 
-    private CreateGround _createGround = default;
-
     private float _timer = 0.0f;
     private int _enemyCounter = 0;
 
@@ -41,7 +39,6 @@ public class Tutorial_3 : TutorialCountUpper
         _timer = 0.0f;   
         _slider.maxValue = _enemyCounter;
         _check.SetActive(false);
-        _createGround = GetComponent<CreateGround>();
     }
 
     private void FixedUpdate()
@@ -81,7 +78,6 @@ public class Tutorial_3 : TutorialCountUpper
         if (_timer >= _transitionTime)
         {
             _timer = 0.0f;
-            _createGround.GenerateGroundTile();
             StartCoroutine(DecoyDestroy());
             return;
         }

@@ -76,6 +76,8 @@ public class NavMeshSourceTag2D : MonoBehaviour
             var tag = tags[i];
             if (tag == null) continue;
 
+            if (tag.tag == "Wall") continue;
+
             var collider2D = tag.collider2D;
             if (collider2D == null) continue;
             if (!collider2D.enabled) continue;
