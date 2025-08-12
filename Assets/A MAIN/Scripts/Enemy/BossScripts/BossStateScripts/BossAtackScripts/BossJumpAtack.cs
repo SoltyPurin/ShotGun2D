@@ -52,7 +52,6 @@ public class BossJumpAtack : BossColliderTriggerSW
     public void JumpAttackEnd()
     {
         _mainCameraShake._beShake = false;
-        _stateManagement._hasDecidedNextAction = false;
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
 
