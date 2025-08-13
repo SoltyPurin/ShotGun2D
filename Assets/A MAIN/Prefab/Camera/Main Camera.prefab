@@ -283,7 +283,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.09433961, g: 0.06005617, b: 0.056514766, a: 0}
+  m_BackGroundColor: {r: 0.1981132, g: 0.16488023, b: 0.13923994, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -345,7 +345,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _burrel: {fileID: 0}
+  _player: {fileID: 0}
   _followSpeed: 2
+  _bossFollowSpeed: 2
+  _zoomFactor: 0.5
+  _maxSize: 20
+  _minSize: 10
 --- !u!114 &5339823138269968098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -371,7 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00042db9127da4f4780f262266863af4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cameraChakeValue: 1.5
+  _cameraChakeValue: 1.2
 --- !u!114 &7812651142559813834
 MonoBehaviour:
   m_ObjectHideFlags: 0
