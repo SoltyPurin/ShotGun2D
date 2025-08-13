@@ -71,12 +71,12 @@ PlayableDirector:
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: -3590759172428434604, guid: d000ed185402e3941af0431afd5f7108, type: 2}
-    value: {fileID: 1024068635580111638}
   - key: {fileID: 4164897678526331539, guid: d000ed185402e3941af0431afd5f7108, type: 2}
     value: {fileID: 2115307656655963911}
   - key: {fileID: 7937350104248975425, guid: d000ed185402e3941af0431afd5f7108, type: 2}
     value: {fileID: 1493733419382788484}
+  - key: {fileID: -1764368147827057630, guid: d000ed185402e3941af0431afd5f7108, type: 2}
+    value: {fileID: 1024068635580111638}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &1745416551284190729
@@ -414,6 +414,10 @@ PrefabInstance:
     - target: {fileID: 896013826991222920, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Name
       value: Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443986990884562278, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _actionCoolTime
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x

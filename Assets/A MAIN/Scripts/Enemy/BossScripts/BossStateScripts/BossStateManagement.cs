@@ -19,7 +19,7 @@ public class BossStateManagement : EnemyMove
         Stun,//スタン状態
         Drop //落下中
     }
-    internal BossState _currentState = BossState.Cooldown;
+    internal BossState _currentState = BossState.Stop;
     public BossState CurrentState
     {
         get { return _currentState; }
@@ -32,8 +32,6 @@ public class BossStateManagement : EnemyMove
     [SerializeField, Header("ボスがJumpAtackを行う距離")]
     protected float _jumpAtackDistance = 7;
     [SerializeField] private Animator _bossAnimator;
-
-    AnimatorStateInfo _stateInfo = default;
 
     protected float _actionCoolTimer = 0;
     protected int[] _bossHPInts = { 10000, 6000, 2000, -10000 };
