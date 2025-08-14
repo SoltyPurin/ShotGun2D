@@ -27,6 +27,7 @@ public class BossHP : EnemyTakeDamage
     private CircleCollider2D _collider = default;
     private PlayBossDeadExplosion _deathExplosion = default;
     internal bool _secondForm = false;
+    internal bool _isInvincible = true;
 
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
@@ -65,25 +66,29 @@ public class BossHP : EnemyTakeDamage
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
         _damageAnimator.SetTrigger("Damage");
-        if (state == PlayerState.Ultimate)
+        if (!_isInvincible)
         {
-            float damage = _ultMultiplier;
-            _enemyHP = (_enemyHP - (int)damage);
-            if (_enemyHP <= 0)
+            if (state == PlayerState.Ultimate)
             {
-                StartCoroutine(DeathProtocol(chargeTime));
+                float damage = _ultMultiplier;
+                _enemyHP = (_enemyHP - (int)damage);
+                if (_enemyHP <= 0)
+                {
+                    StartCoroutine(DeathProtocol(chargeTime));
+                }
+            }
+            else
+            {
+                float damage = chargeTime * _damageMultiplier;
+                damage = Mathf.Max(damage, _minDamage);
+                _enemyHP = (_enemyHP - (int)damage);
+                if (_enemyHP <= 0)
+                {
+                    StartCoroutine(DeathProtocol(chargeTime));
+                }
             }
         }
-        else
-        {
-            float damage = chargeTime * _damageMultiplier;
-            damage = Mathf.Max(damage, _minDamage);
-            _enemyHP = (_enemyHP - (int)damage);
-            if (_enemyHP <= 0)
-            {
-                StartCoroutine(DeathProtocol(chargeTime));
-            }
-        }
+
     }
 
     public override void FallDamage()

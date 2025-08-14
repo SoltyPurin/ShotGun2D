@@ -41,7 +41,7 @@ public class BossStateManagement : EnemyMove
     internal bool _aimFall = true;
     internal bool _isPunch = true;
     private bool _hasTriggeredSpecialMove = false;
-    private bool _changed = false;
+    internal bool _changed = false;
     internal bool _hasDecidedNextAction = false;
     private float _randamRange = 0;
     private BossHP _bossHP = default;
@@ -53,6 +53,7 @@ public class BossStateManagement : EnemyMove
     private ToBeStun _toBeStun = default;
     private GameObject _mainCamera = default;
     private BossJumpAtackShake _mainCameraShake = default;
+    private SecondFormStart _changeSecondForm = default;
 
     public GameObject Player
     {
@@ -86,6 +87,8 @@ public class BossStateManagement : EnemyMove
         _specialMove = GetComponent<BossSpecialMove>();
         //Stun処理のスクリプトを取得
         _toBeStun = GetComponent<ToBeStun>();
+        //第二形態移行時処理のスクリプトを取得
+        _changeSecondForm = GetComponent<SecondFormStart>();
     }
     public void FixedUpdate()
     {
@@ -93,11 +96,11 @@ public class BossStateManagement : EnemyMove
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
         BossStateChange();
-        Debug.Log(_hasDecidedNextAction);
+        //Debug.Log(_hasDecidedNextAction);
         if (_bossHP._secondForm && !_changed)
         {
             _changed = true;
-            ToBeSecondForm();
+            _changeSecondForm.ToBESecondForm();
         }
     }
 
@@ -136,6 +139,7 @@ public class BossStateManagement : EnemyMove
                             _currentState = BossState.Punch;
                         }
                     }
+                    
 
                     _hasDecidedNextAction = true;
                 }
@@ -229,11 +233,6 @@ public class BossStateManagement : EnemyMove
 
                 break;
         }
-    }
-
-    private void ToBeSecondForm()
-    {
-        _agent._moveSpeed = 15;
     }
 
     private void RandamAtackLange()

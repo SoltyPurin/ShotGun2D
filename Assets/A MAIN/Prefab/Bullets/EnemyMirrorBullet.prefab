@@ -13,10 +13,10 @@ GameObject:
   - component: {fileID: 2746143338622733194}
   - component: {fileID: 2735799207203771273}
   - component: {fileID: 1779448153658672906}
-  - component: {fileID: 8475935697412482543}
+  - component: {fileID: 1627158472138492452}
   m_Layer: 6
   m_Name: EnemyMirrorBullet
-  m_TagString: MirrorBullet
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173,7 +173,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8475935697412482543
+--- !u!114 &1627158472138492452
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -182,7 +182,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8398158926763634828}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c0348cfbee8fe640930c0464b389180, type: 3}
+  m_Script: {fileID: 11500000, guid: 2ee7252947bab6b42b02fcf47ac9528c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _moveSpeed: 10
@@ -190,5 +190,3 @@ MonoBehaviour:
   _bulletBlowAway: 2
   _bullet: {fileID: 8398158926763634828}
   _deathEffect: {fileID: 8288716771856988079, guid: 802abd74e23dbc54d96d61bb1e103f38, type: 3}
-  _bulletHP: 0.1
-  _forceMultiplier: 4
