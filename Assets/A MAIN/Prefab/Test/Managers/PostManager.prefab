@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 898903595927095799}
   - component: {fileID: 4718851968452445117}
   - component: {fileID: 6226139135371205801}
+  - component: {fileID: 3553425149781312374}
   m_Layer: 0
   m_Name: PostManager
   m_TagString: Untagged
@@ -114,3 +115,20 @@ MonoBehaviour:
   _postProcess: {fileID: 4718851968452445117}
   _strangthBloomValue: 0.5
   _decBloomEffectValue: 0.05
+--- !u!114 &3553425149781312374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8286976137321768113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sharedProfile: {fileID: 11400000, guid: 9f832d9a721dd8545984dadb7b74aef6, type: 2}
+  isGlobal: 1
+  blendDistance: 0
+  weight: 1
+  priority: 12
