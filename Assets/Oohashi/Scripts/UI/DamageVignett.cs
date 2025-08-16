@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.PostProcessing;
+//using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Rendering.Universal;
 
 public class DamageVignett : MonoBehaviour
 {
-    [SerializeField, Header("ポストプロセス")]
-    private PostProcessVolume _postProcess = default;
+    [SerializeField, Header("URP")]
+    private Volume _urp = default;
 
     private Vignette _damageVignette = default;
 
@@ -18,6 +19,12 @@ public class DamageVignett : MonoBehaviour
     [SerializeField, Header("プレイヤーのHP")]
     private PlayerHP _hp = default;
 
+    //通常の暗いビネット
+    private Color32 _darkVignette = new Color(118, 118, 118);
+
+    //ダメージを食らった時のビネット
+    private Color32 _damageVignetteColor = new Color32(255, 178, 167,255);
+
     //最初のビネットの大きさを保存する変数
     private float _firstVignette = 0;
 
@@ -27,7 +34,10 @@ public class DamageVignett : MonoBehaviour
     private void Start()
     {
         _firstVignette = _sizeOfDamageVignette;
-        _postProcess.profile.TryGetSettings<Vignette>(out _damageVignette);
+        _urp.profile.TryGet(out _damageVignette);
+        _damageVignette.color.value = Color.gray;
+        _damageVignette.intensity.value = 0.6f;
+
     }
 
     /// <summary>
@@ -36,8 +46,8 @@ public class DamageVignett : MonoBehaviour
     public void Damage()
     {
         //元の処理、しっくりこなかったら戻す
+        _damageVignette.color.value = Color.red;
         _damageVignette.intensity.value = _sizeOfDamageVignette;
-        //_damageVignette.intensity.value += _sizeOfDamageVignette;
         _canSizeDownVignette = true;
         _hp.TakeDamage();
     }
@@ -47,13 +57,19 @@ public class DamageVignett : MonoBehaviour
         //元の処理、しっくりこなかったら戻す
         if (_canSizeDownVignette)
         {
-            _damageVignette.intensity.value = _sizeOfDamageVignette;
+            //_damageVignette.intensity.value = _sizeOfDamageVignette;
             _sizeOfDamageVignette -= _decDamageVignettValue;
             if (_sizeOfDamageVignette <= 0)
             {
                 _canSizeDownVignette = false;
                 _sizeOfDamageVignette = _firstVignette;
             }
+        }
+        else
+        {
+            Debug.Log(_darkVignette);
+            _damageVignette.color.value = Color.gray;
+            _damageVignette.intensity.value = 0.6f;
         }
 
     }

@@ -9,12 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8904514308902565275}
-  - component: {fileID: 1079304600924462802}
   - component: {fileID: 5910407163147089374}
   - component: {fileID: 898903595927095799}
-  - component: {fileID: 4718851968452445117}
   - component: {fileID: 6226139135371205801}
-  - component: {fileID: 3553425149781312374}
+  - component: {fileID: 144188891165911911}
   m_Layer: 0
   m_Name: PostManager
   m_TagString: Untagged
@@ -37,23 +35,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1079304600924462802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8286976137321768113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: 9dcb635e1ec73d64596bc7bdf0d3b284, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 10
 --- !u!114 &5910407163147089374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79,27 +60,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 563476d5fd1b2a743a5ed1a23c3aa13e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _postProcess: {fileID: 1079304600924462802}
+  _urp: {fileID: 144188891165911911}
   _sizeOfDamageVignette: 0.5
   _decDamageVignettValue: 0.05
   _hp: {fileID: 5910407163147089374}
---- !u!114 &4718851968452445117
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8286976137321768113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: d947a3fcf6808a7429b57106d43ffe93, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 11
 --- !u!114 &6226139135371205801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112,10 +76,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 903e272c78c67f14f92ca6107401f402, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _postProcess: {fileID: 4718851968452445117}
+  _urp: {fileID: 144188891165911911}
   _strangthBloomValue: 0.5
   _decBloomEffectValue: 0.05
---- !u!114 &3553425149781312374
+--- !u!114 &144188891165911911
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -124,11 +88,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8286976137321768113}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: 9f832d9a721dd8545984dadb7b74aef6, type: 2}
-  isGlobal: 1
+  m_IsGlobal: 1
+  priority: 0
   blendDistance: 0
   weight: 1
-  priority: 12
+  sharedProfile: {fileID: 11400000, guid: 6aa521426bb7a5440926b89091b95aed, type: 2}
