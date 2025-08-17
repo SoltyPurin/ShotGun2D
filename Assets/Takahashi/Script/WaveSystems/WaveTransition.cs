@@ -193,6 +193,7 @@ public class WaveTransition : MonoBehaviour
         if( _intervalTimer >= _tutorialTransitionInterval)
         {
             _intervalTimer = 0;
+            _respawn.CountUp();
             _nowState = State.Wait;
             return;
         }
