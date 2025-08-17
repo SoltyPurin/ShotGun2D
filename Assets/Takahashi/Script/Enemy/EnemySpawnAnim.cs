@@ -51,7 +51,7 @@ public class EnemySpawnAnim : MonoBehaviour
         
         //出てくる前の敵の当たり判定を消し、移動しないようにする。
         _enemyCollider.enabled = false;
-        _enemyMove.EnemyState = EnemyState.knockback;
+        _enemyMove.EnemyState = EnemyState.Wait;
 
         //敵のHPインジゲーターを見えなくする。
         if (_spriteCanvas != null)
