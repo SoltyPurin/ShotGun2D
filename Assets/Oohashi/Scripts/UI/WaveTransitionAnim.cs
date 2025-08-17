@@ -14,6 +14,12 @@ public class WaveTransitionAnim : MonoBehaviour
     [SerializeField, Header("アニメーター")]
     private Animator _animator = default;
 
+    [SerializeField, Header("アニメ再生するプレイヤーのオブジェクト")]
+    private GameObject _jumpPlayerObj = default;
+
+    [SerializeField, Header("プレイヤーのジャンプのアニメーター")]
+    private Animator _plyerAnim = default;
+
     [SerializeField,Header("複製した白玉を入れるリスト")]
     private List<GameObject> _ballLists = new List<GameObject>();
 
@@ -27,6 +33,8 @@ public class WaveTransitionAnim : MonoBehaviour
     private bool _wasWaveChangeMoment = default;
 
     private Coroutine _runningRoutine;    // 実行中ハンドル
+
+    private bool _checkOnce = false;
 
     #endregion
 
@@ -44,6 +52,11 @@ public class WaveTransitionAnim : MonoBehaviour
     private readonly string SIXTH = "Sixth";
     #endregion
 
+    private void Start()
+    {
+        _jumpPlayerObj.SetActive(false);
+    }
+
     private void FixedUpdate()
     {
         //this.transform.position = Vector2.zero;
@@ -54,7 +67,26 @@ public class WaveTransitionAnim : MonoBehaviour
             TransitionAnim(idx);
         }
 
-        _wasWaveChangeMoment = now;
+        if (_waveTransition.EndTransition() && !_checkOnce)
+        {
+            _checkOnce = true;
+            DeActiveBalls();
+        }
+
+            _wasWaveChangeMoment = now;
+    }
+
+    /// <summary>
+    /// 白玉達を非表示にする
+    /// </summary>
+    private void DeActiveBalls()
+    {
+        for(int i =0; i < _ballLists.Count; i++)
+        {
+            _ballLists[i].SetActive(false);
+        }
+        _plyerAnim.ResetTrigger("Jump");
+        _jumpPlayerObj.SetActive(false);
     }
 
     private void TransitionAnim(int newIndex)
@@ -75,9 +107,11 @@ public class WaveTransitionAnim : MonoBehaviour
         {
             _ballLists [i].gameObject.SetActive(true);
         }
+        _jumpPlayerObj.SetActive(true);
         try
         {
             yield return null;
+            _plyerAnim.SetTrigger("Jump");
             switch(curIndex)
             {
                 case 1:
@@ -105,60 +139,14 @@ public class WaveTransitionAnim : MonoBehaviour
                     break;
 
             }
-            //int count = _sizeAnimators.Length;
-            //int prev = (curIndex - 1 + count) % count; // 環状で「一個前」
-
-            //// 1) 移動トリガ（必要なら）
-            //_moveAnimators[curIndex].SetTrigger("BallMoveTrigger");
-
-            //// 2) サイズのアップ/ダウン（対象“だけ”に送る）
-            //_sizeAnimators[curIndex].SetTrigger("SizeUp");
-            //_sizeAnimators[prev].SetTrigger("SizeDown");
-
-            //// 3) 必要なら待機（演出タイミング）
-            //yield return new WaitForSeconds(0.35f);
-
-            //// 4) Reset は“同じ対象にだけ”戻す（ズレ防止）
-            //_sizeAnimators[curIndex].ResetTrigger("SizeUp");
-            //_sizeAnimators[prev].ResetTrigger("SizeDown");
-            //// MoveTriggerも必要に応じてReset
-            //// _moveAnimators[currentIndexSnapshot].ResetTrigger("BallMoveTrigger");
         }
         finally
         {
             _isTransitionRunning = false;
             _runningRoutine = null;
         }
-        //yield return new WaitForSeconds(0.5f);
-        //for (int i = 0; i < _createBallCount; i++)
-        //{
-        //    Animator anim = _ballLists[i].GetComponent<Animator>();
-        //    anim.ResetTrigger(BALLMOVETRIGGER);
 
-        //    Transform parent = _ballLists[i].transform;
-
-        //    foreach (Transform child in parent)
-        //    {
-        //        Debug.Log("探索一段階目");
-        //        Animator sizeAnim = child.GetComponentInChildren<Animator>();
-        //        if (sizeAnim != null)
-        //        {
-        //            Debug.Log("孫オブジェクトに付いてるコンポーネントを発見！");
-        //            if (i == _waveManager.WaveIndex)
-        //            {
-        //                sizeAnim.ResetTrigger(SIZEUP);
-        //            }
-        //            else if (i == _waveManager.WaveIndex - 1 /*&& i != 0*/)
-        //            {
-        //                sizeAnim.ResetTrigger(SIZEDOWN);
-        //            }
-
-        //        }
-
-        //    }
-
-
-        //}
+        _checkOnce = false;
 
     }
 }
