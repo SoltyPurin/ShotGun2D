@@ -71,6 +71,7 @@ public class WaveTransition : MonoBehaviour
     {
         get { return _canWaveDestroy; }
     }
+
     #endregion
 
     #region y’è”z
