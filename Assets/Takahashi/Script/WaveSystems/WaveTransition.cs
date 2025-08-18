@@ -71,7 +71,6 @@ public class WaveTransition : MonoBehaviour
     {
         get { return _canWaveDestroy; }
     }
-
     #endregion
 
     #region y’è”z
@@ -194,7 +193,6 @@ public class WaveTransition : MonoBehaviour
         if( _intervalTimer >= _tutorialTransitionInterval)
         {
             _intervalTimer = 0;
-            _respawn.CountUp();
             _nowState = State.Wait;
             return;
         }

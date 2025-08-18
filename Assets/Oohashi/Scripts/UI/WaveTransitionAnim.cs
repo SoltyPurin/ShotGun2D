@@ -17,11 +17,17 @@ public class WaveTransitionAnim : MonoBehaviour
     [SerializeField, Header("アニメ再生するプレイヤーのオブジェクト")]
     private GameObject _jumpPlayerObj = default;
 
+    [SerializeField, Header("暗闇のイメージ")]
+    private GameObject _blackImage = default;
+
     [SerializeField, Header("プレイヤーのジャンプのアニメーター")]
     private Animator _plyerAnim = default;
 
     [SerializeField,Header("複製した白玉を入れるリスト")]
     private List<GameObject> _ballLists = new List<GameObject>();
+
+    [SerializeField, Header("ウェーブイメージのオブジェクト")]
+    private GameObject _waveImages = default;
 
     [SerializeField, Header("カメラ")]
     private GameObject _camera = default;
@@ -81,12 +87,10 @@ public class WaveTransitionAnim : MonoBehaviour
     /// </summary>
     private void DeActiveBalls()
     {
-        for(int i =0; i < _ballLists.Count; i++)
-        {
-            _ballLists[i].SetActive(false);
-        }
+        _waveImages.SetActive(false);
         _plyerAnim.ResetTrigger("Jump");
         _jumpPlayerObj.SetActive(false);
+        _blackImage.SetActive(false);
     }
 
     private void TransitionAnim(int newIndex)
@@ -103,15 +107,15 @@ public class WaveTransitionAnim : MonoBehaviour
     private IEnumerator TriggerReset(int curIndex)
     {
         _isTransitionRunning = true;
-        for(int i =0; i < _ballLists.Count; i++)
-        {
-            _ballLists [i].gameObject.SetActive(true);
-        }
+
+        yield return new WaitForSeconds(0.5f);
+        
+        _waveImages.SetActive(true);
         _jumpPlayerObj.SetActive(true);
+        _blackImage.SetActive(true);
         try
         {
             yield return null;
-            _plyerAnim.SetTrigger("Jump");
             switch(curIndex)
             {
                 case 1:
