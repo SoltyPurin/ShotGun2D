@@ -97,6 +97,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             return;
         }
+        else if (collision.gameObject.CompareTag("Rock"))
+        {
+            return;
+        }
         else if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
         {
             //落とし穴を親オブジェクトとしてそこの場所に位置を移動
