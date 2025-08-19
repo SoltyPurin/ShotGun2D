@@ -115,13 +115,14 @@ public class BossStateManagement : EnemyMove
                 {
                     RandamAtackLange();
 
-                    if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                    //if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                    //{
+                    //    _bossAtackAnimeManager.PlaySpecialMove();
+                    //    _currentState = BossState.SpecialMove;
+                    //}
+                    /*else*/ if (_enemyToPlayerDistance > _needApproachDistance)
                     {
-                        _bossAtackAnimeManager.PlaySpecialMove();
-                        _currentState = BossState.SpecialMove;
-                    }
-                    else if (_enemyToPlayerDistance > _needApproachDistance)
-                    {
+                        _hasDecidedNextAction = true;
                         _bossAtackAnimeManager.PlayWalk();
                         _currentState = BossState.Approach;
                     }
@@ -130,18 +131,20 @@ public class BossStateManagement : EnemyMove
 
                         if (_randamRange < 0.5f)
                         {
+                            _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayJumpAtack();
                             _currentState = BossState.JumpAtack;
                         }
                         else
                         {
+                            _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayMachPunch();
                             _currentState = BossState.Punch;
                         }
                     }
-                    
 
-                    _hasDecidedNextAction = true;
+
+                    //_hasDecidedNextAction = true;
                 }
 
                 break;
@@ -204,15 +207,7 @@ public class BossStateManagement : EnemyMove
                 {
                     _mainCameraShake._beShake = false;
                 }
-                //アクション後の後隙時間計測
-                _actionCoolTimer += Time.fixedDeltaTime;
-                if (_actionCoolTimer > _actionCoolTime)
-                {
-                    //アクション後の後隙時間リセット
-                    _actionCoolTimer = 0;
-                    _hasDecidedNextAction = false;
-                    _currentState = BossState.Stop;
-                }
+
 
                 if (_hasTriggeredFall)
                 {
@@ -222,6 +217,16 @@ public class BossStateManagement : EnemyMove
                 if (_hasTriggeredSpecialMove)
                 {
                     _hasTriggeredSpecialMove = false;
+                }
+                //アクション後の後隙時間計測
+                _actionCoolTimer += Time.fixedDeltaTime;
+
+                if (_actionCoolTimer > _actionCoolTime)
+                {
+                    //アクション後の後隙時間リセット
+                    _actionCoolTimer = 0;
+                    _hasDecidedNextAction = false;
+                    _currentState = BossState.Stop;
                 }
 
                 break;

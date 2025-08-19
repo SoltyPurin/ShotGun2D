@@ -10,7 +10,7 @@ public class BossDebugLog : MonoBehaviour
     BossStateManagement _stateManagement = default;
     private void FixedUpdate()
     {
-        //print(_stateManagement._currentState);
+        print(_stateManagement._currentState);
         print(_stateManagement._hasDecidedNextAction);
     }
 }
