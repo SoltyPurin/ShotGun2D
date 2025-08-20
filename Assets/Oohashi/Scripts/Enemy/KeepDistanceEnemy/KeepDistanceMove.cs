@@ -12,6 +12,11 @@ public class KeepDistanceMove : EnemyMove
 {
     //ロックオンのステート
     private MoveState _initState = MoveState.Approach;
+    public MoveState InitState
+    {
+        get { return _initState; }
+    }
+
     [Header("どれくらい離れたら再移動するか")]
     [SerializeField] private float _reStartDistance = 7;
 
