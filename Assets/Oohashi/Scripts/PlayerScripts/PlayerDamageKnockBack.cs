@@ -105,13 +105,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             return;
         }
-        //else if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
-        //{
-        //    //落とし穴を親オブジェクトとしてそこの場所に位置を移動
-        //    transform.SetParent(collision.gameObject.transform);
-        //    //ダメージ演出のコルーチンを呼び出す
-        //    StartCoroutine(DamagePerformance());
-        //}
         else if (collision.gameObject.CompareTag(MIRRORBULLETTAGNAME))
         {
             //吹き飛ぶ方向のメソッド呼び出し
@@ -132,12 +125,27 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag(MEDIUMARMORTAGNAME))
         {
-            //ぶつかってきた方向を代入
-            _contactNormal = collision.contacts[0].normal;
-            //吹き飛ぶ方向のメソッド呼び出し
-            SetDirection(_contactNormal, _armorRushForce, collision.gameObject);
-            //ダメージのレバブルを設定
-            _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            GameObject armor = collision.gameObject;
+            ArmorMove armorMove = armor.GetComponent<ArmorMove>();
+            if(armorMove.InitState == ArmorState.Rush)
+            {
+                //ぶつかってきた方向を代入
+                _contactNormal = collision.contacts[0].normal;
+                //吹き飛ぶ方向のメソッド呼び出し
+                SetDirection(_contactNormal, _armorRushForce, collision.gameObject);
+                //ダメージのレバブルを設定
+                _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            }
+            else
+            {
+                //ぶつかってきた方向を代入
+                _contactNormal = collision.contacts[0].normal;
+                //吹き飛ぶ方向のメソッド呼び出し
+                SetDirection(_contactNormal, _force, collision.gameObject);
+                //ダメージのレバブルを設定
+                _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+
+            }
         }
         else
         {
