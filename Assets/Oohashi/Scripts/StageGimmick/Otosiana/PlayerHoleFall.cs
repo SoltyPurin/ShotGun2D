@@ -59,6 +59,12 @@ public class PlayerHoleFall : EntityFall
         _animator.SetTrigger(FALLTRIGGER);
         _playerStateManager.FallState();
         StartCoroutine(MoveToRespawnPoint());
+        //–³“GŽžŠÔ’†‚ÍƒRƒCƒ“‚ðŒ¸‚ç‚³‚È‚¢
+        if (_damageKnockBack.IsInvincible)
+        {
+            return;
+        }
+
         int ultSoul = _soul.VStock;
         int soul = _soul.UseFullSoul;
 
