@@ -23,7 +23,7 @@ Shader "Sprites/SpriteShader"
         }
 
         Cull Off
-        Lighting Off
+        // Lighting Off
         ZWrite Off
         Blend One OneMinusSrcAlpha
 

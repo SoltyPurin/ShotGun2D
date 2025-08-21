@@ -81,7 +81,7 @@ public class EnemyMove : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall;
+        _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall || _enemyState == EnemyState.Wait;
         if (_cantMove) //ノックバック中または落下中は移動しないようにする
         {
             return;

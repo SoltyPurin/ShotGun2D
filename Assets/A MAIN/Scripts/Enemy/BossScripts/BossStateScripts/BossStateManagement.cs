@@ -19,7 +19,7 @@ public class BossStateManagement : EnemyMove
         Stun,//スタン状態
         Drop //落下中
     }
-    internal BossState _currentState = BossState.Cooldown;
+    internal BossState _currentState = BossState.Stop;
     public BossState CurrentState
     {
         get { return _currentState; }
@@ -33,8 +33,6 @@ public class BossStateManagement : EnemyMove
     protected float _jumpAtackDistance = 7;
     [SerializeField] private Animator _bossAnimator;
 
-    AnimatorStateInfo _stateInfo = default;
-
     protected float _actionCoolTimer = 0;
     protected int[] _bossHPInts = { 10000, 6000, 2000, -10000 };
     internal float _enemyToPlayerDistance = 0;
@@ -43,7 +41,7 @@ public class BossStateManagement : EnemyMove
     internal bool _aimFall = true;
     internal bool _isPunch = true;
     private bool _hasTriggeredSpecialMove = false;
-    private bool _changed = false;
+    internal bool _changed = false;
     internal bool _hasDecidedNextAction = false;
     private float _randamRange = 0;
     private BossHP _bossHP = default;
@@ -55,6 +53,7 @@ public class BossStateManagement : EnemyMove
     private ToBeStun _toBeStun = default;
     private GameObject _mainCamera = default;
     private BossJumpAtackShake _mainCameraShake = default;
+    private SecondFormStart _changeSecondForm = default;
 
     public GameObject Player
     {
@@ -88,6 +87,8 @@ public class BossStateManagement : EnemyMove
         _specialMove = GetComponent<BossSpecialMove>();
         //Stun処理のスクリプトを取得
         _toBeStun = GetComponent<ToBeStun>();
+        //第二形態移行時処理のスクリプトを取得
+        _changeSecondForm = GetComponent<SecondFormStart>();
     }
     public void FixedUpdate()
     {
@@ -95,11 +96,11 @@ public class BossStateManagement : EnemyMove
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
         BossStateChange();
-        Debug.Log(_hasDecidedNextAction);
+        //Debug.Log(_hasDecidedNextAction);
         if (_bossHP._secondForm && !_changed)
         {
             _changed = true;
-            ToBeSecondForm();
+            _changeSecondForm.ToBESecondForm();
         }
     }
 
@@ -114,13 +115,14 @@ public class BossStateManagement : EnemyMove
                 {
                     RandamAtackLange();
 
-                    if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                    //if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
+                    //{
+                    //    _bossAtackAnimeManager.PlaySpecialMove();
+                    //    _currentState = BossState.SpecialMove;
+                    //}
+                    /*else*/ if (_enemyToPlayerDistance > _needApproachDistance)
                     {
-                        _bossAtackAnimeManager.PlaySpecialMove();
-                        _currentState = BossState.SpecialMove;
-                    }
-                    else if (_enemyToPlayerDistance > _needApproachDistance)
-                    {
+                        _hasDecidedNextAction = true;
                         _bossAtackAnimeManager.PlayWalk();
                         _currentState = BossState.Approach;
                     }
@@ -129,17 +131,20 @@ public class BossStateManagement : EnemyMove
 
                         if (_randamRange < 0.5f)
                         {
+                            _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayJumpAtack();
                             _currentState = BossState.JumpAtack;
                         }
                         else
                         {
+                            _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayMachPunch();
                             _currentState = BossState.Punch;
                         }
                     }
 
-                    _hasDecidedNextAction = true;
+
+                    //_hasDecidedNextAction = true;
                 }
 
                 break;
@@ -202,15 +207,7 @@ public class BossStateManagement : EnemyMove
                 {
                     _mainCameraShake._beShake = false;
                 }
-                //アクション後の後隙時間計測
-                _actionCoolTimer += Time.fixedDeltaTime;
-                if (_actionCoolTimer > _actionCoolTime)
-                {
-                    //アクション後の後隙時間リセット
-                    _actionCoolTimer = 0;
-                    _hasDecidedNextAction = false;
-                    _currentState = BossState.Stop;
-                }
+
 
                 if (_hasTriggeredFall)
                 {
@@ -220,6 +217,16 @@ public class BossStateManagement : EnemyMove
                 if (_hasTriggeredSpecialMove)
                 {
                     _hasTriggeredSpecialMove = false;
+                }
+                //アクション後の後隙時間計測
+                _actionCoolTimer += Time.fixedDeltaTime;
+
+                if (_actionCoolTimer > _actionCoolTime)
+                {
+                    //アクション後の後隙時間リセット
+                    _actionCoolTimer = 0;
+                    _hasDecidedNextAction = false;
+                    _currentState = BossState.Stop;
                 }
 
                 break;
@@ -231,11 +238,6 @@ public class BossStateManagement : EnemyMove
 
                 break;
         }
-    }
-
-    private void ToBeSecondForm()
-    {
-        _agent._moveSpeed = 15;
     }
 
     private void RandamAtackLange()

@@ -1,11 +1,14 @@
 using UnityEngine;
-using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Rendering;
+
+//using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Rendering.Universal;
 
 public class BloomScript : MonoBehaviour
 {
     //SoftKnee
-    [SerializeField, Header("ポストプロセス")]
-    private PostProcessVolume _postProcess = default;
+    [SerializeField, Header("urp")]
+    private Volume _urp = default;
 
     private Bloom _bloom = default;
 
@@ -24,7 +27,7 @@ public class BloomScript : MonoBehaviour
 
     private void Start()
     {
-        _postProcess.profile.TryGetSettings<Bloom>(out _bloom);
+        _urp.profile.TryGet(out _bloom);
         _originStrangthBloomValue = _strangthBloomValue;
     }
 
@@ -34,16 +37,16 @@ public class BloomScript : MonoBehaviour
     public void UseUltimate()
     {
         _bloom.clamp.value = 2;
-        _bloom.color.value = _ultColor;
-        _bloom.softKnee.value = _strangthBloomValue;
+        _bloom.tint.value = _ultColor;
+        //_bloom.softKnee.value = _strangthBloomValue;
         _canSizeDownUltEffect = true;
     }
 
     public void UseCritical()
     {
         _bloom.clamp.value = 2;
-        _bloom.color.value = _criticalColor;
-        _bloom.softKnee.value = _strangthBloomValue;
+        _bloom.tint.value = _criticalColor;
+        _bloom.scatter.value = _strangthBloomValue;
         _canSizeDownUltEffect = true;
     }
 
@@ -51,12 +54,12 @@ public class BloomScript : MonoBehaviour
     {
         if (_canSizeDownUltEffect)
         {
-            _bloom.softKnee.value = _strangthBloomValue;
+            _bloom.scatter.value = _strangthBloomValue;
             _strangthBloomValue -= _decBloomEffectValue;
             if(_strangthBloomValue <= 0)
             {
                 _bloom.clamp.value = 0;
-                _bloom.softKnee.value = 0;
+                _bloom.scatter.value = 0;
                 _canSizeDownUltEffect = false;
             }
         }

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3260744371818818653}
   - component: {fileID: 1443986990884562278}
+  - component: {fileID: 5385514659766852675}
   - component: {fileID: 5664278761013691538}
   - component: {fileID: 1673868314979653122}
   - component: {fileID: 1951691338035842005}
@@ -17,7 +18,6 @@ GameObject:
   - component: {fileID: 3755758624251659298}
   - component: {fileID: 3711533468339188831}
   - component: {fileID: 3258470081741133015}
-  - component: {fileID: 3895588634140582923}
   - component: {fileID: 4351741003453847833}
   - component: {fileID: 1691427194053641146}
   - component: {fileID: 5066842935737198753}
@@ -66,7 +66,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff68c6732202f42900b151208dfffa, type: 3}
   m_Name: 
@@ -75,9 +75,25 @@ MonoBehaviour:
   _keepDistance: 0
   _inertiaStrangth: 4
   _needApproachDistance: 9
-  _actionCoolTime: 2
+  _actionCoolTime: 1
   _jumpAtackDistance: 7
   _bossAnimator: {fileID: 2752926525503953099}
+--- !u!114 &5385514659766852675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896013826991222920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3995cd80fffe6174db12683e7132e211, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _agent: {fileID: 642626608985822722}
+  _secondEffect: {fileID: 0}
+  _stateManagement: {fileID: 1443986990884562278}
+  _bossHP: {fileID: 5664278761013691538}
 --- !u!114 &5664278761013691538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112,7 +128,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85de9455678aea844b9ed55d88059685, type: 3}
   m_Name: 
@@ -198,23 +214,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bossAnimator: {fileID: 2752926525503953099}
---- !u!114 &3895588634140582923
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c78ac34ecf25634da6cf236d89ddc66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _bossCollider: {fileID: 8819204074285814828}
-  _shockWave: {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
-  _jumpAtackArea: {fileID: 5799600748158442091}
-  _camera: {fileID: 0}
-  _bulletSprite: {fileID: 21300000, guid: 12b30a0baa0a2a14da332a95b8d4b59f, type: 3}
 --- !u!114 &4351741003453847833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,7 +256,7 @@ MonoBehaviour:
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
-  _firstBossMove: {fileID: 1443986990884562278}
+  _stateManagement: {fileID: 1443986990884562278}
 --- !u!114 &7540622797953592042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281,7 +280,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe6767786df29404b89d320358a801cc, type: 3}
   m_Name: 
@@ -386,7 +385,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -516,7 +515,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -725,7 +724,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -791,6 +790,8 @@ GameObject:
   - component: {fileID: 9041773520295559204}
   - component: {fileID: 2752926525503953099}
   - component: {fileID: 3371607090533896664}
+  - component: {fileID: 205394124563913785}
+  - component: {fileID: 7606108870998117993}
   m_Layer: 6
   m_Name: Sprite
   m_TagString: BossSprite
@@ -806,8 +807,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5419467288907341210}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 2.72, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.05000019, y: 2.7199707, z: 0}
   m_LocalScale: {x: 7.8655725, y: 7.8655725, z: 7.8655725}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -834,7 +835,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -906,6 +907,50 @@ MonoBehaviour:
   _machPunch: {fileID: 6312797784455878236}
   _beStun: {fileID: 3711533468339188831}
   _bossCollider: {fileID: 8819204074285814828}
+--- !u!114 &205394124563913785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5419467288907341210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 6986b009b27caa2448702ab9565d012e, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7606108870998117993}
+          m_TargetAssemblyTypeName: BossPopEndReset, Assembly-CSharp
+          m_MethodName: PopEndReset
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &7606108870998117993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5419467288907341210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce03e711a1f94b74b86ca19dd023b62a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _stateManagement: {fileID: 1443986990884562278}
+  _bossHP: {fileID: 5664278761013691538}
 --- !u!1 &5799600748158442091
 GameObject:
   m_ObjectHideFlags: 0

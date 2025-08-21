@@ -53,7 +53,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -188,20 +188,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 5
   _keepDistance: 0
+  _inertiaStrangth: 4
   _bossAnimator: {fileID: 0}
   _needApproachDistance: 7
-  _jumpAttackDistance: 5
+  _jumpAtackDistance: 7
+  _shotDistance: 7
   _bulletObject:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   _shockWave: {fileID: 0}
+  _jumpAtackArea: {fileID: 0}
   _specialMoveBullet: {fileID: 0}
+  _actionCoolTime: 1
   _shotCoolTime: 1
   _circleCollider2D: {fileID: 0}
-  _maxAngle: 60
-  _bossHPInts: 70170000d0070000
-  _jumpAttackCoolTime: 3
+  _jumpAtackCount: 0
 --- !u!114 &5721305426698585824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,9 +218,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 15
   _keepDistance: 0
+  _inertiaStrangth: 4
   _bossAnimator: {fileID: 1578664423539786961}
   _needApproachDistance: 7
-  _jumpAttackDistance: 30
+  _jumpAtackDistance: 7
+  _shotDistance: 7
   _bulletObject:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
@@ -228,12 +232,12 @@ MonoBehaviour:
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   - {fileID: 6038849464552289175, guid: 00561b1871d7e0c42aa22dadea6e9ab3, type: 3}
   _shockWave: {fileID: 0}
+  _jumpAtackArea: {fileID: 0}
   _specialMoveBullet: {fileID: 0}
+  _actionCoolTime: 1
   _shotCoolTime: 0.5
   _circleCollider2D: {fileID: 7728338758008227328}
-  _maxAngle: 60
-  _bossHPInts: 70170000d0070000
-  _jumpAttackCoolTime: 3
+  _jumpAtackCount: 0
   _attackAngle:
   - 0
   - 15
@@ -242,7 +246,8 @@ MonoBehaviour:
   - 60
   - 75
   - 90
-  _musccleArm: {fileID: 4664941111330468787}
+  _secondFormSpriteRenderer: {fileID: 0}
+  _secondFormSprite: {fileID: 0}
 --- !u!114 &580824177659037380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,15 +267,14 @@ MonoBehaviour:
   _deathTimeMultiplier: 2.5
   _enemyMove: {fileID: 0}
   _hpUI: {fileID: 0}
-  _playerCoinDrop: {fileID: 0}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 3464389760425374773}
+  _damageMaterial: {fileID: 0}
   _ultMultiplier: 1500
   _fallDamage: 1000
   _stoneDamage: 700
   _collider: {fileID: 7728338758008227328}
-  _bossMove: {fileID: 0}
-  _secondBossMove: {fileID: 5721305426698585824}
+  _stateManagement: {fileID: 0}
 --- !u!50 &6668849836135156640
 Rigidbody2D:
   serializedVersion: 4
@@ -343,8 +347,7 @@ MonoBehaviour:
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
-  _firstBossMove: {fileID: 0}
-  _secondBossMove: {fileID: 5721305426698585824}
+  _stateManagement: {fileID: 0}
 --- !u!114 &5108000403101461144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -384,6 +387,7 @@ MonoBehaviour:
   _enemyTakeDamage: {fileID: 580824177659037380}
   _returnAnim: {fileID: 1578664423539786961}
   _armorMove: {fileID: 0}
+  _returnPointTransform: {fileID: 0}
 --- !u!114 &7741206326258340668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -508,7 +512,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -592,7 +596,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -712,7 +716,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -778,8 +782,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b7d02467d35ef4418bbd0749c533dd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bossMove: {fileID: 0}
-  _secondBossMove: {fileID: 5721305426698585824}
+  _stateManagement: {fileID: 0}
+  _jumpAtack: {fileID: 0}
+  _specialMove: {fileID: 0}
+  _machPunch: {fileID: 0}
+  _beStun: {fileID: 0}
   _bossCollider: {fileID: 7728338758008227328}
 --- !u!1 &7376511305332419346
 GameObject:
@@ -888,7 +895,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

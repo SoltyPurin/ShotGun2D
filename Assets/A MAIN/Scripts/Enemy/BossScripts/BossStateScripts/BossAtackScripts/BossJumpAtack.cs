@@ -38,21 +38,24 @@ public class BossJumpAtack : BossColliderTriggerSW
         Instantiate(_shockHole, shockHolePos, Quaternion.identity);
 
         _jumpAtackArea.SetActive(false);
-        for (int i = 0; i < _shockLangeList.Length; i++)
+        if (_stateManagement._changed)
         {
-            _jumpAtackWaveDirection = (_stateManagement.Player.transform.position - transform.position).normalized;
-            Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
-            EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-            shotBullet.transform.localScale = new Vector3(3, 3, 1);
-            shotBullet.DirectionSetting(rotatedDir);
+            for (int i = 0; i < _shockLangeList.Length; i++)
+            {
+                _jumpAtackWaveDirection = (_stateManagement.Player.transform.position - transform.position).normalized;
+                Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
+                EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
+                shotBullet.transform.localScale = new Vector3(3, 3, 1);
+                shotBullet.DirectionSetting(rotatedDir);
+            }
         }
+        
         _bossCollider.isTrigger = false;
     }
 
     public void JumpAttackEnd()
     {
         _mainCameraShake._beShake = false;
-        _stateManagement._hasDecidedNextAction = false;
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
 

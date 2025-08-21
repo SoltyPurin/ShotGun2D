@@ -205,10 +205,12 @@ public class WaveManager : MonoBehaviour
                     break;
 
                 case WaveType.Tutorial:
+                    if(index == 0)
+                    {
+                        _bgmControll.BGM_Start(2);
+                    }
                     break;
-            }
-
-            
+            }            
         }
     }
 
