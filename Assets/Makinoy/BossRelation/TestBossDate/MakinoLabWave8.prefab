@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5030616004506873733}
   - component: {fileID: 3896925289570339866}
-  - component: {fileID: 6785595534439205099}
   - component: {fileID: 998155527148574301}
   m_Layer: 0
   m_Name: MakinoLabWave8
@@ -56,29 +55,6 @@ MonoBehaviour:
   _difficulty: 3
   _autoTransition: 1
   _waveStartText: 
---- !u!320 &6785595534439205099
-PlayableDirector:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 634467166805199453}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: d000ed185402e3941af0431afd5f7108, type: 2}
-  m_InitialState: 1
-  m_WrapMode: 2
-  m_DirectorUpdateMode: 1
-  m_InitialTime: 0
-  m_SceneBindings:
-  - key: {fileID: 4164897678526331539, guid: d000ed185402e3941af0431afd5f7108, type: 2}
-    value: {fileID: 2115307656655963911}
-  - key: {fileID: 7937350104248975425, guid: d000ed185402e3941af0431afd5f7108, type: 2}
-    value: {fileID: 1493733419382788484}
-  - key: {fileID: -1764368147827057630, guid: d000ed185402e3941af0431afd5f7108, type: 2}
-    value: {fileID: 1024068635580111638}
-  m_ExposedReferences:
-    m_References: []
 --- !u!114 &998155527148574301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -360,6 +336,30 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _enemyPopPos
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _enemyPopTime
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _enemyList.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: '_enemyList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6475060805928063372, guid: 937520ba7fa6acb45bb35c6833671480, type: 3}
+    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: '_enemyList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 7256754549358920131, guid: ff4a2ca87682717429a58049636dc4bc, type: 3}
+    - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: '_enemyList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2645171049969206999, guid: 8c576324a2d8dad4696765c69d7c75cf, type: 3}
     - target: {fileID: 2780832350646107464, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
@@ -428,6 +428,10 @@ PrefabInstance:
       propertyPath: _stateManagement
       value: 
       objectReference: {fileID: 4325837656098563771}
+    - target: {fileID: 5664278761013691538, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _enemyHP
+      value: 10000
+      objectReference: {fileID: 0}
     - target: {fileID: 5669118387954026892, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Size.x
       value: 4.9829865
