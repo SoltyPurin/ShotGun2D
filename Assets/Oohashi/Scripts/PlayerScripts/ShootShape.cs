@@ -162,7 +162,7 @@ public class ShootShape : MonoBehaviour
         {
             _vertices[0],
             _vertices[1],
-            _vertices[2]
+            _vertices[2],
         };
 
         _meshRenderer.sharedMaterial = _innerMaterial;
