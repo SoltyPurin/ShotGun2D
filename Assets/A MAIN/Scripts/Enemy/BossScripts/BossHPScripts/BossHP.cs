@@ -28,6 +28,8 @@ public class BossHP : EnemyTakeDamage
     private PlayBossDeadExplosion _deathExplosion = default;
     internal bool _secondForm = false;
     internal bool _isInvincible = true;
+    [SerializeField]
+    GameObject _deathEffects = default;
 
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
@@ -116,7 +118,8 @@ public class BossHP : EnemyTakeDamage
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
-            StartCoroutine(DeathProtocol(1));
+
+            //StartCoroutine(DeathProtocol(1));
         }
 
     }
