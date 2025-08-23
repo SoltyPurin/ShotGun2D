@@ -2,19 +2,24 @@ using UnityEngine;
 
 /// <summary>
 /// 敵死亡時に出現するエフェクトのアニメーションなどを管理するクラス
+/// 【作成者：髙橋英士】
 /// </summary>
 public class Effect : MonoBehaviour
 {
     [SerializeField, Header("アニメーター")]
     private Animator _animator = default;
 
-    //アニメーション開始用メソッド（使わない）
+    /// <summary>
+    /// アニメーション開始用メソッド（使わない）
+    /// </summary>
     public void StartAnim()
     {
         _animator.SetTrigger("Start");
     }
 
-    //自身を消滅させるためのメソッド
+    /// <summary>
+    /// 自身を消滅させるためのメソッド
+    /// </summary>
     public void DestroyThis()
     {
         Destroy(this.gameObject);

@@ -115,6 +115,19 @@ public class WaveManager : MonoBehaviour
         {
             _waveTransition.Tutorial = true;
         }
+
+        switch (_waveType)
+        {
+            case WaveType.Tutorial:
+                _bgmControll.BGM_Start(2);
+                _bgmControll.BGM_Pause();
+                break;
+
+            case WaveType.Normal:
+                _bgmControll.BGM_Start(0);
+                _bgmControll.BGM_Pause();
+                break;
+        }
     }
 
     private void FixedUpdate()
@@ -186,7 +199,7 @@ public class WaveManager : MonoBehaviour
                     //初回だった場合BGMを流すよ
                     if (index == 0)
                     {
-                        _bgmControll.BGM_Start(0);
+                        _bgmControll.BGM_UnPause();
                     }
 
                     //ウェーブ開始時テキストがあるなら、それを表示。無いなら現在のウェーブ数を表示。
@@ -207,7 +220,7 @@ public class WaveManager : MonoBehaviour
                 case WaveType.Tutorial:
                     if(index == 0)
                     {
-                        _bgmControll.BGM_Start(2);
+                        _bgmControll.BGM_UnPause();
                     }
                     break;
             }            

@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// チャージゲージのUIを変化させるスクリプト
+/// 【作成者：髙橋英士】
 /// </summary>
 public class ChargeGageUI : MonoBehaviour
 {
@@ -28,6 +29,7 @@ public class ChargeGageUI : MonoBehaviour
 
     [SerializeField, Header("反転させたいオブジェクト")]
     private GameObject _gageObj = default;
+
     [SerializeField, Header("ウルト時のゲージオブジェクト")]
     private GameObject _ultGage = default;
 
