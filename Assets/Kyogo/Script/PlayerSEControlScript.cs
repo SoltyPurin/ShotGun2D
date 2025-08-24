@@ -47,6 +47,8 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioMixer _mixer = default;
     [SerializeField, Header("audioSource")]
     private AudioSource audioSource;
+    [SerializeField,Tooltip("ショットの射撃音再生用オーディオソース")]
+    private AudioSource audioSource2;
     [SerializeField]
     private AudioSource audioSource_Walk;
     [SerializeField, Header("最大チャージの待機音出力先")]
@@ -107,9 +109,9 @@ public class PlayerSEControlScript : MonoBehaviour
         && !_inputPlayerShot.IsDecCharge
         && _PlayerStateManager.PlayerState == PlayerState.Normal && _inputPlayerShot.ShootState == ShootState.CanShoot)
         {
-            audioSource.clip = chargeSE;
-            audioSource.loop = false;
-            audioSource.Play();
+            audioSource2.clip = chargeSE;
+            audioSource2.loop = false;
+            audioSource2.Play();
         }
 
         //発射音の管理--------------------------------------------------------------------------------
@@ -117,7 +119,7 @@ public class PlayerSEControlScript : MonoBehaviour
         bool canPlaySound = charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState == PlayerState.Normal) && _inputPlayerShot.ShootState == ShootState.CanShoot;
         if (canPlaySound)
         {
-            audioSource.Stop();
+            audioSource2.Stop();
 
             if (currentCharge / 2 > Shotgun_Shot_Large)
             {
@@ -131,6 +133,7 @@ public class PlayerSEControlScript : MonoBehaviour
             {
                 audioSource.PlayOneShot(shotSE_Small);      //小サイズ発射音
             }
+            //audioSource.Stop();
             float pitchCorrection = 1f / _inputPlayerShot.BonusMultiplier;
             audioSource.pitch = _inputPlayerShot.BonusMultiplier;
             _mixer.SetFloat("Pitch", pitchCorrection);

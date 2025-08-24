@@ -120,6 +120,16 @@ public class BGMControl_Ver2 : MonoBehaviour
         audioSource.Stop();
     }
 
+    public void BGM_Pause()
+    {
+        audioSource.Pause();
+    }
+
+    public void BGM_UnPause()
+    {
+        audioSource.UnPause();
+    }
+
     //====================フェードイン、アウトを管理========================================
     //フェードインを管理
     public void BGMFade_In(float inTime, float targetVolume)

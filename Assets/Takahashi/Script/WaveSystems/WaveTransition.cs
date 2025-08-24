@@ -209,7 +209,6 @@ public class WaveTransition : MonoBehaviour
         if(_intervalTimer <= 0.0f)
         {
             _fadeAnimator.SetTrigger("Max");
-            _scoreUIManager.HiddenText();
             _waveUIManager.HiddenText(0);
             _isWaveChangeMoment = true;
             _playerMove.IsFadeing = true;
@@ -229,6 +228,7 @@ public class WaveTransition : MonoBehaviour
         else if(_intervalTimer >= _fadeOutInterval * 0.5f && !_respawnCheck)
         {
             _respawn.Respawn();
+            _scoreUIManager.HiddenText();
             _respawnCheck = true;
         }
 

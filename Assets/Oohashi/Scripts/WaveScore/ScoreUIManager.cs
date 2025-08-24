@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 //using UnityEditor.Rendering.LookDev;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -13,23 +14,27 @@ public class ScoreUIManager : MonoBehaviour
     [SerializeField,Header("合計スコア表示テキスト")]
     private Text _totalScoreText = default;
 
+    [SerializeField, Header("スコア表示UI")]
+    private GameObject _scorePrefab = default;
+
     [SerializeField,Header("項目用テキスト")]
     private Text[] _itemText = new Text[3];
 
     [SerializeField, Header("スコア用テキスト、上からタイム、緋弾、コンボ")]
     private Text[] _scoreText = new Text[3];
 
-    [SerializeField,Header("項目の中身")]
-    private string[] _itemTextContent = new string[3] { "Time...", "Hits Taken...", "MaxCombo..." };
+    [SerializeField, Header("ウェーブ数表示用テキスト")]
+    private Text _waveText = default;
+
+    //タイムライン
+    private PlayableDirector _scoreTimeLine = default;
 
 
     private void Start()
     {
-        for(int i = 0; i < _itemText.Length; i++)
-        {
-            _itemText[i].text = " ";
-        }
-        _totalScoreText.text = " ";
+        _scoreTimeLine = _scorePrefab.GetComponent<PlayableDirector>();
+
+        _scorePrefab.SetActive(false);
     }
 
     /// <summary>
@@ -45,14 +50,16 @@ public class ScoreUIManager : MonoBehaviour
         {
             return;
         }
-        for (int i = 0; i < _itemText.Length; i++)
-        {
-            _itemText[i].text = _itemTextContent[i];
-        }
+        int nowWave = _waveManager.WaveIndex + 1;
+
         _scoreText[0].text = CalcRank(time);
         _scoreText[1].text = CalcRank(damage);
         _scoreText[2].text = CalcRank(combo);
         _totalScoreText.text = total;
+        _waveText.text = "Wave " + nowWave;
+
+        _scorePrefab.SetActive(true);
+        _scoreTimeLine.Play();
     }
 
     private string CalcRank(int score)
@@ -73,11 +80,6 @@ public class ScoreUIManager : MonoBehaviour
 
     public void HiddenText()
     {
-        for (int i = 0; i < _itemText.Length; i++)
-        {
-            _itemText[i].text = " ";
-            _scoreText[i].text = " ";
-        }
-        _totalScoreText.text = " ";
+        _scorePrefab.SetActive(false);
     }
 }

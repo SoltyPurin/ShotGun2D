@@ -49,6 +49,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     //無敵時間中かどうかのフラグ
     private bool _isInvincible = false;
+    public bool IsInvincible
+    {
+        get { return _isInvincible; }
+    }
     private float _originForce = default;//吹き飛ぶ力を保存する
 
     private bool _isKnockBacking = false; //ノックバック中かを確認する
@@ -101,13 +105,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             return;
         }
-        else if (collision.gameObject.CompareTag(FALLHOLETAGNAME))
-        {
-            //落とし穴を親オブジェクトとしてそこの場所に位置を移動
-            transform.SetParent(collision.gameObject.transform);
-            //ダメージ演出のコルーチンを呼び出す
-            StartCoroutine(DamagePerformance());
-        }
         else if (collision.gameObject.CompareTag(MIRRORBULLETTAGNAME))
         {
             //吹き飛ぶ方向のメソッド呼び出し
@@ -128,12 +125,27 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag(MEDIUMARMORTAGNAME))
         {
-            //ぶつかってきた方向を代入
-            _contactNormal = collision.contacts[0].normal;
-            //吹き飛ぶ方向のメソッド呼び出し
-            SetDirection(_contactNormal, _armorRushForce, collision.gameObject);
-            //ダメージのレバブルを設定
-            _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            GameObject armor = collision.gameObject;
+            ArmorMove armorMove = armor.GetComponent<ArmorMove>();
+            if(armorMove.InitState == ArmorState.Rush)
+            {
+                //ぶつかってきた方向を代入
+                _contactNormal = collision.contacts[0].normal;
+                //吹き飛ぶ方向のメソッド呼び出し
+                SetDirection(_contactNormal, _armorRushForce, collision.gameObject);
+                //ダメージのレバブルを設定
+                _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+            }
+            else
+            {
+                //ぶつかってきた方向を代入
+                _contactNormal = collision.contacts[0].normal;
+                //吹き飛ぶ方向のメソッド呼び出し
+                SetDirection(_contactNormal, _force, collision.gameObject);
+                //ダメージのレバブルを設定
+                _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+
+            }
         }
         else
         {
@@ -152,58 +164,61 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <returns>無敵時間待ってから無敵解除</returns>
     public IEnumerator DamagePerformance()
     {
-        //金を落とす音とダメージ音を再生
-        _seManager.PlayMoneyDropSound();
-        _seManager.PlayEnemyDamageSound();
-        _soulMeter.ResetMeter();
-        //ダメージのビネットを再生
-        _damageVignette.Damage();
-        //hpのスプライトを減らす
-        _hpSprite.ReduceHP();
-        //被弾回数をプラス
-        _damageCount++;
-        if(_scoreData != null)
-        {
-            _scoreData.TakeDamageCountPlus();
-        }
-        int ultSoul = _soulKeep.VStock;
-        int soul = _soulKeep.UseFullSoul;
 
-        int dropCoinCount = 0;
-
-        if(ultSoul >= 1)
-        {
-            if (soul >= 1)
+            Debug.Log("ダメージパフォーマンス");
+            //金を落とす音とダメージ音を再生
+            _seManager.PlayMoneyDropSound();
+            _seManager.PlayEnemyDamageSound();
+            _soulMeter.ResetMeter();
+            //ダメージのビネットを再生
+            _damageVignette.Damage();
+            //hpのスプライトを減らす
+            _hpSprite.ReduceHP();
+            //被弾回数をプラス
+            _damageCount++;
+            if (_scoreData != null)
             {
-                dropCoinCount = soul;
+                _scoreData.TakeDamageCountPlus();
+            }
+            int ultSoul = _soulKeep.VStock;
+            int soul = _soulKeep.UseFullSoul;
+
+            int dropCoinCount = 0;
+
+            if (ultSoul >= 1)
+            {
+                if (soul >= 1)
+                {
+                    dropCoinCount = soul;
+                }
+                else
+                {
+                    dropCoinCount = 10;
+                }
             }
             else
             {
-                dropCoinCount = 10;
+                if (soul >= 1)
+                {
+                    dropCoinCount = soul;
+                }
             }
-        }
-        else
-        {
-            if (soul >= 1)
-            {
-                dropCoinCount = soul;
-            }
-        }
 
-        for (int i = 0; i < dropCoinCount; i++)
-        {
-            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
-            coin.GetComponent<BoxCollider2D>().enabled = false;
-            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
-            if (moveCoin != null)
+            for (int i = 0; i < dropCoinCount; i++)
             {
-                moveCoin.MoveStart();
+                GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+                coin.GetComponent<BoxCollider2D>().enabled = false;
+                MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+                if (moveCoin != null)
+                {
+                    moveCoin.MoveStart();
+                }
             }
-        }
 
-        yield return new WaitForSecondsRealtime(_invincibleTime);
-        //無敵解除
-        _isInvincible = false;
+            yield return new WaitForSecondsRealtime(_invincibleTime);
+            //無敵解除
+            _isInvincible = false;
+
     }
     /// <summary>
     /// 壁にぶつかった時に力を0にする
@@ -233,7 +248,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <param name="power">吹き飛ぶ力</param>
     public void SetDirection(Vector3 direction, float power, GameObject collision)
     {
-        if (_isInvincible)//無敵時間中だったらなにもしない
+        //無敵時間中は実行しない
+        if (_isInvincible)
         {
             return;
         }
