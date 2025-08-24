@@ -121,15 +121,15 @@ public class PlayerSEControlScript : MonoBehaviour
 
             if (currentCharge / 2 > Shotgun_Shot_Large)
             {
-                audioSource.PlayOneShot(shotSE_Large); // 大きい発射音
+                audioSource.PlayOneShot(shotSE_Large);      //大サイズ発射音
             }
             else if (currentCharge / 2 > Shotgun_Shot_Medium)
             {
-                audioSource.PlayOneShot(shotSE_Medium); // 中くらいの発射音
+                audioSource.PlayOneShot(shotSE_Medium);     //中サイズ発射音
             }
             else
             {
-                audioSource.PlayOneShot(shotSE_Small);
+                audioSource.PlayOneShot(shotSE_Small);      //小サイズ発射音
             }
             float pitchCorrection = 1f / _inputPlayerShot.BonusMultiplier;
             audioSource.pitch = _inputPlayerShot.BonusMultiplier;
