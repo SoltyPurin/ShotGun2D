@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// 基本の敵用アニメーションスクリプト
+/// 【作成者：髙橋英士】
+/// </summary>
 public class EnemyAnimationManager : MonoBehaviour
 {
     [SerializeField, Header("スプライト自身のアニメーター")]

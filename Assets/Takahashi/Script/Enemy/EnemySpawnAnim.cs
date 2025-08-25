@@ -2,6 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// 敵の出現アニメーションを管理するクラス
+/// 【作成者：髙橋英士】
 /// </summary>
 public class EnemySpawnAnim : MonoBehaviour
 {

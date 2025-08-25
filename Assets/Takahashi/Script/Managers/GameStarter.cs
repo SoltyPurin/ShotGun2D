@@ -3,6 +3,7 @@ using UnityEngine.Playables;
 
 /// <summary>
 /// ゲーム開始時の演出を実行するスクリプト
+/// 【作成者：髙橋英士】
 /// </summary>
 public class GameStarter : MonoBehaviour
 {

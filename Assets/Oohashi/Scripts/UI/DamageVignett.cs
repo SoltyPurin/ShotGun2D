@@ -67,7 +67,6 @@ public class DamageVignett : MonoBehaviour
         }
         else
         {
-            Debug.Log(_darkVignette);
             _damageVignette.color.value = Color.gray;
             _damageVignette.intensity.value = 0.6f;
         }
