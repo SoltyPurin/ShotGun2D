@@ -267,7 +267,7 @@ public class WaveManager : MonoBehaviour
             }
             else
             {
-                _deathEffects.SetActive(true);
+                BossWaveEnd();
             }
         }
     }

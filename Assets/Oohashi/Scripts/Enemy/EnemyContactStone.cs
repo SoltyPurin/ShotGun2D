@@ -48,7 +48,7 @@ public class EnemyContactStone : MonoBehaviour
             //岩のダメージ判定を呼び出す
             _takeDamage.ContactStoneMethod();
             //コンボカウンターの回数をプラスするメソッド呼び出し
-            _counter.ComboPlus();
+            //_counter.ComboPlus();
         }
 
     }

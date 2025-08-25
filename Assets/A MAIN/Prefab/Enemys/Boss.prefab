@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee7d7f4dbae72e14cbf3efd3a171a8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyHP: 10000
+  _enemyHP: 1000
   _damageMultiplier: 500
   _minDamage: 200
   _explosionMultiplier: 500
@@ -1170,8 +1170,46 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5592539352873195201, guid: 40d87bad563f788458cae204d380a480, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6278309655515971810}
   m_SourcePrefab: {fileID: 100100000, guid: 40d87bad563f788458cae204d380a480, type: 3}
+--- !u!1 &4336695098507078151 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5592539352873195201, guid: 40d87bad563f788458cae204d380a480, type: 3}
+  m_PrefabInstance: {fileID: 8193096511020039366}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6278309655515971810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4336695098507078151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 87f708c36ef74fc459abfdee44ab1a76, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: EnedMovieScript, Assembly-CSharp
+          m_MethodName: MovieEnd
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!4 &4958221898808789732 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3854128357605701154, guid: 40d87bad563f788458cae204d380a480, type: 3}

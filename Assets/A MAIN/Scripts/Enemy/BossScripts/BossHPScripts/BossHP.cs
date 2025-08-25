@@ -76,7 +76,9 @@ public class BossHP : EnemyTakeDamage
                 _enemyHP = (_enemyHP - (int)damage);
                 if (_enemyHP <= 0)
                 {
-                    StartCoroutine(DeathProtocol(chargeTime));
+                    _collider.isTrigger = true;
+                    _deathEffects.SetActive(true);
+                    //StartCoroutine(DeathProtocol(chargeTime));
                 }
             }
             else
@@ -86,7 +88,9 @@ public class BossHP : EnemyTakeDamage
                 _enemyHP = (_enemyHP - (int)damage);
                 if (_enemyHP <= 0)
                 {
-                    StartCoroutine(DeathProtocol(chargeTime));
+                    _collider.isTrigger = true;
+                    _deathEffects.SetActive(true);
+                    //StartCoroutine(DeathProtocol(chargeTime));
                 }
             }
         }
@@ -118,7 +122,8 @@ public class BossHP : EnemyTakeDamage
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
-
+            _collider.isTrigger = true;
+            _deathEffects.SetActive(true);
             //StartCoroutine(DeathProtocol(1));
         }
 

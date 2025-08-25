@@ -4,29 +4,29 @@ using UnityEngine;
 
 public class EnemyTakeDamage : MonoBehaviour
 {
-    [SerializeField, Header("敵のHP")] 
+    [SerializeField, Header("敵のHP")]
     protected int _enemyHP = 1000;
     public int EnemyHP
     {
         get { return _enemyHP; }
     }
 
-    [SerializeField,Header("ダメージに乗算する値")]
+    [SerializeField, Header("ダメージに乗算する値")]
     protected int _damageMultiplier = 499;
-    [SerializeField,Header("ノーチャージの時の最低ダメージ")]
+    [SerializeField, Header("ノーチャージの時の最低ダメージ")]
     protected int _minDamage = 200;
-    [SerializeField,Header("爆発の時の乗算値")]
+    [SerializeField, Header("爆発の時の乗算値")]
     protected int _explosionMultiplier = 1000;
-    [SerializeField,Header("死ぬまでのタイムラグ")]
+    [SerializeField, Header("死ぬまでのタイムラグ")]
     protected float _deathTimeMultiplier = 2.5f;
     [SerializeField, Header("移動のスクリプト")]
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("HPを表示するUI")]
     protected EnemyDamageUI _hpUI = default;
     private PlayerCoinDrop _coinControl = default;
-    [SerializeField,Header("アニメーションのオブジェクト")]
+    [SerializeField, Header("アニメーションのオブジェクト")]
     protected GameObject _deathObject = default;
-    [SerializeField,Header("ダメージエフェクトのアニメーター")]
+    [SerializeField, Header("ダメージエフェクトのアニメーター")]
     protected Animator _damageAnimator = default;
     [Header("スプライトアニメ管理")]
     public DamageMaterial _damageMaterial = default;
@@ -52,8 +52,8 @@ public class EnemyTakeDamage : MonoBehaviour
         _coinKeep = _playerObject.GetComponent<SoulKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
-        _coinControl = GetComponent<PlayerCoinDrop>();   
-        if(_hpUI != null)
+        _coinControl = GetComponent<PlayerCoinDrop>();
+        if (_hpUI != null)
         {
             //最初にHP表示のバーに最大hpを設定
             _hpUI.Initialize(_enemyHP);
@@ -64,14 +64,14 @@ public class EnemyTakeDamage : MonoBehaviour
     /// </summary>
     /// <param name="chargeTime">チャージ時間</param>
     /// <param name="state">現在のプレイヤーのステート</param>
-    public virtual void SetTakeDamege(float chargeTime,PlayerState state)
+    public virtual void SetTakeDamege(float chargeTime, PlayerState state)
     {
         //ダメージのアニメーション再生
         _damageAnimator.SetTrigger("Damage");
         _damageMaterial.Damage();
 
         //プレイヤーのステートがウルトの時に実行
-        if(state == PlayerState.Ultimate)
+        if (state == PlayerState.Ultimate)
         {
             //体力を速攻0にする
             _isDead = true;
@@ -148,19 +148,19 @@ public class EnemyTakeDamage : MonoBehaviour
         }
         _isDead = true;
         ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
-            if (counter != null && this.gameObject.activeInHierarchy)
-            {
-                counter.ComboPlus();
-                //落下のアニメーション再生が終わるまで待つ
-                yield return new WaitForSeconds(1.8f);
-                _playTheSEManager.PlayMoneyDropSound();
-                Instantiate(_deathObject, transform.position, Quaternion.identity);
+        if (counter != null && this.gameObject.activeInHierarchy)
+        {
+            counter.ComboPlus();
+            //落下のアニメーション再生が終わるまで待つ
+            yield return new WaitForSeconds(1.8f);
+            _playTheSEManager.PlayMoneyDropSound();
+            Instantiate(_deathObject, transform.position, Quaternion.identity);
             //ソウルが落ちるアニメーション再生
             _coinControl.CoinDrop(1);
 
-                //滅殺
-                Destroy(this.gameObject);
-            }
+            //滅殺
+            Destroy(this.gameObject);
+        }
 
     }
 
@@ -192,15 +192,15 @@ public class EnemyTakeDamage : MonoBehaviour
             yield break;
         }
         //チャージ時間を死ぬまでの乗算値で割って死亡時間を出す
-        float timeLeftUntilDeath = chargeTime /_deathTimeMultiplier;
+        float timeLeftUntilDeath = chargeTime / _deathTimeMultiplier;
         _playTheSEManager.PlayEnemyDeathSound();
         //死亡時間待つ
         yield return new WaitForSeconds(timeLeftUntilDeath);
-        ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
+        //ComboCounter counter = GameObject.FindWithTag(COMBOCOUNTER_TAGNAME).GetComponent<ComboCounter>();
         //コンボカウンターにプラス
-        counter.ComboPlus();
+        //counter.ComboPlus();
         _playTheSEManager.PlayMoneyDropSound();
-        Instantiate(_deathObject,transform.position, Quaternion.identity);
+        Instantiate(_deathObject, transform.position, Quaternion.identity);
         _coinControl.CoinDrop(1);
 
         Destroy(this.gameObject);
