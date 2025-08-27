@@ -6,7 +6,7 @@ public class BossJumpAtackShake : MonoBehaviour
 {
     //震えさせてもいいかのフラグ
     internal bool _beShake = false;
-    
+
     [SerializeField, Header("カメラを揺らす値")]
     private float _cameraChakeValue = 1.5f;
     private void FixedUpdate()
@@ -28,5 +28,14 @@ public class BossJumpAtackShake : MonoBehaviour
         initPos.x += horizontalShakeValue;
         initPos.y += verticalShakeValue;
         this.transform.position = initPos;
+    }
+
+    internal void ShakeStart()
+    {
+        _beShake = true;
+    }
+    internal void ShakeEnd()
+    {
+        _beShake = false;
     }
 }

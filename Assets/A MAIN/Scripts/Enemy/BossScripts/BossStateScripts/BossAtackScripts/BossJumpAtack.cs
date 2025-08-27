@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class BossJumpAtack : BossColliderTriggerSW
 {
+    #region
     [SerializeField, Header("衝撃波のオブジェクト")]
     protected GameObject _shockWave;
     [SerializeField, Header("地割れ")]
@@ -19,6 +20,7 @@ public class BossJumpAtack : BossColliderTriggerSW
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
     private float _speed = 1.0f;
     protected Vector2 _jumpAtackWaveDirection;
+    #endregion
 
     private void Start()
     {
@@ -32,7 +34,7 @@ public class BossJumpAtack : BossColliderTriggerSW
 
     public void JumpLand()//着地時の当たり判定発生
     {
-        _mainCameraShake._beShake = true;
+        _mainCameraShake.ShakeStart();
         _jumpAtackArea.SetActive(true);
         Vector3 shockHolePos = new Vector3(transform.position.x, transform.position.y - 2, 0);
         Instantiate(_shockHole, shockHolePos, Quaternion.identity);
@@ -55,10 +57,9 @@ public class BossJumpAtack : BossColliderTriggerSW
 
     public void JumpAttackEnd()
     {
-        _mainCameraShake._beShake = false;
+        _mainCameraShake.ShakeEnd();
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
-
     public void MoveToJumpAtackPosition()
     {
         Vector3 targetPosition = new Vector3(_stateManagement.Player.transform.position.x,

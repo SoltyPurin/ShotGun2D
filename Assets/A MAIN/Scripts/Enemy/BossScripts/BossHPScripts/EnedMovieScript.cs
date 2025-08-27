@@ -1,25 +1,29 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnedMovieScript : MonoBehaviour
 {
+    #region
     [SerializeField]
     private GameObject _boss = default;
-    private SceneTransitionManager _sceneTransitionManager = default;
+    private BossJumpAtackShake _shake = default;
+    private FollowingCameraToBurrel _cameraMove = default;
     protected SoulKeep _coinKeep = default;
     private readonly string PLAYERTAGNAME = "Player";
     private GameObject[] _enemyObjects = default;
     private GameObject[] _enemyObjects2 = default;
     private GameObject _player = default;
-    private GameObject _waveManager = default;
+    private GameObject _camera = default;
+
+    #endregion
 
     private void Start()
     {
         _player = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _player.GetComponent<SoulKeep>();
-        _waveManager = GameObject.FindWithTag("WaveManager");
-        _sceneTransitionManager = _waveManager.GetComponent<SceneTransitionManager>();
+        _camera = GameObject.FindWithTag("MainCamera");
+        _shake = _camera.GetComponent<BossJumpAtackShake>();
+        _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
+        _cameraMove._isEnd = true;
     }
     public void MovieEnd()
     {
@@ -37,4 +41,13 @@ public class EnedMovieScript : MonoBehaviour
         Destroy(_boss);
     }
 
+    public void BeShake()
+    {
+        _shake.ShakeStart();
+    }
+
+    public void FinShake()
+    {
+        _shake.ShakeEnd();
+    }
 }
