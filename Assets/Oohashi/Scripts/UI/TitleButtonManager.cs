@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Playables;
 
 public class TitleButtonManager : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class TitleButtonManager : MonoBehaviour
 
     [SerializeField, Header("最初のボタン達を管理するオブジェクト")]
     private GameObject _firstButtons = default;
+
+    [SerializeField, Header("BGM管理スクリプト")]
+    private BGMControl_Ver2 _bgmControll = default;
 
     [SerializeField, Header("オプションのボタン達を管理してるオブジェクト")]
     private GameObject _optionButtons = default;
@@ -20,9 +24,21 @@ public class TitleButtonManager : MonoBehaviour
     [SerializeField,Header("最初の画面で最初に選択されるボタン")]
     private GameObject _firstTitleSelectButton = default;
 
+    [SerializeField, Header("スポットライトのアニメーター")]
+    private Animator _spotLightAnim = default;
+
+    [SerializeField, Header("タイムライン")]
+    private PlayableDirector _playableDirector = default;
+
     public void GameStart()
     {
         _moveScene.LoadHonpen();
+    }
+
+    public void GameStartMovie()
+    {
+        _playableDirector.Play();
+        _bgmControll.BGMFade_Out(1, 0);
     }
 
     public void OpenOption()
@@ -30,6 +46,7 @@ public class TitleButtonManager : MonoBehaviour
         _firstButtons.SetActive(false);
         _optionButtons.SetActive(true);
         EventSystem.current.SetSelectedGameObject(_optionFirstSelectButton);
+        _spotLightAnim.SetTrigger("Option");
     }
 
     public void FirstExitButton()
@@ -42,5 +59,6 @@ public class TitleButtonManager : MonoBehaviour
         _firstButtons.SetActive(true);
         _optionButtons.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_firstTitleSelectButton);
+        _spotLightAnim.SetTrigger("Main");
     }
 }

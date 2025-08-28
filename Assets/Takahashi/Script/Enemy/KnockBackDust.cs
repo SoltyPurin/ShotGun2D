@@ -1,7 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 敵がノックバックした時に出すエフェクトを管理するスクリプト
+/// 【作成者：髙橋英士】
+/// </summary>
 public class KnockBackDust : MonoBehaviour
 {
     [SerializeField, Header("スクリプト取得")]
@@ -18,12 +20,15 @@ public class KnockBackDust : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //敵の状態によってエフェクトの再生を切り替える
         switch (_enemyMove.EnemyState)
         {
+            //ノックバック状態ならエフェクト再生
             case EnemyState.knockback:
                 PlayEffect();
                 break;
 
+            //それ以外ならエフェクトを停止
             case EnemyState.move:
                 _dustParticle.Stop();
                 break;
@@ -34,6 +39,9 @@ public class KnockBackDust : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// エフェクトを再生するメソッド
+    /// </summary>
     private void PlayEffect()
     {
         if(_counter >= _dustFormationPeriod)
