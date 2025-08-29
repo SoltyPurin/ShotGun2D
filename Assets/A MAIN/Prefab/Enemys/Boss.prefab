@@ -231,6 +231,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sprite: {fileID: 5419467288907341210}
+  _stateManagement: {fileID: 1443986990884562278}
+  _machPunch: {fileID: 6312797784455878236}
 --- !u!114 &1691427194053641146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,13 +592,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1991681381894418910}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0.50091714, y: 0.12332225, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.12713633, y: 0.12713633, z: 0.12713633}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2780832350646107464}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!70 &1630341082063168979
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -632,7 +634,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 3, y: 6}
+  m_Size: {x: 15.462392, y: 15.462392}
   m_Direction: 0
 --- !u!1 &2884795811750620419
 GameObject:
