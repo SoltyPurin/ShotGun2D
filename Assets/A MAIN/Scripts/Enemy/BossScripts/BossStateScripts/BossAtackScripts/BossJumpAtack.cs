@@ -10,6 +10,8 @@ public class BossJumpAtack : BossColliderTriggerSW
     protected GameObject _shockWave;
     [SerializeField, Header("ínäÑÇÍ")]
     protected GameObject _shockHole;
+    [SerializeField, Header("çªö∫")]
+    protected GameObject _dustFromJumpAttack;
     [SerializeField]
     private GameObject _jumpAtackArea = default;
     [SerializeField]
@@ -36,10 +38,11 @@ public class BossJumpAtack : BossColliderTriggerSW
     {
         _mainCameraShake.ShakeStart();
         _jumpAtackArea.SetActive(true);
+        _dustFromJumpAttack.SetActive(true);
         Vector3 shockHolePos = new Vector3(transform.position.x, transform.position.y - 2, 0);
         Instantiate(_shockHole, shockHolePos, Quaternion.identity);
 
-        _jumpAtackArea.SetActive(false);
+
         if (_stateManagement._changed)
         {
             for (int i = 0; i < _shockLangeList.Length; i++)
@@ -57,6 +60,7 @@ public class BossJumpAtack : BossColliderTriggerSW
 
     public void JumpAttackEnd()
     {
+        _jumpAtackArea.SetActive(false);
         _mainCameraShake.ShakeEnd();
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
