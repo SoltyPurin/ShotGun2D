@@ -334,11 +334,6 @@ Transform:
   - {fileID: 1630315778}
   m_Father: {fileID: 1954252459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &263146863 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7863666968594424861, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
-  m_PrefabInstance: {fileID: 3251827210680873642}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &340755583 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5240605929001033456, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
@@ -1603,11 +1598,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f190adade0f5424448406ba7fcd031ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &1624592442 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8105230410120482650, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-  m_PrefabInstance: {fileID: 8593243852339664807}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1630315777
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14774,6 +14764,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8165268894253588808, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+      propertyPath: _stepOnSoulFloor
+      value: 
+      objectReference: {fileID: 8300000, guid: a44a8f93ded28614db45e7c7eefa6c6f, type: 3}
     - target: {fileID: 8220687726514768077, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: _coinScript
       value: 
@@ -14816,10 +14810,7 @@ PrefabInstance:
       objectReference: {fileID: 200886556}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7863666968594424861, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 1624592442}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
 --- !u!1001 &6469740776292521825
@@ -14918,6 +14909,10 @@ PrefabInstance:
       propertyPath: _soulMeter
       value: 
       objectReference: {fileID: 2117429482}
+    - target: {fileID: 6530212548726006469, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: _getSoulSE
+      value: 
+      objectReference: {fileID: 8300000, guid: defcfae42b3cdd04ea878c02143cac58, type: 3}
     - target: {fileID: 6839498717324275558, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _shake
       value: 
@@ -14998,7 +14993,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 263146863}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: _comboCounter
@@ -15116,6 +15111,7 @@ SceneRoots:
   - {fileID: 1372513943056189153}
   - {fileID: 496232026}
   - {fileID: 3251827210680873642}
+  - {fileID: 8593243852339664807}
   - {fileID: 1610425990418586353}
   - {fileID: 6469740776292521825}
   - {fileID: 49263562}

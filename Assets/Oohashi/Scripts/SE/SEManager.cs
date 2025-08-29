@@ -30,6 +30,8 @@ public class SEManager : MonoBehaviour
     private AudioClip _roadkillSE = default; //岩に轢かれた音
     [SerializeField]
     private AudioClip _moneyDropSE = default;//コインが落ちる音
+    [SerializeField, Header("ソウル床を踏んだ時の音")]
+    private AudioClip _stepOnSoulFloor = default;
     [SerializeField, Header("システム音")]
     private AudioClip _enterSE = default;//クリック・決定音
     [SerializeField]
@@ -61,6 +63,11 @@ public class SEManager : MonoBehaviour
     public void PlayRoadKill()
     {
         _roadKillAudioSource.PlayOneShot(_roadkillSE);
+    }
+
+    public void PlayStepOnSoulFloor()
+    {
+        _audioSource.PlayOneShot(_stepOnSoulFloor);
     }
 
     //射撃音--------------------------------------------------------------------------------

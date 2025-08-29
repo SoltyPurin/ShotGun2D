@@ -88,6 +88,7 @@ public class SoulKeep : MonoBehaviour
         if (!_isVStockMax)
         {
             _initPossesionSoul++;
+            _seScript.PlayGetSoulSE();
             _soulMeter.AddMeter(_initPossesionSoul);
             _playerAnimation.SoulGet();
         }

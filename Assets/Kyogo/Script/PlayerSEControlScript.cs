@@ -30,6 +30,8 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip _overHeatSE = default;
     [SerializeField, Header("ウルト使用可能の時の音")]
     private AudioClip _canUseUltSE = default;
+    [SerializeField, Header("ソウルを入手した時の音")]
+    private AudioClip _getSoulSE = default;
 
 
     [SerializeField]
@@ -227,6 +229,11 @@ public class PlayerSEControlScript : MonoBehaviour
     public void PlayCanUseUltSound()
     {
         audioSource.PlayOneShot(_canUseUltSE);
+    }
+
+    public void PlayGetSoulSE()
+    {
+        audioSource.PlayOneShot(_getSoulSE);
     }
 
 }
