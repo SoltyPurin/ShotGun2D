@@ -35,13 +35,13 @@ public class AudioVolumeChange : MonoBehaviour
     }
     public void SEUp()
     {
-            _seDisplayValue = Mathf.Clamp(_seDisplayValue + _moveValue, 0, 100);
+            _seDisplayValue = Mathf.Clamp(_seDisplayValue + _moveValue, 0, 80);
         ApplySEVolume(_seDisplayValue);
     }
 
     public void SEDown()
     {
-            _seDisplayValue = Mathf.Clamp(_seDisplayValue - _moveValue, 0, 100);
+            _seDisplayValue = Mathf.Clamp(_seDisplayValue - _moveValue, 0, 80);
         ApplySEVolume(_seDisplayValue);
     }
 
