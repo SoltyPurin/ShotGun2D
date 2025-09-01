@@ -6,6 +6,6 @@ public class DustDelete : MonoBehaviour
 {
     public void DelDust()
     {
-        this.gameObject.SetActive(false);
+        Destroy(this.gameObject);
     }
 }
