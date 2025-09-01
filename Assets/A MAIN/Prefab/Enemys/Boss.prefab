@@ -95,6 +95,7 @@ MonoBehaviour:
   _secondEffect: {fileID: 0}
   _stateManagement: {fileID: 1443986990884562278}
   _bossHP: {fileID: 5664278761013691538}
+  _bossSprite: {fileID: 9041773520295559204}
 --- !u!114 &5664278761013691538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,13 +477,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9cfabf312e8c63b4cba6e4126870a2d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bossHP: {fileID: 5664278761013691538}
-  _stateManagement: {fileID: 1443986990884562278}
+  _a: {fileID: 0}
 --- !u!1 &1895828143457320218
 GameObject:
   m_ObjectHideFlags: 0
@@ -756,6 +756,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 132e06705ed2ad149b47060149e8f7d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isJumpDust: 0
 --- !u!1 &3144455058963434899
 GameObject:
   m_ObjectHideFlags: 0
@@ -1387,6 +1388,10 @@ PrefabInstance:
     - target: {fileID: 8548986040731947115, guid: 6a661d6518f735f429b340b317005d6d, type: 3}
       propertyPath: m_SortingOrder
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8548986040731947115, guid: 6a661d6518f735f429b340b317005d6d, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
