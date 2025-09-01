@@ -42,6 +42,16 @@ public class SEManager : MonoBehaviour
     [SerializeField]
     private AudioClip _cancelSE = default;//キャンセル
 
+
+    /// <summary>
+    /// 効果音のクールタイムをスタート
+    /// </summary>
+    private void CallSECoolTime()
+    {
+        _canPlaySE = false;
+        StartCoroutine(SECoolTime());
+    }
+
     /// <summary>
     /// クールタイム解除
     /// </summary>
@@ -52,14 +62,11 @@ public class SEManager : MonoBehaviour
         _canPlaySE = true;
     }
 
-    /// <summary>
-    /// 効果音のクールタイムをスタート
-    /// </summary>
-    private void CallSECoolTime()
+    private void Update()
     {
-        _canPlaySE = false;
-        StartCoroutine(SECoolTime());
+        Debug.Log("SE再生可能か?" + _canPlaySE);
     }
+
 
 
     //ダメージ系--------------------------------------------------------------------------------
@@ -108,6 +115,7 @@ public class SEManager : MonoBehaviour
         }
         if (_dropSE != null && _audioSource != null && gameObject.activeInHierarchy)
         {
+            Debug.Log("落下音再生");
             _audioSource.PlayOneShot(_dropSE);
             CallSECoolTime();
         }
