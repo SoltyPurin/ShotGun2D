@@ -18,7 +18,7 @@ public class AudioVolumeChange : MonoBehaviour
     [SerializeField,Header("BGMのテキスト")]
     private Text _bgmText = default;
 
-    private int _seDisplayValue = 90;
+    private int _seDisplayValue = 80;
 
     private int _bgmDisplayValue = 80;
 
@@ -35,13 +35,13 @@ public class AudioVolumeChange : MonoBehaviour
     }
     public void SEUp()
     {
-            _seDisplayValue = Mathf.Clamp(_seDisplayValue + _moveValue, 0, 100);
+            _seDisplayValue = Mathf.Clamp(_seDisplayValue + _moveValue, 0, 80);
         ApplySEVolume(_seDisplayValue);
     }
 
     public void SEDown()
     {
-            _seDisplayValue = Mathf.Clamp(_seDisplayValue - _moveValue, 0, 100);
+            _seDisplayValue = Mathf.Clamp(_seDisplayValue - _moveValue, 0, 80);
         ApplySEVolume(_seDisplayValue);
     }
 

@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class SEManager : MonoBehaviour
 {
+    [SerializeField, Header("効果音のクールタイム")]
+    private float _seCoolTime = 0.1f;
+    private bool _canPlaySE = true;
     [SerializeField, Header("オーディオソース")]
     private AudioSource _audioSource = default;//オーディオソース
     [SerializeField, Header("シールド用オーディオソース")]
@@ -38,6 +41,27 @@ public class SEManager : MonoBehaviour
     private AudioClip _cursorMoveSE = default;//カーソル移動
     [SerializeField]
     private AudioClip _cancelSE = default;//キャンセル
+
+    /// <summary>
+    /// クールタイム解除
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator SECoolTime()
+    {
+        yield return new WaitForSeconds(_seCoolTime);
+        _canPlaySE = true;
+    }
+
+    /// <summary>
+    /// 効果音のクールタイムをスタート
+    /// </summary>
+    private void CallSECoolTime()
+    {
+        _canPlaySE = false;
+        StartCoroutine(SECoolTime());
+    }
+
+
     //ダメージ系--------------------------------------------------------------------------------
     public void PlayEnemyDamageSound()
     {
@@ -78,9 +102,14 @@ public class SEManager : MonoBehaviour
     //その他--------------------------------------------------------------------------------
     public void PlayDropSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
         if (_dropSE != null && _audioSource != null && gameObject.activeInHierarchy)
         {
             _audioSource.PlayOneShot(_dropSE);
+            CallSECoolTime();
         }
     }
     public void PlayMoneyDropSound()

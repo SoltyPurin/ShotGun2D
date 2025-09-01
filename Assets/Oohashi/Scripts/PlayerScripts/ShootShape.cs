@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class ShootShape : MonoBehaviour
 {
+
+    [SerializeField, Header("ショットガンのオブジェクト")]
+    private GameObject _gunBurrel = default;
+
     [SerializeField,Header("ラインレンダラー")] 
     private LineRenderer _lenderer = default;
 
@@ -73,6 +77,7 @@ public class ShootShape : MonoBehaviour
         get { return _bottom; }
     }
 
+
     private void Awake()
     {
         _innerMesh = new Mesh();
@@ -85,6 +90,8 @@ public class ShootShape : MonoBehaviour
         {
             return; //ウルト状態だったら処理しない
         }
+
+        Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _gunBurrel.transform.right);
 
         float blueValue = Mathf.Lerp(MAXBLUEVALUE, 0, _overHeat.ComplementValue);
         float greenValue = Mathf.Lerp(MAXGREENVALUE, 0, _overHeat.ComplementValue);
@@ -131,7 +138,7 @@ public class ShootShape : MonoBehaviour
         _leftTop = new Vector3(-_width, radius, 0);//左上
         _rightTop= new Vector3(_width, radius, 0);//右上
         //プレイヤーの向いてる方に回転
-        Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _notShootTimeDirection);
+        //Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _notShootTimeDirection);
 
         _bottom = rotation * _bottom + transform.position;
         _leftTop = rotation * _leftTop + transform.position;
@@ -173,6 +180,7 @@ public class ShootShape : MonoBehaviour
 
     public void UltShape(Vector3 direction)
     {
+
         _lenderer.startWidth = 0.1f;//線の幅
         _lenderer.endWidth = 0.1f;//線の幅
         float radius = 15;       // 射程固定
