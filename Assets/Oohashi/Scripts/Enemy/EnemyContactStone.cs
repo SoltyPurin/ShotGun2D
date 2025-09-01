@@ -16,7 +16,11 @@ public class EnemyContactStone : MonoBehaviour
     private void Start()
     {
         //インスペクターから登録はできないので最初にコンボカウンターを探索する
-        _counter = GameObject.FindWithTag(COMBOCOUNTERTAGNAME).GetComponent<ComboCounter>();
+        GameObject countObj = GameObject.FindWithTag(COMBOCOUNTERTAGNAME);
+        if(countObj != null)
+        {
+            _counter = countObj.GetComponent<ComboCounter>();
+        }
         _enemyMove = GetComponent<EnemyMove>();
     }
     private void OnCollisionEnter2D(Collision2D collision)
