@@ -42,15 +42,6 @@ public class SEManager : MonoBehaviour
     [SerializeField]
     private AudioClip _cancelSE = default;//キャンセル
 
-    /// <summary>
-    /// クールタイム解除
-    /// </summary>
-    /// <returns></returns>
-    private IEnumerator SECoolTime()
-    {
-        yield return new WaitForSeconds(_seCoolTime);
-        _canPlaySE = true;
-    }
 
     /// <summary>
     /// 効果音のクールタイムをスタート
@@ -61,14 +52,41 @@ public class SEManager : MonoBehaviour
         StartCoroutine(SECoolTime());
     }
 
+    /// <summary>
+    /// クールタイム解除
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator SECoolTime()
+    {
+        yield return new WaitForSeconds(_seCoolTime);
+        _canPlaySE = true;
+    }
+
+    private void Update()
+    {
+        Debug.Log("SE再生可能か?" + _canPlaySE);
+    }
+
+
 
     //ダメージ系--------------------------------------------------------------------------------
     public void PlayEnemyDamageSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
         _audioSource.PlayOneShot(_enemyDamageSE);
     }
     public void PlayEnemyDeathSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
+
         _audioSource.PlayOneShot(_enemyDeathSE);
     }
     public void PlayBossDeathSound()
@@ -108,12 +126,19 @@ public class SEManager : MonoBehaviour
         }
         if (_dropSE != null && _audioSource != null && gameObject.activeInHierarchy)
         {
+            Debug.Log("落下音再生");
             _audioSource.PlayOneShot(_dropSE);
             CallSECoolTime();
         }
     }
     public void PlayMoneyDropSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
+
         _audioSource.PlayOneShot(_moneyDropSE);
     }
     //システム音--------------------------------------------------------------------------------
