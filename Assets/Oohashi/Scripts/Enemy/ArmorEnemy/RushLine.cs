@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class RushLine : MonoBehaviour
 {
+
+    [SerializeField, Header("突進線のオブジェクト")]
+    private GameObject _rushLineObj = default;
+
     [SerializeField, Header("移動スクリプト")]
     private ArmorMove _armorMove = default;
 
@@ -40,6 +44,8 @@ public class RushLine : MonoBehaviour
         _innerMesh = new Mesh();
 
         _meshFilter.mesh = _innerMesh;
+
+        _rushLineObj.SetActive(false);
     }
     /// <summary>
     /// 突撃範囲を表示する
@@ -63,21 +69,26 @@ public class RushLine : MonoBehaviour
             case ArmorState.Stop:
                 transform.localPosition = Vector3.zero;
                 _meshRenderer.enabled = false;
+                _rushLineObj.SetActive(false);
                 break;
 
             case ArmorState.Rotate:
 
-                Quaternion rotation = _armorRotation.RotateDirection;
+                _rushLineObj.SetActive(true);
 
-                Vector3 localLeftBottom = rotation * new Vector3(-_width / 2, 0, 0);
-                Vector3 localRightBottom = rotation * new Vector3(_width / 2, 0, 0);
-                Vector3 localRightTop = rotation * new Vector3(_width / 2, range, 0);
-                Vector3 localLeftTop = rotation * new Vector3(-_width / 2, range, 0);
+                //_rushLineObj.transform.rotation = _armorRotation.RotateDirection;
 
-                _vertices[0] = localLeftBottom;
-                _vertices[1] = localRightBottom;
-                _vertices[2] = localLeftTop;
-                _vertices[3] = localRightTop;
+                //Quaternion rotation = _armorRotation.RotateDirection;
+
+                //Vector3 localLeftBottom = rotation * new Vector3(-_width / 2, 0, 0);
+                //Vector3 localRightBottom = rotation * new Vector3(_width / 2, 0, 0);
+                //Vector3 localRightTop = rotation * new Vector3(_width / 2, range, 0);
+                //Vector3 localLeftTop = rotation * new Vector3(-_width / 2, range, 0);
+
+                //_vertices[0] = localLeftBottom;
+                //_vertices[1] = localRightBottom;
+                //_vertices[2] = localLeftTop;
+                //_vertices[3] = localRightTop;
 
                 break;
 
@@ -86,7 +97,8 @@ public class RushLine : MonoBehaviour
                 break;
 
             case ArmorState.Rush:
-                transform.position = _prevPos;
+                _rushLineObj.transform.position = _prevPos;
+                //transform.position = _prevPos;
                 break;
         }
 

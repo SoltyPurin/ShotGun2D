@@ -72,10 +72,21 @@ public class SEManager : MonoBehaviour
     //ダメージ系--------------------------------------------------------------------------------
     public void PlayEnemyDamageSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
         _audioSource.PlayOneShot(_enemyDamageSE);
     }
     public void PlayEnemyDeathSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
+
         _audioSource.PlayOneShot(_enemyDeathSE);
     }
     public void PlayBossDeathSound()
@@ -122,6 +133,12 @@ public class SEManager : MonoBehaviour
     }
     public void PlayMoneyDropSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
+
         _audioSource.PlayOneShot(_moneyDropSE);
     }
     //システム音--------------------------------------------------------------------------------
