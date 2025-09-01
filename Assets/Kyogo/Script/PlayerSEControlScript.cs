@@ -9,6 +9,9 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class PlayerSEControlScript : MonoBehaviour
 {
+    [SerializeField, Header("効果音のクールタイム")]
+    private float _seCoolTime = 0.1f;
+    private bool _canPlaySE = true;
     [SerializeField, Header("オブジェクト")]
     private GameObject playerObj;
 
@@ -211,7 +214,27 @@ public class PlayerSEControlScript : MonoBehaviour
             walkingTimer = 0f;
         }
     }
-    
+
+    /// <summary>
+    /// クールタイム解除
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator SECoolTime()
+    {
+        yield return new WaitForSeconds(_seCoolTime);
+        _canPlaySE = true;
+    }
+
+    /// <summary>
+    /// 効果音のクールタイムをスタート
+    /// </summary>
+    private void CallSECoolTime()
+    {
+        _canPlaySE = false;
+        StartCoroutine(SECoolTime());
+    }
+
+
     //敵にあたったときの管理--------------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -233,7 +256,12 @@ public class PlayerSEControlScript : MonoBehaviour
 
     public void PlayGetSoulSE()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
         audioSource.PlayOneShot(_getSoulSE);
+        CallSECoolTime();
     }
 
 }

@@ -78,10 +78,10 @@ public class ScoreData : MonoBehaviour
         _damageTakenCount++;
     }
 
-    public void SetScore(int timeScore, int hitCount, int combo)
+    public void SetScore(int timeScore, int hitCount)
     {
 
-        _total = timeScore + hitCount + combo;
+        _total = timeScore + hitCount;
 
         if(_total >= _sRankValue)
         {
@@ -98,7 +98,7 @@ public class ScoreData : MonoBehaviour
 
         _scoreList[_initListIndex] = _total;
 
-        _scoreUIManager.PopText(timeScore, hitCount, combo, _scoreCharList[_initListIndex]);
+        _scoreUIManager.PopText(timeScore, hitCount, _scoreCharList[_initListIndex]);
 
 
         _initListIndex++;
