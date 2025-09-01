@@ -68,6 +68,7 @@ public class RushLine : MonoBehaviour
         {
             case ArmorState.Stop:
                 transform.localPosition = Vector3.zero;
+                _rushLineObj.transform.localPosition = Vector3.zero;
                 _meshRenderer.enabled = false;
                 _rushLineObj.SetActive(false);
                 break;
@@ -97,8 +98,8 @@ public class RushLine : MonoBehaviour
                 break;
 
             case ArmorState.Rush:
-                _rushLineObj.transform.position = _prevPos;
-                //transform.position = _prevPos;
+                //_rushLineObj.transform.position = _prevPos;
+
                 break;
         }
 
