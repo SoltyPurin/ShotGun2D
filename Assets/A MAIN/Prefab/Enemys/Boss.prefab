@@ -16,7 +16,6 @@ GameObject:
   - component: {fileID: 1951691338035842005}
   - component: {fileID: 6312797784455878236}
   - component: {fileID: 3755758624251659298}
-  - component: {fileID: 3711533468339188831}
   - component: {fileID: 3258470081741133015}
   - component: {fileID: 4351741003453847833}
   - component: {fileID: 1691427194053641146}
@@ -117,14 +116,15 @@ MonoBehaviour:
   _hpUI: {fileID: 0}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
   _damageAnimator: {fileID: 7823556101798294662}
-  _damageMaterial: {fileID: 6655841000913835892}
+  _damageMaterial: {fileID: 0}
   _ultMultiplier: 1500
+  _collider: {fileID: 8819204074285814828}
   _fallDamage: 1000
   _stoneDamage: 700
-  _collider: {fileID: 8819204074285814828}
   _deathEffects: {fileID: 0}
   _shadow: {fileID: 1895828143457320218}
   _stateManagement: {fileID: 1443986990884562278}
+  _bossAnimator: {fileID: 2752926525503953099}
 --- !u!114 &1673868314979653122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,19 +193,6 @@ MonoBehaviour:
   _stateManagement: {fileID: 1443986990884562278}
   _specialMoveBullet: {fileID: 3209648521010641108, guid: f2ad17bdd9199a440a0dcf38485d2f39, type: 3}
   _bossSprite: {fileID: 5419467288907341210}
---- !u!114 &3711533468339188831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa9fa8c9f6b2f74469f78614842655ab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _stateManagement: {fileID: 1443986990884562278}
 --- !u!114 &3258470081741133015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -821,7 +808,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4223007508848733377}
-  - component: {fileID: 6655841000913835892}
   - component: {fileID: 2077104853518978923}
   m_Layer: 6
   m_Name: SpriteMaterialManager
@@ -846,20 +832,6 @@ Transform:
   - {fileID: 2780832350646107464}
   m_Father: {fileID: 2547453913202969159}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6655841000913835892
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4821837709953174212}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea4ad31e0740a77418c3883acf363522, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _sprite: {fileID: 9041773520295559204}
-  _damageAnim: {fileID: 2077104853518978923}
 --- !u!95 &2077104853518978923
 Animator:
   serializedVersion: 7
@@ -868,7 +840,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4821837709953174212}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 97721519ff8f33b42aeed313ce21c427, type: 2}
   m_CullingMode: 0
@@ -1119,7 +1091,7 @@ MonoBehaviour:
   _jumpAtack: {fileID: 1951691338035842005}
   _specialMove: {fileID: 3755758624251659298}
   _machPunch: {fileID: 6312797784455878236}
-  _beStun: {fileID: 3711533468339188831}
+  _beStun: {fileID: 0}
   _bossCollider: {fileID: 8819204074285814828}
 --- !u!114 &205394124563913785
 MonoBehaviour:
