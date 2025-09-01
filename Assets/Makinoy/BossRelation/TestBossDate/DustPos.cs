@@ -9,19 +9,21 @@ public class DustPos : MonoBehaviour
     private GameObject _player = default;
 
     private readonly string PLAYER = "Player";
-    private readonly string BOSS = "Boss";
+    private readonly string BOSS = "BossSprite";
 
     private Vector2 _leftRotation = new Vector3(0, 180f, 0);
     private void Start()
     {
         _player = GameObject.FindWithTag(PLAYER);
         _boss = GameObject.FindWithTag(BOSS);
-        EnemyLook();
-        Vector3 instantiatePos = new Vector3(_boss.transform.position.x - 7,
-           _boss.transform.position.y - 1,
-           transform.position.z);
+        transform.rotation = _boss.transform.rotation;
+        //EnemyLook();
+        //Vector3 instantiatePos = new Vector3(_boss.transform.position.x - 7,
+        //   _boss.transform.position.y - 1,
+        //   transform.position.z);
 
-        transform.position = instantiatePos;
+        //transform.position = instantiatePos;
+        transform.position = _boss.transform.position;
     }
 
     private void EnemyLook()
@@ -36,7 +38,7 @@ public class DustPos : MonoBehaviour
             TurnLeft();
         }
     }
-    
+
     private void TurnLeft()
     {
         transform.localRotation = Quaternion.Euler(_leftRotation);

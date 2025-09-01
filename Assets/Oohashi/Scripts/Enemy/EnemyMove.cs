@@ -55,7 +55,7 @@ public class EnemyMove : MonoBehaviour
 
     private Rigidbody2D _rigidBody = default;
 
-    private Vector2 _saveDirection = Vector2.zero;
+    internal Vector2 _saveDirection = Vector2.zero;
 
     [SerializeField, Header("ŠŠ‚é—Í")]
     private float _inertiaStrangth = 4;
