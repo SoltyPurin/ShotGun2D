@@ -18,7 +18,7 @@ public class AudioVolumeChange : MonoBehaviour
     [SerializeField,Header("BGMのテキスト")]
     private Text _bgmText = default;
 
-    private int _seDisplayValue = 90;
+    private int _seDisplayValue = 80;
 
     private int _bgmDisplayValue = 80;
 

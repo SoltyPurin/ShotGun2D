@@ -48,11 +48,6 @@ public class ComboCounter : MonoBehaviour
     //コンボの継続を開始したかどうか
     private bool _isContinuation = false;
 
-    [SerializeField, Header("コンボ決めたときに出す言葉")]
-    private string[] _comboChar = { "Cool!", "Great!!", "Excelent!!!" };
-
-    [SerializeField, Header("誉め言葉を出す時間")]
-    private float _charTime = 2;
 
     private int _maxCombo = 0;
 
