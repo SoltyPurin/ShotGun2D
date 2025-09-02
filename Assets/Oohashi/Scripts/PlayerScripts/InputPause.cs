@@ -6,6 +6,10 @@ public class InputPause : MonoBehaviour
 {
     private readonly string PAUSE_BUTTON = "Pause";
     private bool _isPauseing = false;
+    public bool IsPauseing
+    {
+        get { return _isPauseing; }
+    }
     private void Update()
     {
         if (Input.GetButtonDown(PAUSE_BUTTON))
@@ -13,17 +17,27 @@ public class InputPause : MonoBehaviour
             switch(_isPauseing)
             {
                 case true:
-                    Debug.Log("ŠÔÄŠJ");
-                    _isPauseing = false;
-                    Time.timeScale = 1;
+                    Resume();
                     break;
 
                 case false:
-                    Debug.Log("ŠÔ’â~");
-                    _isPauseing = true;
-                    Time.timeScale = 0;
+                    Stop();
                     break;
             }
         }
+    }
+
+    public void Resume()
+    {
+        Debug.Log("ŠÔÄŠJ");
+        _isPauseing = false;
+        Time.timeScale = 1;
+    }
+
+    private void Stop()
+    {
+        Debug.Log("ŠÔ’â~");
+        _isPauseing = true;
+        Time.timeScale = 0;
     }
 }
