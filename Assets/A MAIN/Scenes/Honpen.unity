@@ -2983,6 +2983,18 @@ PrefabInstance:
       propertyPath: _gunBurrel
       value: 
       objectReference: {fileID: 7823848091751709323}
+    - target: {fileID: 4522636124778168893, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: m_Radius
+      value: 0.34091502
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522636124778168893, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.0036386847
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522636124778168893, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.3598805
+      objectReference: {fileID: 0}
     - target: {fileID: 5148643399998201332, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.7
@@ -3086,7 +3098,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7818330625537861996, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6469740776292521870}
   m_SourcePrefab: {fileID: 100100000, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
 --- !u!114 &6469740776292521827 stripped
 MonoBehaviour:
@@ -3130,6 +3145,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d6b21571711652042a3b07ed64789e3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6469740776292521870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887665657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d4d1e91553f25644bfcb7ae38e8f44c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &7823848091751709323 stripped

@@ -111,6 +111,8 @@ public class InputPlayerShot : MonoBehaviour
     {
         get { return _isAlive; }
     }
+
+    private float _rightTriggerValue = default;
     private void Start()
     {
         _criticalGraceTime += MAXCHARGEVALUE;
@@ -143,15 +145,97 @@ public class InputPlayerShot : MonoBehaviour
     private void PadShot()
     {
         //右トリガーから値を取得
-        float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
+        _rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
+        bool isrightTriggerInput = _rightTriggerValue >= 0.9f;
+        switch (_stateManager.PlayerState)
+        {
+            case PlayerState.Normal:
+                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime && _shootState == ShootState.CanShoot;
+                break;
+
+            case PlayerState.Ultimate:
+                _isPushShootButton = (isrightTriggerInput || Input.GetButtonDown(FIREBUTTONNAME));
+                break;
+
+            case PlayerState.Fall:
+                break;
+        }
         //入力が0.9以上であれば実行判定に移す
-        bool isrightTriggerInput = rightTriggerValue >= 0.9f;
+
+    }
+
+    private void Charge()
+    {
+        _initChargeTime += Time.deltaTime * _bonusMultiplier;
+        if (_canCriticalShoot)
+        {
+            _chargeTime = _criticalPower;
+        }
+        else
+        {
+            //チャージ時間に加算
+            _chargeTime += Time.deltaTime * _bonusMultiplier;
+            //チャージ時間は最大2秒なのでその中に収まるようにする
+            _chargeTime = Mathf.Clamp(_chargeTime, 0, MAXCHARGEVALUE);
+            //チャージしてる判定にする
+            _isCharge = true;
+
+        }
+    }
+
+
+    private void CriticalMethod()
+    {
+        if(_initChargeTime >= 2 && _initChargeTime < _criticalGraceTime)
+        {
+            _canCriticalShoot = true;
+        }
+        else
+        {
+            _canCriticalShoot = false;
+        }
+    }
+    /// <summary>
+    /// ウルトの判定メソッド及びレバブルメソッドを実行
+    /// </summary>
+    /// <returns>ウルトを撃ってる判定を解除、コイン減算メソッドを実行</returns>
+    private IEnumerator UltProtocolWithDelay()
+    {
+        //レバブル
+        _vibe.StartCoroutine(_vibe.UltVibeProtocol());
+        //ウルトのスクリプトの判定を出すメソッドを呼ぶ
+        _ultShot.UltimateShotProtocol();
+        //2秒待たないとコインが連続して減るバグが起きるので2秒待つ
+        yield return new WaitForSeconds(2.0f);
+        //ウルト発射状態を終了
+        _hasShotUltimate = false;
+        //ウルト使用した分のコインを減らす
+        _coinKeep.UseUltimate();
+
+    }
+
+    private void FixedUpdate()
+    {
+        if (_stateManager.PlayerState != PlayerState.Normal)
+        {
+            return; // ウルト中など、チャージを扱わないときは何もしない
+        }
+        //チャージ時間が0以上でチャージ中でない場合
+        if (_chargeTime > 0 && !_isCharge)
+        {
+            ChargeTimeDecrease();
+            _isDecChargeTime = true; //チャージ減算中のboolをtrueに
+        }
+        else
+        {
+            _isDecChargeTime = false;//チャージ減算終了
+        }
+
         switch (_stateManager.PlayerState)
         {
             case PlayerState.Normal:
                 //入力はUpdateで管理する
                 //撃つボタンを押しており、チャージ減算中でなく、ステートが射撃可能な時に撃つ
-                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime && _shootState == ShootState.CanShoot;
                 if (_isPushShootButton && !_canDecChargeValue)
                 {
                     //当たり判定の計算メソッドを実行
@@ -198,7 +282,6 @@ public class InputPlayerShot : MonoBehaviour
                 //ウルトの当たり判定を表示
                 _shootShape.UltShape(_playerAiming.Direction);
                 //撃つ判定を検知
-                _isPushShootButton = (isrightTriggerInput || Input.GetButtonDown(FIREBUTTONNAME));
                 //射撃ボタンを押してなおかつウルトを撃ってない時にウルト発射可能
                 if (_isPushShootButton && !_hasShotUltimate)
                 {
@@ -219,87 +302,6 @@ public class InputPlayerShot : MonoBehaviour
                 break;
         }
 
-    }
-
-    private void Charge()
-    {
-        _initChargeTime += Time.deltaTime * _bonusMultiplier;
-        if (_canCriticalShoot)
-        {
-            _chargeTime = _criticalPower;
-        }
-        else
-        {
-            //チャージ時間に加算
-            _chargeTime += Time.deltaTime * _bonusMultiplier;
-            //チャージ時間は最大2秒なのでその中に収まるようにする
-            _chargeTime = Mathf.Clamp(_chargeTime, 0, MAXCHARGEVALUE);
-            //チャージしてる判定にする
-            _isCharge = true;
-
-        }
-    }
-
-
-    private void CriticalMethod()
-    {
-        if(_initChargeTime >= 2 && _initChargeTime < _criticalGraceTime)
-        {
-            _canCriticalShoot = true;
-        }
-        else
-        {
-            _canCriticalShoot = false;
-        }
-    }
-    //チャージ値減算処理
-    //private void MaxChargeDec()
-    //{
-    //    if (!_canDecChargeValue)
-    //    {
-    //        return;
-    //    }
-    //    if (_chargeTime >= 0.1f)
-    //    {
-    //        _chargeTime -= Time.deltaTime;
-    //    }
-    //}
-
-    /// <summary>
-    /// ウルトの判定メソッド及びレバブルメソッドを実行
-    /// </summary>
-    /// <returns>ウルトを撃ってる判定を解除、コイン減算メソッドを実行</returns>
-    private IEnumerator UltProtocolWithDelay()
-    {
-        //レバブル
-        _vibe.StartCoroutine(_vibe.UltVibeProtocol());
-        //ウルトのスクリプトの判定を出すメソッドを呼ぶ
-        _ultShot.UltimateShotProtocol();
-        //2秒待たないとコインが連続して減るバグが起きるので2秒待つ
-        yield return new WaitForSeconds(2.0f);
-        //ウルト発射状態を終了
-        _hasShotUltimate = false;
-        //ウルト使用した分のコインを減らす
-        _coinKeep.UseUltimate();
-
-    }
-
-    private void FixedUpdate()
-    {
-        if (_stateManager.PlayerState != PlayerState.Normal)
-        {
-            return; // ウルト中など、チャージを扱わないときは何もしない
-        }
-        //チャージ時間が0以上でチャージ中でない場合
-        if (_chargeTime > 0 && !_isCharge)
-        {
-            ChargeTimeDecrease();
-            _isDecChargeTime = true; //チャージ減算中のboolをtrueに
-        }
-        else
-        {
-            _isDecChargeTime = false;//チャージ減算終了
-        }
     }
     /// <summary>
     /// 発射した後のチャージ時間減算、貯める時間よりも早く戻る
