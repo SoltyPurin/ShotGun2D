@@ -31,6 +31,8 @@ public class PlayerSEControlScript : MonoBehaviour
     private AudioClip shotSE_SpecialAttack;
     [SerializeField, Header("オーバーヒートの音")]
     private AudioClip _overHeatSE = default;
+    [SerializeField, Header("オーバーヒート時の空撃ちの音")]
+    private AudioClip _dryFire = default;
     [SerializeField, Header("ウルト使用可能の時の音")]
     private AudioClip _canUseUltSE = default;
     [SerializeField, Header("ソウルを入手した時の音")]
@@ -262,6 +264,11 @@ public class PlayerSEControlScript : MonoBehaviour
         }
         audioSource.PlayOneShot(_getSoulSE);
         CallSECoolTime();
+    }
+
+    public void PlayDryFire()
+    {
+        audioSource.PlayOneShot(_dryFire);
     }
 
 }
