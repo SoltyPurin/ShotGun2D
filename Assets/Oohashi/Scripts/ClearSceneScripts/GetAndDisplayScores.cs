@@ -30,16 +30,19 @@ public class GetAndDisplayScores : MonoBehaviour
     private Text _totalScoreShowText = default;
     [SerializeField, Header("被弾数を表示するテキスト")]
     private Text _hitsTakenText = default;
-    [SerializeField,Header("コンボ数を表示するテキスト")]
-    private Text _maxComboText = default;
+    //[SerializeField,Header("コンボ数を表示するテキスト")]
+    //private Text _maxComboText = default;
 
     [SerializeField,Header("戻るボタン")]
     private GameObject _returnButton = default;
 
     [SerializeField,Header("詳細を表示するボタン")]
-    private GameObject _showDetailButton = default; 
+    private GameObject _showDetailButton = default;
 
-    private int _maxPoint = 9;
+    [SerializeField, Header("タイトルに戻るボタン")]
+    private Button _titleButton = default;
+
+    private int _maxPoint = 6;
     private ScoreData _scoreData = default;
     private readonly string SCOREDATA = "WaveScore";
 
@@ -83,7 +86,7 @@ public class GetAndDisplayScores : MonoBehaviour
 
         _hitsTakenText.text = _scoreData.DamageTakenCount.ToString();
 
-        _maxComboText.text = _scoreData.MaxCombo.ToString();
+        //_maxComboText.text = _scoreData.MaxCombo.ToString();
 
         Destroy(scoreObject);
     }
@@ -97,6 +100,11 @@ public class GetAndDisplayScores : MonoBehaviour
         _returnButton.SetActive(true);
         _firstScores.SetActive(false);
         _nextScores.ShowWaveScores();
+        Navigation nav = _titleButton.navigation;
+        Button button = _returnButton.GetComponent<Button>();
+        nav.selectOnUp = button;
+        nav.selectOnDown = button;
+        _titleButton.navigation = nav;
         EventSystem.current.SetSelectedGameObject(_returnButton);
     }
 
@@ -109,6 +117,11 @@ public class GetAndDisplayScores : MonoBehaviour
         _returnButton.SetActive(false);
         _firstScores.SetActive(true);
         _nextScores.HideWaveScores();
+        Navigation nav = _titleButton.navigation;
+        Button button = _showDetailButton.GetComponent<Button>();
+        nav.selectOnUp = button;
+        nav.selectOnDown = button;
+        _titleButton.navigation = nav;
         EventSystem.current.SetSelectedGameObject(_showDetailButton);
     }
 }
