@@ -65,6 +65,8 @@ public class PlayerSEControlScript : MonoBehaviour
     [SerializeField]
     float Shotgun_Shot_Medium;
 
+    private float _rightTriggerValue = default;
+
     //Script
     InputPlayerShot _inputPlayerShot;
     PlayerStateManager _PlayerStateManager;
@@ -91,6 +93,8 @@ public class PlayerSEControlScript : MonoBehaviour
     //敵にあたったときのタグ管理--------------------------------------------------------------------------------
     string[] HitTarget = { "Enemy", "Armor", "Boss" };
 
+    private bool _canShooting = default;
+
     void Start()
     {
         //Scriptを持ってきている
@@ -106,13 +110,17 @@ public class PlayerSEControlScript : MonoBehaviour
         {
             return;
         }
-        float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();//ゲームパッドのRTの押し込み具合を見ている
-        bool isrightTriggerInput = rightTriggerValue >= 0.9f;//RTが強く（90%以上)押されているのかを判定する
-        bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
+        _rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();//ゲームパッドのRTの押し込み具合を見ている
+        bool isrightTriggerInput = _rightTriggerValue >= 0.9f;//RTが強く（90%以上)押されているのかを判定する
+        _canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
 
+    }
+
+    private void FixedUpdate()
+    {
         //チャージ開始--------------------------------------------------------------------------------
 
-        if (canShooting &&_inputPlayerShot.ChargeValue <= 0.1f
+        if (_canShooting && _inputPlayerShot.ChargeValue <= 0.1f
         && !_inputPlayerShot.IsDecCharge
         && _PlayerStateManager.PlayerState == PlayerState.Normal && _inputPlayerShot.ShootState == ShootState.CanShoot)
         {
@@ -123,7 +131,7 @@ public class PlayerSEControlScript : MonoBehaviour
 
         //発射音の管理--------------------------------------------------------------------------------
         float currentCharge = _inputPlayerShot.ChargeValue;
-        bool canPlaySound = charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState == PlayerState.Normal) && _inputPlayerShot.ShootState == ShootState.CanShoot;
+        bool canPlaySound = charge_wait && !_canShooting && !_inputPlayerShot.IsDecCharge && (_PlayerStateManager.PlayerState == PlayerState.Normal) && _inputPlayerShot.ShootState == ShootState.CanShoot;
         if (canPlaySound)
         {
             audioSource2.Stop();
@@ -145,7 +153,7 @@ public class PlayerSEControlScript : MonoBehaviour
             audioSource.pitch = _inputPlayerShot.BonusMultiplier;
             _mixer.SetFloat("Pitch", pitchCorrection);
         }
-        if (currentCharge >=2 && !_isMaxPlaying)
+        if (currentCharge >= 2 && !_isMaxPlaying)
         {
             audioSource.PlayOneShot(chargeSE_MaxCharge);
             audioSource_ChargeWait.clip = shotSE_WaitWithMaxCharge;
@@ -153,12 +161,12 @@ public class PlayerSEControlScript : MonoBehaviour
             audioSource_ChargeWait.Play();
             _isMaxPlaying = true;
         }
-        else if (currentCharge <2 && _isMaxPlaying && !_inputPlayerShot.CanDecChargeValue)
+        else if (currentCharge < 2 && _isMaxPlaying && !_inputPlayerShot.CanDecChargeValue)
         {
             audioSource_ChargeWait.Stop();
             _isMaxPlaying = false;
         }
-        charge_wait = canShooting;
+        charge_wait = _canShooting;
 
         //必殺技の管理--------------------------------------------------------------------------------
         //ここをできればあたったかどうかで違う音を鳴らしたい。あたったときはそれっぽいけど、当たらなかったときに音がズレてキモい。(6/16清水)
@@ -173,7 +181,7 @@ public class PlayerSEControlScript : MonoBehaviour
             {
                 audioSource.PlayOneShot(shotSE_Large);
             }
-            
+
         }
         wasShotUltimate = nowShotUltimate;
 
@@ -215,6 +223,7 @@ public class PlayerSEControlScript : MonoBehaviour
             // 動いていなければタイマーをリセット（連続再生防止）
             walkingTimer = 0f;
         }
+
     }
 
     /// <summary>
