@@ -216,10 +216,10 @@ public class InputPlayerShot : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_stateManager.PlayerState != PlayerState.Normal)
-        {
-            return; // ウルト中など、チャージを扱わないときは何もしない
-        }
+        //if (_stateManager.PlayerState != PlayerState.Normal)
+        //{
+        //    return; // ウルト中など、チャージを扱わないときは何もしない
+        //}
         //チャージ時間が0以上でチャージ中でない場合
         if (_chargeTime > 0 && !_isCharge)
         {
@@ -279,6 +279,7 @@ public class InputPlayerShot : MonoBehaviour
                 break;
 
             case PlayerState.Ultimate:
+                Debug.Log("ウルト状態");
                 //ウルトの当たり判定を表示
                 _shootShape.UltShape(_playerAiming.Direction);
                 //撃つ判定を検知
