@@ -1281,7 +1281,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &444414553702222134
 Transform:
   m_ObjectHideFlags: 0
@@ -2233,7 +2233,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16a462f68a87f8547b615c353078f6af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _gunBurrel: {fileID: 6933217705799788426}
+  _gunBurrel: {fileID: 7309068921978670138}
   _lenderer: {fileID: 1853439131349850411}
   _shootRange: {fileID: 1207510284611377215}
   _playerShot: {fileID: 8742357024178393398}
@@ -2274,6 +2274,7 @@ GameObject:
   - component: {fileID: 5805054188001678532}
   - component: {fileID: 6556513743430600266}
   - component: {fileID: 5410344771798296392}
+  - component: {fileID: 9117647050838502210}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -2504,8 +2505,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.3
+  m_Offset: {x: 0.0036386847, y: -0.3598805}
+  m_Radius: 0.34091502
 --- !u!114 &6446555401162115745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2643,8 +2644,9 @@ MonoBehaviour:
   shotSE_WaitWithMaxCharge: {fileID: 8300000, guid: 833bcf7d2651b6b4c8e3e35e59ea7b79, type: 3}
   shotSE_SpecialAttack: {fileID: 8300000, guid: 5a126f60b6b88904d9d0a3825dcf6328, type: 3}
   _overHeatSE: {fileID: 8300000, guid: 94b7e562f7d675f4a8495cd2e9ef2c49, type: 3}
+  _dryFire: {fileID: 0}
   _canUseUltSE: {fileID: 8300000, guid: d2ae1d726320637479dcb46731148d3d, type: 3}
-  _getSoulSE: {fileID: 0}
+  _getSoulSE: {fileID: 8300000, guid: defcfae42b3cdd04ea878c02143cac58, type: 3}
   ChangeSE_SpecialAttack_ON: {fileID: 8300000, guid: 1e4fcab8f42b65b4ab39740fe3668d02, type: 3}
   ChangeSE_SpecialAttack_OFF: {fileID: 8300000, guid: d6622eeb9d14842499e192f081b4fa5a, type: 3}
   Walk_SE:
@@ -2809,7 +2811,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 2070275301819873927, guid: ec828f60d44aba348964cd42b8408008, type: 2}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: afbd6dc582fad3a4eb43db62e10c15c2, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -2895,6 +2897,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &9117647050838502210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7818330625537861996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d4d1e91553f25644bfcb7ae38e8f44c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7941919494106184781
 GameObject:
   m_ObjectHideFlags: 0
