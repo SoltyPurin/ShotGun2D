@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class CulcBulletDirection : MonoBehaviour
 {
@@ -17,50 +18,11 @@ public class CulcBulletDirection : MonoBehaviour
         bool isRightUp = (direction.x >= 0 && direction.x <= 1 && direction.y >= 0 && direction.y <= 1);
         bool isLeftDown = (direction.x < 0 && direction.x >= -1 && direction.y < 0 && direction.y >= -1);
 
-        if (isRightUp)//右上だった場合
-        {
-            //銃弾のバラケを再現するためにisPlusというboolを用いてdirectionを変更する
-            if (isPlus)
-            {
-                direction.x -= startDirection;
-                direction.y += startDirection;
-            }
-            else
-            {
-                direction.x += startDirection;
-                direction.y -= startDirection;
-            }
-        }
-        else if (isLeftDown)//左下だった場合
-        {
-
-            if (isPlus)
-            {
-                direction.x += startDirection;
-                direction.y -= startDirection;
-            }
-            else
-            {
-                direction.x -= startDirection;
-                direction.y += startDirection;
-            }
-        }
-        else//それ以外の場合
-        {
-            if (isPlus)
-            {
-                direction.x += startDirection;
-                direction.y += startDirection;
-            }
-            else
-            {
-                direction.x -= startDirection;
-                direction.y -= startDirection;
-            }
-
-        }
+        float angle = Mathf.Lerp(50, 15, chargeValue);
+        float randomAngle = Random.Range(-angle, angle);
+        Vector3 newDirection = Quaternion.Euler(0, 0, randomAngle) * direction;
         //そして出た方向をreturnする
-        return direction;
+        return newDirection;
     }
 
 }

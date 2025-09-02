@@ -2061,7 +2061,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 50
+  m_Text: 100
 --- !u!222 &463449998
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4302,7 +4302,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 50
+  m_Text: 100
 --- !u!222 &1300646222
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5954,6 +5954,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4324d50ff1af52b428b6af34b8b029af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _seCoolTime: 0.1
   _audioSource: {fileID: 8837620835194588911}
   _shield_audioSource: {fileID: 6353892155160804181}
   _fall_audioSource: {fileID: 5513354180632109346}
@@ -5967,6 +5968,7 @@ MonoBehaviour:
   _dropSE: {fileID: 8300000, guid: a25d3b17803cda74c831caa55cdac899, type: 3}
   _roadkillSE: {fileID: 8300000, guid: ae446816df80802408f8a522833517d0, type: 3}
   _moneyDropSE: {fileID: 8300000, guid: fdf59242d78e4f44c8dddc87bb0068a3, type: 3}
+  _stepOnSoulFloor: {fileID: 0}
   _enterSE: {fileID: 8300000, guid: 0be336e65e5b45940a3c9eafbcdce1fc, type: 3}
   _cursorMoveSE: {fileID: 8300000, guid: aff320048143b3d43bd464c048a92b83, type: 3}
   _cancelSE: {fileID: 8300000, guid: 9df1abde3be44474da937932f97c08b9, type: 3}
@@ -5982,7 +5984,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2070275301819873927, guid: ec828f60d44aba348964cd42b8408008, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.07
+  m_Volume: 1
   m_Pitch: 0.8
   Loop: 0
   Mute: 0

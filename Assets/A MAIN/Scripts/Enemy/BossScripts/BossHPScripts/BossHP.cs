@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class BossHP : EnemyTakeDamage
 {
+    #region
     //[SerializeField, Header("その敵のHP")] protected int _enemyHP = 1000;
     public int BossHPVariable
     {
@@ -28,9 +29,16 @@ public class BossHP : EnemyTakeDamage
     private PlayBossDeadExplosion _deathExplosion = default;
     internal bool _secondForm = false;
     internal bool _isInvincible = true;
+    [SerializeField]
+    GameObject _deathEffects = default;
+    [SerializeField]
+    GameObject _shadow = default;
 
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
+
+    #endregion
+
     private void Start()
     {
         _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
@@ -41,7 +49,6 @@ public class BossHP : EnemyTakeDamage
         _playTheSEManager = seManager.GetComponent<SEManager>();
         _firstHP = _enemyHP;
         _halfFirstHP = _firstHP / 2;
-        _stateManagement = GetComponent<BossStateManagement>();
     }
 
     private void FixedUpdate()
@@ -74,7 +81,11 @@ public class BossHP : EnemyTakeDamage
                 _enemyHP = (_enemyHP - (int)damage);
                 if (_enemyHP <= 0)
                 {
-                    StartCoroutine(DeathProtocol(chargeTime));
+                    _stateManagement.enabled = false;
+                    _collider.isTrigger = true;
+                    _deathEffects.SetActive(true);
+                    _shadow.SetActive(false);
+                    //StartCoroutine(DeathProtocol(chargeTime));
                 }
             }
             else
@@ -84,7 +95,11 @@ public class BossHP : EnemyTakeDamage
                 _enemyHP = (_enemyHP - (int)damage);
                 if (_enemyHP <= 0)
                 {
-                    StartCoroutine(DeathProtocol(chargeTime));
+                    _stateManagement.enabled = false;
+                    _collider.isTrigger = true;
+                    _deathEffects.SetActive(true);
+                    _shadow.SetActive(false);
+                    //StartCoroutine(DeathProtocol(chargeTime));
                 }
             }
         }
@@ -116,7 +131,11 @@ public class BossHP : EnemyTakeDamage
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
-            StartCoroutine(DeathProtocol(1));
+            _stateManagement.enabled = false;
+            _collider.isTrigger = true;
+            _deathEffects.SetActive(true);
+            _shadow.SetActive(false);
+            //StartCoroutine(DeathProtocol(1));
         }
 
     }
@@ -144,6 +163,7 @@ public class BossHP : EnemyTakeDamage
 
     }
 
+
     public override void ContactStoneMethod()
     {
         float damage = _stoneDamage;
@@ -151,4 +171,5 @@ public class BossHP : EnemyTakeDamage
         _playTheSEManager.PlayRoadKill();
 
     }
+
 }

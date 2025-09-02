@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class SEManager : MonoBehaviour
 {
+    [SerializeField, Header("効果音のクールタイム")]
+    private float _seCoolTime = 0.1f;
+    private bool _canPlaySE = true;
     [SerializeField, Header("オーディオソース")]
     private AudioSource _audioSource = default;//オーディオソース
     [SerializeField, Header("シールド用オーディオソース")]
@@ -30,19 +33,60 @@ public class SEManager : MonoBehaviour
     private AudioClip _roadkillSE = default; //岩に轢かれた音
     [SerializeField]
     private AudioClip _moneyDropSE = default;//コインが落ちる音
+    [SerializeField, Header("ソウル床を踏んだ時の音")]
+    private AudioClip _stepOnSoulFloor = default;
     [SerializeField, Header("システム音")]
     private AudioClip _enterSE = default;//クリック・決定音
     [SerializeField]
     private AudioClip _cursorMoveSE = default;//カーソル移動
     [SerializeField]
     private AudioClip _cancelSE = default;//キャンセル
+
+
+    /// <summary>
+    /// 効果音のクールタイムをスタート
+    /// </summary>
+    private void CallSECoolTime()
+    {
+        _canPlaySE = false;
+        StartCoroutine(SECoolTime());
+    }
+
+    /// <summary>
+    /// クールタイム解除
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator SECoolTime()
+    {
+        yield return new WaitForSeconds(_seCoolTime);
+        _canPlaySE = true;
+    }
+
+    private void Update()
+    {
+        Debug.Log("SE再生可能か?" + _canPlaySE);
+    }
+
+
+
     //ダメージ系--------------------------------------------------------------------------------
     public void PlayEnemyDamageSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
         _audioSource.PlayOneShot(_enemyDamageSE);
     }
     public void PlayEnemyDeathSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
+
         _audioSource.PlayOneShot(_enemyDeathSE);
     }
     public void PlayBossDeathSound()
@@ -63,6 +107,11 @@ public class SEManager : MonoBehaviour
         _roadKillAudioSource.PlayOneShot(_roadkillSE);
     }
 
+    public void PlayStepOnSoulFloor()
+    {
+        _audioSource.PlayOneShot(_stepOnSoulFloor);
+    }
+
     //射撃音--------------------------------------------------------------------------------
     public void PlayEnemyShotSound()
     {
@@ -71,13 +120,25 @@ public class SEManager : MonoBehaviour
     //その他--------------------------------------------------------------------------------
     public void PlayDropSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
         if (_dropSE != null && _audioSource != null && gameObject.activeInHierarchy)
         {
+            Debug.Log("落下音再生");
             _audioSource.PlayOneShot(_dropSE);
+            CallSECoolTime();
         }
     }
     public void PlayMoneyDropSound()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
+
         _audioSource.PlayOneShot(_moneyDropSE);
     }
     //システム音--------------------------------------------------------------------------------

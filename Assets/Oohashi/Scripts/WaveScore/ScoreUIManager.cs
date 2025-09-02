@@ -42,9 +42,8 @@ public class ScoreUIManager : MonoBehaviour
     /// </summary>
     /// <param name="time">時間のランク</param>
     /// <param name="damage">緋弾のランク</param>
-    /// <param name="combo">コンボのランク</param>
     /// <param name="total">合計のランク</param>
-    public void PopText(int time,int damage,int combo,string total)
+    public void PopText(int time,int damage,string total)
     {
         if(_itemText == null)
         {
@@ -54,7 +53,6 @@ public class ScoreUIManager : MonoBehaviour
 
         _scoreText[0].text = CalcRank(time);
         _scoreText[1].text = CalcRank(damage);
-        _scoreText[2].text = CalcRank(combo);
         _totalScoreText.text = total;
         _waveText.text = "Wave " + nowWave;
 

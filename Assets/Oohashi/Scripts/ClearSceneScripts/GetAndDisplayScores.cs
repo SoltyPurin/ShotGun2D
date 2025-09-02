@@ -30,8 +30,8 @@ public class GetAndDisplayScores : MonoBehaviour
     private Text _totalScoreShowText = default;
     [SerializeField, Header("被弾数を表示するテキスト")]
     private Text _hitsTakenText = default;
-    [SerializeField,Header("コンボ数を表示するテキスト")]
-    private Text _maxComboText = default;
+    //[SerializeField,Header("コンボ数を表示するテキスト")]
+    //private Text _maxComboText = default;
 
     [SerializeField,Header("戻るボタン")]
     private GameObject _returnButton = default;
@@ -83,7 +83,7 @@ public class GetAndDisplayScores : MonoBehaviour
 
         _hitsTakenText.text = _scoreData.DamageTakenCount.ToString();
 
-        _maxComboText.text = _scoreData.MaxCombo.ToString();
+        //_maxComboText.text = _scoreData.MaxCombo.ToString();
 
         Destroy(scoreObject);
     }

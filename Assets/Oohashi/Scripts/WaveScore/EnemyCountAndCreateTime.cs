@@ -57,18 +57,11 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //被弾のランクを入れる
     private int _damageRank = 0;
 
-    //コンボのランクを入れる
-    private int _comboRank = 0;
-
-    private int _enemyCount = 0;
-
 
     public void EnemyCount(int count,int difficulty)
     {
         _baseTime = count * _expectedClearTime * difficulty;
         
-        _enemyCount = count;
-
         _sRankTime = _baseTime * 0.3f;
 
         _aRankTime = _baseTime * 0.6f;
@@ -131,24 +124,24 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _comboValue = _comboCounter.DeathCounter;
 
-        float sThreshold = _enemyCount * _comboSMultiplier;
-        float aThreshold = _enemyCount * _comboAMultiplier;
+        //float sThreshold = _enemyCount * _comboSMultiplier;
+        //float aThreshold = _enemyCount * _comboAMultiplier;
 
-        if (_comboValue >= sThreshold)
-        {
-            _comboRank = SRANK;
-        }
-        else if (_comboValue >= aThreshold)
-        {
-            _comboRank = ARANK;
-        }
-        else
-        {
-            _comboRank = BRANK;
-        }
+        //if (_comboValue >= sThreshold)
+        //{
+        //    _comboRank = SRANK;
+        //}
+        //else if (_comboValue >= aThreshold)
+        //{
+        //    _comboRank = ARANK;
+        //}
+        //else
+        //{
+        //    _comboRank = BRANK;
+        //}
             _playerDamage.ResetDamageCount();
 
-        _scoreData.SetScore(_timeRank, _damageRank, _comboRank);
+        _scoreData.SetScore(_timeRank, _damageRank);
 
         _initWaveTime = 0;
     }

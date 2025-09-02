@@ -58,6 +58,8 @@ public class WaveManager : MonoBehaviour
     private SceneTransitionManager _sceneTransitionManager = default;
     [SerializeField]
     private WaveTransition _waveTransition = default;
+    [SerializeField]
+    GameObject _deathEffects = default;
 
     [SerializeField, Header("次に遷移するシーン")]
     private string _nextSceneName = default;
@@ -67,7 +69,7 @@ public class WaveManager : MonoBehaviour
     }
 
     //ウェーブプレハブを格納する用のリスト
-    private  List<Wave> _cloneList = new List<Wave>();
+    private List<Wave> _cloneList = new List<Wave>();
 
     //指標
     private int _cloneIndex = 0;
@@ -94,7 +96,7 @@ public class WaveManager : MonoBehaviour
 
     private void Awake()
     {
-        if(_instance == null)
+        if (_instance == null)
         {
             _instance = this;
         }
@@ -111,7 +113,7 @@ public class WaveManager : MonoBehaviour
         _cloneList.Clear();
 
         //チュートリアルステージだった場合、ウェーブ遷移の演出をカットするように
-        if(_waveType == WaveType.Tutorial)
+        if (_waveType == WaveType.Tutorial)
         {
             _waveTransition.Tutorial = true;
         }
@@ -155,7 +157,7 @@ public class WaveManager : MonoBehaviour
     /// <param name="index">index番目のウェーブを複製しcloneListに格納する。</param>
     public void StartWave(int index)
     {
-        if(!_startWave)
+        if (!_startWave)
         {
             _startWave = true;
         }
@@ -218,12 +220,12 @@ public class WaveManager : MonoBehaviour
                     break;
 
                 case WaveType.Tutorial:
-                    if(index == 0)
+                    if (index == 0)
                     {
                         _bgmControll.BGM_UnPause();
                     }
                     break;
-            }            
+            }
         }
     }
 
@@ -235,14 +237,14 @@ public class WaveManager : MonoBehaviour
         for (int i = 0; i < _cloneList.Count; i++)
         {
             //ウェーブが終了可能だった場合、ウェーブを削除する。
-            if(_cloneList[i] && _cloneList[i].IsDelete())
+            if (_cloneList[i] && _cloneList[i].IsDelete())
             {
                 Destroy(_cloneList[i].gameObject);
             }
         }
 
         //ウェーブがリストに存在しない、あるいは全て終わった場合リターン
-        if(_waveList.Count <= 0 || IsEnd() || _cloneList.Count <= _cloneIndex)
+        if (_waveList.Count <= 0 || IsEnd() || _cloneList.Count <= _cloneIndex)
         {
             return;
         }
@@ -260,7 +262,7 @@ public class WaveManager : MonoBehaviour
     private void NextWave()
     {
         //ウェーブがまだ残っているなら次のウェーブへ
-        if(_waveIndex < (_waveList.Count - 1))
+        if (_waveIndex < (_waveList.Count - 1))
         {
             //それぞれの指標をプラスする
             _waveIndex++;
@@ -271,16 +273,15 @@ public class WaveManager : MonoBehaviour
         }
         //残っていないなら終了
         else
-        {           
-            _listEnd = true;
-            _scoreManager.TextAlpha(true);
-
-            if(_waveType != WaveType.Tutorial)
+        {
+            if (_waveType == WaveType.Tutorial)
             {
-                _scoreManager.ScoreCalculation();
+                TutorialWaveEnd();
             }
-
-            _sceneTransitionManager.StartSceneTransition();
+            else
+            {
+                BossWaveEnd();
+            }
         }
     }
 
@@ -303,5 +304,27 @@ public class WaveManager : MonoBehaviour
             StartWave(_waveIndex);
             _nowTransitionState = TransitionState.Wave;
         }
+    }
+
+    public void BossWaveEnd()
+    {
+        _listEnd = true;
+        _scoreManager.TextAlpha(true);
+
+        //if (_waveType != WaveType.Tutorial)
+        //{
+        //    _scoreManager.ScoreCalculation();
+        //}
+        _scoreManager.ScoreCalculation();
+
+        _sceneTransitionManager.StartSceneTransition();
+    }
+
+    private void TutorialWaveEnd()
+    {
+        _listEnd = true;
+        _scoreManager.TextAlpha(true);
+
+        _sceneTransitionManager.StartSceneTransition();
     }
 }
