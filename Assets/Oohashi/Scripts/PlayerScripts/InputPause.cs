@@ -8,7 +8,7 @@ public class InputPause : MonoBehaviour
     private bool _isPauseing = false;
     public bool IsPauseing
     {
-        set { _isPauseing=value; }
+        get { return _isPauseing; }
     }
     private void Update()
     {

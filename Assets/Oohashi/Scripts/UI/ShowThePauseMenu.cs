@@ -12,20 +12,26 @@ public class ShowThePauseMenu : MonoBehaviour
     private GameObject _resumeObject = default;
     [SerializeField, Header("イベントシステム")]
     private EventSystem _eventSystem = default;
+    private InputPause _input = default;
+
+    private readonly string PLAYER_TAG = "Player";
+
 
     private void Start()
     {
         _pauseObject.SetActive(false);
+        GameObject player = GameObject.FindWithTag(PLAYER_TAG);
+        _input = player.GetComponent<InputPause>();
     }
     void Update()
     {
-        if(Time.timeScale <= 0 && _canShowPause)
+        if(_input.IsPauseing && _canShowPause)
         {
             _canShowPause = false;
             _pauseObject.SetActive(true);
             EventSystem.current.SetSelectedGameObject(_resumeObject);
         }
-        else if(Time.timeScale >= 1 && !_canShowPause)
+        else if(!_input.IsPauseing && !_canShowPause)
         {
             _canShowPause=true;
             _pauseObject.SetActive(false);
