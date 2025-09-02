@@ -12,12 +12,16 @@ public class BossJumpAtack : BossColliderTriggerSW
     protected GameObject _shockHole;
     [SerializeField, Header("砂埃")]
     protected GameObject _dustFromJumpAttack;
-    [SerializeField]
+    [SerializeField, Header("ジャンプ攻撃の当たり判定")]
     private GameObject _jumpAtackArea = default;
-    [SerializeField]
+    [SerializeField, Header("Bossのステート管理")]
     private BossStateManagement _stateManagement = default;
+
     private GameObject _mainCamera = default;
     private BossJumpAtackShake _mainCameraShake = default;
+    private GameObject _seManagement = default;
+    private SEManager _seManager = default;
+
 
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
     private float _speed = 1.0f;
@@ -28,6 +32,8 @@ public class BossJumpAtack : BossColliderTriggerSW
     {
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         _mainCameraShake = _mainCamera.GetComponent<BossJumpAtackShake>();
+        _seManagement = GameObject.FindGameObjectWithTag("SEManager");
+        _seManager = _seManagement.GetComponent<SEManager>();
     }
     public void JumpAtackToPlayer()
     {
@@ -36,6 +42,7 @@ public class BossJumpAtack : BossColliderTriggerSW
 
     public void JumpLand()//着地時の当たり判定発生
     {
+        _seManager.PlayJumpAttackSE();
         _mainCameraShake.ShakeStart();
         _jumpAtackArea.SetActive(true);
         _dustFromJumpAttack.SetActive(true);
@@ -54,7 +61,7 @@ public class BossJumpAtack : BossColliderTriggerSW
                 shotBullet.DirectionSetting(rotatedDir);
             }
         }
-        
+
         _bossCollider.isTrigger = false;
     }
 

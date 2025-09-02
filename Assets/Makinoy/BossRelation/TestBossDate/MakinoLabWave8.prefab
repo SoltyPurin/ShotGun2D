@@ -279,6 +279,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8152309791283570667}
   - component: {fileID: 7297525237597143228}
+  - component: {fileID: 1669484746461069853}
   m_Layer: 0
   m_Name: TrueWave
   m_TagString: Untagged
@@ -330,6 +331,18 @@ PlayableDirector:
     value: {fileID: 1024068635580111638}
   m_ExposedReferences:
     m_References: []
+--- !u!114 &1669484746461069853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4047231182250988058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a6017d64e6cb8d478807eb0ad68255f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5634909893717476962
 GameObject:
   m_ObjectHideFlags: 0
@@ -828,7 +841,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4940889591895875471, guid: c473a3fce8f71fa4fb235594f0314387, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4380527360379171874}
   m_SourcePrefab: {fileID: 100100000, guid: c473a3fce8f71fa4fb235594f0314387, type: 3}
 --- !u!95 &2115307656655963911 stripped
 Animator:
@@ -840,6 +856,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6267610945153564697, guid: c473a3fce8f71fa4fb235594f0314387, type: 3}
   m_PrefabInstance: {fileID: 3638986741577786015}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8507818453753232656 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4940889591895875471, guid: c473a3fce8f71fa4fb235594f0314387, type: 3}
+  m_PrefabInstance: {fileID: 3638986741577786015}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4380527360379171874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8507818453753232656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 67ddab29eb504c84da28ac090063f272, type: 2}
+    - {fileID: 11400000, guid: 8b7d19ce367ebff41a1f2f081f346714, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1669484746461069853}
+          m_TargetAssemblyTypeName: TimeLineSignalControl, Assembly-CSharp
+          m_MethodName: TimeLineCameraShake
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1669484746461069853}
+          m_TargetAssemblyTypeName: TimeLineSignalControl, Assembly-CSharp
+          m_MethodName: EndTimeLineCameraShake
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &6561468372242423515
 PrefabInstance:
   m_ObjectHideFlags: 0
