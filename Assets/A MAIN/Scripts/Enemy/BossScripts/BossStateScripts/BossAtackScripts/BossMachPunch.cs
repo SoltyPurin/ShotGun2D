@@ -25,7 +25,9 @@ public class BossMachPunch : MonoBehaviour
         _isTargeting = true;
         _previousSpeed = _agent._moveSpeed;
         _punchArea.SetActive(true);
-        _dustSprite.SetActive(true);
+
+
+        Instantiate(_dustSprite);
         _agent._moveSpeed = _punchSpeed;
         _lockRotate = true;
     }

@@ -15,20 +15,12 @@ public class BossHP : EnemyTakeDamage
     private float _halfFirstHP = default;
     [Header("必殺技のダメージ")]
     [SerializeField] protected float _ultMultiplier = 1500;
+    [SerializeField, Header("コライダー登録")]
+    private CircleCollider2D _collider = default;
     [SerializeField, Header("落下のダメージ")]
     private int _fallDamage = 1000;
     [SerializeField, Header("岩にぶつかった時のダメージ")]
     private int _stoneDamage = 700;
-    private bool _canFormChange = true;
-    private GameObject[] _enemyObjects = default;
-    private GameObject[] _enemyObjects2 = default;
-    //protected CoinKeep _coinKeep = default;
-    private readonly string PLAYERTAGNAME = "Player";
-    [SerializeField, Header("コライダー登録")]
-    private CircleCollider2D _collider = default;
-    private PlayBossDeadExplosion _deathExplosion = default;
-    internal bool _secondForm = false;
-    internal bool _isInvincible = true;
     [SerializeField]
     GameObject _deathEffects = default;
     [SerializeField]
@@ -36,6 +28,19 @@ public class BossHP : EnemyTakeDamage
 
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
+    [SerializeField]
+    private Animator _bossAnimator = default;
+
+    private bool _canFormChange = true;
+    private GameObject[] _enemyObjects = default;
+    private GameObject[] _enemyObjects2 = default;
+    //protected CoinKeep _coinKeep = default;
+    private readonly string PLAYERTAGNAME = "Player";
+
+    private PlayBossDeadExplosion _deathExplosion = default;
+    internal bool _secondForm = false;
+    internal bool _isInvincible = true;
+    
 
     #endregion
 
@@ -73,6 +78,7 @@ public class BossHP : EnemyTakeDamage
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
         _damageAnimator.SetTrigger("Damage");
+        //_bossAnimator.SetTrigger("IsHit");
         if (!_isInvincible)
         {
             if (state == PlayerState.Ultimate)
