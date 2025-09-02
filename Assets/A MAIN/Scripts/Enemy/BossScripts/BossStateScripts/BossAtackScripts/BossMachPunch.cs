@@ -14,7 +14,7 @@ public class BossMachPunch : MonoBehaviour
     private NavMesh2DAgent _agent = default;
 
     private float _previousSpeed = 0;
-    private float _punchSpeed = 30;
+    private float _punchSpeed = 28;
     private bool _isTargeting = false;
     internal bool _lockRotate = false;
     private Vector3 _directionToPlayerNormalized = default;
