@@ -4,8 +4,18 @@ using UnityEngine;
 
 public class DustDelete : MonoBehaviour
 {
+    [SerializeField]
+    private bool _isJumpDust = default;
     public void DelDust()
     {
-        this.gameObject.SetActive(false);
+        if (_isJumpDust)
+        {
+            this.gameObject.SetActive(false);
+        }
+        else
+        {
+            Destroy(this.gameObject);
+
+        }
     }
 }
