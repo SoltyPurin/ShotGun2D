@@ -7,6 +7,8 @@ public class BossWaveCreate : MonoBehaviour
     [SerializeField]
     private GameObject _wave = default;
     private GameObject _respawnPointObj = default;
+    private GameObject _bgmCon = default;
+    private BGMControl_Ver2 _ver2 = default;
     private PlayerRespawn _playerRespawn = default;
     internal bool _waveSW = false;
     private bool _hasWaveSW = false;
@@ -15,6 +17,8 @@ public class BossWaveCreate : MonoBehaviour
     {
         _respawnPointObj = GameObject.FindGameObjectWithTag("RespawnPoint");
         _playerRespawn = _respawnPointObj.GetComponent<PlayerRespawn>();
+        _bgmCon = GameObject.FindGameObjectWithTag("BGMCon");
+        _ver2 = _bgmCon.GetComponent<BGMControl_Ver2>();
     }
     private void Update()
     {
@@ -22,6 +26,7 @@ public class BossWaveCreate : MonoBehaviour
         {
             _wave.SetActive(true);
             _playerRespawn.CountUp();
+            _ver2.BGM_Start(1);
             _hasWaveSW = true;
         }
         else
