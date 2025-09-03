@@ -22,6 +22,8 @@ public class PlayerAiming : MonoBehaviour
     //‘OŒ©‚Ä‚½•ûŒü‚ğ•Û‘¶
     private Vector3 _prevDirection = default;
 
+    private PlayerStateManager _state;
+
 
     private void Awake()
     {
@@ -34,12 +36,17 @@ public class PlayerAiming : MonoBehaviour
         //2‚Â‚Ì•Ï”‚ÉÅ‰‚Ì•ûŒü‚ğİ’è
         _direction = Vector3.right; 
         _prevDirection = Vector3.right;
+        _state = GetComponent<PlayerStateManager>();
     }
 
 
 
     private void Update()
     {
+        if(_state.PlayerState == PlayerState.Movie)
+        {
+            return;
+        }
         if (!_inputShot.IsAlive)
         {
             return;
