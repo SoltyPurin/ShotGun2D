@@ -25,6 +25,9 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("コンボのA判定を出すときに乗算する数字")]
     private float _comboAMultiplier = 0.4f;
 
+    [SerializeField, Header("ボスを倒すのに想定される時間")]
+    private float _bossExpectedTime = 50;
+
     //そのウェーブの被弾回数の基準
     private float _baseRankDamage = 0;
 
@@ -58,9 +61,18 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     private int _damageRank = 0;
 
 
-    public void EnemyCount(int count,int difficulty)
+    public void EnemyCount(int count,int difficulty, Wave.WaveType type)
     {
-        _baseTime = count * _expectedClearTime * difficulty;
+        switch (type)
+        {
+            case Wave.WaveType.Normal:
+                _baseTime = count * _expectedClearTime * difficulty;
+                break;
+
+            case Wave.WaveType.Boss:
+                _baseTime = count *_bossExpectedTime * difficulty;
+                break;
+        }
         
         _sRankTime = _baseTime * 0.3f;
 
@@ -124,21 +136,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _comboValue = _comboCounter.DeathCounter;
 
-        //float sThreshold = _enemyCount * _comboSMultiplier;
-        //float aThreshold = _enemyCount * _comboAMultiplier;
-
-        //if (_comboValue >= sThreshold)
-        //{
-        //    _comboRank = SRANK;
-        //}
-        //else if (_comboValue >= aThreshold)
-        //{
-        //    _comboRank = ARANK;
-        //}
-        //else
-        //{
-        //    _comboRank = BRANK;
-        //}
             _playerDamage.ResetDamageCount();
 
         _scoreData.SetScore(_timeRank, _damageRank);
