@@ -6,7 +6,8 @@ public enum PlayerState
     KnockBack,
     DamageKnockBack,
     Ultimate,
-    Fall
+    Fall,
+    move
 }
 
 
