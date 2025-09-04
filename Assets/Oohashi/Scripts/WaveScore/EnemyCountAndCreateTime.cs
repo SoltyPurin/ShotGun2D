@@ -11,6 +11,9 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("コンボカウンター")]
     private ComboCounter _comboCounter = default;
 
+    [SerializeField, Header("リアルタイムでスコアを表示するスクリプト")]
+    private RealTimeScoreCircle _realTimeCircle = default;
+
     [SerializeField, Header("敵一体倒すのに想定される最大時間")]
     private float _expectedClearTime = 10;
 
@@ -43,9 +46,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     //そのウェーブの現在の経過時間
     private float _initWaveTime = 0;
-
-    //コンボ回数を保存する変数
-    private int _comboValue = 0;
 
     private bool _canCountTimer = false;
 
@@ -134,8 +134,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
             _damageRank = BRANK;
         }
 
-
-        _comboValue = _comboCounter.DeathCounter;
 
             _playerDamage.ResetDamageCount();
 
