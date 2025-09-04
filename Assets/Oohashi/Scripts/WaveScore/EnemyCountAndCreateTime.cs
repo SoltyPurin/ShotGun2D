@@ -20,13 +20,14 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("スコアデータ")]
     private ScoreData _scoreData = default;
 
-    [SerializeField,Header("コンボのS判定を出すときに乗算する数字")]
-    private float _comboSMultiplier = 0.7f;
-    [SerializeField, Header("コンボのA判定を出すときに乗算する数字")]
-    private float _comboAMultiplier = 0.4f;
-
     [SerializeField, Header("ボスを倒すのに想定される時間")]
     private float _bossExpectedTime = 50;
+
+    [SerializeField, Header("想定時間の何割以内にクリアすればSランクか")]
+    private float _timeSRankRatio = 0.3f;
+
+    [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
+    private float _timeARankRatio = 0.6f;
 
     //そのウェーブの被弾回数の基準
     private float _baseRankDamage = 0;
@@ -74,9 +75,9 @@ public class EnemyCountAndCreateTime : MonoBehaviour
                 break;
         }
         
-        _sRankTime = _baseTime * 0.3f;
+        _sRankTime = _baseTime * _timeSRankRatio;
 
-        _aRankTime = _baseTime * 0.6f;
+        _aRankTime = _baseTime * _timeARankRatio;
 
         _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
 
