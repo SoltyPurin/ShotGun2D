@@ -26,6 +26,9 @@ public class GetAndDisplayScores : MonoBehaviour
     [SerializeField,Header("Aランクを取るのに必要な割合")]
     private float _aRankRatio = 4;
 
+    [SerializeField, Header("最大スコア")]
+    private float _maxScore = 36;
+
     [SerializeField, Header("スコア表示をするテキスト")]
     private Text _totalScoreShowText = default;
     [SerializeField, Header("被弾数を表示するテキスト")]
@@ -44,6 +47,7 @@ public class GetAndDisplayScores : MonoBehaviour
 
     private int _maxPoint = 6;
     private ScoreData _scoreData = default;
+    private ScoreCircle _scoreCircle = default;
     private readonly string SCOREDATA = "WaveScore";
 
     private int _scoreSize = 0;
@@ -63,11 +67,12 @@ public class GetAndDisplayScores : MonoBehaviour
         _sRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _sRankRatio);
         _aRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _aRankRatio);
         _nextScores.CreateWaves(_scoreSize, _scoreData.ScoreCharList);
+        _scoreCircle = GetComponent<ScoreCircle>();
         for (int i =0; i < _scoreSize; i++)
         {
             _totalScore += _scoreData.ScoreList[i];
         }
-
+        _scoreCircle.Initialize(_maxScore,_totalScore);
         if(_totalScore >= _sRankValue)
         {
             _totalScoreShowText.text = "S";
@@ -85,8 +90,6 @@ public class GetAndDisplayScores : MonoBehaviour
         }
 
         _hitsTakenText.text = _scoreData.DamageTakenCount.ToString();
-
-        //_maxComboText.text = _scoreData.MaxCombo.ToString();
 
         Destroy(scoreObject);
     }

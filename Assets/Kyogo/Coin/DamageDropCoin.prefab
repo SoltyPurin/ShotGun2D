@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4912953288595670930}
   - component: {fileID: 8858662160541075378}
   - component: {fileID: 8548332341323146792}
+  - component: {fileID: 11939674410112590}
   m_Layer: 0
   m_Name: DamageDropCoin
   m_TagString: Untagged
@@ -116,6 +117,21 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 2617686455376860529}
   _destroyTime: 8
   _blinkingStartTime: 5
+--- !u!114 &11939674410112590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2331047327620445287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5483438e286363b498da5abd7e0edf42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _coinMoveSpeed: 2
+  _chaseRange: 6
+  _isActive: 0
 --- !u!1 &5356512922499773872
 GameObject:
   m_ObjectHideFlags: 0

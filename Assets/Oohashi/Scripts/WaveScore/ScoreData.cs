@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ScoreData : MonoBehaviour
 {
@@ -52,20 +53,38 @@ public class ScoreData : MonoBehaviour
 
     private void Awake()
     {
-        if(_scoreData == null)
+        if (_scoreData != null && _scoreData != this)
         {
-            _scoreData = new ScoreData();
-            DontDestroyOnLoad(this);
+            Destroy(gameObject);
+            return;
         }
-        else
-        {
-            Destroy(this.gameObject);
-        }
+
+        _scoreData = this;
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        //if(_scoreData == null)
+        //{
+        //    _scoreData = new ScoreData();
+        //    SceneManager.sceneLoaded += OnSceneLoaded;
+        //    DontDestroyOnLoad(this);
+        //}
+        //else
+        //{
+        //    Destroy(this.gameObject);
+        //}
     }
     private void Start()
     {
         _scoreList = new int[_waveManager.WaveList.Count];
         _scoreCharList = new string[_waveManager.WaveList.Count];
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if(scene.name == "TutorialScene" && gameObject != null)
+        {
+            Destroy(this.gameObject);
+        }
     }
 
     public void SaveMaxCombo(int maxCombo)

@@ -40,7 +40,8 @@ public class FallToCliff : MonoBehaviour
             if (damageKnockBack != null && damageKnockBack.gameObject.activeInHierarchy)
             {
                 entityFall.Fall();
-                damageKnockBack.StartCoroutine("DamagePerformance");
+                //StartCoroutine(damageKnockBack.StartCoroutine(DamagePerformance());
+                //damageKnockBack.StartCoroutine("");
             }
         }
         else

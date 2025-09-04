@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GetScoreManager : MonoBehaviour
 {
     [SerializeField, Header("Žæ“¾Œn")]
     private ScoreManager _scoreManager = default;
+
+    private GetScoreManager _this = default;
 
     private int _minuteScore = 0;
 
@@ -20,8 +23,37 @@ public class GetScoreManager : MonoBehaviour
 
     private void Awake()
     {
-        DontDestroyOnLoad(this);
+        if (_this != null && _this != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _this = this;
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+
+        //if(_this == null)
+        //{
+        //    _this = new GetScoreManager();
+        //    SceneManager.sceneLoaded += OnSceneLoaded;
+        //    DontDestroyOnLoad(this);
+        //}
+        //else
+        //{
+        //    Destroy(this.gameObject);
+        //}
     }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "TutorialScene" && gameObject != null)
+        {
+            Destroy(this.gameObject);
+        }
+
+    }
+
 
     private void Start()
     {

@@ -157,7 +157,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         }
     }
-    
+
     /// <summary>
     /// ダメージ演出のコルーチン
     /// </summary>
@@ -165,59 +165,59 @@ public class PlayerDamageKnockBack : MonoBehaviour
     public IEnumerator DamagePerformance()
     {
 
-            Debug.Log("ダメージパフォーマンス");
-            //金を落とす音とダメージ音を再生
-            _seManager.PlayMoneyDropSound();
-            _seManager.PlayEnemyDamageSound();
-            _soulMeter.ResetMeter();
-            //ダメージのビネットを再生
-            _damageVignette.Damage();
-            //hpのスプライトを減らす
-            _hpSprite.ReduceHP();
-            //被弾回数をプラス
-            _damageCount++;
-            if (_scoreData != null)
-            {
-                _scoreData.TakeDamageCountPlus();
-            }
-            int ultSoul = _soulKeep.VStock;
-            int soul = _soulKeep.UseFullSoul;
+        Debug.Log("ダメージパフォーマンス");
 
-            int dropCoinCount = 0;
+        // 金を落とす音とダメージ音を再生
+        _seManager.PlayMoneyDropSound();
+        _seManager.PlayEnemyDamageSound();
 
-            if (ultSoul >= 1)
-            {
-                if (soul >= 1)
-                {
-                    dropCoinCount = soul;
-                }
-                else
-                {
-                    dropCoinCount = 10;
-                }
-            }
-            else
-            {
-                if (soul >= 1)
-                {
-                    dropCoinCount = soul;
-                }
-            }
+        _soulMeter.ResetMeter();
+        _damageVignette.Damage();
+        _hpSprite.ReduceHP();
+        _damageCount++;
+        Debug.Log(_damageCount);
 
-            for (int i = 0; i < dropCoinCount; i++)
-            {
-                GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
-                coin.GetComponent<BoxCollider2D>().enabled = false;
-                MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
-                if (moveCoin != null)
-                {
-                    moveCoin.MoveStart();
-                }
-            }
+        if (_scoreData != null)
+        {
+            _scoreData.TakeDamageCountPlus();
+        }
 
-            yield return new WaitForSecondsRealtime(_invincibleTime);
-            //無敵解除
-            _isInvincible = false;
+        // コインの情報取得
+        int soul = _soulKeep.UseFullSoul;
+        int stock = _soulKeep.VStock;
+
+        int dropCoinCount = 0;
+
+        if (soul == 0 && stock > 0)
+        {
+            // ストックペナルティとして10個ドロップ
+            dropCoinCount = 10;
+        }
+        else
+        {
+            // 通常ドロップ
+            dropCoinCount = soul;
+
+
+        }
+        // コインをドロップ
+        for (int i = 0; i < dropCoinCount; i++)
+        {
+            GameObject coin = Instantiate(_dropCoinObject, transform.position, Quaternion.identity);
+            coin.GetComponent<BoxCollider2D>().enabled = false;
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if (moveCoin != null)
+            {
+                moveCoin.MoveStart();
+            }
+        }
+        // コインを減らす
+        _soulKeep.ReduceCoin();
+
+        yield return new WaitForSecondsRealtime(_invincibleTime);
+        //無敵解除
+        _isInvincible = false;
+
 
     }
     /// <summary>

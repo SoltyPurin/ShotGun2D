@@ -20,10 +20,14 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("スコアデータ")]
     private ScoreData _scoreData = default;
 
-    [SerializeField,Header("コンボのS判定を出すときに乗算する数字")]
-    private float _comboSMultiplier = 0.7f;
-    [SerializeField, Header("コンボのA判定を出すときに乗算する数字")]
-    private float _comboAMultiplier = 0.4f;
+    [SerializeField, Header("ボスを倒すのに想定される時間")]
+    private float _bossExpectedTime = 50;
+
+    [SerializeField, Header("想定時間の何割以内にクリアすればSランクか")]
+    private float _timeSRankRatio = 0.3f;
+
+    [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
+    private float _timeARankRatio = 0.6f;
 
     //そのウェーブの被弾回数の基準
     private float _baseRankDamage = 0;
@@ -58,13 +62,22 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     private int _damageRank = 0;
 
 
-    public void EnemyCount(int count,int difficulty)
+    public void EnemyCount(int count,int difficulty, Wave.WaveType type)
     {
-        _baseTime = count * _expectedClearTime * difficulty;
-        
-        _sRankTime = _baseTime * 0.3f;
+        switch (type)
+        {
+            case Wave.WaveType.Normal:
+                _baseTime = count * _expectedClearTime * difficulty;
+                break;
 
-        _aRankTime = _baseTime * 0.6f;
+            case Wave.WaveType.Boss:
+                _baseTime = count *_bossExpectedTime * difficulty;
+                break;
+        }
+        
+        _sRankTime = _baseTime * _timeSRankRatio;
+
+        _aRankTime = _baseTime * _timeARankRatio;
 
         _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
 
@@ -124,21 +137,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _comboValue = _comboCounter.DeathCounter;
 
-        //float sThreshold = _enemyCount * _comboSMultiplier;
-        //float aThreshold = _enemyCount * _comboAMultiplier;
-
-        //if (_comboValue >= sThreshold)
-        //{
-        //    _comboRank = SRANK;
-        //}
-        //else if (_comboValue >= aThreshold)
-        //{
-        //    _comboRank = ARANK;
-        //}
-        //else
-        //{
-        //    _comboRank = BRANK;
-        //}
             _playerDamage.ResetDamageCount();
 
         _scoreData.SetScore(_timeRank, _damageRank);
