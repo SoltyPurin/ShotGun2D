@@ -35,10 +35,6 @@ public class BossJumpAtack : BossColliderTriggerSW
         _seManagement = GameObject.FindGameObjectWithTag("SEManager");
         _seManager = _seManagement.GetComponent<SEManager>();
     }
-    public void JumpAtackToPlayer()
-    {
-        _bossCollider.isTrigger = true;
-    }
 
     public void JumpLand()//’…’n‚Ì“–‚½‚è”»’è”­¶
     {
@@ -82,6 +78,7 @@ public class BossJumpAtack : BossColliderTriggerSW
     public void AimStart()
     {
         _stateManagement._aimFall = false;
+        _bossCollider.isTrigger = true;
     }
     public void AimEnd()
     {
