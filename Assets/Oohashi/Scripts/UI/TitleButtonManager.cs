@@ -30,11 +30,6 @@ public class TitleButtonManager : MonoBehaviour
     [SerializeField, Header("ƒ^ƒCƒ€ƒ‰ƒCƒ“")]
     private PlayableDirector _playableDirector = default;
 
-    private void Start()
-    {
-        Time.timeScale = 1;
-    }
-
     public void GameStart()
     {
         _moveScene.LoadHonpen();

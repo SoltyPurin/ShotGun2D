@@ -11,24 +11,17 @@ public class ChargeAnimation : MonoBehaviour
     //チャージが最大かどうかのフラグ
     private bool _isChargeMax = false;
     //現在チャージしてるかどうかのフラグ
-    private bool _isCharging = false;
-
-    private bool _canPlayinganimation = default;
+    private bool _isCharging = false;   
     private void Update()
     {
         //射撃ボタンを押していてチャージ時間が減算中でなくウルトを撃ってる状態でもなく現在チャージ中でなければtrue
-        _canPlayinganimation = _inputPlayerShot.IsPushShotButton && !_inputPlayerShot.IsDecCharge && !_inputPlayerShot.HasShotUltimate && !_isCharging;
-    }
-
-    private void FixedUpdate()
-    {
-        if (_canPlayinganimation)
+        bool canPlayinganimation = _inputPlayerShot.IsPushShotButton && !_inputPlayerShot.IsDecCharge && !_inputPlayerShot.HasShotUltimate && !_isCharging;
+        if (canPlayinganimation)
         {
             _animator.SetTrigger("Charge");
             _isCharging = true;
             //射撃ボタンを離したら処理
-        }
-        else if (!_inputPlayerShot.IsPushShotButton)
+        }else if(!_inputPlayerShot.IsPushShotButton)
         {
             _animator.SetTrigger("Wait");
             _isCharging = false;
@@ -40,12 +33,11 @@ public class ChargeAnimation : MonoBehaviour
         {
             _chargeTime += Time.deltaTime;
             //一回しか最大チャージの音がならないようにする
-            if (_chargeTime >= 2 && !_isChargeMax)
+            if(_chargeTime >= 2 && !_isChargeMax)
             {
                 _animator.SetTrigger("MAX");
                 _isChargeMax = true;
             }
         }
-
     }
 }

@@ -16,8 +16,6 @@ public class BossAttackFunction : MonoBehaviour
     private BossMachPunch _machPunch = default;
     [SerializeField, Header("ToBeStunを取得")]
     private ToBeStun _beStun = default;
-    [SerializeField, Header("Bossのコライダー取得")]
-    private Collider2D _bossCollider = default;
 
     /// <summary>
     /// 近接攻撃全体を終了させるメソッド

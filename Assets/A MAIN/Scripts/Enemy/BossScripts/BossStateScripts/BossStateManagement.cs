@@ -186,7 +186,6 @@ public class BossStateManagement : EnemyMove
                     _jumpAtack.MoveToJumpAtackPosition();
                 if (!_hasTriggeredFall)
                 {
-                    _jumpAtack.JumpAtackToPlayer();
                     _hasTriggeredFall = true;
                 }
 
