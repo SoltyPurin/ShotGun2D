@@ -52,6 +52,8 @@ public class RealTimeScoreCircle : MonoBehaviour
         _aRankTime = aRankRatio - sRankRatio;
         _decSpeed = _sRankTime;
         _baseDamage = baseDamageCount;
+        _initDamageRank = 0;
+        _initTimeRank = 3;
         _rankState = RankState.S;
         CancelTimer();
         StartTimer();
@@ -60,25 +62,23 @@ public class RealTimeScoreCircle : MonoBehaviour
     public void TakeDamage()
     {
 
-        float initRank = _initDamageRank;
-
         if (_playerDamage.DamageCount <= _baseDamage)
         {
             if (_playerDamage.DamageCount == _baseDamage)
             {
-                initRank = 2;
+                _initDamageRank = 2;
             }
             else
             {
-                initRank = 3;
+                _initDamageRank = 3;
             }
         }
         else
         {
-            initRank = 1;
+            _initDamageRank = 1;
         }
 
-        UpdateRankByScore((int)_initTimeRank, (int)initRank);
+        UpdateRankByScore((int)_initTimeRank, (int)_initDamageRank);
 
     }
 
