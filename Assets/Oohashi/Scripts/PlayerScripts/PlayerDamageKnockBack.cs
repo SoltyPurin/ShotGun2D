@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerDamageKnockBack : MonoBehaviour
 {
+    #region 変数
     private Vector2 _contactNormal = default;
 
     [Header("吹き飛ぶ力")]
@@ -56,6 +57,18 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private float _originForce = default;//吹き飛ぶ力を保存する
 
     private bool _isKnockBacking = false; //ノックバック中かを確認する
+                                          //HPのスプライト
+    private HPSprite _hpSprite = default;
+    //効果音のスクリプト
+    private SEManager _seManager = default;
+    //前のステートを保存
+    private PlayerState _oldState = default;
+
+    [SerializeField,Header("リアルタイムでスコアを表示するスクリプト")]
+    private RealTimeScoreCircle _scoreCircle = default;
+    #endregion
+
+    #region 定数
 
     private readonly string ENEMYBULLETTAGNAME = "EnemyBullet";//敵のタグの名前
     private readonly string FALLHOLETAGNAME = "Hole"; //落とし穴のタグ
@@ -67,13 +80,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private readonly string HPSPRITETAGNAME = "HPSprite"; //HPのスプライト管理するタグの名前
     private readonly string SCOREDATA = "WaveScore";
     private readonly string WALL_TAG_NAME = "Wall";
+    #endregion
 
-    //HPのスプライト
-    private HPSprite _hpSprite = default;
-    //効果音のスクリプト
-    private SEManager _seManager = default;
-    //前のステートを保存
-    private PlayerState _oldState = default;
 
     private void Start()
     {
@@ -164,7 +172,10 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <returns>無敵時間待ってから無敵解除</returns>
     public IEnumerator DamagePerformance()
     {
-
+        if(_scoreCircle != null)
+        {
+            _scoreCircle.TakeDamage();
+        }
         Debug.Log("ダメージパフォーマンス");
 
         // 金を落とす音とダメージ音を再生

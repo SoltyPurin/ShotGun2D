@@ -341,6 +341,7 @@ MonoBehaviour:
   _progressRing: {fileID: 754355793}
   _finishDelay: 1
   _rankText: {fileID: 1447026157}
+  _playerDamage: {fileID: 6469740776292521852}
   _rankGage: 1
 --- !u!1 &434467601
 GameObject:
@@ -1972,6 +1973,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6555882949220148911, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_SceneBindings.Array.size
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 6555882949220148911, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_SceneBindings.Array.data[12].key
+      value: 
+      objectReference: {fileID: 6498344435339277661, guid: dbda143e14eaacf4282c16729e4c2d84, type: 2}
     - target: {fileID: 6590049418405925301, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2117,7 +2126,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1943446614634347671, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7361557712577755416, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       insertIndex: -1
@@ -4090,6 +4100,10 @@ PrefabInstance:
       propertyPath: _soulMeter
       value: 
       objectReference: {fileID: 2117429482}
+    - target: {fileID: 3434075954694551364, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+      propertyPath: _scoreCircle
+      value: 
+      objectReference: {fileID: 432753344}
     - target: {fileID: 3434075954694551364, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: _damageVignette
       value: 

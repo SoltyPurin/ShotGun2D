@@ -79,9 +79,9 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _aRankTime = _baseTime * _timeARankRatio;
 
-        _realTimeCircle.SetValue(_sRankTime, _aRankTime);
-
         _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
+
+        _realTimeCircle.SetValue(_sRankTime, _aRankTime,_baseRankDamage);
 
         StartCoroutine(TimerFlagStart());
     }
