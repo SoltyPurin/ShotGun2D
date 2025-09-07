@@ -22,8 +22,6 @@ public class PlayerAiming : MonoBehaviour
     //前見てた方向を保存
     private Vector3 _prevDirection = default;
 
-    private PlayerStateManager _state;
-
 
     private void Awake()
     {
@@ -36,25 +34,20 @@ public class PlayerAiming : MonoBehaviour
         //2つの変数に最初の方向を設定
         _direction = Vector3.right; 
         _prevDirection = Vector3.right;
-        _state = GetComponent<PlayerStateManager>();
     }
 
 
 
     private void Update()
     {
-        if(_state.PlayerState == PlayerState.Movie)
-        {
-            return;
-        }
         if (!_inputShot.IsAlive)
         {
             return;
         }
-        InputAiming(); //エイムのメソッド呼び出し
+        Aiming(); //エイムのメソッド呼び出し
     }
 
-    private void InputAiming()
+    private void Aiming()
     {
         if(_gamePad == null)
         {
@@ -63,10 +56,6 @@ public class PlayerAiming : MonoBehaviour
         //右スティックの値を代入
         _rightStickInput = _gamePad.rightStick.ReadValue();
         //右スティックの入力値がゼロチェック値よりでかければ実行
-    }
-
-    private void FixedUpdate()
-    {
         if (_rightStickInput.sqrMagnitude > 0.04f) // ゼロチェック（小さい揺れ無視）
         {
             //右スティックのベクトルを角度に変換する
@@ -76,7 +65,7 @@ public class PlayerAiming : MonoBehaviour
             //Lerpで線形補正を行い滑らかに回転させる
             _playerObject.transform.rotation = Quaternion.Lerp(_playerObject.transform.rotation, targetRotation, 0.2f);
             //方向変数に右スティックの入力値を正規化して代入
-            _direction = new Vector3(_rightStickInput.x, _rightStickInput.y, 0).normalized;
+            _direction = new Vector3(_rightStickInput.x, _rightStickInput.y,0).normalized;
             //前の見てる方向に現在の見てる方向を代入するs
             _prevDirection = _direction;
             //射撃方向の設定
@@ -87,6 +76,5 @@ public class PlayerAiming : MonoBehaviour
             //なにも入力してないときは前回の方向を設定
             _shape.NotShootTimeDirection = _prevDirection;
         }
-
     }
 }

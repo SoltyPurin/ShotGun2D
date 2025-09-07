@@ -51,12 +51,8 @@ public class MoveCoin : MonoBehaviour
 
     private bool _canMove = false;
 
-    private SoulGraduallyMoveToPlayer _soulCollectRange = default;
-
     public void MoveStart()
     {
-        _soulCollectRange = GetComponent<SoulGraduallyMoveToPlayer>();
-
         _xDirection = Random.Range(_moveMinusLimit, _movePlusLimit);
         _yDirection = Random.Range(_moveMinusLimit, _movePlusLimit);
 
@@ -75,7 +71,6 @@ public class MoveCoin : MonoBehaviour
         yield return new WaitForSeconds(_colliderActiveTime);
         BoxCollider2D boxCollider2D = GetComponent<BoxCollider2D>();
         boxCollider2D.enabled = true;
-        _soulCollectRange.EnableCollider();
     }
 
     private void FixedUpdate()

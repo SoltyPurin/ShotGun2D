@@ -126,7 +126,7 @@ public class Wave : MonoBehaviour
         //スコアカウンター内に敵数と難易度を送信
         if (_counter != null)
         {
-            _counter.EnemyCount(_objList.Count, (int)_difficulty,_waveType);
+            _counter.EnemyCount(_objList.Count, (int)_difficulty);
         }
 
         //自動スタートが有効ならウェーブの状態を変更しスタート可能に

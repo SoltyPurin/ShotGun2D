@@ -12,9 +12,6 @@ public class SoulKeep : MonoBehaviour
     [SerializeField,Header("ソウルのメーターを表示するスクリプト")]
     private SoulMeter _soulMeter = default;
 
-    [SerializeField,Header("プラスカウントを表示するスクリプト")]
-    private SoulCountUI _soulCountUI = default;
-
     [SerializeField, Header("プレイヤーアニメ管理")]
     private PlayerAnimation _playerAnimation = default;
 
@@ -94,7 +91,6 @@ public class SoulKeep : MonoBehaviour
             _seScript.PlayGetSoulSE();
             _soulMeter.AddMeter(_initPossesionSoul);
             _playerAnimation.SoulGet();
-            _soulCountUI.SoulPlus();
         }
     }
 

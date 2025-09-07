@@ -22,7 +22,7 @@ public class GameStarter : MonoBehaviour
     private void Start()
     {
         //ゲーム開始時プレイヤーを動かなくし、UIを非表示にする。
-        _playerStateManager.MovieState();
+        _playerStateManager.KnockBackingState();
         _canvas.SetActive(false);
 
     }
