@@ -10,6 +10,11 @@ public class PlayerRespawn : MonoBehaviour
     //現在のリスポーンポイントのインデックス
     private int _currentRespawnIndex = 0; 
 
+    public int RespawnIndex
+    {
+        get { return _currentRespawnIndex; }
+    }
+
     [SerializeField, Header("プレイヤーのオブジェクト")]
     private GameObject _playerObject = default;
 

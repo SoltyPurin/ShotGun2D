@@ -40,8 +40,12 @@ public class BossHP : EnemyTakeDamage
     private readonly string PLAYERTAGNAME = "Player";
 
     private PlayBossDeadExplosion _deathExplosion = default;
+    private GameObject _bossHPGage = default;
+    private BossHPGageAnimeCon _hPGageAnimeCon = default;
     internal bool _secondForm = false;
     internal bool _isInvincible = true;
+    private bool _isAnimeGot = false;
+
 
 
     #endregion
@@ -64,6 +68,19 @@ public class BossHP : EnemyTakeDamage
         {
             _secondForm = true;
         }
+
+        if (!_isAnimeGot)
+        {
+            _bossHPGage = GameObject.FindGameObjectWithTag("BossHPGageUI");
+            _hPGageAnimeCon = _bossHPGage.GetComponent<BossHPGageAnimeCon>();
+            _isAnimeGot = true;
+        }
+        else
+        {
+            return;
+        }
+
+        
     }
 
     public override void SetMirrorDamage(float chargeTime)
@@ -84,13 +101,14 @@ public class BossHP : EnemyTakeDamage
         //_bossAnimator.SetTrigger("IsHit");
         if (!_isInvincible)
         {
+            _hPGageAnimeCon.HitGageAnime();
             if (state == PlayerState.Ultimate)
             {
                 float damage = _ultMultiplier;
                 _enemyHP = (_enemyHP - (int)damage);
                 if (_enemyHP <= 0)
                 {
-                    _stateManagement.enabled = false;
+                    DeactivateBoss();
                     _collider.isTrigger = true;
                     _deathEffects.SetActive(true);
                     _shadow.SetActive(false);
@@ -104,7 +122,7 @@ public class BossHP : EnemyTakeDamage
                 _enemyHP = (_enemyHP - (int)damage);
                 if (_enemyHP <= 0)
                 {
-                    _stateManagement.enabled = false;
+                    DeactivateBoss();
                     _collider.isTrigger = true;
                     _deathEffects.SetActive(true);
                     _shadow.SetActive(false);
@@ -140,7 +158,7 @@ public class BossHP : EnemyTakeDamage
         _enemyHP = (_enemyHP - (int)damage);
         if (_enemyHP <= 0)
         {
-            _stateManagement.enabled = false;
+            DeactivateBoss();
             _collider.isTrigger = true;
             _deathEffects.SetActive(true);
             _shadow.SetActive(false);
@@ -181,4 +199,8 @@ public class BossHP : EnemyTakeDamage
 
     }
 
+    private void DeactivateBoss()
+    {
+        _stateManagement.enabled = false;
+    }
 }

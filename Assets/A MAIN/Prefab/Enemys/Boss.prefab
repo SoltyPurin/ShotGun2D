@@ -31,7 +31,6 @@ GameObject:
   - component: {fileID: 8819204074285814828}
   - component: {fileID: 8104424340517015094}
   - component: {fileID: 1541806618305281365}
-  - component: {fileID: 4375276882080934226}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Boss
@@ -124,6 +123,7 @@ MonoBehaviour:
   _stoneDamage: 700
   _deathEffects: {fileID: 2659106410418881826}
   _shadow: {fileID: 1895828143457320218}
+  _hitFlash: {fileID: 4831732766042087874}
   _stateManagement: {fileID: 1443986990884562278}
   _bossAnimator: {fileID: 2752926525503953099}
 --- !u!114 &1673868314979653122
@@ -179,6 +179,8 @@ MonoBehaviour:
   _dustSprite: {fileID: 3851265787074635639, guid: 6a661d6518f735f429b340b317005d6d, type: 3}
   _stateManagement: {fileID: 1443986990884562278}
   _agent: {fileID: 642626608985822722}
+  _punchSpeed: 70
+  _attenuationRate: 0.95
 --- !u!114 &3755758624251659298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,19 +461,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4375276882080934226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 896013826991222920}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cfabf312e8c63b4cba6e4126870a2d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _a: {fileID: 0}
 --- !u!1 &1895828143457320218
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,8 +611,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.0000002, y: -2.6885204}
-  m_Size: {x: 9.445669, y: 14.739939}
+  m_Offset: {x: 1.4803196, y: -1.2290676}
+  m_Size: {x: 5.150609, y: 11.821016}
   m_Direction: 0
 --- !u!1 &2659106410418881826
 GameObject:
@@ -1065,6 +1054,7 @@ GameObject:
   - component: {fileID: 3371607090533896664}
   - component: {fileID: 205394124563913785}
   - component: {fileID: 7606108870998117993}
+  - component: {fileID: 4831732766042087874}
   m_Layer: 6
   m_Name: Sprite
   m_TagString: BossSprite
@@ -1181,7 +1171,6 @@ MonoBehaviour:
   _specialMove: {fileID: 3755758624251659298}
   _machPunch: {fileID: 6312797784455878236}
   _beStun: {fileID: 0}
-  _bossCollider: {fileID: 8819204074285814828}
 --- !u!114 &205394124563913785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1241,6 +1230,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stateManagement: {fileID: 1443986990884562278}
   _bossHP: {fileID: 5664278761013691538}
+--- !u!114 &4831732766042087874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5419467288907341210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b739679bf7042004aa72d399f58312e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sr: {fileID: 9041773520295559204}
+  flashAmountOnHit: 1
+  flashDuration: 0.05
 --- !u!1 &5799600748158442091
 GameObject:
   m_ObjectHideFlags: 0
@@ -1307,8 +1311,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -1, y: 0}
-  m_Size: {x: 9.553083, y: 14.388196}
+  m_Offset: {x: -0.15844962, y: 0}
+  m_Size: {x: 7.8699546, y: 13.733663}
   m_Direction: 0
 --- !u!1001 &287346533195186406
 PrefabInstance:
