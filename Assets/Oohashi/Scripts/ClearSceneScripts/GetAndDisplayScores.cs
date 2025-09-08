@@ -45,7 +45,7 @@ public class GetAndDisplayScores : MonoBehaviour
     [SerializeField, Header("タイトルに戻るボタン")]
     private Button _titleButton = default;
 
-    private int _maxPoint = 6;
+    private int _maxPoint = 3;
     private ScoreData _scoreData = default;
     private ScoreCircle _scoreCircle = default;
     private readonly string SCOREDATA = "WaveScore";

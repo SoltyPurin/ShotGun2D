@@ -22,7 +22,6 @@ public class FloorOasis : MonoBehaviour
         _floorObjectList = new GameObject[_floorSpawnValue];
         for(int i = 0; i<_floorSpawnValue; i++)
         {
-            Debug.Log(_floorSpawnPos[i]);
             _floorObjectList[i]= Instantiate(_soulFloorObject, _floorSpawnPos[i], Quaternion.identity);
             _floorObjectList[i].SetActive(false);
         }
