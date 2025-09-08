@@ -32,6 +32,12 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
     private float _timeARankRatio = 0.6f;
 
+    [SerializeField, Header("一回の被弾で減らす最低値")]
+    private float _oneDamageDecExTime = 3;
+
+    //一回の被弾でタイムから減らす値
+    private float _damageDecValue = 0;
+
     //そのウェーブの被弾回数の基準
     private float _baseRankDamage = 0;
 
@@ -46,6 +52,10 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     //そのウェーブの現在の経過時間
     private float _initWaveTime = 0;
+    public float InitWaveTime
+    {
+        get { return _initWaveTime; }
+    }
 
     private bool _canCountTimer = false;
 
@@ -67,13 +77,15 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         switch (type)
         {
             case Wave.WaveType.Normal:
-                _baseTime = count * _expectedClearTime * difficulty;
+                _baseTime = count * _expectedClearTime;
                 break;
 
             case Wave.WaveType.Boss:
-                _baseTime = count *_bossExpectedTime * difficulty;
+                _baseTime = count *_bossExpectedTime;
                 break;
         }
+
+        _damageDecValue = _oneDamageDecExTime * difficulty;
         
         _sRankTime = _baseTime * _timeSRankRatio;
 
@@ -81,7 +93,7 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
 
-        _realTimeCircle.SetValue(_sRankTime, _aRankTime,_baseRankDamage);
+        _realTimeCircle.SetValue(_sRankTime, _aRankTime,difficulty,_damageDecValue);
 
         StartCoroutine(TimerFlagStart());
     }
@@ -94,12 +106,22 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     }
 
+    public void TakeDamage()
+    {
+        _initWaveTime += _damageDecValue;
+
+        _realTimeCircle.TakeDamage(_initWaveTime,_timeSRankRatio,_timeARankRatio);
+
+        //_realTimeCircle.AddPenaltyTime(_damageDecValue);
+    }
+
 
     private void FixedUpdate()
     {
         if (_canCountTimer)
         {
             _initWaveTime += Time.fixedDeltaTime;
+            Debug.Log("現在の時間" + _initWaveTime);
         }
     }
 

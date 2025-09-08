@@ -44,9 +44,9 @@ public class Wave : MonoBehaviour
     /// </summary>
     public enum Difficulty
     {
-        Easy = 3,
+        Easy = 1,
         Normal = 2,
-        Hard = 1
+        Hard = 3
     }
 
     /// <summary>

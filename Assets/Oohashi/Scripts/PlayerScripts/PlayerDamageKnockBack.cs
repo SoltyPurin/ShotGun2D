@@ -172,10 +172,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
     /// <returns>無敵時間待ってから無敵解除</returns>
     public IEnumerator DamagePerformance()
     {
-        if(_scoreCircle != null)
-        {
-            _scoreCircle.TakeDamage();
-        }
+        _damageCount++;
+        //if (_scoreCircle != null)
+        //{
+        //    _scoreCircle.TakeDamage();
+        //}
         Debug.Log("ダメージパフォーマンス");
 
         // 金を落とす音とダメージ音を再生
@@ -185,7 +186,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _soulMeter.ResetMeter();
         _damageVignette.Damage();
         _hpSprite.ReduceHP();
-        _damageCount++;
         Debug.Log(_damageCount);
 
         if (_scoreData != null)
