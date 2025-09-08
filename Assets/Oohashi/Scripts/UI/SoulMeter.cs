@@ -16,6 +16,9 @@ public class SoulMeter : MonoBehaviour
     [SerializeField, Header("ボトル前面の発光イメージ")]
     private GameObject _bottleFlash = default;
 
+    [SerializeField, Header("ボトルマックス時の発光イメージ")]
+    private GameObject _bottleMax = default;
+
     [SerializeField, Header("液体の発光イメージのアニメータ")]
     private Animator _soulFlashAnimator = default;
 
@@ -27,6 +30,9 @@ public class SoulMeter : MonoBehaviour
 
     [SerializeField,Header("ウルトが貯まった時の見た目")]
     private Sprite _assignSoulImage = default;
+
+    [SerializeField, Header("所持ソウル表示テキスト")]
+    private Text _soulCountText = default;
 
     [SerializeField,Header("Vstockのリスト")]
     private List<Image> _vstockList = new List<Image>();
@@ -58,6 +64,7 @@ public class SoulMeter : MonoBehaviour
         _maxCeil = _soulFirstPos;
         _upValue = (_soulFirstPos *-1) / SOUL_MAX_VALUE;
         _soulRect = _soulObject.GetComponent<RectTransform>();
+        _bottleMax.SetActive(false);
     }
 
     /// <summary>
@@ -69,6 +76,7 @@ public class SoulMeter : MonoBehaviour
         _maxCeil = _soulFirstPos+ count * _upValue;
         _soulFlashAnimator.SetTrigger("Flash");
         _getSoulEffect.SetTrigger("Get");
+        _soulCountText.text = count.ToString();
     }
 
     /// <summary>
@@ -85,7 +93,7 @@ public class SoulMeter : MonoBehaviour
         else
         {
             _maxCeil = _soulMaxPos;
-            _bottleFlash.SetActive(true);
+            _bottleMax.SetActive(true);
         }
         _initActiveVstockIndex++;
     }
@@ -108,7 +116,7 @@ public class SoulMeter : MonoBehaviour
             soulPos.y = _soulFirstPos;
             _soulRect.localPosition = soulPos;
             _maxCeil = _soulFirstPos;
-            _bottleFlash.SetActive(false);
+            _bottleMax.SetActive(false);
 
         }
     }
