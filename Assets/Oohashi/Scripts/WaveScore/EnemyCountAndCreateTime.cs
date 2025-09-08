@@ -27,10 +27,16 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     private float _bossExpectedTime = 50;
 
     [SerializeField, Header("想定時間の何割以内にクリアすればSランクか")]
-    private float _timeSRankRatio = 0.3f;
+    private float _bossTimeSRankRatio = 0.3f;
 
     [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
-    private float _timeARankRatio = 0.6f;
+    private float _bossTimeARankRatio = 0.6f;
+
+    [SerializeField, Header("ボス戦の時は何割以内にクリアすればSランクか")]
+    private float _timeSRankRatio = 0.6f;
+
+    [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
+    private float _timeARankRatio = 0.9f;
 
     [SerializeField, Header("一回の被弾で減らす最低値")]
     private float _oneDamageDecExTime = 3;
@@ -78,18 +84,19 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         {
             case Wave.WaveType.Normal:
                 _baseTime = count * _expectedClearTime;
+                _sRankTime = _baseTime * _timeSRankRatio;
+                _aRankTime = _baseTime * _timeARankRatio;
                 break;
 
             case Wave.WaveType.Boss:
                 _baseTime = count *_bossExpectedTime;
+                _sRankTime = _baseTime * _bossTimeSRankRatio;
+                _aRankTime = _baseTime * _bossTimeARankRatio;
                 break;
         }
 
         _damageDecValue = _oneDamageDecExTime * difficulty;
         
-        _sRankTime = _baseTime * _timeSRankRatio;
-
-        _aRankTime = _baseTime * _timeARankRatio;
 
         _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
 
