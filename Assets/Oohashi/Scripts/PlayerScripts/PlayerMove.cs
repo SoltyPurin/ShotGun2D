@@ -80,7 +80,9 @@ public class PlayerMove : MonoBehaviour
         bool isStateFall = _playerStateManger.PlayerState == PlayerState.Fall;
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
         bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;
-        if (isStateFall || isStateKnockBack ||isStateDamageKnockBack)
+        bool isStateMovie = _playerStateManger.PlayerState == PlayerState.Movie;
+        bool cantMoveState = isStateFall || isStateKnockBack || isStateDamageKnockBack || isStateMovie;
+        if (cantMoveState)
         {
             return ; //落下中は操作不可能にするため早期リターン
         }

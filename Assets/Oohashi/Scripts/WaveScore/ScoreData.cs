@@ -62,16 +62,6 @@ public class ScoreData : MonoBehaviour
         _scoreData = this;
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
-        //if(_scoreData == null)
-        //{
-        //    _scoreData = new ScoreData();
-        //    SceneManager.sceneLoaded += OnSceneLoaded;
-        //    DontDestroyOnLoad(this);
-        //}
-        //else
-        //{
-        //    Destroy(this.gameObject);
-        //}
     }
     private void Start()
     {

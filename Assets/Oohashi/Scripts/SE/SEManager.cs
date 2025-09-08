@@ -27,8 +27,6 @@ public class SEManager : MonoBehaviour
     private AudioClip _bombSE = default;//爆発音
     [SerializeField, Header("射撃音")]
     private AudioClip _enemyShotSE = default;//敵の射撃音
-    [SerializeField, Header("Bossの攻撃時SE")]
-    private AudioClip _bossJumpAttackSE = default;
     [SerializeField, Header("その他")]
     private AudioClip _dropSE = default;//敵の落下音
     [SerializeField]
@@ -118,11 +116,6 @@ public class SEManager : MonoBehaviour
     public void PlayEnemyShotSound()
     {
         _audioSource.PlayOneShot(_enemyShotSE);
-    }
-    //Bossの攻撃時SE--------------------------------------------------------------------------------
-    public void PlayJumpAttackSE()
-    {
-        _audioSource.PlayOneShot(_bossJumpAttackSE);
     }
     //その他--------------------------------------------------------------------------------
     public void PlayDropSound()
