@@ -59,19 +59,22 @@ public class RealTimeScoreCircle : MonoBehaviour
 
     public void TakeDamage(float time,float sRatio,float aRatio)
     {
-        switch (_rankState)
-        {
-            case RankState.S:
-                _progressRing.fillAmount -= _progressRing.fillAmount * sRatio;
-                break;
+        //float targetVal = 0;
+        //switch (_rankState)
+        //{
+        //    case RankState.S:
+        //        targetVal = 1 * sRatio;
+        //        break;
 
-            case RankState.A:
-                _progressRing.fillAmount -= _progressRing.fillAmount * aRatio;
-                break;
+        //    case RankState.A:
+        //        targetVal = 1 * aRatio;
+        //        break;
 
-            default:
-                break;
-        }
+        //    default:
+        //        break;
+        //}
+
+        //_progressRing.fillAmount -= targetVal;
     }
 
     //public void AddPenaltyTime(float penaltySeconds)
@@ -85,16 +88,33 @@ public class RealTimeScoreCircle : MonoBehaviour
     //    }
     //}
 
-    async Task Update()
+    private void FixedUpdate()
     {
-        if (progress)
-        {
-            _progressRing.fillAmount -= 1 / _decSpeed * Time.deltaTime;
-            if (0 >= _progressRing.fillAmount)
-            {
-                HandleRankTransition();
-            }
+        if (!progress) return;
 
+        float currentTime = _createTime.InitWaveTime;
+
+        switch (_rankState)
+        {
+            case RankState.S:
+                _progressRing.fillAmount = Mathf.Clamp01(1f - (currentTime / _sRankTime));
+                if (currentTime >= _sRankTime)
+                {
+                    HandleRankTransition();
+                }
+                break;
+
+            case RankState.A:
+                _progressRing.fillAmount = Mathf.Clamp01(1f - ((currentTime - _sRankTime) / _aRankTime));
+                if (currentTime >= _sRankTime + _aRankTime)
+                {
+                    HandleRankTransition();
+                }
+                break;
+
+            case RankState.B:
+                _progressRing.fillAmount = 0f;
+                break;
         }
     }
 
