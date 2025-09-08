@@ -57,7 +57,7 @@ public class SoulMeter : MonoBehaviour
 
     //ストックの透明度変更用変数
     private readonly Color _activeColor = new Color(1f, 1f, 1f, 1f);
-    private readonly Color _hideColor = new Color(1f, 1f, 1f, 0.5f);
+    private readonly Color _hideColor = new Color(1f, 1f, 1f, 0.2f);
 
     private void Start()
     {
@@ -76,7 +76,6 @@ public class SoulMeter : MonoBehaviour
         _maxCeil = _soulFirstPos+ count * _upValue;
         _soulFlashAnimator.SetTrigger("Flash");
         _getSoulEffect.SetTrigger("Get");
-        _soulCountText.text = count.ToString();
     }
 
     /// <summary>
@@ -131,6 +130,15 @@ public class SoulMeter : MonoBehaviour
         _soulRect.localPosition = soulPos;
         _maxCeil = _soulFirstPos;
 
+    }
+
+    /// <summary>
+    /// メーターのカウントテキストを設定するメソッド
+    /// </summary>
+    /// <param name="count">現在所持しているソウル数</param>
+    public void SetCount(int count)
+    {
+        _soulCountText.text = count.ToString();
     }
 
     private void Update()
