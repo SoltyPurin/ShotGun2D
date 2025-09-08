@@ -6,7 +6,8 @@ public enum PlayerState
     KnockBack,
     DamageKnockBack,
     Ultimate,
-    Fall
+    Fall,
+    Movie,
 }
 
 
@@ -58,5 +59,13 @@ public class PlayerStateManager : MonoBehaviour
     public void DamageKnockBackState()
     {
         _playerState = PlayerState.DamageKnockBack;
+    }
+
+    /// <summary>
+    /// ムービー再生中のステートに変更する
+    /// </summary>
+    public void MovieState()
+    {
+        _playerState = PlayerState.Movie;
     }
 }

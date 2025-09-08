@@ -22,11 +22,9 @@ public class BossHP : EnemyTakeDamage
     [SerializeField, Header("岩にぶつかった時のダメージ")]
     private int _stoneDamage = 700;
     [SerializeField]
-    private GameObject _deathEffects = default;
+    GameObject _deathEffects = default;
     [SerializeField]
-    private GameObject _shadow = default;
-    [SerializeField]
-    private HitFlash _hitFlash = default;
+    GameObject _shadow = default;
 
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
@@ -42,7 +40,7 @@ public class BossHP : EnemyTakeDamage
     private PlayBossDeadExplosion _deathExplosion = default;
     internal bool _secondForm = false;
     internal bool _isInvincible = true;
-
+    
 
     #endregion
 
@@ -80,7 +78,6 @@ public class BossHP : EnemyTakeDamage
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
         _damageAnimator.SetTrigger("Damage");
-        _hitFlash.DoFlash();
         //_bossAnimator.SetTrigger("IsHit");
         if (!_isInvincible)
         {

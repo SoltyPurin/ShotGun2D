@@ -12,26 +12,20 @@ public class BossMachPunch : MonoBehaviour
     private BossStateManagement _stateManagement = default;
     [SerializeField]
     private NavMesh2DAgent _agent = default;
-    [SerializeField, Header("パンチのスピード")]
-    private float _punchSpeed = 80;
-    [SerializeField,Header("パンチの減衰率")]
-    private float _attenuationRate = 0.95f;
 
     private float _previousSpeed = 0;
-    private float _previousPunchSpeed = 0;
+    private float _punchSpeed = 30;
     private bool _isTargeting = false;
     internal bool _lockRotate = false;
     private Vector3 _directionToPlayerNormalized = default;
     public void MachPunch()
     {
-
         Vector3 _directionToPlayer = _stateManagement.Player.transform.position - this.gameObject.transform.position;
         _directionToPlayerNormalized = _directionToPlayer.normalized;
         _isTargeting = true;
         _previousSpeed = _agent._moveSpeed;
-        _previousPunchSpeed = _punchSpeed;
-
         _punchArea.SetActive(true);
+
 
         Instantiate(_dustSprite);
         _agent._moveSpeed = _punchSpeed;
@@ -50,7 +44,6 @@ public class BossMachPunch : MonoBehaviour
     {
         if (_isTargeting)
         {
-            _punchSpeed *= _attenuationRate;
             transform.position += _directionToPlayerNormalized * _punchSpeed * Time.deltaTime;
         }
 
@@ -58,6 +51,5 @@ public class BossMachPunch : MonoBehaviour
     public void EndTargrting()
     {
         _isTargeting = false;
-        _punchSpeed = _previousPunchSpeed;
     }
 }
