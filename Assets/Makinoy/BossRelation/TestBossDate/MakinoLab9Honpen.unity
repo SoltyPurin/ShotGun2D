@@ -192,17 +192,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd6b0b59204481d4b801e484732330fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &73328188 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3586219630981363524, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
-  m_PrefabInstance: {fileID: 1560828028}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &121760770
 GameObject:
   m_ObjectHideFlags: 0
@@ -2025,17 +2014,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7818330625537861996, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
   m_PrefabInstance: {fileID: 6469740776292521825}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1913585057 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5910603575318700346, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
-  m_PrefabInstance: {fileID: 1560828028}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1932448913
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14899,6 +14877,18 @@ PrefabInstance:
       propertyPath: 'bgmPlayList.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: 99f848359abf9e646a1de9ad75d8b84f, type: 3}
+    - target: {fileID: 4362319612636830595, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+      propertyPath: 'bgmPlayList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f062fd7621e997749a5646a3049f6b03, type: 3}
+    - target: {fileID: 4362319612636830595, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+      propertyPath: 'bgmPlayList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: be3f0dd197131704884f7ced6ba7ddb0, type: 3}
+    - target: {fileID: 4386882408782973246, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
+      propertyPath: m_TagString
+      value: BGMCon
+      objectReference: {fileID: 0}
     - target: {fileID: 4646173039339646986, guid: 58d45137013cd184888c2c563174c5b0, type: 3}
       propertyPath: m_Name
       value: Managers
@@ -15383,7 +15373,7 @@ PrefabInstance:
     - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: '_itemText.Array.data[2]'
       value: 
-      objectReference: {fileID: 73328188}
+      objectReference: {fileID: 0}
     - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: '_scoreText.Array.data[0]'
       value: 
@@ -15395,7 +15385,7 @@ PrefabInstance:
     - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: '_scoreText.Array.data[2]'
       value: 
-      objectReference: {fileID: 1913585057}
+      objectReference: {fileID: 0}
     - target: {fileID: 7664692419977884460, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: m_Name
       value: WaveScorer

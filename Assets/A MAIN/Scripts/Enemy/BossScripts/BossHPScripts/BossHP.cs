@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEditor.Rendering.ShadowCascadeGUI;
 
 public class BossHP : EnemyTakeDamage
 {
@@ -45,6 +46,7 @@ public class BossHP : EnemyTakeDamage
     internal bool _secondForm = false;
     internal bool _isInvincible = true;
     private bool _isAnimeGot = false;
+    private bool canDieState = false;
 
 
 
@@ -64,7 +66,11 @@ public class BossHP : EnemyTakeDamage
 
     private void FixedUpdate()
     {
-        if (_halfFirstHP >= _enemyHP && !_secondForm)
+        bool isHPhalf = (_halfFirstHP >= _enemyHP);
+        bool isStopState = (_stateManagement._currentState == BossStateManagement.BossState.Stop);
+
+
+        if (isHPhalf && !_secondForm && isStopState)
         {
             _secondForm = true;
         }
@@ -80,7 +86,7 @@ public class BossHP : EnemyTakeDamage
             return;
         }
 
-        
+
     }
 
     public override void SetMirrorDamage(float chargeTime)
@@ -106,28 +112,50 @@ public class BossHP : EnemyTakeDamage
             {
                 float damage = _ultMultiplier;
                 _enemyHP = (_enemyHP - (int)damage);
-                if (_enemyHP <= 0)
+
+                if (_stateManagement._currentState != BossStateManagement.BossState.JumpAtack
+            && _stateManagement._currentState != BossStateManagement.BossState.Punch)
                 {
-                    DeactivateBoss();
-                    _collider.isTrigger = true;
-                    _deathEffects.SetActive(true);
-                    _shadow.SetActive(false);
-                    //StartCoroutine(DeathProtocol(chargeTime));
+                    canDieState = true;
                 }
+
+                if (_enemyHP <= 0 && canDieState)
+                {
+                    DeadBossProcess();
+                }
+                //if (_enemyHP <= 0)
+                //{
+                //    DeactivateBoss();
+                //    _collider.isTrigger = true;
+                //    _deathEffects.SetActive(true);
+                //    _shadow.SetActive(false);
+                //    //StartCoroutine(DeathProtocol(chargeTime));
+                //}
             }
             else
             {
                 float damage = chargeTime * _damageMultiplier;
                 damage = Mathf.Max(damage, _minDamage);
                 _enemyHP = (_enemyHP - (int)damage);
-                if (_enemyHP <= 0)
+
+                if (_stateManagement._currentState != BossStateManagement.BossState.JumpAtack
+            && _stateManagement._currentState != BossStateManagement.BossState.Punch)
                 {
-                    DeactivateBoss();
-                    _collider.isTrigger = true;
-                    _deathEffects.SetActive(true);
-                    _shadow.SetActive(false);
-                    //StartCoroutine(DeathProtocol(chargeTime));
+                    canDieState = true;
                 }
+
+                if (_enemyHP <= 0 && canDieState)
+                {
+                    DeadBossProcess();
+                }
+                //if (_enemyHP <= 0)
+                //{
+                //    DeactivateBoss();
+                //    _collider.isTrigger = true;
+                //    _deathEffects.SetActive(true);
+                //    _shadow.SetActive(false);
+                //    //StartCoroutine(DeathProtocol(chargeTime));
+                //}
             }
         }
 
@@ -156,14 +184,25 @@ public class BossHP : EnemyTakeDamage
     {
         float damage = _explosionMultiplier;
         _enemyHP = (_enemyHP - (int)damage);
-        if (_enemyHP <= 0)
+
+        if (_stateManagement._currentState != BossStateManagement.BossState.JumpAtack
+            && _stateManagement._currentState != BossStateManagement.BossState.Punch)
         {
-            DeactivateBoss();
-            _collider.isTrigger = true;
-            _deathEffects.SetActive(true);
-            _shadow.SetActive(false);
-            //StartCoroutine(DeathProtocol(1));
+            canDieState = true;
         }
+
+        if (_enemyHP <= 0 && canDieState)
+        {
+            DeadBossProcess();
+        }
+        //if (_enemyHP <= 0)
+        //{
+        //    DeactivateBoss();
+        //    _collider.isTrigger = true;
+        //    _deathEffects.SetActive(true);
+        //    _shadow.SetActive(false);
+        //    //StartCoroutine(DeathProtocol(1));
+        //}
 
     }
 
@@ -202,5 +241,14 @@ public class BossHP : EnemyTakeDamage
     private void DeactivateBoss()
     {
         _stateManagement.enabled = false;
+    }
+
+    private void DeadBossProcess()
+    {
+        DeactivateBoss();
+        _collider.isTrigger = true;
+        _deathEffects.SetActive(true);
+        _shadow.SetActive(false);
+        //StartCoroutine(DeathProtocol(chargeTime));
     }
 }
