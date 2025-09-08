@@ -52,7 +52,7 @@ public class RealTimeScoreCircle : MonoBehaviour
         _aRankTime = aRankRatio - sRankRatio;
         _decSpeed = _sRankTime;
         _baseDamage = baseDamageCount;
-        _initDamageRank = 0;
+        _initDamageRank = 3;
         _initTimeRank = 3;
         _rankState = RankState.S;
         CancelTimer();
