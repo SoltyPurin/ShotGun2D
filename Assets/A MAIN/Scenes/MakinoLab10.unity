@@ -847,6 +847,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cfb1fa8362d8db42a7d48ee3ef0f3e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &874984548 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3445264377001941828, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
+  m_PrefabInstance: {fileID: 1125572586}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &953352203 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7325623304349290715, guid: 200ed371ee316674db7e658cccc8646a, type: 3}
@@ -1043,8 +1048,16 @@ PrefabInstance:
       objectReference: {fileID: 1887665657}
     - target: {fileID: 8223858844256562551, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
       propertyPath: _respawnPoints.Array.size
-      value: 7
+      value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 8223858844256562551, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
+      propertyPath: '_respawnPoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1125572590}
+    - target: {fileID: 8223858844256562551, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
+      propertyPath: '_respawnPoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 874984548}
     - target: {fileID: 8223858844256562551, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
       propertyPath: '_respawnPoints.Array.data[2]'
       value: 
@@ -1060,11 +1073,11 @@ PrefabInstance:
     - target: {fileID: 8223858844256562551, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
       propertyPath: '_respawnPoints.Array.data[5]'
       value: 
-      objectReference: {fileID: 1125572590}
+      objectReference: {fileID: 874984548}
     - target: {fileID: 8223858844256562551, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
       propertyPath: '_respawnPoints.Array.data[6]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 874984548}
     - target: {fileID: 8223858844256562551, guid: f81a328744fc6d842b66c259f7088e02, type: 3}
       propertyPath: '_respawnPoints.Array.data[7]'
       value: 
@@ -1689,10 +1702,34 @@ PrefabInstance:
       propertyPath: _inputPlayerShot
       value: 
       objectReference: {fileID: 6469740776292521828}
+    - target: {fileID: 607134941925468367, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1011540413503994021, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 1908205093679361809, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4660804773501667815, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4660804773501667815, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4660804773501667815, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4660804773501667815, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 0c39d8c452b4afe41ab684843834fc97, type: 3}
     - target: {fileID: 4667078675862097337, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: m_Camera
       value: 
@@ -1797,6 +1834,38 @@ PrefabInstance:
       propertyPath: _waveTransition
       value: 
       objectReference: {fileID: 4594957696161856865}
+    - target: {fileID: 9120643305719180555, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9120643305719180555, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9120643305719180555, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9120643305719180555, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 0c39d8c452b4afe41ab684843834fc97, type: 3}
+    - target: {fileID: 9193327964975982583, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9193327964975982583, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9193327964975982583, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9193327964975982583, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 0c39d8c452b4afe41ab684843834fc97, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2927,6 +2996,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7773979187998431435, guid: d0437c38af9af3c409b8c1b4d761048c, type: 3}
       propertyPath: _minSize
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7773979187998431435, guid: d0437c38af9af3c409b8c1b4d761048c, type: 3}
+      propertyPath: _plusPos
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7773979187998431435, guid: d0437c38af9af3c409b8c1b4d761048c, type: 3}
+      propertyPath: _minusPos
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7773979187998431435, guid: d0437c38af9af3c409b8c1b4d761048c, type: 3}
+      propertyPath: _bossFollowSpeed
       value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []

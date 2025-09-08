@@ -8,7 +8,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
     [SerializeField] private GameObject _player = default;
     private GameObject _boss = default;
     [SerializeField] private float _followSpeed = 2;
-    [SerializeField] private float _bossFollowSpeed = 2;
+    [SerializeField] private float _bossFollowSpeed = 20.0f;
     [SerializeField] private float _zoomFactor = 0.5f;
     [SerializeField] private float _maxSize = 20.0f;
     [SerializeField] private float _minSize = 10.0f;
@@ -18,7 +18,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
     private Camera _camera;
     internal bool _isBossWave = false;
     internal bool _isEnd = false;
-    private bool _hasChange = false;
+    internal bool _isMovie = false;
     #endregion
     private void Start()
     {
@@ -27,15 +27,14 @@ public class FollowingCameraToBurrel : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if(_playerState.PlayerState == PlayerState.Movie)
+        if (_playerState.PlayerState == PlayerState.Movie)
         {
             Debug.Log("ÉJÉÅÉâÇÕÉtÉäÅ[");
             return;
         }
-        
-        if (_isBossWave)
-        {
 
+        if (_isMovie)
+        {
             if (_boss == null)
             {
                 _boss = GameObject.FindGameObjectWithTag("BossSprite");
@@ -44,10 +43,40 @@ public class FollowingCameraToBurrel : MonoBehaviour
                     return;
                 }
             }
+
+            Vector3 targetPosition = _boss.transform.position;
+            targetPosition.z = transform.position.z;
+
+            transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
+
+
+            //if (_hasChange)
+            //{
+            //    Vector3 targetPosition = _boss.transform.position;
+            //    targetPosition.z = transform.position.z;
+            //    //transform.position = targetPosition;
+
+
+            //    transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
+            //    _hasChange = false;
+            //}
+
+        }
+        else if (_isBossWave && !_isMovie)
+        {
+
+            //if (_boss == null)
+            //{
+            //    _boss = GameObject.FindGameObjectWithTag("BossSprite");
+            //    if (_boss == null)
+            //    {
+            //        return;
+            //    }
+            //}
             Vector3 targetPosition = (_player.transform.position + _boss.transform.position) / 2f;
             targetPosition.z = transform.position.z;
 
-            transform.position = Vector3.Lerp(transform.position, targetPosition, _followSpeed * Time.fixedDeltaTime);
+            transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
             float distance = Vector3.Distance(_player.transform.position, _boss.transform.position);
             float targetSize = Mathf.Clamp(distance * _zoomFactor, _minSize, _maxSize);
             _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, targetSize, Time.deltaTime * _zoomSpeed);
@@ -57,7 +86,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
             Vector3 targetPosition = _burrel.transform.position;
             targetPosition.z = transform.position.z;
 
-            transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
+            transform.position = Vector3.Lerp(transform.position, targetPosition, _followSpeed * Time.fixedDeltaTime);
         }
     }
 }
