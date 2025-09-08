@@ -341,7 +341,7 @@ MonoBehaviour:
   _progressRing: {fileID: 754355793}
   _finishDelay: 1
   _rankText: {fileID: 1447026157}
-  _playerDamage: {fileID: 6469740776292521852}
+  _createTime: {fileID: 1289796173}
   _rankGage: 1
 --- !u!1 &434467601
 GameObject:
@@ -1466,6 +1466,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 417761080263594748, guid: 7800b8f6b712bfe49bd663eeb3ebe1e4, type: 3}
   m_PrefabInstance: {fileID: 1251829764}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1289796173 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+  m_PrefabInstance: {fileID: 8593243852339664807}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69e67ee5c0482de48b398a5f36d2bc31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1355531572 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5339823138269968098, guid: d0437c38af9af3c409b8c1b4d761048c, type: 3}
@@ -2224,6 +2235,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 340755583}
     - target: {fileID: 8147204119944590564, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: _stateManager
+      value: 
+      objectReference: {fileID: 6469740776292521827}
+    - target: {fileID: 8147204119944590564, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: _waveTransition
       value: 
       objectReference: {fileID: 4594957696161856865}
@@ -2260,7 +2275,7 @@ PrefabInstance:
     - {fileID: 1943446614634347671, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7361557712577755416, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
-      insertIndex: -1
+      insertIndex: 8
       addedObject: {fileID: 432753343}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
@@ -4446,6 +4461,30 @@ PrefabInstance:
       propertyPath: _realTimeCircle
       value: 
       objectReference: {fileID: 432753344}
+    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _timeARankRatio
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _timeSRankRatio
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _bossExpectedTime
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _oneDamageDecExTime
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4648398844901905776, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _aRankValue
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4648398844901905776, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _sRankValue
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4648398844901905776, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: _waveManager
       value: 

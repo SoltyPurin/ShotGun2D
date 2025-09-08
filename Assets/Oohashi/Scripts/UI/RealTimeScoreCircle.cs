@@ -19,8 +19,8 @@ public class RealTimeScoreCircle : MonoBehaviour
     public float _finishDelay = 1.0f;
     [SerializeField, Header("ランク表示のテキスト")]
     private Text _rankText = default;
-    [SerializeField, Header("ダメージのスクリプト")]
-    private PlayerDamageKnockBack _playerDamage = default;
+    [SerializeField,Header("時間生成のスクリプト")]
+    private EnemyCountAndCreateTime _createTime = default;
 
     private float _decSpeed = 1;
 
@@ -30,8 +30,6 @@ public class RealTimeScoreCircle : MonoBehaviour
     [SerializeField, Header("上がり幅")]
     private float _rankGage = 1;
 
-    private float _decValue = 0;
-
     private bool progress;
 
     public Action OnFinish;
@@ -39,83 +37,110 @@ public class RealTimeScoreCircle : MonoBehaviour
     private float _sRankTime = 0;
     private float _aRankTime = 0;
 
-    private float _baseDamage = 0;
     private float _initDamageRank = 0;
 
     private float _initTimeRank = 3;
 
-    public void SetValue(float sRankRatio, float aRankRatio, float baseDamageCount)
+    private float _penalty = 0; 
+
+    public void SetValue(float sRankRatio, float aRankRatio, int difficulty,float penalty)
     {
         Debug.Log("sランクは" + sRankRatio + ",Aランクは" + aRankRatio);
         _rankText.text = "S";
         _sRankTime = sRankRatio;
         _aRankTime = aRankRatio - sRankRatio;
         _decSpeed = _sRankTime;
-        _baseDamage = baseDamageCount;
-        _initDamageRank = 3;
+        _penalty = penalty;
         _initTimeRank = 3;
         _rankState = RankState.S;
         CancelTimer();
         StartTimer();
     }
 
-    public void TakeDamage()
+    public void TakeDamage(float time,float sRatio,float aRatio)
     {
+        //float targetVal = 0;
+        //switch (_rankState)
+        //{
+        //    case RankState.S:
+        //        targetVal = 1 * sRatio;
+        //        break;
 
-        if (_playerDamage.DamageCount <= _baseDamage)
-        {
-            if (_playerDamage.DamageCount == _baseDamage)
-            {
-                _initDamageRank = 2;
-            }
-            else
-            {
-                _initDamageRank = 3;
-            }
-        }
-        else
-        {
-            _initDamageRank = 1;
-        }
+        //    case RankState.A:
+        //        targetVal = 1 * aRatio;
+        //        break;
 
-        UpdateRankByScore((int)_initTimeRank, (int)_initDamageRank);
+        //    default:
+        //        break;
+        //}
 
+        //_progressRing.fillAmount -= targetVal;
     }
 
-    async Task Update()
+    //public void AddPenaltyTime(float penaltySeconds)
+    //{
+    //    float penaltyRatio = penaltySeconds / _decSpeed;
+    //    _progressRing.fillAmount = Mathf.Max(0f, _progressRing.fillAmount - penaltyRatio);
+
+    //    if (0f >=_progressRing.fillAmount)
+    //    {
+    //        HandleRankTransition();
+    //    }
+    //}
+
+    private void FixedUpdate()
     {
-        if (progress)
+        if (!progress) return;
+
+        float currentTime = _createTime.InitWaveTime;
+
+        switch (_rankState)
         {
-            _progressRing.fillAmount -= 1 / _decSpeed * Time.deltaTime;
-            if (0 >= _progressRing.fillAmount)
-            {
-                switch (_rankState)
+            case RankState.S:
+                _progressRing.fillAmount = Mathf.Clamp01(1f - (currentTime / _sRankTime));
+                if (currentTime >= _sRankTime)
                 {
-                    case RankState.S:
-                        _initTimeRank--;
-                        _progressRing.fillAmount = 1;
-                        _rankState = RankState.A;
-                        _decSpeed = _aRankTime;
-                        UpdateRankByScore((int)_initTimeRank, (int)_initDamageRank);
-                        await Task.Delay((int)(_finishDelay * 1000));
-                        break;
-
-                    case RankState.A:
-                        _progressRing.fillAmount = 0;
-                        _initTimeRank--;
-                        _rankState = RankState.B;
-                        _decSpeed = 1;
-                        UpdateRankByScore((int)_initTimeRank, (int)_initDamageRank);
-                        await Task.Delay((int)(_finishDelay * 1000));
-                        progress = false;
-                        OnFinish?.Invoke();
-                        break;
-
-                    default:
-                        break;
+                    HandleRankTransition();
                 }
-            }
+                break;
 
+            case RankState.A:
+                _progressRing.fillAmount = Mathf.Clamp01(1f - ((currentTime - _sRankTime) / _aRankTime));
+                if (currentTime >= _sRankTime + _aRankTime)
+                {
+                    HandleRankTransition();
+                }
+                break;
+
+            case RankState.B:
+                _progressRing.fillAmount = 0f;
+                break;
+        }
+    }
+
+    private async void HandleRankTransition()
+    {
+        switch (_rankState)
+        {
+            case RankState.S:
+                _initTimeRank--;
+                _progressRing.fillAmount = 1;
+                _rankState = RankState.A;
+                _decSpeed = _aRankTime;
+                UpdateRankByScore((int)_initTimeRank, (int)_initDamageRank);
+                await Task.Delay((int)(_finishDelay * 1000));
+                break;
+
+            case RankState.A:
+                _progressRing.fillAmount = 0;
+                _initTimeRank--;
+                _rankState = RankState.B;
+                _decSpeed = 1;
+                UpdateRankByScore((int)_initTimeRank, (int)_initDamageRank);
+                await Task.Delay((int)(_finishDelay * 1000));
+                progress = false;
+                OnFinish?.Invoke();
+                break;
         }
     }
 
@@ -123,11 +148,11 @@ public class RealTimeScoreCircle : MonoBehaviour
     {
         int totalScore = timeRank + damageRank;
         Debug.Log("時間のランクは" + timeRank+"、被弾のランクは" + damageRank);
-        if (totalScore >= 5)
+        if (totalScore >= 3)
         {
             _rankText.text = "S";
         }
-        else if (totalScore >= 3)
+        else if (totalScore >= 2)
         {
             _rankText.text = "A";
         }

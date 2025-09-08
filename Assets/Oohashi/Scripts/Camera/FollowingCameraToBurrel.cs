@@ -29,7 +29,6 @@ public class FollowingCameraToBurrel : MonoBehaviour
     {
         if(_playerState.PlayerState == PlayerState.Movie)
         {
-            Debug.Log("ƒJƒƒ‰‚ÍƒtƒŠ[");
             return;
         }
         

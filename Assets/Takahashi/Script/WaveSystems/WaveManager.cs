@@ -185,7 +185,6 @@ public class WaveManager : MonoBehaviour
         //ボスウェーブだった場合、BOSSと表示しBGMを変える。
         if (_waveList[index]._waveType == Wave.WaveType.Boss)
         {
-            //Debug.Log("ぼす");
             _isBossWave = true;
             _uiManager.TextChange("BOSS", 0);
             _uiManager.HiddenText(0);

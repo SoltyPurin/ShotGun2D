@@ -180,6 +180,8 @@ public class ShootShape : MonoBehaviour
 
     public void UltShape(Vector3 direction)
     {
+        //プレイヤーの向いてる方に回転
+        Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _gunBurrel.transform.right);
 
         _lenderer.startWidth = 0.1f;//線の幅
         _lenderer.endWidth = 0.1f;//線の幅
@@ -193,8 +195,6 @@ public class ShootShape : MonoBehaviour
         Vector3 bottom = new Vector3(0, 0, 0);//左下
         Vector3 leftTop = new Vector3(-width, radius, 0);//左上
         Vector3 rightTop = new Vector3(width, radius, 0);//右上
-        //プレイヤーの向いてる方に回転
-        Quaternion rotation = Quaternion.FromToRotation(Vector3.up, direction);
 
         bottom = rotation * bottom + transform.position;
         leftTop = rotation * leftTop + transform.position;

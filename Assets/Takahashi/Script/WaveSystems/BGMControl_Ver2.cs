@@ -109,7 +109,6 @@ public class BGMControl_Ver2 : MonoBehaviour
     //BGMスタート
     public void BGM_Start(int BGMNumber)
     {
-        Debug.Log(bgmPlayList[BGMNumber].name);
         //test
         audioSource.clip = bgmPlayList[BGMNumber];
         audioSource.Play();
