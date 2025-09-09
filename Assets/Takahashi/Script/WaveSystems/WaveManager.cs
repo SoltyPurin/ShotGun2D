@@ -162,10 +162,11 @@ public class WaveManager : MonoBehaviour
             _startWave = true;
         }
 
-        _uiManager.SetFirstEnemyCounter(_waveList[_waveIndex].ObjList.Count);
-
-
-        _uiManager.ReMoveRank();
+        if(_waveType != WaveType.Tutorial)
+        {
+            _uiManager.SetFirstEnemyCounter(_waveList[_waveIndex].ObjList.Count);
+            _uiManager.ReMoveRank();
+        }
 
         //Listにウェーブプレハブをコピーし追加
         _cloneList.Add((Wave)Instantiate(_waveList[index]));
