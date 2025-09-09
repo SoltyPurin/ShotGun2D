@@ -9,7 +9,7 @@ public enum StoneState
 }
 public class SetKnockBackStone : EnemyKnockBack
 {
-    [SerializeField]private float _forceDivision = 0.6f;
+    [SerializeField] private float _forceDivision = 0.6f;
     private StoneState _state = StoneState.Normal;
     public StoneState State
     {
@@ -17,7 +17,7 @@ public class SetKnockBackStone : EnemyKnockBack
     }
     public override void KnockBackMethod()
     {
-        if(_force > 0)
+        if (_force > 0)
         {
             _state = StoneState.KnockBack;
             _force -= _forceDivision;
