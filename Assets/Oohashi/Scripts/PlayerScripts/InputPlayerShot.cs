@@ -280,7 +280,6 @@ public class InputPlayerShot : MonoBehaviour
                 break;
 
             case PlayerState.Ultimate:
-                Debug.Log("ウルト状態");
                 //ウルトの当たり判定を表示
                 _shootShape.UltShape(_playerAiming.Direction);
                 //撃つ判定を検知

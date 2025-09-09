@@ -30,13 +30,11 @@ public class VisibleArrow : MonoBehaviour
     {
         if (_shoot.IsHit)
         {
-            Debug.Log("ヒット");
             _initDisableTime = 0;
             _compas.SetActive(false);
         }
         else
         {
-            Debug.Log("ノーヒット");
             _initDisableTime += Time.fixedDeltaTime;
         }
 

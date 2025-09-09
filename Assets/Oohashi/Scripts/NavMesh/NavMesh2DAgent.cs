@@ -10,6 +10,8 @@ public class NavMesh2DAgent : MonoBehaviour
 
     private EnemyMove _enemyMove = default;
 
+    private float _initNotMoveTime = 0;
+
     [HideInInspector]//常にUnityエディタから非表示
     private Vector2 trace_area = Vector2.zero;
     public Vector2 destination
@@ -54,7 +56,9 @@ public class NavMesh2DAgent : MonoBehaviour
 
         if (path.corners.Length == 0)
         {
-            return; // 経路がないので何もしない
+            Vector3 direction = ((Vector3)target-this.transform.position).normalized;
+            transform.position += direction * _moveSpeed * Time.deltaTime;
+            return;
         }
 
 
@@ -67,4 +71,5 @@ public class NavMesh2DAgent : MonoBehaviour
 
         transform.position = Vector2.MoveTowards(current, corner, _moveSpeed * Time.deltaTime);
     }
+
 }

@@ -173,12 +173,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
     public IEnumerator DamagePerformance()
     {
         _damageCount++;
-        //if (_scoreCircle != null)
-        //{
-        //    _scoreCircle.TakeDamage();
-        //}
-        Debug.Log("ダメージパフォーマンス");
-
         // 金を落とす音とダメージ音を再生
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
@@ -186,7 +180,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _soulMeter.ResetMeter();
         _damageVignette.Damage();
         _hpSprite.ReduceHP();
-        Debug.Log(_damageCount);
 
         if (_scoreData != null)
         {
