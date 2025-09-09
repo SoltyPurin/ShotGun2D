@@ -586,6 +586,7 @@ GameObject:
   - component: {fileID: 688122199573398117}
   - component: {fileID: 7797040116908329731}
   - component: {fileID: 7797362018543431585}
+  - component: {fileID: 198220914788376217}
   m_Layer: 6
   m_Name: CockRoach
   m_TagString: Enemy
@@ -663,6 +664,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 6609869331133131880}
+  _stiffnessTime: 0.3
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
@@ -842,6 +844,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sprite: {fileID: 1978972821491169227}
+  _stateManagement: {fileID: 0}
+  _machPunch: {fileID: 0}
 --- !u!114 &7797040116908329731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -865,6 +869,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d93213976433782489ea1a719a3b837e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &198220914788376217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051647038802059879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d043e683b9e9e4040ac921c1d3733bbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &7068806518739624090

@@ -78,7 +78,7 @@ public class UltimateShot : MonoBehaviour
                 }
                 else
                 {
-                    NormalHitObject(hitObject, _ultimateForce);
+                    NormalHitObject(hitObject, _ultimateForce,true);
                 }
             }
         }
@@ -115,7 +115,7 @@ public class UltimateShot : MonoBehaviour
         EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, force-0.5f);
+            knockback.SetDirectionAndForce((Vector2)transform.position, force-0.5f, false,true);
             takeDamage.SetTakeDamege(force, PlayerState.Ultimate);
             _hitStop.UltHitStopMethod();
             _shake.CanShake = true;
@@ -133,7 +133,7 @@ public class UltimateShot : MonoBehaviour
         SetKnockBackStone stoneKnockBack = hitObject.GetComponent<SetKnockBackStone>();
         if(stoneKnockBack != null)
         {
-            stoneKnockBack.SetDirectionAndForce((Vector2)transform.position, force);
+            stoneKnockBack.SetDirectionAndForce((Vector2)transform.position, force,false, false);
             _hitStop.UltHitStopMethod();
             _shake.CanShake = true;
             StartCoroutine(ShakeStop());
@@ -145,13 +145,13 @@ public class UltimateShot : MonoBehaviour
     /// </summary>
     /// <param name="hitObject">敵のオブジェクト</param>
     /// <param name="force">与える力</param>
-    private void NormalHitObject(GameObject hitObject, float force)
+    private void NormalHitObject(GameObject hitObject, float force,bool isSpecial)
     {
         EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
         EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, force);
+            knockback.SetDirectionAndForce((Vector2)transform.position, force,false, true);
             takeDamage.SetTakeDamege(force, PlayerState.Ultimate);
             _hitStop.UltHitStopMethod();
             _shake.CanShake = true;

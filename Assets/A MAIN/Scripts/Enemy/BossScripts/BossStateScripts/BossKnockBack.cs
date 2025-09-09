@@ -7,7 +7,7 @@ public class BossKnockBack : EnemyKnockBack
     [SerializeField, Header("ボスの現在のステートを取得するためのスクリプト")]
     private BossStateManagement _stateManagement = default;
     
-    public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime)
+    public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime,bool isCrit,bool isUlt)
     {
         bool cantKnockBack = false;
         if (_stateManagement._currentState == BossStateManagement.BossState.JumpAtack ||
