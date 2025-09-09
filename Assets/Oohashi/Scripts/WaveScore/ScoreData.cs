@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 public class ScoreData : MonoBehaviour
 {
     #region 変数
-    private ScoreData _scoreData = default;
+    private static ScoreData _scoreData = default;
 
     private int _total = 0;
     [SerializeField, Header("uiのマネージャー")]
@@ -57,6 +57,7 @@ public class ScoreData : MonoBehaviour
     }
     #endregion
 
+    #region シングルトン化
     private void Awake()
     {
         if (_scoreData != null && _scoreData != this)
@@ -69,6 +70,8 @@ public class ScoreData : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
+
+    #endregion
     private void Start()
     {
         _scoreList = new int[_waveManager.WaveList.Count];
