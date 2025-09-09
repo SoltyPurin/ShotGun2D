@@ -19,7 +19,7 @@ public class Wave : MonoBehaviour
     }
 
     [System.Serializable]
-    private struct ObjData
+    public struct ObjData
     {
         [Tooltip("敵出現までの時間（フレーム）")]
         public int _generateFrame;
@@ -71,6 +71,10 @@ public class Wave : MonoBehaviour
 
     [SerializeField, Header("敵の格納場所")]
     private List<ObjData> _objList;
+    public List<ObjData> ObjList
+    {
+        get { return _objList; }
+    }
 
     [SerializeField, Header("ウェーブの難易度")]
     private Difficulty _difficulty = Difficulty.Easy;
@@ -103,6 +107,14 @@ public class Wave : MonoBehaviour
     private int _gimmickFrame = 0;
     private int _objFrame = 0;
     private bool _waveEnd = false;
+    private int _prevEnemyCount = 0;
+    private int _initEnemyCount = 0;
+    private WaveManager _waveManager = default;
+
+    #endregion
+
+    #region 定数
+    private readonly string WAVE_MANAGER = "WaveManager";
 
     #endregion
 
@@ -134,6 +146,10 @@ public class Wave : MonoBehaviour
         {
             _nowState = Transition.Gimmick;
         }
+
+        _waveManager = GameObject.FindWithTag(WAVE_MANAGER).GetComponent<WaveManager>();
+        _prevEnemyCount = EnemyCount();
+        _initEnemyCount = EnemyCount();
     }
 
     private void FixedUpdate()
@@ -149,6 +165,14 @@ public class Wave : MonoBehaviour
                 ObjSetTrue();
                 break;
         }
+
+        _prevEnemyCount = EnemyCount();
+        if(_prevEnemyCount != _initEnemyCount)
+        {
+            _initEnemyCount = _prevEnemyCount;
+            _waveManager.SetChangeCount(_prevEnemyCount);
+        }
+        
     }
 
     /// <summary>
@@ -335,5 +359,18 @@ public class Wave : MonoBehaviour
         }
 
         return true;
+    }
+
+    private int EnemyCount()
+    {
+        int count = 0;
+        for(int i =0; i< _objList.Count; i++)
+        {
+            if(_objList[i]._waveObj != null)
+            {
+                count++;
+            }
+        }
+        return count;
     }
 }

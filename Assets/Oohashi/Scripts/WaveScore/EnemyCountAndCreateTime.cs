@@ -128,7 +128,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         if (_canCountTimer)
         {
             _initWaveTime += Time.fixedDeltaTime;
-            Debug.Log("Œ»İ‚ÌŠÔ" + _initWaveTime);
         }
     }
 

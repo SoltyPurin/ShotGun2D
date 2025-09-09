@@ -125,11 +125,11 @@ public class ShootRange : MonoBehaviour
                 GameObject boss = hitObject;
                 BossStateManagement bossStateManagement = boss.GetComponent<BossStateManagement>();
 
-                if (bossStateManagement._currentState != BossStateManagement.BossState.JumpAtack 
-                    && bossStateManagement._currentState != BossStateManagement.BossState.SpecialMove)
-                {
-                    BossHitObject(hitObject, chargeTime);
-                }
+                BossHitObject(hitObject, chargeTime);
+                //if (bossStateManagement._currentState != BossStateManagement.BossState.JumpAtack)
+                //{
+                //    //BossHitObject(hitObject, chargeTime);
+                //}
             }
             else if (hitObject.CompareTag(NORMALBULLETTAGNAME) || hitObject.CompareTag(MIRRORBULLETTAGNAME))
             {
