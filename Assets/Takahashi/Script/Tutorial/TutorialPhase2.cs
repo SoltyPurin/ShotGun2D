@@ -21,6 +21,9 @@ public class TutorialPhase2 : TutorialCountUpper
     [SerializeField, Header("敵の数")]
     private int _enemyCount = 0;
 
+    [SerializeField, Header("仮")]
+    private GameObject _decoy = default;
+
     private void Start()
     {
         _phase2Arrow.SetActive(false);
@@ -55,6 +58,7 @@ public class TutorialPhase2 : TutorialCountUpper
         }
 
         Debug.Log("フェーズ2終了");
+        Destroy(_decoy);
         return true;
     }
 }
