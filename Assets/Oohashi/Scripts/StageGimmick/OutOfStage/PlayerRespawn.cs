@@ -7,6 +7,9 @@ public class PlayerRespawn : MonoBehaviour
     [SerializeField,Header("リスポーンポイントを登録するリスト")]
     private List<GameObject> _respawnPoints = new List<GameObject>();
 
+    [SerializeField, Header("カメラのオブジェクト")]
+    private GameObject _camera = default;
+
     //現在のリスポーンポイントのインデックス
     private int _currentRespawnIndex = 0; 
 
@@ -28,5 +31,7 @@ public class PlayerRespawn : MonoBehaviour
     {
         Vector2 respawnPoint = _respawnPoints[_currentRespawnIndex].transform.position;
         _playerObject.transform.position = respawnPoint;
+        FollowingCameraToBurrel follow = _camera.GetComponent<FollowingCameraToBurrel>();
+        follow.MovieMove(respawnPoint);
     }
 }

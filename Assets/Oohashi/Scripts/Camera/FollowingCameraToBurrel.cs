@@ -27,11 +27,11 @@ public class FollowingCameraToBurrel : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if(_playerState.PlayerState == PlayerState.Movie)
+        if (_playerState.PlayerState == PlayerState.Movie)
         {
             return;
         }
-        
+
         if (_isBossWave)
         {
 
@@ -58,6 +58,13 @@ public class FollowingCameraToBurrel : MonoBehaviour
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
         }
+    }
+
+    public void MovieMove(Vector2 pos)
+    {
+        Vector3 targetPosition = pos;
+        targetPosition.z = transform.position.z;
+        transform.position = targetPosition;
     }
 }
 
