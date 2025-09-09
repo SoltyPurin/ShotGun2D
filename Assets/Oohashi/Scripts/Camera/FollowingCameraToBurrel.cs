@@ -64,14 +64,11 @@ public class FollowingCameraToBurrel : MonoBehaviour
         else if (_isBossWave && !_isMovie)
         {
 
-            //if (_boss == null)
-            //{
-            //    _boss = GameObject.FindGameObjectWithTag("BossSprite");
-            //    if (_boss == null)
-            //    {
-            //        return;
-            //    }
-            //}
+            if (_player == null || _boss == null)
+            {
+                return;
+            }
+
             Vector3 targetPosition = (_player.transform.position + _boss.transform.position) / 2f;
             targetPosition.z = transform.position.z;
 
