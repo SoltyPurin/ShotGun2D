@@ -2,6 +2,7 @@
 
 public class ShootRange : MonoBehaviour
 {
+    #region 変数
     [SerializeField, Header("見てる方向のスクリプト")]
     private PlayerAiming _playerAiming = default;
 
@@ -48,14 +49,22 @@ public class ShootRange : MonoBehaviour
     [SerializeField, Header("弾が消えるエフェクト")]
     private GameObject _destroyEffect = default;
 
-    private GameObject _boss = default;
+    private bool _isHit = false;
+    public bool IsHit
+    {
+        get { return _isHit; }
+    }
 
+    #endregion
+
+    #region 定数
     private readonly string STONETAGNAME = "Stone";
     private readonly string ARMORTAGNAME = "Armor";
     private readonly string MEDIUMARMORTAGNAME = "MediumArmor";
     private readonly string BOSSTAGNAME = "Boss";
     private readonly string NORMALBULLETTAGNAME = "EnemyBullet";
     private readonly string MIRRORBULLETTAGNAME = "MirrorBullet";
+    #endregion
 
     private void Start()
     {
@@ -93,6 +102,11 @@ public class ShootRange : MonoBehaviour
         return _maxAngle;
     }
 
+    private void Update()
+    {
+        _isHit = false;
+    }
+
     /// <summary>
     /// 当たり判定の処理を行う
     /// </summary>
@@ -110,6 +124,7 @@ public class ShootRange : MonoBehaviour
         //コライダー配列の中に入っているオブジェクトを探索
         foreach (Collider2D hit in hits)
         {
+            bool isHit = false;
             //ヒットしたオブジェクトを登録
             GameObject hitObject = hit.gameObject;
             if (hitObject.CompareTag(STONETAGNAME))
@@ -119,17 +134,14 @@ public class ShootRange : MonoBehaviour
             else if (hitObject.CompareTag(ARMORTAGNAME) || hitObject.CompareTag(MEDIUMARMORTAGNAME))
             {
                 ArmorHitObject(hitObject, chargeTime);
+                isHit = true;
             }
             else if (hitObject.CompareTag(BOSSTAGNAME))
             {
                 GameObject boss = hitObject;
                 BossStateManagement bossStateManagement = boss.GetComponent<BossStateManagement>();
-
+                isHit = true;
                 BossHitObject(hitObject, chargeTime);
-                //if (bossStateManagement._currentState != BossStateManagement.BossState.JumpAtack)
-                //{
-                //    //BossHitObject(hitObject, chargeTime);
-                //}
             }
             else if (hitObject.CompareTag(NORMALBULLETTAGNAME) || hitObject.CompareTag(MIRRORBULLETTAGNAME))
             {
@@ -138,7 +150,10 @@ public class ShootRange : MonoBehaviour
             else
             {
                 NormalHitObject(hitObject, chargeTime);
+                isHit = true;
             }
+
+            _isHit = isHit;
         }
         //一旦最低角度でリセットすることで不正な値の持ち越しを防止する
         _maxAngle = 15;

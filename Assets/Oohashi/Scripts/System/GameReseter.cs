@@ -20,7 +20,12 @@ public class GameReseter : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(2))
         {
-            SceneManager.LoadScene("Title");
+            Reset();
         }
+    }
+
+    public void Reset()
+    {
+        SceneManager.LoadScene("Title");
     }
 }

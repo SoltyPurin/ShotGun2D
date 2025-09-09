@@ -17,6 +17,9 @@ public class KonamiKommando : MonoBehaviour
 
     private GetAxisDown _axisDown = default;
 
+    [SerializeField,Header("‚Æ‚è‚ ‚¦‚¸ƒŠƒZƒbƒg")]
+    private GameReseter _reset = default;
+
 
     void Start()
     {
@@ -76,6 +79,7 @@ public class KonamiKommando : MonoBehaviour
         if (command == "UUDDLRLRXY")
         {
             Debug.Log("“ü—Í¬Œ÷");
+            _reset.Reset();
         }
         else
         {
