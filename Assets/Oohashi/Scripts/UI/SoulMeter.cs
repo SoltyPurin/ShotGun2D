@@ -16,6 +16,9 @@ public class SoulMeter : MonoBehaviour
     [SerializeField, Header("ボトル前面の発光イメージ")]
     private GameObject _bottleFlash = default;
 
+    [SerializeField, Header("ボトルマックス時の発光イメージ")]
+    private GameObject _bottleMax = default;
+
     [SerializeField, Header("液体の発光イメージのアニメータ")]
     private Animator _soulFlashAnimator = default;
 
@@ -27,6 +30,9 @@ public class SoulMeter : MonoBehaviour
 
     [SerializeField,Header("ウルトが貯まった時の見た目")]
     private Sprite _assignSoulImage = default;
+
+    [SerializeField, Header("所持ソウル表示テキスト")]
+    private Text _soulCountText = default;
 
     [SerializeField,Header("Vstockのリスト")]
     private List<Image> _vstockList = new List<Image>();
@@ -51,13 +57,14 @@ public class SoulMeter : MonoBehaviour
 
     //ストックの透明度変更用変数
     private readonly Color _activeColor = new Color(1f, 1f, 1f, 1f);
-    private readonly Color _hideColor = new Color(1f, 1f, 1f, 0.5f);
+    private readonly Color _hideColor = new Color(1f, 1f, 1f, 0.2f);
 
     private void Start()
     {
         _maxCeil = _soulFirstPos;
         _upValue = (_soulFirstPos *-1) / SOUL_MAX_VALUE;
         _soulRect = _soulObject.GetComponent<RectTransform>();
+        _bottleMax.SetActive(false);
     }
 
     /// <summary>
@@ -85,7 +92,7 @@ public class SoulMeter : MonoBehaviour
         else
         {
             _maxCeil = _soulMaxPos;
-            _bottleFlash.SetActive(true);
+            _bottleMax.SetActive(true);
         }
         _initActiveVstockIndex++;
     }
@@ -108,7 +115,7 @@ public class SoulMeter : MonoBehaviour
             soulPos.y = _soulFirstPos;
             _soulRect.localPosition = soulPos;
             _maxCeil = _soulFirstPos;
-            _bottleFlash.SetActive(false);
+            _bottleMax.SetActive(false);
 
         }
     }
@@ -123,6 +130,15 @@ public class SoulMeter : MonoBehaviour
         _soulRect.localPosition = soulPos;
         _maxCeil = _soulFirstPos;
 
+    }
+
+    /// <summary>
+    /// メーターのカウントテキストを設定するメソッド
+    /// </summary>
+    /// <param name="count">現在所持しているソウル数</param>
+    public void SetCount(int count)
+    {
+        _soulCountText.text = count.ToString();
     }
 
     private void Update()

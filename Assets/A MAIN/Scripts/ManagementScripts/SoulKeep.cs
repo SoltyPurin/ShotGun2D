@@ -84,6 +84,9 @@ public class SoulKeep : MonoBehaviour
         {
             _isVStockMax = true;
         }
+
+        //取得ソウルをカウンターに表示
+        _soulMeter.SetCount(_initPossesionSoul);
     }
 
     public void AdditionCoin()
