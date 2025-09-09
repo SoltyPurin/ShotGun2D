@@ -56,7 +56,6 @@ public class NavMesh2DAgent : MonoBehaviour
 
         if (path.corners.Length == 0)
         {
-            Debug.Log("‚È‚É‚à‚È‚¢");
             Vector3 direction = ((Vector3)target-this.transform.position).normalized;
             transform.position += direction * _moveSpeed * Time.deltaTime;
             return;

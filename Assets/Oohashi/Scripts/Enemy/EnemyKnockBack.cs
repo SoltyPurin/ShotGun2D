@@ -58,14 +58,12 @@ public class EnemyKnockBack : MonoBehaviour
         {
             if (isCrit)
             {
-                Debug.Log("クリティカル");
                 StartCoroutine(HitStop(_force,_critStiffnessTime));
                 _force = 0;
                 _enemyMove.EnemyState = EnemyState.knockback;
                 _trenble.TrenbleProtocol(_critStiffnessTime);
             }else if (isUlt)
             {
-                Debug.Log("ウルト");
                 StartCoroutine(HitStop(_force,_ultStiffnessTime));
                 _force = 0;
                 _enemyMove.EnemyState = EnemyState.knockback;
@@ -73,7 +71,6 @@ public class EnemyKnockBack : MonoBehaviour
             }
             else if(!isCrit && !isUlt)
             {
-                Debug.Log("通常");
                 _trenble.NormalTrenbleProtocol(0.1f, chargeTime);
                 _canKnockBack = true;
             }
@@ -85,7 +82,6 @@ public class EnemyKnockBack : MonoBehaviour
         yield return new WaitForSecondsRealtime(waitTime);
         _force = force;
         _canKnockBack = true;
-        Debug.Log("力が戻った");
     }
 
     public void SetWarpDirection(Vector2 direction)
