@@ -1,9 +1,15 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyKnockBack : MonoBehaviour
 {
     [SerializeField,Header("敵の移動スクリプト")]
     protected EnemyMove _enemyMove = default;
+    [SerializeField, Header("クリティカルの硬直時間")]
+    private float _critStiffnessTime = 0.3f;
+    [SerializeField, Header("ウルトの硬直時間")]
+    private float _ultStiffnessTime = 0.5f;
+    private TrenbleEnemy _trenble = default;
     //吹き飛び可能か
     protected bool _canKnockBack = false;
     public bool CanKnockBack
@@ -23,22 +29,60 @@ public class EnemyKnockBack : MonoBehaviour
     //吹き飛ぶ方向
     protected Vector2 _blowAwayDirection = default;
 
+    private void Start()
+    {
+        _trenble = GetComponent<TrenbleEnemy>();
+    }
+
+
     /// <summary>
     /// 吹き飛ぶ方向と加える力を設定するメソッド
     /// </summary>
     /// <param name="playerPos">プレイヤーの座標</param>
     /// <param name="chargeTime">チャージ時間</param>
-    public virtual void SetDirectionAndForce(Vector2 playerPos,float chargeTime)
+    /// <param name="isCrit">クリティカル攻撃</param>
+    /// <param name="isUlt">ウルト</param>
+    public virtual void SetDirectionAndForce(Vector2 playerPos,float chargeTime,bool isCrit,bool isUlt)
     {
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
         //チャージ時間の乗を求める
         _powValue = Mathf.Pow(chargeTime, _forceMultiplier);
         //最低6からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
-        _force = Mathf.Lerp(_minForce, _powValue, 0.5f);
         //敵のノックバックは初速最速で瞬間的に最高速度から抵抗に負けて減速するみたいなシステムにする
         //長距離飛ぶわけではないけど沢山飛ぶわけではない
         //3つプレイヤーに気づかせることでプレイヤーは面白いと感じる
         //最後まで気づかれないのは絶対ダメ
+
+        if(_trenble != null)
+        {
+            if (isCrit)
+            {
+                StartCoroutine(HitStop(_force,_critStiffnessTime));
+                _force = 0;
+                _enemyMove.EnemyState = EnemyState.knockback;
+                _trenble.TrenbleProtocol(_critStiffnessTime);
+            }else if (isUlt)
+            {
+                StartCoroutine(HitStop(_force,_ultStiffnessTime));
+                _force = 0;
+                _enemyMove.EnemyState = EnemyState.knockback;
+                _trenble.TrenbleProtocol(_ultStiffnessTime);
+            }
+            else if(!isCrit && !isUlt)
+            {
+                Debug.Log("通常");
+                _trenble.NormalTrenbleProtocol(0.1f, chargeTime);
+                _force = Mathf.Lerp(_minForce, _powValue, 0.5f);
+                _canKnockBack = true;
+            }
+        }
+    }
+
+    public IEnumerator HitStop(float force,float waitTime)
+    {
+        yield return new WaitForSecondsRealtime(waitTime);
+        Debug.Log("力が戻った");
+        _force = force;
         _canKnockBack = true;
     }
 

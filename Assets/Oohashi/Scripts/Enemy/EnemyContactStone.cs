@@ -48,7 +48,7 @@ public class EnemyContactStone : MonoBehaviour
             }
             _enemyMove.RoadKill();
             //吹き飛ぶ方向をセット
-            _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2);
+            _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2, false,false);
             //岩のダメージ判定を呼び出す
             _takeDamage.ContactStoneMethod();
             //コンボカウンターの回数をプラスするメソッド呼び出し

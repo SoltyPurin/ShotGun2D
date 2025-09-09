@@ -11,8 +11,6 @@ public class HitStop : MonoBehaviour
     private float _ultHitStopTimeScale = 0.0f;
     //タイムスケールを戻すまでの時間
     private float _returnTimeScaleTime = 0.1f;
-    //クリティカルショットのヒットストップのタイムスケール
-    private float _criticalHitStopTimeScale = 0.1f;
 
     /// <summary>
     /// タイムスケールを変更するメソッド
