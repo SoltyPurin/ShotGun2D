@@ -37,6 +37,6 @@ public class PlayerRespawn : MonoBehaviour
         Vector2 respawnPoint = _respawnPoints[_currentRespawnIndex].transform.position;
         _playerObject.transform.position = respawnPoint;
         FollowingCameraToBurrel follow = _camera.GetComponent<FollowingCameraToBurrel>();
-        follow.MovieMove(respawnPoint);
+        //follow.MovieMove(respawnPoint);
     }
 }
