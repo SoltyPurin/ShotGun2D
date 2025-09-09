@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class ScoreData : MonoBehaviour
 {
+    #region 変数
     private ScoreData _scoreData = default;
 
     private int _total = 0;
@@ -19,11 +20,15 @@ public class ScoreData : MonoBehaviour
     [SerializeField,Header("ウェーブマネージャー")]
     private WaveManager _waveManager = default;
 
+    private EnemyCountAndCreateTime _enemyCountAndCreateTime = default;
+
     [SerializeField, Header("合計Sランクの点数")]
     private int _sRankValue = 7;
     [SerializeField, Header("合計Aランクの点数")]
     private int _aRankValue = 5;
+    #endregion
 
+    #region ゲッター変数群
 
     private int[] _scoreList = new int[0];
     public int[] ScoreList
@@ -50,6 +55,7 @@ public class ScoreData : MonoBehaviour
     {
         get { return _damageTakenCount;}
     }
+    #endregion
 
     private void Awake()
     {
@@ -67,6 +73,7 @@ public class ScoreData : MonoBehaviour
     {
         _scoreList = new int[_waveManager.WaveList.Count];
         _scoreCharList = new string[_waveManager.WaveList.Count];
+        _enemyCountAndCreateTime = GetComponent<EnemyCountAndCreateTime>(); 
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -85,12 +92,13 @@ public class ScoreData : MonoBehaviour
     public void TakeDamageCountPlus()
     {
         _damageTakenCount++;
+        _enemyCountAndCreateTime.TakeDamage();
     }
 
     public void SetScore(int timeScore, int hitCount)
     {
-
-        _total = timeScore + hitCount;
+        /* + hitCount*/
+        _total = timeScore;
 
         if(_total >= _sRankValue)
         {

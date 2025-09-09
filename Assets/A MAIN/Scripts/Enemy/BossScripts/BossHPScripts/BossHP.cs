@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEditor.Rendering.ShadowCascadeGUI;
 
 public class BossHP : EnemyTakeDamage
 {
@@ -22,9 +23,11 @@ public class BossHP : EnemyTakeDamage
     [SerializeField, Header("岩にぶつかった時のダメージ")]
     private int _stoneDamage = 700;
     [SerializeField]
-    GameObject _deathEffects = default;
+    private GameObject _deathEffects = default;
     [SerializeField]
-    GameObject _shadow = default;
+    private GameObject _shadow = default;
+    [SerializeField]
+    private HitFlash _hitFlash = default;
 
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
@@ -38,9 +41,14 @@ public class BossHP : EnemyTakeDamage
     private readonly string PLAYERTAGNAME = "Player";
 
     private PlayBossDeadExplosion _deathExplosion = default;
+    private GameObject _bossHPGage = default;
+    private BossHPGageAnimeCon _hPGageAnimeCon = default;
     internal bool _secondForm = false;
     internal bool _isInvincible = true;
-    
+    private bool _isAnimeGot = false;
+    private bool canDieState = false;
+
+
 
     #endregion
 
@@ -58,10 +66,27 @@ public class BossHP : EnemyTakeDamage
 
     private void FixedUpdate()
     {
-        if (_halfFirstHP >= _enemyHP && !_secondForm)
+        bool isHPhalf = (_halfFirstHP >= _enemyHP);
+        bool isStopState = (_stateManagement._currentState == BossStateManagement.BossState.Stop);
+
+
+        if (isHPhalf && !_secondForm && isStopState)
         {
             _secondForm = true;
         }
+
+        if (!_isAnimeGot)
+        {
+            _bossHPGage = GameObject.FindGameObjectWithTag("BossHPGageUI");
+            _hPGageAnimeCon = _bossHPGage.GetComponent<BossHPGageAnimeCon>();
+            _isAnimeGot = true;
+        }
+        else
+        {
+            return;
+        }
+
+
     }
 
     public override void SetMirrorDamage(float chargeTime)
@@ -78,35 +103,59 @@ public class BossHP : EnemyTakeDamage
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
         _damageAnimator.SetTrigger("Damage");
+        _hitFlash.DoFlash();
         //_bossAnimator.SetTrigger("IsHit");
         if (!_isInvincible)
         {
+            _hPGageAnimeCon.HitGageAnime();
             if (state == PlayerState.Ultimate)
             {
                 float damage = _ultMultiplier;
                 _enemyHP = (_enemyHP - (int)damage);
-                if (_enemyHP <= 0)
+
+                if (_stateManagement._currentState != BossStateManagement.BossState.JumpAtack
+            && _stateManagement._currentState != BossStateManagement.BossState.Punch)
                 {
-                    _stateManagement.enabled = false;
-                    _collider.isTrigger = true;
-                    _deathEffects.SetActive(true);
-                    _shadow.SetActive(false);
-                    //StartCoroutine(DeathProtocol(chargeTime));
+                    canDieState = true;
                 }
+
+                if (_enemyHP <= 0 && canDieState)
+                {
+                    DeadBossProcess();
+                }
+                //if (_enemyHP <= 0)
+                //{
+                //    DeactivateBoss();
+                //    _collider.isTrigger = true;
+                //    _deathEffects.SetActive(true);
+                //    _shadow.SetActive(false);
+                //    //StartCoroutine(DeathProtocol(chargeTime));
+                //}
             }
             else
             {
                 float damage = chargeTime * _damageMultiplier;
                 damage = Mathf.Max(damage, _minDamage);
                 _enemyHP = (_enemyHP - (int)damage);
-                if (_enemyHP <= 0)
+
+                if (_stateManagement._currentState != BossStateManagement.BossState.JumpAtack
+            && _stateManagement._currentState != BossStateManagement.BossState.Punch)
                 {
-                    _stateManagement.enabled = false;
-                    _collider.isTrigger = true;
-                    _deathEffects.SetActive(true);
-                    _shadow.SetActive(false);
-                    //StartCoroutine(DeathProtocol(chargeTime));
+                    canDieState = true;
                 }
+
+                if (_enemyHP <= 0 && canDieState)
+                {
+                    DeadBossProcess();
+                }
+                //if (_enemyHP <= 0)
+                //{
+                //    DeactivateBoss();
+                //    _collider.isTrigger = true;
+                //    _deathEffects.SetActive(true);
+                //    _shadow.SetActive(false);
+                //    //StartCoroutine(DeathProtocol(chargeTime));
+                //}
             }
         }
 
@@ -135,14 +184,25 @@ public class BossHP : EnemyTakeDamage
     {
         float damage = _explosionMultiplier;
         _enemyHP = (_enemyHP - (int)damage);
-        if (_enemyHP <= 0)
+
+        if (_stateManagement._currentState != BossStateManagement.BossState.JumpAtack
+            && _stateManagement._currentState != BossStateManagement.BossState.Punch)
         {
-            _stateManagement.enabled = false;
-            _collider.isTrigger = true;
-            _deathEffects.SetActive(true);
-            _shadow.SetActive(false);
-            //StartCoroutine(DeathProtocol(1));
+            canDieState = true;
         }
+
+        if (_enemyHP <= 0 && canDieState)
+        {
+            DeadBossProcess();
+        }
+        //if (_enemyHP <= 0)
+        //{
+        //    DeactivateBoss();
+        //    _collider.isTrigger = true;
+        //    _deathEffects.SetActive(true);
+        //    _shadow.SetActive(false);
+        //    //StartCoroutine(DeathProtocol(1));
+        //}
 
     }
 
@@ -178,4 +238,17 @@ public class BossHP : EnemyTakeDamage
 
     }
 
+    private void DeactivateBoss()
+    {
+        _stateManagement.enabled = false;
+    }
+
+    private void DeadBossProcess()
+    {
+        DeactivateBoss();
+        _collider.isTrigger = true;
+        _deathEffects.SetActive(true);
+        _shadow.SetActive(false);
+        //StartCoroutine(DeathProtocol(chargeTime));
+    }
 }

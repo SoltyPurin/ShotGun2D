@@ -29,15 +29,15 @@ public class EnedMovieScript : MonoBehaviour
     {
         _coinKeep.AdditionCoin();
         _enemyObjects = GameObject.FindGameObjectsWithTag("Enemy");
-        _enemyObjects2 = GameObject.FindGameObjectsWithTag("Armor");
+        //_enemyObjects2 = GameObject.FindGameObjectsWithTag("Armor");
         foreach (GameObject enemy in _enemyObjects)
         {
             GameObject.Destroy(enemy);
         }
-        foreach (GameObject enemy2 in _enemyObjects2)
-        {
-            GameObject.Destroy(enemy2);
-        }
+        //foreach (GameObject enemy2 in _enemyObjects2)
+        //{
+        //    GameObject.Destroy(enemy2);
+        //}
         Destroy(_boss);
     }
 

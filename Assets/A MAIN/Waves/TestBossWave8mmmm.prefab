@@ -304,8 +304,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cfabf312e8c63b4cba6e4126870a2d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bossHP: {fileID: 7393199114796926799}
-  _stateManagement: {fileID: 4325837656098563771}
 --- !u!114 &4325837656098563771 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1443986990884562278, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
@@ -331,17 +329,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ec17062087d9f4e45bf3ec0e52c0ed4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &7393199114796926799 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5664278761013691538, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-  m_PrefabInstance: {fileID: 2882977664639353821}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2624792903860400981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee7d7f4dbae72e14cbf3efd3a171a8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &3301342001102803501
@@ -402,8 +389,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7657844725973427217, guid: 0dc006ac0afabd448912a616882e8726, type: 3}
       propertyPath: m_SceneBindings.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 7657844725973427217, guid: 0dc006ac0afabd448912a616882e8726, type: 3}
+      propertyPath: m_SceneBindings.Array.data[3].key
+      value: 
+      objectReference: {fileID: 8365887883027647998, guid: 2a4de00ca180a9741b54b0e61a293997, type: 2}
     - target: {fileID: 7657844725973427217, guid: 0dc006ac0afabd448912a616882e8726, type: 3}
       propertyPath: m_SceneBindings.Array.data[0].value
       value: 
@@ -419,7 +410,7 @@ PrefabInstance:
     - target: {fileID: 7657844725973427217, guid: 0dc006ac0afabd448912a616882e8726, type: 3}
       propertyPath: m_SceneBindings.Array.data[3].value
       value: 
-      objectReference: {fileID: 1493733419382788484}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

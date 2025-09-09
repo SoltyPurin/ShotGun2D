@@ -15,6 +15,11 @@ public class WaveUIManager : MonoBehaviour
     [SerializeField, Header("フェードのアニメータ")]
     private Animator _fadeAnimator = default;
 
+    [SerializeField, Header("敵の数を表示するテキスト")]
+    private Text _enemyCountText = default;
+
+    private int _firstEnemyCount = 0;
+
     public void PopText(string text, int count)
     {
         _waveTexts[count].text = text;
@@ -44,6 +49,17 @@ public class WaveUIManager : MonoBehaviour
     public void FadeInImage()
     {
         _fadeAnimator.SetTrigger("FadeIn");
+    }
+
+    public void SetFirstEnemyCounter(int count)
+    {
+        _firstEnemyCount = count;
+        _enemyCountText.text = count.ToString() + "/" + count.ToString();
+    }
+
+    public void SetEnemyCounter(int count)
+    {
+        _enemyCountText.text = count.ToString() + "/" + _firstEnemyCount.ToString();
     }
 
     public void BossMoveName()

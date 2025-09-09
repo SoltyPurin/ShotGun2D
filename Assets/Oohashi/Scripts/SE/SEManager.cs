@@ -62,11 +62,6 @@ public class SEManager : MonoBehaviour
         _canPlaySE = true;
     }
 
-    private void Update()
-    {
-        Debug.Log("SE再生可能か?" + _canPlaySE);
-    }
-
 
 
     //ダメージ系--------------------------------------------------------------------------------

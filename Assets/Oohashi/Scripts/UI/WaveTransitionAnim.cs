@@ -32,6 +32,9 @@ public class WaveTransitionAnim : MonoBehaviour
     [SerializeField, Header("カメラ")]
     private GameObject _camera = default;
 
+    [SerializeField,Header("プレイヤーのステート管理")]
+    private PlayerStateManager _stateManager = default;
+
     //一回のウェーブ遷移で一回だけコルーチンを走らせる
     private bool _isTransitionRunning = false;
 
@@ -99,6 +102,7 @@ public class WaveTransitionAnim : MonoBehaviour
         {
             return;
         }
+        _stateManager.MovieState();
 
         _runningRoutine = StartCoroutine(TriggerReset(newIndex));
 
@@ -152,5 +156,12 @@ public class WaveTransitionAnim : MonoBehaviour
 
         _checkOnce = false;
 
+        StartCoroutine(PlayerCanMove());
+    }
+
+    private IEnumerator PlayerCanMove()
+    {
+        yield return new WaitForSeconds(2.5f);
+        _stateManager.NormalState();
     }
 }

@@ -27,10 +27,22 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     private float _bossExpectedTime = 50;
 
     [SerializeField, Header("想定時間の何割以内にクリアすればSランクか")]
-    private float _timeSRankRatio = 0.3f;
+    private float _bossTimeSRankRatio = 0.3f;
 
     [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
-    private float _timeARankRatio = 0.6f;
+    private float _bossTimeARankRatio = 0.6f;
+
+    [SerializeField, Header("ボス戦の時は何割以内にクリアすればSランクか")]
+    private float _timeSRankRatio = 0.6f;
+
+    [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
+    private float _timeARankRatio = 0.9f;
+
+    [SerializeField, Header("一回の被弾で減らす最低値")]
+    private float _oneDamageDecExTime = 3;
+
+    //一回の被弾でタイムから減らす値
+    private float _damageDecValue = 0;
 
     //そのウェーブの被弾回数の基準
     private float _baseRankDamage = 0;
@@ -46,6 +58,10 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     //そのウェーブの現在の経過時間
     private float _initWaveTime = 0;
+    public float InitWaveTime
+    {
+        get { return _initWaveTime; }
+    }
 
     private bool _canCountTimer = false;
 
@@ -67,21 +83,24 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         switch (type)
         {
             case Wave.WaveType.Normal:
-                _baseTime = count * _expectedClearTime * difficulty;
+                _baseTime = count * _expectedClearTime;
+                _sRankTime = _baseTime * _timeSRankRatio;
+                _aRankTime = _baseTime * _timeARankRatio;
                 break;
 
             case Wave.WaveType.Boss:
-                _baseTime = count *_bossExpectedTime * difficulty;
+                _baseTime = count *_bossExpectedTime;
+                _sRankTime = _baseTime * _bossTimeSRankRatio;
+                _aRankTime = _baseTime * _bossTimeARankRatio;
                 break;
         }
-        
-        _sRankTime = _baseTime * _timeSRankRatio;
 
-        _aRankTime = _baseTime * _timeARankRatio;
+        _damageDecValue = _oneDamageDecExTime * difficulty;
+        
 
         _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
 
-        _realTimeCircle.SetValue(_sRankTime, _aRankTime,_baseRankDamage);
+        _realTimeCircle.SetValue(_sRankTime, _aRankTime,difficulty,_damageDecValue);
 
         StartCoroutine(TimerFlagStart());
     }
@@ -92,6 +111,15 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _canCountTimer = true;
 
+    }
+
+    public void TakeDamage()
+    {
+        _initWaveTime += _damageDecValue;
+
+        _realTimeCircle.TakeDamage(_initWaveTime,_timeSRankRatio,_timeARankRatio);
+
+        //_realTimeCircle.AddPenaltyTime(_damageDecValue);
     }
 
 
