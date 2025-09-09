@@ -34,13 +34,9 @@ public class FollowingCameraToBurrel : MonoBehaviour
 
         if (_isMovie)
         {
-            if (_boss == null)
+            if (_player == null || _boss == null)
             {
-                _boss = GameObject.FindGameObjectWithTag("BossSprite");
-                if (_boss == null)
-                {
-                    return;
-                }
+                return;
             }
 
             Vector3 targetPosition = _boss.transform.position;
@@ -48,12 +44,11 @@ public class FollowingCameraToBurrel : MonoBehaviour
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
 
-
-
         }
         else if (_isBossWave && !_isMovie)
         {
-
+            _boss = GameObject.FindGameObjectWithTag("Boss");
+            
             Vector3 targetPosition = (_player.transform.position + _boss.transform.position) / 2f;
             targetPosition.z = transform.position.z;
 
