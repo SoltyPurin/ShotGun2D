@@ -16,11 +16,11 @@ public class DirectionArrow : MonoBehaviour
 
     private void FixedUpdate()
     {
-        _direction = (FindNearEnemy("Enemy") - _player.transform.position).normalized;
-        _enemyPosition = (FindNearEnemy("Enemy"));
+        _direction = (FindNearEnemy("Enemy","MediumArmor") - _player.transform.position).normalized;
+        _enemyPosition = (FindNearEnemy("Enemy", "MediumArmor"));
         float atanDirection = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
         float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
-        angle -= 90;
+        //angle -= 90;
         GetComponent<RectTransform>().rotation = Quaternion.Euler(0, 0, angle);
     }
 
@@ -28,11 +28,13 @@ public class DirectionArrow : MonoBehaviour
     /// 一番近い敵を探す
     /// </summary>
     /// <param name="tagName">通常エネミーのタグの名前</param>
+    /// <param name="armor">盾持ちのタグの名前</param>
     /// <returns>一番近い敵の位置</returns>
-    private Vector3 FindNearEnemy(string tagName)
+    private Vector3 FindNearEnemy(string tagName,string armor)
     {
         List<GameObject> enemyList = new List<GameObject>();
         enemyList.AddRange(GameObject.FindGameObjectsWithTag(tagName));
+        enemyList.AddRange(GameObject.FindGameObjectsWithTag(armor));
         GameObject nearest = null;
         float minDistance = float.MaxValue;
         foreach (GameObject enemy in enemyList)

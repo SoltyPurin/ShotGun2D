@@ -22,8 +22,11 @@ public class WaveUIManager : MonoBehaviour
 
     public void PopText(string text, int count)
     {
-        _waveTexts[count].text = text;
-        _animators[count].SetTrigger("Pop");
+        if (_waveTexts[count] != null)
+        {
+            _waveTexts[count].text = text;
+            _animators[count].SetTrigger("Pop");
+        }
     }
 
     public void ReMoveRank()
@@ -33,33 +36,51 @@ public class WaveUIManager : MonoBehaviour
 
     public void TextChange(string text, int count)
     {
-        _waveTexts[count].text = text;
+        if (_waveTexts[count] != null)
+        {
+            _waveTexts[count].text = text;
+        }
     }
 
     public void HiddenText(int count)
     {
-        _animators[count].SetTrigger("Hidden");
+        if (_animators[count] != null)
+        {
+            _animators[count].SetTrigger("Hidden");
+        }
     }
 
     public void FadeOutImage()
     {
-        _fadeAnimator.SetTrigger("FadeOut");
+        if(_fadeAnimator != null)
+        {
+            _fadeAnimator.SetTrigger("FadeOut");
+        }
     }
 
     public void FadeInImage()
     {
-        _fadeAnimator.SetTrigger("FadeIn");
+        if (_fadeAnimator != null)
+        {
+            _fadeAnimator.SetTrigger("FadeIn");
+        }
     }
 
     public void SetFirstEnemyCounter(int count)
     {
-        _firstEnemyCount = count;
-        _enemyCountText.text = count.ToString() + "/" + count.ToString();
+        if(_enemyCountText != null)
+        {
+            _firstEnemyCount = count;
+            _enemyCountText.text = count.ToString() + "/" + count.ToString();
+        }
     }
 
     public void SetEnemyCounter(int count)
     {
-        _enemyCountText.text = count.ToString() + "/" + _firstEnemyCount.ToString();
+        if(_enemyCountText != null)
+        {
+            _enemyCountText.text = count.ToString() + "/" + _firstEnemyCount.ToString();
+        }
     }
 
     public void BossMoveName()
