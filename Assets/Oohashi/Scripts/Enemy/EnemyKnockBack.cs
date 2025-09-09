@@ -52,17 +52,20 @@ public class EnemyKnockBack : MonoBehaviour
         //長距離飛ぶわけではないけど沢山飛ぶわけではない
         //3つプレイヤーに気づかせることでプレイヤーは面白いと感じる
         //最後まで気づかれないのは絶対ダメ
+        _force = Mathf.Lerp(_minForce, _powValue, 0.5f);
 
-        if(_trenble != null)
+        if (_trenble != null)
         {
             if (isCrit)
             {
+                Debug.Log("クリティカル");
                 StartCoroutine(HitStop(_force,_critStiffnessTime));
                 _force = 0;
                 _enemyMove.EnemyState = EnemyState.knockback;
                 _trenble.TrenbleProtocol(_critStiffnessTime);
             }else if (isUlt)
             {
+                Debug.Log("ウルト");
                 StartCoroutine(HitStop(_force,_ultStiffnessTime));
                 _force = 0;
                 _enemyMove.EnemyState = EnemyState.knockback;
@@ -72,7 +75,6 @@ public class EnemyKnockBack : MonoBehaviour
             {
                 Debug.Log("通常");
                 _trenble.NormalTrenbleProtocol(0.1f, chargeTime);
-                _force = Mathf.Lerp(_minForce, _powValue, 0.5f);
                 _canKnockBack = true;
             }
         }
@@ -81,9 +83,9 @@ public class EnemyKnockBack : MonoBehaviour
     public IEnumerator HitStop(float force,float waitTime)
     {
         yield return new WaitForSecondsRealtime(waitTime);
-        Debug.Log("力が戻った");
         _force = force;
         _canKnockBack = true;
+        Debug.Log("力が戻った");
     }
 
     public void SetWarpDirection(Vector2 direction)
