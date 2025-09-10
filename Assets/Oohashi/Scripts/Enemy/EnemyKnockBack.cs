@@ -75,6 +75,12 @@ public class EnemyKnockBack : MonoBehaviour
                 _canKnockBack = true;
             }
         }
+
+        DamageEffect damageEffect = GetComponentInChildren<DamageEffect>();
+        if (damageEffect != null)
+        {
+            damageEffect.PlayAnim();
+        }
     }
 
     public IEnumerator HitStop(float force,float waitTime)

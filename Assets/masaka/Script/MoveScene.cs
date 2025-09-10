@@ -3,16 +3,20 @@ using UnityEngine.SceneManagement;
 
 public class MoveScene : MonoBehaviour
 {
-    [SerializeField] private string Title = "Title";
-    [SerializeField] private string Honpen = "Honpen";
+    [SerializeField] private string _title = "Title";
+    [SerializeField] private string _nextScene = "TutorialScene";
     public void LoadTitle()
     {
-        SceneManager.LoadScene(Title);
+        SceneManager.LoadScene(_title);
     }
     public void LoadHonpen()
     {
-        SceneManager.LoadScene(Honpen);
+        SceneManager.LoadScene(_nextScene);
     }
 
+    public void KonamiCommand()
+    {
+        _nextScene = "Honpen";
+    }
 
 }
