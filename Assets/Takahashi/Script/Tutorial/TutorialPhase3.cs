@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class TutorialPhase3 : TutorialCountUpper
+public class TutorialPhase3 : MonoBehaviour
 {
     private enum Phase3State
     {
@@ -38,6 +38,9 @@ public class TutorialPhase3 : TutorialCountUpper
     [SerializeField, Header("次のテキスト")]
     private GameObject _nextText = default;
 
+    [SerializeField, Header("ソウルのスクリプト")]
+    private SoulKeep _soulKeep = default;
+
     private bool _isNext = false;
 
     private float _timer = 0;
@@ -53,6 +56,8 @@ public class TutorialPhase3 : TutorialCountUpper
         }
 
         _gamePad = Gamepad.current;
+
+        _soulKeep = GameObject.FindWithTag("Player").GetComponent<SoulKeep>();
 
         _timer = 0;
     }
@@ -92,6 +97,10 @@ public class TutorialPhase3 : TutorialCountUpper
                 break;
 
             case Phase3State.Active:
+                if(_soulKeep.VStock <= 0)
+                {
+                    _soulKeep.AdditionCoin();
+                }
                 break;
         }
     }
