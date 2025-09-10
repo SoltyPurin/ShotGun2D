@@ -1,7 +1,12 @@
 using UnityEngine;
 
+/// <summary>
+/// ボスのパンチ攻撃を管理するメソッド
+/// </summary>
 public class BossMachPunch : MonoBehaviour
 {
+    #region[変数名]
+    //---GameObject,Script,Animator等---------------------------------
     [SerializeField]
     private GameObject _punchArea = default;
     [SerializeField]
@@ -10,28 +15,33 @@ public class BossMachPunch : MonoBehaviour
     private BossStateManagement _stateManagement = default;
     [SerializeField]
     private NavMesh2DAgent _agent = default;
+
+    //---int,floatなどの数値---------------------------------
     [SerializeField, Header("パンチの速度の減衰率")]
     private float _attenuationRate = 0.95f;
     [SerializeField]
     private float _punchSpeed = 30;
+    private float _initialPunchSpeed = 0;
 
+    private Vector3 _directionToPlayerNormalized = default;
 
-    private float _previousSpeed = 0;
-    private float _defaultSpeed = 0;
+    //---bool------------------------------------------------
     private bool _isTargeting = false;
     internal bool _lockRotate = false;
-    private Vector3 _directionToPlayerNormalized = default;
+
+
+    #endregion
+
     public void MachPunch()
     {
         Vector3 _directionToPlayer = _stateManagement.Player.transform.position - this.gameObject.transform.position;
         _directionToPlayerNormalized = _directionToPlayer.normalized;
         _isTargeting = true;
-        _previousSpeed = _agent._moveSpeed;
         _punchArea.SetActive(true);
 
 
         Instantiate(_dustSprite);
-        _defaultSpeed = _punchSpeed;
+        _initialPunchSpeed = _punchSpeed;
         _lockRotate = true;
     }
 
@@ -50,9 +60,9 @@ public class BossMachPunch : MonoBehaviour
             transform.position += _directionToPlayerNormalized * _punchSpeed * Time.deltaTime;
         }
     }
-    public void EndTargrting()
+    public void EndTargeting()
     {
         _isTargeting = false;
-        _punchSpeed = _defaultSpeed;
+        _punchSpeed = _initialPunchSpeed;
     }
 }

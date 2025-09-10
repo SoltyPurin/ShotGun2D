@@ -1,9 +1,10 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static UnityEditor.Rendering.ShadowCascadeGUI;
 
+/// <summary>
+/// ボスの受けたダメージを管理するメソッド
+/// </summary>
 public class BossHP : EnemyTakeDamage
 {
     #region[変数名]

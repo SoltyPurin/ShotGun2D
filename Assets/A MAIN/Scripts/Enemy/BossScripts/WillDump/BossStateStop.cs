@@ -65,11 +65,7 @@ public class BossStateStop : MonoBehaviour
         {
             RandamAtackLange();
 
-            if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
-            {
-                _bossAtackAnimeManager.PlaySpecialMove();
-            }
-            else if (_enemyToPlayerDistance > _needApproachDistance)
+            if (_enemyToPlayerDistance > _needApproachDistance)
             {
                 _bossAtackAnimeManager.PlayWalk();
             }

@@ -1,26 +1,34 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// ボスの第二形態変移時のステータスアップのメソッド
+/// </summary>
 public class SecondFormStart : MonoBehaviour
 {
+    #region[変数名]
+    //---GameObject,Script,Animator等---------------------------------
+    [SerializeField]
+    private GameObject _secondEffect = default;
     [SerializeField]
     private NavMesh2DAgent _agent = default;
     [SerializeField]
-    GameObject _secondEffect = default;
-    [SerializeField]
-    BossStateManagement _stateManagement = default;
+    private BossStateManagement _stateManagement = default;
     [SerializeField]
     private BossHP _bossHP = default;
     [SerializeField]
     private SpriteRenderer _bossSprite = default;
+
+    //---int,floatなどの数値---------------------------------
+    private Color _secondColor = new Color(1, 0.47f, 0.47f);
+    private float _secondSpeed = 15.0f;
+
+    #endregion
     public void ToBESecondForm()
     {
-        _bossSprite.color = new Color(1, 0.47f, 0.47f);
+        _bossSprite.color = _secondColor;
         _bossHP._isInvincible = true;
         _stateManagement.enabled = false;
         _secondEffect.SetActive(true);
-        _agent._moveSpeed = 15;
+        _agent._moveSpeed = _secondSpeed;
 
     }
 }

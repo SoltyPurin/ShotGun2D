@@ -1,8 +1,12 @@
 using UnityEngine;
 
+/// <summary>
+/// ボスのジャンプ攻撃を管理するメソッド
+/// </summary>
 public class BossJumpAtack : BossColliderTriggerSW
 {
-    #region
+    #region[変数名]
+    //---GameObject,Script,Animator等---------------------------------
     [SerializeField, Header("衝撃波のオブジェクト")]
     protected GameObject _shockWave;
     [SerializeField, Header("地割れ")]
@@ -17,7 +21,6 @@ public class BossJumpAtack : BossColliderTriggerSW
     private BossJumpAtackShake _mainCameraShake = default;
 
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
-    private float _speed = 1.0f;
     protected Vector2 _jumpAtackWaveDirection;
     #endregion
 

@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// ボスののけ反りを管理するメソッド
+/// </summary>
 public class BossKnockBack : EnemyKnockBack
 {
     [SerializeField, Header("ボスの現在のステートを取得するためのスクリプト")]

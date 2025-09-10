@@ -1,12 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// ’nŠ„‚êŒã‚ğíœ
+/// </summary>
 public class CreakDelete : MonoBehaviour
 {
-    /// <summary>
-    /// ’nŠ„‚êŒã‚ğíœ
-    /// </summary>
+    
     public void DeleteObject()
     {
         Destroy(this.gameObject);

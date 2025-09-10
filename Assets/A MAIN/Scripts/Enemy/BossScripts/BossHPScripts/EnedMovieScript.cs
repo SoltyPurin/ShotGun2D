@@ -2,17 +2,21 @@ using UnityEngine;
 
 public class EnedMovieScript : MonoBehaviour
 {
-    #region
-    [SerializeField]
+    #region[ïœêîñº]
+    //---GameObject,Script,Animatorìô---------------------------------
+    [SerializeField, Header("É{ÉX")]
     private GameObject _boss = default;
+    private GameObject _player = default;
+    private GameObject _camera = default;
+
+    private GameObject[] _enemyObjects = default;
+
     private BossJumpAtackShake _shake = default;
     private FollowingCameraToBurrel _cameraMove = default;
     protected SoulKeep _coinKeep = default;
+
+    //---string------------------------------------------------
     private readonly string PLAYERTAGNAME = "Player";
-    private GameObject[] _enemyObjects = default;
-    private GameObject[] _enemyObjects2 = default;
-    private GameObject _player = default;
-    private GameObject _camera = default;
 
     #endregion
 
@@ -20,8 +24,10 @@ public class EnedMovieScript : MonoBehaviour
     {
         _player = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _player.GetComponent<SoulKeep>();
+
         _camera = GameObject.FindWithTag("MainCamera");
         _shake = _camera.GetComponent<BossJumpAtackShake>();
+
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
         _cameraMove._isEnd = true;
     }

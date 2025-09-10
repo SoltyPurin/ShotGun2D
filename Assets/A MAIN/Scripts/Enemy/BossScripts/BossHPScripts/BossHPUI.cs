@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BossHPUI : EnemyDamageUI
@@ -10,9 +8,11 @@ public class BossHPUI : EnemyDamageUI
     [SerializeField, Header("ボスのHP表示用のキャンバス")]
     private GameObject _canvas = default;
 
-    [SerializeField]private GameObject _bossObject = default;
+    [SerializeField, Header("ボス")] 
+    private GameObject _bossObject = default;
 
-    [SerializeField]private BossHP _bossHP = default;
+    [SerializeField, Header("ボスのHP管理")] 
+    private BossHP _bossHP = default;
 
     private bool _isSearchBossWave = false;
 
