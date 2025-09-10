@@ -36,7 +36,10 @@ public class EnemyFallToCliff : EntityFall
     public virtual void FallMethod()
     {
         _seManager.PlayDropSound();
-        _animator.SetTrigger(FALLTRIGGER);
+        if( _animator != null )
+        {
+            _animator.SetTrigger(FALLTRIGGER);
+        }
         _enemyTakeDamage.FallDamage();
     }
 }
