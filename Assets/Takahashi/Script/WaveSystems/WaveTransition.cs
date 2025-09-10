@@ -227,7 +227,6 @@ public class WaveTransition : MonoBehaviour
         }
         else if(_intervalTimer >= _fadeOutInterval * 0.5f && !_respawnCheck)
         {
-            Debug.Log("ステージ移動開始");
             _respawn.Respawn();
             _scoreUIManager.HiddenText();
             _respawnCheck = true;

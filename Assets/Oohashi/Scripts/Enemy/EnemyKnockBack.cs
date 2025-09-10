@@ -1,15 +1,16 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class EnemyKnockBack : MonoBehaviour
 {
     [SerializeField,Header("敵の移動スクリプト")]
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("クリティカルの硬直時間")]
-    private float _critStiffnessTime = 0.3f;
+    protected float _critStiffnessTime = 0.3f;
     [SerializeField, Header("ウルトの硬直時間")]
-    private float _ultStiffnessTime = 0.5f;
-    private TrenbleEnemy _trenble = default;
+    protected float _ultStiffnessTime = 0.5f;
+    protected TrenbleEnemy _trenble = default;
     //吹き飛び可能か
     protected bool _canKnockBack = false;
     public bool CanKnockBack
@@ -21,9 +22,9 @@ public class EnemyKnockBack : MonoBehaviour
     //実際に吹き飛ぶ力
     protected float _force = default;
     [SerializeField, Header("吹っ飛ばしの最低値")]
-    private float _minForce = 20;
+    protected float _minForce = 20;
     [SerializeField, Header("吹っ飛ばしの乗算値")]
-    private float _forceMultiplier = 5;
+    protected float _forceMultiplier = 5;
     [SerializeField, Header("減速する値")]
     protected float _decelerationValue = 0.5f;
     //吹き飛ぶ方向
@@ -74,6 +75,12 @@ public class EnemyKnockBack : MonoBehaviour
                 _trenble.NormalTrenbleProtocol(0.1f, chargeTime);
                 _canKnockBack = true;
             }
+        }
+
+        DamageEffect damageEffect = GetComponentInChildren<DamageEffect>();
+        if (damageEffect != null)
+        {
+            damageEffect.PlayAnim();
         }
     }
 

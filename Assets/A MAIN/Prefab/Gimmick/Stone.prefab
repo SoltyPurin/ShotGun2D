@@ -329,7 +329,6 @@ GameObject:
   - component: {fileID: 413403492753340308}
   - component: {fileID: 4944104482548958280}
   - component: {fileID: 2755521336221443953}
-  - component: {fileID: 1048861693803225180}
   m_Layer: 0
   m_Name: Stone
   m_TagString: Stone
@@ -431,8 +430,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 0}
-  _critStiffnessTime: 0.3
-  _ultStiffnessTime: 0.5
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
@@ -520,18 +517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Rock_SpriteRenderer: {fileID: 4497402781919166841}
---- !u!114 &1048861693803225180
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7489009533188883926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d043e683b9e9e4040ac921c1d3733bbf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  MoveSpeed: 0.5
 --- !u!1 &8499944262210331792
 GameObject:
   m_ObjectHideFlags: 0

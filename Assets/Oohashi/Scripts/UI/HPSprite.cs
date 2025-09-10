@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class HPSprite : MonoBehaviour
 {
@@ -14,8 +15,10 @@ public class HPSprite : MonoBehaviour
 
     public void ReduceHP()
     {
-        return;
-        _hpSprites[_initHPValue].SetActive(false);
-        _initHPValue--;
+        if(SceneManager.GetActiveScene().name == "HPHonpen")
+        {
+            _hpSprites[_initHPValue].SetActive(false);
+            _initHPValue--;
+        }
     }
 }

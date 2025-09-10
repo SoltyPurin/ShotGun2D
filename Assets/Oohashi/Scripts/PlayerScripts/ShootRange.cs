@@ -134,7 +134,7 @@ public class ShootRange : MonoBehaviour
             }
             else if (hitObject.CompareTag(ARMORTAGNAME) || hitObject.CompareTag(MEDIUMARMORTAGNAME))
             {
-                ArmorHitObject(hitObject, chargeTime);
+                ArmorHitObject(hitObject, chargeTime,isCritical);
                 isHit = true;
             }
             else if (hitObject.CompareTag(BOSSTAGNAME))
@@ -211,13 +211,14 @@ public class ShootRange : MonoBehaviour
     /// </summary>
     /// <param name="hitObject">盾持ちのオブジェクト</param>
     /// <param name="chargeTime">チャージ時間</param>
-    private void ArmorHitObject(GameObject hitObject, float chargeTime)
+    /// <param name="isCritical">クリティカルかどうか</param>
+    private void ArmorHitObject(GameObject hitObject, float chargeTime,bool isCritical)
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
         ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
         if (armorKnockback != null)
         {
-            armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal);
+            armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal,isCritical,false);
             armorTakeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
         }
     }

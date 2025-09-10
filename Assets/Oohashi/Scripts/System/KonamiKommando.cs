@@ -9,6 +9,8 @@ public class KonamiKommando : MonoBehaviour
     private bool _isTyping;
     [SerializeField, Header("入力猶予時間")]
     private float _graceTime = 3;
+    [SerializeField, Header("シーン遷移のスクリプト")]
+    private MoveScene _moveScene = default;
     private float _inputGraceTimer;
     private String pass;
     private String command;
@@ -79,7 +81,7 @@ public class KonamiKommando : MonoBehaviour
         if (command == "UUDDLRLRXY")
         {
             Debug.Log("入力成功");
-            _reset.Reset();
+            _moveScene.KonamiCommand();
         }
         else
         {
