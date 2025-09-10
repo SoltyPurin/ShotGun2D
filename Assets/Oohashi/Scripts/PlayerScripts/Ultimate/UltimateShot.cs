@@ -168,7 +168,7 @@ public class UltimateShot : MonoBehaviour
     {
         ArmorKnockBack armorKnockback = hitObject.GetComponent<ArmorKnockBack>();
         ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
-        armorKnockback.SetDirectionAndForce((Vector2)transform.position, force,PlayerState.Ultimate);
+        armorKnockback.SetDirectionAndForce((Vector2)transform.position, force,PlayerState.Ultimate,false,true);
         armorTakeDamage.SetTakeDamege(force, _stateManager.PlayerState);
         _hitStop.UltHitStopMethod();
         _shake.CanShake = true;

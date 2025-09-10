@@ -124,7 +124,7 @@ public class EnemyMirrorBullet : EnemyShotBullet
         ArmorTakeDamage armorTakeDamage = hitObject.GetComponent<ArmorTakeDamage>();
         if(armorKnockback != null)
         {
-            armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal);
+            armorKnockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, PlayerState.Normal, false, false);
             armorTakeDamage.SetMirrorDamage(chargeTime);
             Destroy(this.gameObject);
         }

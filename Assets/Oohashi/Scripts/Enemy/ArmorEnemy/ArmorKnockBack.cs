@@ -34,6 +34,7 @@ public class ArmorKnockBack : EnemyKnockBack
     {
         GameObject seManagerObject = GameObject.FindWithTag("SEManager");
         _seManager = seManagerObject.GetComponent<SEManager>();
+        _trenble = GetComponent<TrenbleEnemy>();
     }
 
     /// <summary>
@@ -42,7 +43,7 @@ public class ArmorKnockBack : EnemyKnockBack
     /// <param name="playerPos">プレイヤーの座標</param>
     /// <param name="chargeTime">チャージ時間</param>
     /// <param name="state">プレイヤーのステート</param>
-    public void SetDirectionAndForce(Vector2 playerPos, float chargeTime,PlayerState state)
+    public void SetDirectionAndForce(Vector2 playerPos, float chargeTime,PlayerState state, bool isCrit, bool isUlt)
     {
         //吹き飛ぶ方向を計算
         _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
@@ -63,6 +64,39 @@ public class ArmorKnockBack : EnemyKnockBack
             //最低3からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
             _force = Mathf.Lerp(_minBlowAwayValue, _powValue, _t);
         }
+
+        if (_trenble != null)
+        {
+            if (isCrit)
+            {
+                Debug.Log("クリティカル");
+                StartCoroutine(HitStop(_force, _critStiffnessTime));
+                _force = 0;
+                _enemyMove.EnemyState = EnemyState.knockback;
+                _trenble.TrenbleProtocol(_critStiffnessTime);
+            }
+            else if (isUlt)
+            {
+                Debug.Log("ウルト");
+                StartCoroutine(HitStop(_force, _ultStiffnessTime));
+                _force = 0;
+                _enemyMove.EnemyState = EnemyState.knockback;
+                _trenble.TrenbleProtocol(_ultStiffnessTime);
+            }
+            else if (!isCrit && !isUlt)
+            {
+                Debug.Log("通常");
+                _trenble.NormalTrenbleProtocol(0.1f, chargeTime);
+                _canKnockBack = true;
+            }
+        }
+
+        DamageEffect damageEffect = GetComponentInChildren<DamageEffect>();
+        if (damageEffect != null)
+        {
+            damageEffect.PlayAnim();
+        }
+
     }
 
 }
