@@ -6,17 +6,18 @@ public class BossKnockBack : EnemyKnockBack
 {
     [SerializeField, Header("ボスの現在のステートを取得するためのスクリプト")]
     private BossStateManagement _stateManagement = default;
-
-    public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime)
+    
+    public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime,bool isCrit,bool isUlt)
     {
         bool cantKnockBack = false;
         if (_stateManagement._currentState == BossStateManagement.BossState.JumpAtack ||
             _stateManagement._currentState == BossStateManagement.BossState.Punch ||
+            _stateManagement._currentState == BossStateManagement.BossState.SpecialMove||
             !_stateManagement.isActiveAndEnabled)
         {
-            cantKnockBack = true;
+            cantKnockBack=true;
         }
-
+            
         if (cantKnockBack)
         {
             return; //ジャンプ中とかだったら吹き飛ばしの処理をしない

@@ -111,7 +111,8 @@ public class ShootRange : MonoBehaviour
     /// 当たり判定の処理を行う
     /// </summary>
     /// <param name="chargeTime">チャージ時間</param>
-    public void ShotgunHitCheck(float chargeTime)
+    /// <param name="isCritical">クリティカルショットかどうか</param>
+    public void ShotgunHitCheck(float chargeTime,bool isCritical)
     {
         //当たり判定の中心
         Vector2 center = (Vector3)transform.position + _playerAiming.Direction.normalized * (_range / 2);
@@ -149,7 +150,7 @@ public class ShootRange : MonoBehaviour
             }
             else
             {
-                NormalHitObject(hitObject, chargeTime);
+                NormalHitObject(hitObject, chargeTime,isCritical);
                 isHit = true;
             }
 
@@ -187,7 +188,7 @@ public class ShootRange : MonoBehaviour
         SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
         if (stoneBlowAway != null)
         {
-            stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime,false,false);
         }
     }
     /// <summary>
@@ -201,7 +202,7 @@ public class ShootRange : MonoBehaviour
         BossKnockBack knockback = hitObject.GetComponent<BossKnockBack>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, false, false);
             bossHP.SetTakeDamege(chargeTime, _stateManager.PlayerState);
         }
     }
@@ -226,13 +227,13 @@ public class ShootRange : MonoBehaviour
     /// </summary>
     /// <param name="hitObject">当たったオブジェクト</param>
     /// <param name="chargeTime">チャージ時間</param>
-    private void NormalHitObject(GameObject hitObject, float chargeTime)
+    private void NormalHitObject(GameObject hitObject, float chargeTime,bool isSpecial)
     {
         EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
         EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime,isSpecial,false);
             takeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
         }
     }

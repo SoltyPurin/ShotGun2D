@@ -9,6 +9,7 @@ public class TutorialManager : MonoBehaviour
         Phase1,
         Phase2,
         Phase3,
+        End,
     }
     private TutorialState _state = TutorialState.Phase1;
 
@@ -18,11 +19,13 @@ public class TutorialManager : MonoBehaviour
     //チュートリアルのフェーズ管理スクリプト
     private TutorialPhase1 _phase1 = default;
     private TutorialPhase2 _phase2 = default;
+    private TutorialPhase3 _phase3 = default;
 
     private void Start()
     {
         _phase1 = GetComponent<TutorialPhase1>();
         _phase2 = GetComponent<TutorialPhase2>();
+        _phase3 = GetComponent<TutorialPhase3>();
     }
 
     void FixedUpdate()
@@ -44,12 +47,19 @@ public class TutorialManager : MonoBehaviour
                 if (_phase2.EndPhase())
                 {
                     _phase2.HideCanvas();
+                    _phase3.PhaseStart();
                     _state = TutorialState.Phase3;
                 }
 
                 break;
 
             case TutorialState.Phase3:
+
+                if (_phase3.EndPhase())
+                {
+                    _state = TutorialState.End;
+                }
+
                 break;
         }
     }

@@ -262,13 +262,14 @@ public class InputPlayerShot : MonoBehaviour
                         _knockBackScriput.SetDirection(_playerAiming.Direction, _criticalKnockBackValue);
                         _hitstop.CriticalHitStopMethod();
                         _bloom.UseCritical();
+                        //当たり判定上の敵にダメージを与えるメソッドを実行
+                        _shootRange.ShotgunHitCheck(_chargeTime,true);
                     }
                     else
                     {
+                        _shootRange.ShotgunHitCheck(_chargeTime,false   );
                         _knockBackScriput.SetDirection(_playerAiming.Direction, _chargeTime);
                     }
-                    //当たり判定上の敵にダメージを与えるメソッドを実行
-                    _shootRange.ShotgunHitCheck(_chargeTime);
                     //レバブルにチャージ時間を渡して震えさせるメソッドを実行
                     _vibe.ViblationPortocol(_chargeTime);
                     //マズルフラッシュのアニメーション再生メソッドを実行
@@ -279,7 +280,6 @@ public class InputPlayerShot : MonoBehaviour
                 break;
 
             case PlayerState.Ultimate:
-                Debug.Log("ウルト状態");
                 //ウルトの当たり判定を表示
                 _shootShape.UltShape(_playerAiming.Direction);
                 //撃つ判定を検知
