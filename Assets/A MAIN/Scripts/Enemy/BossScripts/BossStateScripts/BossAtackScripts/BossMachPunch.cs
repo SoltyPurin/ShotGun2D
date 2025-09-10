@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BossMachPunch : MonoBehaviour
@@ -34,13 +32,11 @@ public class BossMachPunch : MonoBehaviour
 
         Instantiate(_dustSprite);
         _defaultSpeed = _punchSpeed;
-        //_agent._moveSpeed = _punchSpeed;
         _lockRotate = true;
     }
 
     public void PunchEnd()
     {
-        //_agent._moveSpeed = _previousSpeed;
         _lockRotate = false;
         _punchArea.SetActive(false);
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;

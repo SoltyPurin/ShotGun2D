@@ -178,7 +178,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8152309791283570667
 Transform:
   m_ObjectHideFlags: 0
@@ -702,16 +702,28 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Color.g
-      value: 0.13931847
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_SortingOrder
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2697460654164385791, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: _fadeSpeed
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2895131530285816727, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Name
-      value: Naguru (blue)
+      value: Naguru
       objectReference: {fileID: 0}
     - target: {fileID: 2991768862254151718, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: _returnPointTransform
@@ -727,7 +739,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3199999428261063307, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Color.g
-      value: 0.8606998
+      value: 0.86
       objectReference: {fileID: 0}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -791,7 +803,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5104403370349209676, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Color.b
-      value: 0.061950922
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 5104403370349209676, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Color.r
@@ -810,7 +822,10 @@ PrefabInstance:
       value: Naguru (Yellow)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 109573404895567064, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+    - {fileID: 3960319717856455695, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+    - {fileID: 5922316894164728611, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}

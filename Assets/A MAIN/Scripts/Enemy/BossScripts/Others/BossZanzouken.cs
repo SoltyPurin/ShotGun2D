@@ -1,24 +1,61 @@
-using System.Collections;
 using UnityEngine;
 
 public class BossZanzouken : MonoBehaviour
 {
-    [SerializeField, Header("残像がボス自身に戻っていくまで時間")]
-    private float _waitForBoss = default;
+    [SerializeField, Header("残像がボス自身に戻っていく速度")]
+    private float _returnSpeed = 0;
+    [SerializeField, Header("残像がフェードアウトする速度")]
+    private float _fadeSpeed = 0;
+    [SerializeField, Header("生成する残像")]
+    private GameObject _bossGrow = default;
+    [SerializeField, Header("生成した残像リスト")]
+    private GameObject[] _grows = new GameObject[4];
 
-    private GameObject _boss = default;
-    //private void Start()
-    //{
-    //    _boss = GameObject.FindGameObjectWithTag("BossSprite");
-    //    StartCoroutine(MyCoroutine());
-    //}
+    [SerializeField, Header("生成する残像カラー")]
+    private Color[] _growsColors = new Color[4];
 
-    //IEnumerator MyCoroutine()
-    //{
-    //    Debug.Log("処理開始");
-    //    yield return new WaitForSeconds(_waitForBoss);
-    //    Vector3 targetPotision = _boss.transform.position;
-    //    transform.position = Mathf.Lerp(targetPotision, transform.position, 5.0f);
+    [SerializeField]
+    private GameObject _effect = default;
 
-    //}
+    public void InstantiateGrowByIndex(int index)
+    {
+        if (index < 0 || index >= _grows.Length)
+        {
+            return;
+        }
+        _grows[index] = Instantiate(_bossGrow, transform.position, transform.rotation);
+        _grows[index].GetComponent<SpriteRenderer>().color = _growsColors[index];
+    }
+
+    public void MoveGrow()
+    {
+        for (int i = 0; i < _grows.Length; i++)
+        {
+            if (_grows[i] != null)
+            {
+                _grows[i].transform.position = Vector3.Lerp(_grows[i].transform.position,
+                    transform.position,
+                    _returnSpeed * Time.fixedDeltaTime);
+            }
+        }
+    }
+
+    public void DelGrow()
+    {
+        for (int i = 0; i < _grows.Length; i++)
+        {
+            if (_grows[i] != null)
+            {
+                Destroy(_grows[i]);
+                _grows[i] = null; // 参照をクリア
+            }
+        }
+        _effect.SetActive(false);
+    }
+
+    public void PunchEffect()
+    {
+        _effect.SetActive(true);
+    }
+
 }

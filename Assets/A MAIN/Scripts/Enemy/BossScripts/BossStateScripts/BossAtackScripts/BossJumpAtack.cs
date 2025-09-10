@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
 public class BossJumpAtack : BossColliderTriggerSW
@@ -66,10 +63,27 @@ public class BossJumpAtack : BossColliderTriggerSW
     }
     public void MoveToJumpAtackPosition()
     {
-        Vector3 targetPosition = new Vector3(_stateManagement.Player.transform.position.x,
-            _stateManagement.Player.transform.position.y,
-            transform.position.z);
-        transform.position = Vector3.Lerp(transform.position, targetPosition, 0.1f);
+        Vector3 targetPosition = new Vector3(
+        _stateManagement.Player.transform.position.x,
+        _stateManagement.Player.transform.position.y,
+        transform.position.z);
+
+        // Lerpで近づく
+        Vector3 newPos = Vector3.Lerp(transform.position, targetPosition, 0.1f);
+
+        // プレイヤーとの相対ベクトル
+        Vector3 offset = newPos - targetPosition;
+
+        // 最大距離を制限
+        float maxDistance = 15.0f;
+        offset = Vector3.ClampMagnitude(offset, maxDistance);
+
+        // 制限を掛けた位置に更新
+        transform.position = targetPosition + offset;
+        //Vector3 targetPosition = new Vector3(_stateManagement.Player.transform.position.x,
+        //    _stateManagement.Player.transform.position.y,
+        //    transform.position.z);
+        //transform.position = Vector3.Lerp(transform.position, targetPosition, 0.1f);
 
     }
     public void AimStart()

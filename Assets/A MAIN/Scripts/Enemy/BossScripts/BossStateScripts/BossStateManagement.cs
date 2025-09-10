@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 /// <summary>
 /// ボスの行動管理用のスクリプト
@@ -42,9 +40,11 @@ public class BossStateManagement : EnemyMove
 
     protected float _actionCoolTimer = 0;
 
+
     //どの攻撃をするか決めるランダム値
     private float _randamRange = 0;
-
+    private int _jumpAttackCnt = 0;
+    private int _punchCnt = 0;
 
 
 
@@ -138,12 +138,18 @@ public class BossStateManagement : EnemyMove
 
                         if (_randamRange < 0.5f)
                         {
+                            _punchCnt = 0;
+                            _jumpAttackCnt++;
+
                             _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayJumpAtack();
                             _currentState = BossState.JumpAtack;
                         }
                         else
                         {
+                            _jumpAttackCnt = 0;
+                            _punchCnt++;
+
                             _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayMachPunch();
                             _currentState = BossState.Punch;
@@ -229,6 +235,17 @@ public class BossStateManagement : EnemyMove
 
     private void RandamAtackLange()
     {
-        _randamRange = Random.value;
+        if (_jumpAttackCnt >= 2)
+        {
+            _randamRange = 0.5f;
+        }
+        else if (_punchCnt >= 2)
+        {
+            _randamRange = 0.4f;
+        }
+        else
+        {
+            _randamRange = Random.value;
+        }
     }
 }
