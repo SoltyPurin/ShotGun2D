@@ -55,6 +55,11 @@ public class ShootRange : MonoBehaviour
         get { return _isHit; }
     }
 
+    private float _chargeStartTime; // チャージ開始時間
+
+    private bool _canCharge = true;
+
+
     #endregion
 
     #region 定数
@@ -70,6 +75,17 @@ public class ShootRange : MonoBehaviour
     {
         _originMaxAngle = _maxAngle;
     }
+
+    public void StartCharge()
+    {
+        if (!_canCharge)
+        {
+            return;
+        }
+        _chargeStartTime = Time.time;
+        _canCharge = false;
+    }
+
     /// <summary>
     /// 最大射角及び射程距離を計算するメソッド
     /// </summary>
@@ -83,17 +99,20 @@ public class ShootRange : MonoBehaviour
         _t = Mathf.Clamp01(chargeTime / 2f);
         //射程距離をLerpで変更する
         _range = Mathf.Lerp(7f, _maxRange, _t);
-        if (chargeTime < 2)
+        if (chargeTime <= 2)
         {
             //チャージ2秒未満の場合は最大角度から最低角度まで下げていく
             _maxAngle = Mathf.Lerp(_originMaxAngle, _minAngle, _t);
+            _viewMaxAngle = _maxAngle;
         }
         else
         {
             //2秒以上だったら最低角度をピンポンで大きくしたり小さくしたりする
-            _maxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
+            float elapsed = Time.time - _chargeStartTime;
+            _maxAngle = _minAngle + Mathf.PingPong(elapsed * _swingTime, _swingWidth);
+            //_maxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
             //10引くのがちょうどいいのでここは変更するな
-            _viewMaxAngle = _maxAngle - 10;
+            _viewMaxAngle = _maxAngle /*- 10*/;
         }
         //半分の角度の値を度からラジアンに変換して渡す
         float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
@@ -158,6 +177,7 @@ public class ShootRange : MonoBehaviour
         }
         //一旦最低角度でリセットすることで不正な値の持ち越しを防止する
         _maxAngle = 15;
+        _canCharge = true;
     }
     /// <summary>
     /// 銃弾を撃った時のメソッド、反射弾かどうかで処理が変わる

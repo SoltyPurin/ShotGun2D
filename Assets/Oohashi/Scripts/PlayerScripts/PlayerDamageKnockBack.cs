@@ -41,6 +41,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("ダメージを食らったときに落とすコイン")]
     private GameObject _dropCoinObject = default;
 
+    [SerializeField,Header("プレイヤーの見た目をそのまま管理しているオブジェクト")]
+    private GameObject _playerSpriteObj = default;
+
     //被弾回数
     private int _damageCount = 0;
     public int DamageCount
@@ -227,7 +230,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //無敵解除
         _isInvincible = false;
         _collider.isTrigger = false;
-
+        _playerSpriteObj.SetActive(true);
 
     }
     /// <summary>
@@ -364,6 +367,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
                     _playerState.NormalState();
                 }
             }
+        }
+
+        if (_isInvincible)
+        {
+            _playerSpriteObj.SetActive(!_playerSpriteObj.activeSelf);
         }
     }
 }
