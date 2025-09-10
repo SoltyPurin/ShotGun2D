@@ -21,9 +21,9 @@ public class EnemyKnockBack : MonoBehaviour
     //ÀÛ‚É‚«”ò‚Ô—Í
     protected float _force = default;
     [SerializeField, Header("‚Á”ò‚Î‚µ‚ÌÅ’á’l")]
-    private float _minForce = 20;
+    protected float _minForce = 20;
     [SerializeField, Header("‚Á”ò‚Î‚µ‚ÌæZ’l")]
-    private float _forceMultiplier = 5;
+    protected float _forceMultiplier = 5;
     [SerializeField, Header("Œ¸‘¬‚·‚é’l")]
     protected float _decelerationValue = 0.5f;
     //‚«”ò‚Ô•ûŒü

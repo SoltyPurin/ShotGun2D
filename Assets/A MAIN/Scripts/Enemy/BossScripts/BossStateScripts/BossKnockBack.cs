@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BossKnockBack : EnemyKnockBack
@@ -12,7 +10,6 @@ public class BossKnockBack : EnemyKnockBack
         bool cantKnockBack = false;
         if (_stateManagement._currentState == BossStateManagement.BossState.JumpAtack ||
             _stateManagement._currentState == BossStateManagement.BossState.Punch ||
-            _stateManagement._currentState == BossStateManagement.BossState.SpecialMove||
             !_stateManagement.isActiveAndEnabled)
         {
             cantKnockBack=true;
