@@ -662,6 +662,8 @@ GameObject:
   - component: {fileID: 4551635620700073024}
   - component: {fileID: -3976007091032714616}
   - component: {fileID: 86841078270031518}
+  - component: {fileID: 1690778917145277217}
+  - component: {fileID: 4504019545287114033}
   m_Layer: 6
   m_Name: Slow
   m_TagString: Enemy
@@ -689,7 +691,7 @@ Transform:
   - {fileID: 5138002685847116107}
   - {fileID: 5207639913301767989}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 1, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8993745834543382895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -718,6 +720,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 8993745834543382895}
+  _stiffnessTime: 0.3
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
@@ -737,7 +740,7 @@ MonoBehaviour:
   _damageMultiplier: 500
   _minDamage: 200
   _explosionMultiplier: 1000
-  _deathTimeMultiplier: 2.5
+  _deathTimeMultiplier: 3
   _enemyMove: {fileID: 8993745834543382895}
   _hpUI: {fileID: 7380327548896226648}
   _deathObject: {fileID: 4077739663397625596, guid: bca7cc0fd6d9d3e48afc6799969a1ebe, type: 3}
@@ -961,6 +964,30 @@ MonoBehaviour:
   _enemyMove: {fileID: 8993745834543382895}
   _dustParticle: {fileID: 8653539205615079824}
   _dustFormationPeriod: 0.06
+--- !u!114 &1690778917145277217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7256754549358920131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d043e683b9e9e4040ac921c1d3733bbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4504019545287114033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7256754549358920131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d043e683b9e9e4040ac921c1d3733bbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8416660324212134203
 GameObject:
   m_ObjectHideFlags: 0

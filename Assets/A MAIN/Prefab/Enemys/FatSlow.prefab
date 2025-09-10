@@ -183,6 +183,7 @@ GameObject:
   - component: {fileID: 4750578234801655252}
   - component: {fileID: 6314640380417929165}
   - component: {fileID: 8064215358277462933}
+  - component: {fileID: 5277756446700269535}
   m_Layer: 6
   m_Name: FatSlow
   m_TagString: Enemy
@@ -239,6 +240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 7770524671479040250}
+  _stiffnessTime: 0.3
   _minForce: 20
   _forceMultiplier: 6
   _decelerationValue: 0.5
@@ -482,6 +484,18 @@ MonoBehaviour:
   _enemyMove: {fileID: 7770524671479040250}
   _dustParticle: {fileID: 6720549896421319184}
   _dustFormationPeriod: 0.06
+--- !u!114 &5277756446700269535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2167174491847743548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d043e683b9e9e4040ac921c1d3733bbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2678656796283853857
 GameObject:
   m_ObjectHideFlags: 0

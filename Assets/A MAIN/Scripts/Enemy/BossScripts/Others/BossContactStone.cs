@@ -19,7 +19,7 @@ public class BossContactStone : EnemyContactStone
         SetKnockBackStone stoneKnockBack = collision.GetComponent<SetKnockBackStone>();
         if (stoneKnockBack.State == StoneState.KnockBack)
         {
-            _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2);
+            _enemyKnockBack.SetDirectionAndForce(collision.transform.position, 2,false,false);
             _takeDamage.ContactStoneMethod();
             _playTheBombEffect.BreakEffect(transform.position);
             _seManager.PlayRoadKill();

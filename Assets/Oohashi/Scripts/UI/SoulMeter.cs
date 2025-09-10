@@ -103,6 +103,13 @@ public class SoulMeter : MonoBehaviour
     public void DeActiveVStock()
     {
         _initActiveVstockIndex--;
+        if (_initActiveVstockIndex < 0)
+        {
+            _initActiveVstockIndex = 0;
+            Debug.LogWarning("Vストックがもう存在しません！");
+            return;
+        }
+
         if ( _initActiveVstockIndex < 2)
         {
             _vstockList[_initActiveVstockIndex].color = _hideColor;

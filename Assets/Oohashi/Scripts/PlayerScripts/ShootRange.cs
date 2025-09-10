@@ -2,6 +2,7 @@
 
 public class ShootRange : MonoBehaviour
 {
+    #region 変数
     [SerializeField, Header("見てる方向のスクリプト")]
     private PlayerAiming _playerAiming = default;
 
@@ -48,14 +49,22 @@ public class ShootRange : MonoBehaviour
     [SerializeField, Header("弾が消えるエフェクト")]
     private GameObject _destroyEffect = default;
 
-    private GameObject _boss = default;
+    private bool _isHit = false;
+    public bool IsHit
+    {
+        get { return _isHit; }
+    }
 
+    #endregion
+
+    #region 定数
     private readonly string STONETAGNAME = "Stone";
     private readonly string ARMORTAGNAME = "Armor";
     private readonly string MEDIUMARMORTAGNAME = "MediumArmor";
     private readonly string BOSSTAGNAME = "Boss";
     private readonly string NORMALBULLETTAGNAME = "EnemyBullet";
     private readonly string MIRRORBULLETTAGNAME = "MirrorBullet";
+    #endregion
 
     private void Start()
     {
@@ -93,11 +102,17 @@ public class ShootRange : MonoBehaviour
         return _maxAngle;
     }
 
+    private void Update()
+    {
+        _isHit = false;
+    }
+
     /// <summary>
     /// 当たり判定の処理を行う
     /// </summary>
     /// <param name="chargeTime">チャージ時間</param>
-    public void ShotgunHitCheck(float chargeTime)
+    /// <param name="isCritical">クリティカルショットかどうか</param>
+    public void ShotgunHitCheck(float chargeTime,bool isCritical)
     {
         //当たり判定の中心
         Vector2 center = (Vector3)transform.position + _playerAiming.Direction.normalized * (_range / 2);
@@ -110,6 +125,7 @@ public class ShootRange : MonoBehaviour
         //コライダー配列の中に入っているオブジェクトを探索
         foreach (Collider2D hit in hits)
         {
+            bool isHit = false;
             //ヒットしたオブジェクトを登録
             GameObject hitObject = hit.gameObject;
             if (hitObject.CompareTag(STONETAGNAME))
@@ -119,17 +135,14 @@ public class ShootRange : MonoBehaviour
             else if (hitObject.CompareTag(ARMORTAGNAME) || hitObject.CompareTag(MEDIUMARMORTAGNAME))
             {
                 ArmorHitObject(hitObject, chargeTime);
+                isHit = true;
             }
             else if (hitObject.CompareTag(BOSSTAGNAME))
             {
                 GameObject boss = hitObject;
                 BossStateManagement bossStateManagement = boss.GetComponent<BossStateManagement>();
-
+                isHit = true;
                 BossHitObject(hitObject, chargeTime);
-                //if (bossStateManagement._currentState != BossStateManagement.BossState.JumpAtack)
-                //{
-                //    //BossHitObject(hitObject, chargeTime);
-                //}
             }
             else if (hitObject.CompareTag(NORMALBULLETTAGNAME) || hitObject.CompareTag(MIRRORBULLETTAGNAME))
             {
@@ -137,8 +150,11 @@ public class ShootRange : MonoBehaviour
             }
             else
             {
-                NormalHitObject(hitObject, chargeTime);
+                NormalHitObject(hitObject, chargeTime,isCritical);
+                isHit = true;
             }
+
+            _isHit = isHit;
         }
         //一旦最低角度でリセットすることで不正な値の持ち越しを防止する
         _maxAngle = 15;
@@ -172,7 +188,7 @@ public class ShootRange : MonoBehaviour
         SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
         if (stoneBlowAway != null)
         {
-            stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime,false,false);
         }
     }
     /// <summary>
@@ -186,7 +202,7 @@ public class ShootRange : MonoBehaviour
         BossKnockBack knockback = hitObject.GetComponent<BossKnockBack>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, false, false);
             bossHP.SetTakeDamege(chargeTime, _stateManager.PlayerState);
         }
     }
@@ -211,13 +227,13 @@ public class ShootRange : MonoBehaviour
     /// </summary>
     /// <param name="hitObject">当たったオブジェクト</param>
     /// <param name="chargeTime">チャージ時間</param>
-    private void NormalHitObject(GameObject hitObject, float chargeTime)
+    private void NormalHitObject(GameObject hitObject, float chargeTime,bool isSpecial)
     {
         EnemyKnockBack knockback = hitObject.GetComponent<EnemyKnockBack>();
         EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime,isSpecial,false);
             takeDamage.SetTakeDamege(chargeTime, _stateManager.PlayerState);
         }
     }

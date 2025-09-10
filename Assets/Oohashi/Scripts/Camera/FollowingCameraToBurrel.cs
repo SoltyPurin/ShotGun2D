@@ -34,44 +34,18 @@ public class FollowingCameraToBurrel : MonoBehaviour
 
         if (_isMovie)
         {
-            if (_boss == null)
-            {
-                _boss = GameObject.FindGameObjectWithTag("BossSprite");
-                if (_boss == null)
-                {
-                    return;
-                }
-            }
+            _boss = GameObject.FindGameObjectWithTag("BossSprite");
 
             Vector3 targetPosition = _boss.transform.position;
             targetPosition.z = transform.position.z;
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
 
-
-            //if (_hasChange)
-            //{
-            //    Vector3 targetPosition = _boss.transform.position;
-            //    targetPosition.z = transform.position.z;
-            //    //transform.position = targetPosition;
-
-
-            //    transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
-            //    _hasChange = false;
-            //}
-
         }
         else if (_isBossWave && !_isMovie)
         {
-
-            //if (_boss == null)
-            //{
-            //    _boss = GameObject.FindGameObjectWithTag("BossSprite");
-            //    if (_boss == null)
-            //    {
-            //        return;
-            //    }
-            //}
+            
+            
             Vector3 targetPosition = (_player.transform.position + _boss.transform.position) / 2f;
             targetPosition.z = transform.position.z;
 
@@ -87,6 +61,14 @@ public class FollowingCameraToBurrel : MonoBehaviour
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _followSpeed * Time.fixedDeltaTime);
         }
+    }
+
+    public void MovieMove(Vector2 pos)
+    {
+        Vector3 targetPosition = pos;
+        targetPosition.z = transform.position.z;
+
+        transform.position = targetPosition;    
     }
 }
 

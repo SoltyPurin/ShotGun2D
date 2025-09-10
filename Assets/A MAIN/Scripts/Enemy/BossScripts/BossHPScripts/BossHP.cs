@@ -6,67 +6,83 @@ using static UnityEditor.Rendering.ShadowCascadeGUI;
 
 public class BossHP : EnemyTakeDamage
 {
-    #region
-    //[SerializeField, Header("その敵のHP")] protected int _enemyHP = 1000;
-    public int BossHPVariable
-    {
-        get { return _enemyHP; }
-    }
-    private float _firstHP = default;
-    private float _halfFirstHP = default;
-    [Header("必殺技のダメージ")]
-    [SerializeField] protected float _ultMultiplier = 1500;
-    [SerializeField, Header("コライダー登録")]
-    private CircleCollider2D _collider = default;
-    [SerializeField, Header("落下のダメージ")]
-    private int _fallDamage = 1000;
-    [SerializeField, Header("岩にぶつかった時のダメージ")]
-    private int _stoneDamage = 700;
-    [SerializeField]
-    private GameObject _deathEffects = default;
-    [SerializeField]
+    #region[変数名]
+    //---GameObject,Script,Animator等---------------------------------
+    [SerializeField, Header("死亡時のムービー")]
+    private GameObject _deathTimeline = default;
+
+    [SerializeField, Header("影")]
     private GameObject _shadow = default;
-    [SerializeField]
+
+    [SerializeField, Header("発光処理")]
     private HitFlash _hitFlash = default;
 
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
-    [SerializeField]
+
+    [SerializeField, Header("ボスの攻撃用アニメーション")]
     private Animator _bossAnimator = default;
 
-    private bool _canFormChange = true;
+    [SerializeField, Header("コライダー登録")]
+    private CircleCollider2D _collider = default;
+
     private GameObject[] _enemyObjects = default;
     private GameObject[] _enemyObjects2 = default;
-    //protected CoinKeep _coinKeep = default;
-    private readonly string PLAYERTAGNAME = "Player";
+    private GameObject _bossHPGage = default;
 
     private PlayBossDeadExplosion _deathExplosion = default;
-    private GameObject _bossHPGage = default;
     private BossHPGageAnimeCon _hPGageAnimeCon = default;
+
+    //---int,floatなどの数値---------------------------------
+    [SerializeField, Header("必殺技のダメージ")]
+    protected float _ultMultiplier = 1500;
+
+    [SerializeField, Header("落下のダメージ")]
+    private int _fallDamage = 1000;
+
+    [SerializeField, Header("岩にぶつかった時のダメージ")]
+    private int _stoneDamage = 700;
+
+    public int BossHPVariable
+    {
+        get { return _enemyHP; }
+    }
+
+    private float _firstHP = default;
+    private float _halfFirstHP = default;
+
+
+    //---bool------------------------------------------------
     internal bool _secondForm = false;
     internal bool _isInvincible = true;
     private bool _isAnimeGot = false;
     private bool canDieState = false;
 
-
+    //---string------------------------------------------------
+    private readonly string PLAYERTAGNAME = "Player";
 
     #endregion
 
     private void Start()
     {
         _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
+
         Scene currentScene = SceneManager.GetActiveScene();
+
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
+
         _coinKeep = _playerObject.GetComponent<SoulKeep>();
+
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
+
         _firstHP = _enemyHP;
         _halfFirstHP = _firstHP / 2;
     }
 
     private void FixedUpdate()
     {
-        bool isHPhalf = (_halfFirstHP >= _enemyHP);
+        bool isHPhalf = (_halfFirstHP >= _enemyHP) && (_enemyHP > 0);
         bool isStopState = (_stateManagement._currentState == BossStateManagement.BossState.Stop);
 
 
@@ -85,7 +101,6 @@ public class BossHP : EnemyTakeDamage
         {
             return;
         }
-
 
     }
 
@@ -123,14 +138,6 @@ public class BossHP : EnemyTakeDamage
                 {
                     DeadBossProcess();
                 }
-                //if (_enemyHP <= 0)
-                //{
-                //    DeactivateBoss();
-                //    _collider.isTrigger = true;
-                //    _deathEffects.SetActive(true);
-                //    _shadow.SetActive(false);
-                //    //StartCoroutine(DeathProtocol(chargeTime));
-                //}
             }
             else
             {
@@ -148,14 +155,6 @@ public class BossHP : EnemyTakeDamage
                 {
                     DeadBossProcess();
                 }
-                //if (_enemyHP <= 0)
-                //{
-                //    DeactivateBoss();
-                //    _collider.isTrigger = true;
-                //    _deathEffects.SetActive(true);
-                //    _shadow.SetActive(false);
-                //    //StartCoroutine(DeathProtocol(chargeTime));
-                //}
             }
         }
 
@@ -195,15 +194,6 @@ public class BossHP : EnemyTakeDamage
         {
             DeadBossProcess();
         }
-        //if (_enemyHP <= 0)
-        //{
-        //    DeactivateBoss();
-        //    _collider.isTrigger = true;
-        //    _deathEffects.SetActive(true);
-        //    _shadow.SetActive(false);
-        //    //StartCoroutine(DeathProtocol(1));
-        //}
-
     }
 
 
@@ -247,8 +237,7 @@ public class BossHP : EnemyTakeDamage
     {
         DeactivateBoss();
         _collider.isTrigger = true;
-        _deathEffects.SetActive(true);
+        _deathTimeline.SetActive(true);
         _shadow.SetActive(false);
-        //StartCoroutine(DeathProtocol(chargeTime));
     }
 }

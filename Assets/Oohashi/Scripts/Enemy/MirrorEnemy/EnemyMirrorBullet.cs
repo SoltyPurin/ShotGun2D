@@ -91,7 +91,7 @@ public class EnemyMirrorBullet : EnemyShotBullet
         SetKnockBackStone stoneBlowAway = hitObject.GetComponent<SetKnockBackStone>();
         if(stoneBlowAway != null)
         {
-            stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            stoneBlowAway.SetDirectionAndForce((Vector2)transform.position, chargeTime,false,false);
             Destroy(this.gameObject);
         }
     }
@@ -107,7 +107,7 @@ public class EnemyMirrorBullet : EnemyShotBullet
         BossKnockBack knockback = hitObject.GetComponent<BossKnockBack>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, false, false);
             bossHP.SetMirrorDamage(chargeTime);
             Destroy(this.gameObject);
         }
@@ -136,7 +136,7 @@ public class EnemyMirrorBullet : EnemyShotBullet
         EnemyTakeDamage takeDamage = hitObject.GetComponent<EnemyTakeDamage>();
         if (knockback != null)
         {
-            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime);
+            knockback.SetDirectionAndForce((Vector2)transform.position, chargeTime, false, false);
             takeDamage.SetMirrorDamage(chargeTime);
             Destroy(this.gameObject);
         }

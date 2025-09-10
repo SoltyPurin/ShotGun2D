@@ -7,57 +7,71 @@ using UnityEngine;
 /// </summary>
 public class BossStateManagement : EnemyMove
 {
-    #region
-    public enum BossState
+    #region[変数名]
+    //---GameObject,Script,Animator等---------------------------------
+    /*攻撃系の処理*/
+    private BossJumpAtack _jumpAtack = default;
+    private BossMachPunch _machPunch = default;
+
+    /*その他の処理*/
+    private BossHP _bossHP = default;
+    private BossAnimeManager _bossAtackAnimeManager = default;
+    private BossJumpAtackShake _mainCameraShake = default;
+    private SecondFormStart _changeSecondForm = default;
+
+    /*その他の参照*/
+    [SerializeField, Header("ボスの攻撃用アニメーション")]
+    private Animator _bossAnimator;
+    public GameObject Player
     {
-        Stop,//次の行動を思考
-        Approach,//プレイヤーに接近
-        Punch,//遠距離攻撃
-        JumpAtack,//近距離攻撃
-        SpecialMove,//必殺技
-        Cooldown,//攻撃後の後隙
-        Stun,//スタン状態
-        Drop //落下中
-    }
-    internal BossState _currentState = BossState.Stop;
-    public BossState CurrentState
-    {
-        get { return _currentState; }
+        get { return _playerObject; }
     }
 
+    private GameObject _mainCamera = default;
+
+
+    //---int,floatなどの数値---------------------------------
     [SerializeField, Header("ボスが接近を行う距離")]
     protected float _needApproachDistance = 7;
     [SerializeField, Header("各アクション後の隙")]
     protected float _actionCoolTime = 1.0f;
     [SerializeField, Header("ボスがJumpAtackを行う距離")]
     protected float _jumpAtackDistance = 7;
-    [SerializeField] private Animator _bossAnimator;
+
+    internal float _enemyToPlayerDistance = 0;
 
     protected float _actionCoolTimer = 0;
-    protected int[] _bossHPInts = { 10000, 6000, 2000, -10000 };
-    internal float _enemyToPlayerDistance = 0;
-    internal int _bossHPIntsNum = 0;
+
+    //どの攻撃をするか決めるランダム値
+    private float _randamRange = 0;
+
+
+
+
+
+
+    //---bool------------------------------------------------
+    private bool _hasTriggeredSpecialMove = false;
     private bool _hasTriggeredFall = false;
     internal bool _aimFall = true;
     internal bool _isPunch = true;
-    private bool _hasTriggeredSpecialMove = false;
     internal bool _changed = false;
     internal bool _hasDecidedNextAction = false;
-    private float _randamRange = 0;
-    private BossHP _bossHP = default;
-    private BossAnimeManager _bossAtackAnimeManager = default;
-    private BossJumpAtack _jumpAtack = default;
-    private BossSpecialMove _specialMove = default;
-    private BossMachPunch _machPunch = default;
-    private BossStateStop _stateStop = default;
-    private ToBeStun _toBeStun = default;
-    private GameObject _mainCamera = default;
-    private BossJumpAtackShake _mainCameraShake = default;
-    private SecondFormStart _changeSecondForm = default;
 
-    public GameObject Player
+    //---enum------------------------------------------------
+    public enum BossState
     {
-        get { return _playerObject; }
+        Stop,//次の行動を思考
+        Approach,//プレイヤーに接近
+        Punch,//遠距離攻撃
+        JumpAtack,//近距離攻撃
+        Cooldown,//攻撃後の後隙
+        Drop //落下中
+    }
+    internal BossState _currentState = BossState.Stop;
+    public BossState CurrentState
+    {
+        get { return _currentState; }
     }
 
     #endregion
@@ -70,6 +84,7 @@ public class BossStateManagement : EnemyMove
 
         //agentにNavMeshAgent2Dを取得
         _agent = GetComponent<NavMesh2DAgent>();
+
         //カメラ取得
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         _mainCameraShake = _mainCamera.GetComponent<BossJumpAtackShake>();
@@ -77,16 +92,12 @@ public class BossStateManagement : EnemyMove
         //Bossの攻撃用Animationを取得
         _bossAtackAnimeManager = GetComponent<BossAnimeManager>();
 
-        //Stop処理のスクリプトを取得
-        _stateStop = GetComponent<BossStateStop>();
         //JumpAtack処理のスクリプトを取得
         _jumpAtack = GetComponent<BossJumpAtack>();
+
         //MachPunch処理のスクリプトを取得
         _machPunch = GetComponent<BossMachPunch>();
-        //SpecialMove処理のスクリプトを取得
-        _specialMove = GetComponent<BossSpecialMove>();
-        //Stun処理のスクリプトを取得
-        _toBeStun = GetComponent<ToBeStun>();
+
         //第二形態移行時処理のスクリプトを取得
         _changeSecondForm = GetComponent<SecondFormStart>();
     }
@@ -95,8 +106,9 @@ public class BossStateManagement : EnemyMove
 
         _enemyToPlayerDistance = Vector2.Distance(_playerObject.transform.position,
            this.transform.position);
+
         BossStateChange();
-        //Debug.Log(_hasDecidedNextAction);
+
         if (_bossHP._secondForm && !_changed)
         {
             _changed = true;
@@ -115,12 +127,7 @@ public class BossStateManagement : EnemyMove
                 {
                     RandamAtackLange();
 
-                    //if (_bossHP.BossHPVariable <= _bossHPInts[_bossHPIntsNum])
-                    //{
-                    //    _bossAtackAnimeManager.PlaySpecialMove();
-                    //    _currentState = BossState.SpecialMove;
-                    //}
-                    /*else*/ if (_enemyToPlayerDistance > _needApproachDistance)
+                    if (_enemyToPlayerDistance > _needApproachDistance)
                     {
                         _hasDecidedNextAction = true;
                         _bossAtackAnimeManager.PlayWalk();
@@ -142,9 +149,6 @@ public class BossStateManagement : EnemyMove
                             _currentState = BossState.Punch;
                         }
                     }
-
-
-                    //_hasDecidedNextAction = true;
                 }
 
                 break;
@@ -192,16 +196,6 @@ public class BossStateManagement : EnemyMove
 
                 break;
 
-            //必殺技
-            case BossState.SpecialMove:
-
-                if (!_hasTriggeredSpecialMove)
-                {
-                    _specialMove.SpecialMoveToPlayer();
-                    _hasTriggeredSpecialMove = true;
-                }
-
-                break;
             case BossState.Cooldown:
                 if (_mainCameraShake._beShake != false)
                 {
@@ -228,13 +222,6 @@ public class BossStateManagement : EnemyMove
                     _hasDecidedNextAction = false;
                     _currentState = BossState.Stop;
                 }
-
-                break;
-
-            case BossState.Stun:
-
-                _bossAtackAnimeManager.PlayStun();
-                _toBeStun.BeStun();
 
                 break;
         }

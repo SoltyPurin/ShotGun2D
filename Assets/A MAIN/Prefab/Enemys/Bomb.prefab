@@ -175,6 +175,7 @@ GameObject:
   - component: {fileID: 1627306870336948468}
   - component: {fileID: 3152673849807732637}
   - component: {fileID: 5397615611010639427}
+  - component: {fileID: 35321172035216993}
   m_Layer: 6
   m_Name: Bomb
   m_TagString: Bomb
@@ -216,6 +217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 1739549070750409709}
+  _stiffnessTime: 0.3
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
@@ -493,6 +495,18 @@ MonoBehaviour:
   _enemyMove: {fileID: 1739549070750409709}
   _dustParticle: {fileID: 2140957739399111552}
   _dustFormationPeriod: 0.06
+--- !u!114 &35321172035216993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904257301046165795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d043e683b9e9e4040ac921c1d3733bbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1674702491592094548
 GameObject:
   m_ObjectHideFlags: 0
