@@ -15,6 +15,20 @@ public class SetKnockBackStone : EnemyKnockBack
     {
         get { return _state; }
     }
+    public override void SetDirectionAndForce(Vector2 playerPos, float chargeTime, bool isCrit, bool isUlt)
+    {
+        _blowAwayDirection = ((playerPos - (Vector2)this.transform.position) * -1).normalized;
+        //チャージ時間の乗を求める
+        _powValue = Mathf.Pow(chargeTime, _forceMultiplier);
+        //最低6からpowValueまでの間で線形補正を行い、チャージ値ごとの吹き飛ばしをなめらかに
+        //敵のノックバックは初速最速で瞬間的に最高速度から抵抗に負けて減速するみたいなシステムにする
+        //長距離飛ぶわけではないけど沢山飛ぶわけではない
+        //3つプレイヤーに気づかせることでプレイヤーは面白いと感じる
+        //最後まで気づかれないのは絶対ダメ
+        _force = Mathf.Lerp(_minForce, _powValue, 0.5f);
+        _canKnockBack = true;
+
+    }
     public override void KnockBackMethod()
     {
         if (_force > 0)
