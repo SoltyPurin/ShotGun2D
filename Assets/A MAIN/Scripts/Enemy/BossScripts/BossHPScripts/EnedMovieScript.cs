@@ -27,17 +27,13 @@ public class EnedMovieScript : MonoBehaviour
     }
     public void MovieEnd()
     {
+        _cameraMove._isBossWave = false;
         _coinKeep.AdditionCoin();
         _enemyObjects = GameObject.FindGameObjectsWithTag("Enemy");
-        //_enemyObjects2 = GameObject.FindGameObjectsWithTag("Armor");
         foreach (GameObject enemy in _enemyObjects)
         {
             GameObject.Destroy(enemy);
         }
-        //foreach (GameObject enemy2 in _enemyObjects2)
-        //{
-        //    GameObject.Destroy(enemy2);
-        //}
         Destroy(_boss);
     }
 
