@@ -26,6 +26,7 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
     /// <param name="state">プレイヤーのステート</param>
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
+        Debug.Log("ダメージ食らった");
         //プレイヤーのステートがウルトだったらダメージをウルトダメージに切り替える
         //これはガード不可能
         if (state == PlayerState.Ultimate)

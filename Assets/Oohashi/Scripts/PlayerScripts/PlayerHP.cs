@@ -13,30 +13,32 @@ public class PlayerHP : MonoBehaviour
 
     private InputPlayerShot _inputShot = default;
 
-    private string _initSceneName = default;
+    private readonly string TITLE = "Title";    
 
     private void Start()
     {
-        _initSceneName = SceneManager.GetActiveScene().name;
         _playerObject = GameObject.FindWithTag("Player");
         _playerMove = _playerObject.GetComponent<PlayerMove>();
         _inputShot = _playerObject.GetComponent<InputPlayerShot>();
     }
     public void TakeDamage()
     {
-        return;
-        _hpValue--;
-        if (_hpValue <= 0)
+        if(SceneManager.GetActiveScene().name == "HPHonpen")
         {
-            _inputShot.DeathMethod();
-            _playerMove.DeathMethod();
-            StartCoroutine(DeathMethod());
+            Debug.Log("”í’e");
+            _hpValue--;
+            if (_hpValue <= 0)
+            {
+                _inputShot.DeathMethod();
+                _playerMove.DeathMethod();
+                StartCoroutine(DeathMethod());
+            }
         }
     }
 
     private IEnumerator DeathMethod()
     {
         yield return new WaitForSeconds(1);
-        SceneManager.LoadScene(_initSceneName);
+        SceneManager.LoadScene(TITLE);
     }
 }

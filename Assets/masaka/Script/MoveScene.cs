@@ -16,7 +16,7 @@ public class MoveScene : MonoBehaviour
 
     public void KonamiCommand()
     {
-        _nextScene = "Honpen";
+        _nextScene = "HPHonpen";
     }
 
 }

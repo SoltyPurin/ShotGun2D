@@ -45,7 +45,6 @@ public class RealTimeScoreCircle : MonoBehaviour
 
     public void SetValue(float sRankRatio, float aRankRatio, int difficulty,float penalty)
     {
-        Debug.Log("sƒ‰ƒ“ƒN‚Í" + sRankRatio + ",Aƒ‰ƒ“ƒN‚Í" + aRankRatio);
         _rankText.text = "S";
         _sRankTime = sRankRatio;
         _aRankTime = aRankRatio - sRankRatio;

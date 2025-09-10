@@ -1,15 +1,16 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class EnemyKnockBack : MonoBehaviour
 {
     [SerializeField,Header("敵の移動スクリプト")]
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("クリティカルの硬直時間")]
-    private float _critStiffnessTime = 0.3f;
+    protected float _critStiffnessTime = 0.3f;
     [SerializeField, Header("ウルトの硬直時間")]
-    private float _ultStiffnessTime = 0.5f;
-    private TrenbleEnemy _trenble = default;
+    protected float _ultStiffnessTime = 0.5f;
+    protected TrenbleEnemy _trenble = default;
     //吹き飛び可能か
     protected bool _canKnockBack = false;
     public bool CanKnockBack
