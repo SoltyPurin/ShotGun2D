@@ -10,6 +10,13 @@ public class InputPause : MonoBehaviour
     {
         get { return _isPauseing; }
     }
+
+    private bool _canChangeTimeScale = true;
+    public bool CanChangeTimeScale
+    {
+        set { _canChangeTimeScale = value; }
+    }
+
     private void Update()
     {
         if (Input.GetButtonDown(PAUSE_BUTTON))
@@ -29,15 +36,21 @@ public class InputPause : MonoBehaviour
 
     public void Resume()
     {
-        Debug.Log("éûä‘çƒäJ");
         _isPauseing = false;
-        Time.timeScale = 1;
+
+        if(_canChangeTimeScale)
+        {
+            Time.timeScale = 1;
+        }
     }
 
     private void Stop()
     {
-        Debug.Log("éûä‘í‚é~");
         _isPauseing = true;
-        Time.timeScale = 0;
+
+        if (_canChangeTimeScale)
+        {
+            Time.timeScale = 0;
+        }
     }
 }

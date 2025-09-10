@@ -1,6 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
+[System.Serializable]
+class TutorialPhases
+{
+    [SerializeField] private TutorialPhase1 _phase1 = default;
+    [SerializeField] private TutorialPhase2 _phase2 = default;
+    [SerializeField] private TutorialPhase3 _phase3 = default;
+
+    //参照用プロパティ
+    public TutorialPhase1 Phase1 => _phase1;
+    public TutorialPhase2 Phase2 => _phase2;
+    public TutorialPhase3 Phase3 => _phase3;
+}
 
 public class TutorialManager : MonoBehaviour
 {
@@ -13,20 +24,11 @@ public class TutorialManager : MonoBehaviour
     }
     private TutorialState _state = TutorialState.Phase1;
 
-    [SerializeField, Header("チュートリアルを終わらせるためのデコイ")]
+    [SerializeField, Header("終了用デコイ")]
     private GameObject _tutorialDecoy = default;
 
-    //チュートリアルのフェーズ管理スクリプト
-    private TutorialPhase1 _phase1 = default;
-    private TutorialPhase2 _phase2 = default;
-    private TutorialPhase3 _phase3 = default;
-
-    private void Start()
-    {
-        _phase1 = GetComponent<TutorialPhase1>();
-        _phase2 = GetComponent<TutorialPhase2>();
-        _phase3 = GetComponent<TutorialPhase3>();
-    }
+    [SerializeField, Header("チュートリアルのフェーズ")]
+    private TutorialPhases Phases;
 
     void FixedUpdate()
     {
@@ -34,9 +36,9 @@ public class TutorialManager : MonoBehaviour
         {
             case TutorialState.Phase1:
 
-                if (_phase1.EndPhase())
+                if (Phases.Phase1.EndPhase())
                 {
-                    _phase2.StartPhase();
+                    Phases.Phase2.StartPhase();
                     _state = TutorialState.Phase2;
                 }
 
@@ -44,10 +46,10 @@ public class TutorialManager : MonoBehaviour
 
             case TutorialState.Phase2:
 
-                if (_phase2.EndPhase())
+                if (Phases.Phase2.EndPhase())
                 {
-                    _phase2.HideCanvas();
-                    _phase3.PhaseStart();
+                    Phases.Phase2.HideCanvas();
+                    Phases.Phase3.PhaseStart();
                     _state = TutorialState.Phase3;
                 }
 
@@ -55,11 +57,15 @@ public class TutorialManager : MonoBehaviour
 
             case TutorialState.Phase3:
 
-                if (_phase3.EndPhase())
+                if (Phases.Phase3.EndPhase())
                 {
+                    Destroy(_tutorialDecoy);
                     _state = TutorialState.End;
                 }
 
+                break;
+
+            case TutorialState.End:
                 break;
         }
     }
