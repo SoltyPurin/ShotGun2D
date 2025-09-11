@@ -1,7 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 砂埃エフェクトを消すメソッド
+/// </summary>
 public class DustDelete : MonoBehaviour
 {
     [SerializeField]

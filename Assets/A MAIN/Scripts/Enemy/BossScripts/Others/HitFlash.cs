@@ -1,11 +1,17 @@
 using UnityEngine;
 using System.Collections;
 
+/// <summary>
+/// 発光するメソッド
+/// </summary>
 public class HitFlash : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer sr;           // 未設定なら自動取得
-    [SerializeField, Range(0f, 1f)] private float flashAmountOnHit = 1f;
-    [SerializeField] private float flashDuration = 0.07f; // 70msとか えぐ短www
+    [SerializeField,Header("ボスのスプライト")] 
+    private SpriteRenderer sr;           // 未設定なら自動取得
+    [SerializeField, Range(0f, 1f)] 
+    private float flashAmountOnHit = 1f;
+    [SerializeField,Header("発光時間")] 
+    private float flashDuration = 0.07f;
 
     private static readonly int FlashProp = Shader.PropertyToID("_FlashAmount");
     private MaterialPropertyBlock mpb;

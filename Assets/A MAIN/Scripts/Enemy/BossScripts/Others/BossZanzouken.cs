@@ -1,21 +1,28 @@
 using UnityEngine;
 
+/// <summary>
+/// パンチのエフェクトを生成するメソッド
+/// </summary>
 public class BossZanzouken : MonoBehaviour
 {
-    [SerializeField, Header("残像がボス自身に戻っていく速度")]
-    private float _returnSpeed = 0;
-    [SerializeField, Header("残像がフェードアウトする速度")]
-    private float _fadeSpeed = 0;
+    #region[変数名]
+    //---GameObject,Script,Animator等---------------------------------
     [SerializeField, Header("生成する残像")]
     private GameObject _bossGrow = default;
     [SerializeField, Header("生成した残像リスト")]
     private GameObject[] _grows = new GameObject[4];
-
+    [SerializeField, Header("パンチのエフェクト")]
+    private GameObject _effect = default;
     [SerializeField, Header("生成する残像カラー")]
     private Color[] _growsColors = new Color[4];
 
-    [SerializeField]
-    private GameObject _effect = default;
+    //---int,floatなどの数値---------------------------------
+    [SerializeField, Header("残像がボス自身に戻っていく速度")]
+    private float _returnSpeed = 0;
+    [SerializeField, Header("残像がフェードアウトする速度")]
+    private float _fadeSpeed = 0;
+
+    #endregion
 
     public void InstantiateGrowByIndex(int index)
     {

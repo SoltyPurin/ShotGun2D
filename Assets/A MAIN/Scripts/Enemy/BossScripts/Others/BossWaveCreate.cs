@@ -1,7 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// ボスのWaveを生成するメソッド
+/// </summary>
 public class BossWaveCreate : MonoBehaviour
 {
     [SerializeField]

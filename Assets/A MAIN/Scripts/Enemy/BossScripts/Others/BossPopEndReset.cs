@@ -4,22 +4,20 @@ using UnityEngine;
 
 public class BossPopEndReset : MonoBehaviour
 {
-    [SerializeField]
+    #region[変数名]
+    //---GameObject,Script,Animator等---------------------------------
+    [SerializeField, Header("ボスのState管理")]
     private BossStateManagement _stateManagement = default;
-    [SerializeField]
+    [SerializeField, Header("ボスのHP管理")]
     private BossHP _bossHP = default;
-    private GameObject _player = default;
-    private PlayerStateManager _playerStateManager = default;
 
-    private GameObject _camera = default;
     private FollowingCameraToBurrel _cameraMove = default;
+    private GameObject _camera = default;
 
+    #endregion
 
     private void Start()
     {
-        _player = GameObject.FindGameObjectWithTag("Player");
-        _playerStateManager = _player.GetComponent<PlayerStateManager>();
-
         _camera = GameObject.FindGameObjectWithTag("MainCamera");
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
     }
@@ -28,7 +26,6 @@ public class BossPopEndReset : MonoBehaviour
     {
         _bossHP._isInvincible = false;
         _stateManagement.enabled = true;
-        //_playerStateManager.NormalState();
         _cameraMove._isMovie = false;
     }
 }
