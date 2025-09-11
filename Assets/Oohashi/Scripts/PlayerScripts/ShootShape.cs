@@ -105,23 +105,12 @@ public class ShootShape : MonoBehaviour
         //現在のチャージ時間を割って0,1で出力、補正値とする
         float t = Mathf.Clamp01(_playerShot.ChargeValue / 2f);
         //射程距離を代入
-        float radius = Mathf.Lerp(6.5f, _shootRange.MaxRange, t);
+        float radius = Mathf.Lerp(_shootRange.MinRange, _shootRange.MaxRange, t);
         //現在の最大角度を代入
-        float maxAngle = Mathf.Lerp(90f, 15f, t);
-        //最大チャージかどうかのフラグ
-        bool isMaxCharge = (_playerShot.ChargeValue >= 2);
-        if (isMaxCharge)
-        {
-            //大小のピンポン
-            _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.ViewAngle / 2));
-            if (!_isOnceMaterialFlash)
-            {
-                _isOnceMaterialFlash = true;
-                _animator.SetTrigger("Flash");
-            }
-
-        }
-        else
+        float maxAngle = Mathf.Lerp(_shootRange.MaxAngle, _shootRange.MinAngle, t);
+        //最大チャージではないかのフラグ
+        bool isNotMaxCharge = (_playerShot.ChargeValue<  2);
+        if (isNotMaxCharge)
         {
             if (_isOnceMaterialFlash)
             {
@@ -130,6 +119,16 @@ public class ShootShape : MonoBehaviour
             }
             //徐々に横幅を変える
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
+        }
+        else
+        {
+            if (!_isOnceMaterialFlash)
+            {
+                _isOnceMaterialFlash = true;
+                _animator.SetTrigger("Flash");
+            }
+            //大小のピンポン
+            _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.ViewAngle / 2));
         }
 
 

@@ -12,15 +12,30 @@ public class ShootRange : MonoBehaviour
     [SerializeField, Header("最大射程")]
     private int _maxRange = 15;
 
+    [SerializeField, Header("最低射程")]
+    private int _minRange = 7;
+    public int MinRange
+    {
+        get { return _minRange; }
+    }
+
     public int MaxRange
     {
         get { return _maxRange; }
     }
 
     [SerializeField, Header("最大チャージの最低射角")]
-    private int _minAngle = 15;
+    private float _minAngle = 15;
+    public float MinAngle
+    {
+        get { return _minAngle; }
+    }
     [SerializeField, Header("ノーチャージの最大角度")]
     private float _maxAngle = 90;
+    public float MaxAngle
+    {
+        get { return _maxAngle; }
+    }
 
     private float _originMaxAngle = default;
     //表示用に返す最大角度
@@ -40,7 +55,7 @@ public class ShootRange : MonoBehaviour
     private float _width = 0;
 
 
-    [SerializeField, Header("最大チャージの時の振れ幅、15に足す数字")]
+    [SerializeField, Header("最大チャージの時の振れ幅、最低角度に足す数字")]
     private float _swingWidth = 5;
 
     [SerializeField, Header("最大チャージの時の揺れる速度")]
@@ -55,9 +70,10 @@ public class ShootRange : MonoBehaviour
         get { return _isHit; }
     }
 
-    private float _chargeStartTime; // チャージ開始時間
-
     private bool _canCharge = true;
+
+    private bool _didSwingStart = false;
+    private float _swingStartTime = 0f;
 
 
     #endregion
@@ -74,16 +90,17 @@ public class ShootRange : MonoBehaviour
     private void Start()
     {
         _originMaxAngle = _maxAngle;
+        _viewMaxAngle = _maxAngle;
     }
 
     public void StartCharge()
     {
-        if (!_canCharge)
-        {
-            return;
-        }
-        _chargeStartTime = Time.time;
-        _canCharge = false;
+        //if (!_canCharge)
+        //{
+        //    return;
+        //}
+        //_chargeStartTime = Time.time;
+        //_canCharge = false;
     }
 
     /// <summary>
@@ -98,27 +115,37 @@ public class ShootRange : MonoBehaviour
         //チャージ時間を2で割ってそれを0か1で補正値を代入
         _t = Mathf.Clamp01(chargeTime / 2f);
         //射程距離をLerpで変更する
-        _range = Mathf.Lerp(7f, _maxRange, _t);
-        if (chargeTime <= 2)
+        _range = Mathf.Lerp(_minRange, _maxRange, _t);
+        //float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
+        if (chargeTime < 2)
         {
             //チャージ2秒未満の場合は最大角度から最低角度まで下げていく
-            _maxAngle = Mathf.Lerp(_originMaxAngle, _minAngle, _t);
-            _viewMaxAngle = _maxAngle;
+            _viewMaxAngle = Mathf.Lerp(_originMaxAngle, _minAngle, _t) ;
+            //_viewMaxAngle = _maxAngle;
         }
         else
         {
+            if (!_didSwingStart)
+            {
+                _swingStartTime = Time.time;
+                _didSwingStart = true;
+            }
+
+            float elapsed = Time.time - _swingStartTime;
+
+            _viewMaxAngle = _minAngle + Mathf.PingPong(elapsed * _swingTime, _swingWidth);
+            //_viewMaxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
             //2秒以上だったら最低角度をピンポンで大きくしたり小さくしたりする
-            float elapsed = Time.time - _chargeStartTime;
-            _maxAngle = _minAngle + Mathf.PingPong(elapsed * _swingTime, _swingWidth);
-            //_maxAngle = _minAngle + Mathf.PingPong(Time.time * _swingTime, _swingWidth);
-            //10引くのがちょうどいいのでここは変更するな
-            _viewMaxAngle = _maxAngle /*- 10*/;
+            //_minAngle += Mathf.PingPong(Time.time * _swingTime, _swingWidth);
+            //_maxAngle = _minAngle + Mathf.PingPong(_chargeStartTime * _swingTime, _swingWidth); 
+            //_viewMaxAngle = _minAngle;
+            //halfAngleRad = Mathf.Deg2Rad * (_minAngle / 2);
         }
         //半分の角度の値を度からラジアンに変換して渡す
-        float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
         //当たり判定の横幅を設定
+        float halfAngleRad = Mathf.Deg2Rad * (_viewMaxAngle / 2);
         _width = Mathf.Tan(halfAngleRad) * _range;
-        return _maxAngle;
+        return _viewMaxAngle;
     }
 
     private void Update()
@@ -175,9 +202,8 @@ public class ShootRange : MonoBehaviour
 
             _isHit = isHit;
         }
-        //一旦最低角度でリセットすることで不正な値の持ち越しを防止する
-        _maxAngle = 15;
         _canCharge = true;
+        _didSwingStart = false;
     }
     /// <summary>
     /// 銃弾を撃った時のメソッド、反射弾かどうかで処理が変わる
@@ -270,7 +296,7 @@ public class ShootRange : MonoBehaviour
 
         Vector3 forward = new Vector3(_playerAiming.Direction.x, _playerAiming.Direction.y, 0).normalized;
         // プレイヤーの向き
-        float halfAngleRad = Mathf.Deg2Rad * (_maxAngle / 2);
+        float halfAngleRad = Mathf.Deg2Rad * (_viewMaxAngle / 2);
 
         Vector3 right = Quaternion.Euler(0, 0, 90) * forward; // プレイヤーの右方向
 
