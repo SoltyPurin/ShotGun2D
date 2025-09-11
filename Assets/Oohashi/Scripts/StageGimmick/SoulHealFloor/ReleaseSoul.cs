@@ -8,6 +8,8 @@ public class ReleaseSoul : MonoBehaviour
     private GameObject _soulObject = default;
     [SerializeField, Header("何個ソウルを出すか")]
     private int _releaseSoulCount = 7;
+    [SerializeField, Header("バラまいてから何秒で回収させるか")]
+    private float _collectTime = 1;
 
     private SEManager _se = default;
 
@@ -19,11 +21,15 @@ public class ReleaseSoul : MonoBehaviour
     }
     public void ReleaseProtocol()
     {
-        for (int i = 0; i <= _releaseSoulCount; i++)
+        for (int i = 0; i < _releaseSoulCount; i++)
         {
-            Vector2 spawnPos = transform.position;
-            spawnPos.x += i * 0.1f;
-            Instantiate(_soulObject, spawnPos, Quaternion.identity);
+            GameObject coin = Instantiate(_soulObject, transform.position, Quaternion.identity);
+            MoveCoin moveCoin = coin.GetComponent<MoveCoin>();
+            if(moveCoin != null )
+            {
+                moveCoin.MoveStart();
+                moveCoin.ChangeWaitTimeMethod(_collectTime);
+            }
         }
         _se.PlayStepOnSoulFloor();
         Destroy(this.gameObject);  

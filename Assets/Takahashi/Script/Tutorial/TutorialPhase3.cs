@@ -27,6 +27,7 @@ class Phase3UIs
     #region [プロパティ]
     public GameObject MainCanvas => _mainCanvas;
     public GameObject Phase3Canvas => _phase3Canvas;
+    public Animator CanvasAnimator => _canvasAnimator;
     public GameObject NextBox => _nextBox;
     public GameObject Text => _text;
     public GameObject NextText => _nextText;
@@ -51,7 +52,7 @@ public class TutorialPhase3 : TutorialCountUpper
     private GameObject _phase3Decoy = default;
 
     [SerializeField, Header("待つ時間")]
-    private float _waitTime = 4;
+    private float _waitTime = 2;
 
     [SerializeField, Header("敵の数")]
     private int _enemyCount = 0;
@@ -174,7 +175,7 @@ public class TutorialPhase3 : TutorialCountUpper
             return false;
         }
 
-        Debug.Log("フェーズ3終了");
+        UIs.CanvasAnimator.SetTrigger("Hide");
         return true;
     }
 }

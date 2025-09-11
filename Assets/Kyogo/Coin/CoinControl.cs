@@ -52,7 +52,7 @@ public class CoinControl : MonoBehaviour
                 break;
 
             case CoinState.Wait:
-                WaitMethod();
+                WaitMethod(_waitLimitTime);
                 break;
 
             case CoinState.Move:
@@ -77,8 +77,9 @@ public class CoinControl : MonoBehaviour
         }
     }
 
-    private void WaitMethod()
+    public void WaitMethod(float waitTime)
     {
+        _waitLimitTime = waitTime;
         _initWaitTime += Time.deltaTime;
         if( _waitLimitTime <= _initWaitTime)
         {

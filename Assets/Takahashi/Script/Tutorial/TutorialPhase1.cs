@@ -17,9 +17,7 @@ public class TutorialPhase1 : MonoBehaviour
             return false;
         }
 
-        Debug.Log("フェーズ1終了");
         _phase1canvasAnim.SetTrigger("Hide");
-
         return true;
     }
 }

@@ -44,7 +44,7 @@ public class TutorialPhase2 : TutorialCountUpper
     private int _enemyCount = 0;
 
     [SerializeField, Header("待つ時間")]
-    private float _waitTime = 5;
+    private float _waitTime = 2;
 
     private float _timer = 0.0f;
     private int _counter = 0;
@@ -155,7 +155,6 @@ public class TutorialPhase2 : TutorialCountUpper
             return false;
         }
 
-        Debug.Log("フェーズ2終了");
         return true;
     }
 }
