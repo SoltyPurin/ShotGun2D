@@ -44,6 +44,8 @@ public class InputChangeState : MonoBehaviour
 
     private float _leftTriggerValue = default;
 
+    private bool _isInputUlt = false;
+
     private void Start()
     {
         //ウルトのオーラを表示する
@@ -90,13 +92,26 @@ public class InputChangeState : MonoBehaviour
         }
         _leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
 
+        if ((Input.GetButtonDown(USE_ULTIMATE_BUTTON)))
+        {
+            switch (_isInputUlt)
+            {
+                case true:
+                    _isInputUlt = false;
+                    break;
+
+                case false:
+                    _isInputUlt = true;
+                    break;
+            }
+        }
     }
 
     private void FixedUpdate()
     {
         bool isLeftTriggerInput = _leftTriggerValue >= 0.9f;
         //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行
-        if ((Input.GetButtonDown(USE_ULTIMATE_BUTTON) || isLeftTriggerInput) && !_isLeftTriggerPressed)
+        if ((_isInputUlt|| isLeftTriggerInput) && !_isLeftTriggerPressed)
         {
             _isLeftTriggerPressed = true;
             //ウルトがまだアクティブではなくかつウルトをまだ使ってないとき

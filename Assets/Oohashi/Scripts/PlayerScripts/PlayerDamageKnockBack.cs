@@ -41,6 +41,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("ダメージを食らったときに落とすコイン")]
     private GameObject _dropCoinObject = default;
 
+    [SerializeField,Header("プレイヤーの見た目をそのまま管理しているオブジェクト")]
+    private GameObject _playerSpriteObj = default;
+
     //被弾回数
     private int _damageCount = 0;
     public int DamageCount
@@ -66,6 +69,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     [SerializeField,Header("リアルタイムでスコアを表示するスクリプト")]
     private RealTimeScoreCircle _scoreCircle = default;
+
+    private PlayerTrenble _trenble = default;
     #endregion
 
     #region 定数
@@ -89,6 +94,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
         GameObject score = GameObject.FindWithTag(SCOREDATA);
+        _trenble = GetComponent<PlayerTrenble>();
         if(score != null)
         {
             _scoreData = score.GetComponent<ScoreData>();
@@ -186,6 +192,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
             _scoreData.TakeDamageCountPlus();
         }
 
+        _trenble.DamageTrenble();
+
         // コインの情報取得
         int soul = _soulKeep.UseFullSoul;
         int stock = _soulKeep.VStock;
@@ -221,7 +229,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;
-
+        _collider.isTrigger = false;
+        _playerSpriteObj.SetActive(true);
 
     }
     /// <summary>
@@ -259,6 +268,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         //無敵判定のフラグをON
         _isInvincible = true;
+        _collider.isTrigger = true;
         //ダメージの演出コルーチン呼び出し
         StartCoroutine(DamagePerformance());
         //所有コイン減算メソッド呼び出し
@@ -357,6 +367,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
                     _playerState.NormalState();
                 }
             }
+        }
+
+        if (_isInvincible)
+        {
+            _playerSpriteObj.SetActive(!_playerSpriteObj.activeSelf);
         }
     }
 }

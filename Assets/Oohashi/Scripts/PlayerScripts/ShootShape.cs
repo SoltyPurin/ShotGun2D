@@ -1,44 +1,44 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class ShootShape : MonoBehaviour
 {
 
-    [SerializeField, Header("ƒVƒ‡ƒbƒgƒKƒ“‚ÌƒIƒuƒWƒFƒNƒg")]
+    [SerializeField, Header("ã‚·ãƒ§ãƒƒãƒˆã‚¬ãƒ³ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ")]
     private GameObject _gunBurrel = default;
 
-    [SerializeField,Header("ƒ‰ƒCƒ“ƒŒƒ“ƒ_ƒ‰[")] 
+    [SerializeField,Header("ãƒ©ã‚¤ãƒ³ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼")] 
     private LineRenderer _lenderer = default;
 
-    [SerializeField,Header("ƒVƒ‡ƒbƒg‚Ì“–‚½‚è”»’è‚ÌƒXƒNƒŠƒvƒg")]
+    [SerializeField,Header("ã‚·ãƒ§ãƒƒãƒˆã®å½“ãŸã‚Šåˆ¤å®šã®ã‚¹ã‚¯ãƒªãƒ—ãƒˆ")]
     private ShootRange _shootRange = default;
 
-    [SerializeField,Header("ƒvƒŒƒCƒ„[‚ÌËŒ‚“ü—ÍƒXƒNƒŠƒvƒg")]
+    [SerializeField,Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å°„æ’ƒå…¥åŠ›ã‚¹ã‚¯ãƒªãƒ—ãƒˆ")]
     private InputPlayerShot _playerShot = default;
 
-    [SerializeField, Header("ƒvƒŒƒCƒ„[‚ÌƒXƒe[ƒg")]
+    [SerializeField, Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ãƒ†ãƒ¼ãƒˆ")]
     private PlayerStateManager _playerState = default;
 
-    [SerializeField, Header("ƒIƒoƒqæ“¾—p‚ÌƒXƒNƒŠƒvƒg")]
+    [SerializeField, Header("ã‚ªãƒãƒ’å–å¾—ç”¨ã®ã‚¹ã‚¯ãƒªãƒ—ãƒˆ")]
     private OverHeat _overHeat = default;
 
-    [SerializeField, Header("“h‚è‚Â‚Ô‚µ‚Ìƒ}ƒeƒŠƒAƒ‹")]
+    [SerializeField, Header("å¡—ã‚Šã¤ã¶ã—ã®ãƒãƒ†ãƒªã‚¢ãƒ«")]
     private Material _innerMaterial = default;
 
-    [SerializeField, Header("ƒƒbƒVƒ…ƒtƒBƒ‹ƒ^[")]
+    [SerializeField, Header("ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼")]
     private MeshFilter _meshFilter = default;
 
-    [SerializeField,Header("ƒƒbƒVƒ…")]
+    [SerializeField,Header("ãƒ¡ãƒƒã‚·ãƒ¥")]
     private Mesh _innerMesh = default;
 
-    [SerializeField,Header("ƒƒbƒVƒ…ƒŒƒ“ƒ_ƒ‰[")]
+    [SerializeField,Header("ãƒ¡ãƒƒã‚·ãƒ¥ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼")]
     private MeshRenderer _meshRenderer = default;
 
-    [SerializeField,Header("Œõ‚éƒAƒjƒ[ƒ^[")]
+    [SerializeField,Header("å…‰ã‚‹ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚¿ãƒ¼")]
     private Animator _animator = default;
 
-    //Å‘åƒ`ƒƒ[ƒWˆê‰ñ‚¾‚¯‚ğ”»’è
+    //æœ€å¤§ãƒãƒ£ãƒ¼ã‚¸ä¸€å›ã ã‘ã‚’åˆ¤å®š
     private bool _isOnceMaterialFlash = false;
 
     private Vector3[] _vertices = new Vector3[3];
@@ -49,14 +49,14 @@ public class ShootShape : MonoBehaviour
 
     private const float MAXGREENVALUE = 85;
 
-    //‚È‚É‚à“ü—Í‚µ‚Ä‚È‚¢‚Æ‚«‚ÌŒ©‚Ä‚é•ûŒü
+    //ãªã«ã‚‚å…¥åŠ›ã—ã¦ãªã„ã¨ãã®è¦‹ã¦ã‚‹æ–¹å‘
     private Vector3 _notShootTimeDirection = default;
     public Vector3 NotShootTimeDirection
     {
         set { _notShootTimeDirection = value; }
     }
 
-    //•\¦‚·‚é‰¡•
+    //è¡¨ç¤ºã™ã‚‹æ¨ªå¹…
     private float _width = default;
 
     private Vector3 _leftTop = default;
@@ -78,6 +78,7 @@ public class ShootShape : MonoBehaviour
     }
 
 
+
     private void Awake()
     {
         _innerMesh = new Mesh();
@@ -88,7 +89,7 @@ public class ShootShape : MonoBehaviour
     {
         if(_playerState.PlayerState == PlayerState.Ultimate)
         {
-            return; //ƒEƒ‹ƒgó‘Ô‚¾‚Á‚½‚çˆ—‚µ‚È‚¢
+            return; //ã‚¦ãƒ«ãƒˆçŠ¶æ…‹ã ã£ãŸã‚‰å‡¦ç†ã—ãªã„
         }
 
         Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _gunBurrel.transform.right);
@@ -99,45 +100,44 @@ public class ShootShape : MonoBehaviour
         _lenderer.material.color = new Color32(255, (byte)blueValue, (byte)greenValue, 255);
 
 
-        _lenderer.startWidth = 0.1f;//ü‚Ì•
-        _lenderer.endWidth = 0.1f;//ü‚Ì•
-        //Œ»İ‚Ìƒ`ƒƒ[ƒWŠÔ‚ğŠ„‚Á‚Ä0,1‚Åo—ÍA•â³’l‚Æ‚·‚é
+        _lenderer.startWidth = 0.1f;//ç·šã®å¹…
+        _lenderer.endWidth = 0.1f;//ç·šã®å¹…
+        //ç¾åœ¨ã®ãƒãƒ£ãƒ¼ã‚¸æ™‚é–“ã‚’å‰²ã£ã¦0,1ã§å‡ºåŠ›ã€è£œæ­£å€¤ã¨ã™ã‚‹
         float t = Mathf.Clamp01(_playerShot.ChargeValue / 2f);
-        //Ë’ö‹——£‚ğ‘ã“ü
-        float radius = Mathf.Lerp(6.5f, _shootRange.MaxRange, t);
-        //Œ»İ‚ÌÅ‘åŠp“x‚ğ‘ã“ü
-        float maxAngle = Mathf.Lerp(90f, 15f, t);
-        //Å‘åƒ`ƒƒ[ƒW‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
-        bool isMaxCharge = (_playerShot.ChargeValue >= 2);
-        if (isMaxCharge)
-        {
-            //‘å¬‚Ìƒsƒ“ƒ|ƒ“
-            _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.ViewAngle / 2));
-            if (!_isOnceMaterialFlash)
-            {
-                _isOnceMaterialFlash = true;
-                _animator.SetTrigger("Flash");
-            }
-
-        }
-        else
+        //å°„ç¨‹è·é›¢ã‚’ä»£å…¥
+        float radius = Mathf.Lerp(_shootRange.MinRange, _shootRange.MaxRange, t);
+        //ç¾åœ¨ã®æœ€å¤§è§’åº¦ã‚’ä»£å…¥
+        float maxAngle = Mathf.Lerp(_shootRange.MaxAngle, _shootRange.MinAngle, t);
+        //æœ€å¤§ãƒãƒ£ãƒ¼ã‚¸ã§ã¯ãªã„ã‹ã®ãƒ•ãƒ©ã‚°
+        bool isNotMaxCharge = (_playerShot.ChargeValue<  2);
+        if (isNotMaxCharge)
         {
             if (_isOnceMaterialFlash)
             {
                 _isOnceMaterialFlash = false;
                 _animator.SetTrigger("Return");
             }
-            //™X‚É‰¡•‚ğ•Ï‚¦‚é
+            //å¾ã€…ã«æ¨ªå¹…ã‚’å¤‰ãˆã‚‹
             _width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
+        }
+        else
+        {
+            if (!_isOnceMaterialFlash)
+            {
+                _isOnceMaterialFlash = true;
+                _animator.SetTrigger("Flash");
+            }
+            //å¤§å°ã®ãƒ”ãƒ³ãƒãƒ³
+            _width = radius * Mathf.Tan(Mathf.Deg2Rad * (_shootRange.ViewAngle / 2));
         }
 
 
-        _lenderer.positionCount = 4; //’¸“_‚Ì”
+        _lenderer.positionCount = 4; //é ‚ç‚¹ã®æ•°
 
-        _bottom = Vector3.zero;//‰º
-        _leftTop = new Vector3(-_width, radius, 0);//¶ã
-        _rightTop= new Vector3(_width, radius, 0);//‰Eã
-        //ƒvƒŒƒCƒ„[‚ÌŒü‚¢‚Ä‚é•û‚É‰ñ“]
+        _bottom = Vector3.zero;//ä¸‹
+        _leftTop = new Vector3(-_width, radius, 0);//å·¦ä¸Š
+        _rightTop= new Vector3(_width, radius, 0);//å³ä¸Š
+        //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‘ã„ã¦ã‚‹æ–¹ã«å›è»¢
         //Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _notShootTimeDirection);
 
         _bottom = rotation * _bottom + transform.position;
@@ -147,7 +147,7 @@ public class ShootShape : MonoBehaviour
         _lenderer.SetPosition(0, _bottom);
         _lenderer.SetPosition(1, _leftTop);
         _lenderer.SetPosition(2, _rightTop);
-        _lenderer.SetPosition(3, _bottom);// –ß‚é
+        _lenderer.SetPosition(3, _bottom);// æˆ»ã‚‹
 
 
         Vector3 localBottom = rotation * Vector3.zero;
@@ -180,21 +180,21 @@ public class ShootShape : MonoBehaviour
 
     public void UltShape(Vector3 direction)
     {
-        //ƒvƒŒƒCƒ„[‚ÌŒü‚¢‚Ä‚é•û‚É‰ñ“]
+        //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‘ã„ã¦ã‚‹æ–¹ã«å›è»¢
         Quaternion rotation = Quaternion.FromToRotation(Vector3.up, _gunBurrel.transform.right);
 
-        _lenderer.startWidth = 0.1f;//ü‚Ì•
-        _lenderer.endWidth = 0.1f;//ü‚Ì•
-        float radius = 15;       // Ë’öŒÅ’è
-        float maxAngle = 80f;     // ‘O•û90“xˆÈ“à‚¾‚¯
+        _lenderer.startWidth = 0.1f;//ç·šã®å¹…
+        _lenderer.endWidth = 0.1f;//ç·šã®å¹…
+        float radius = 15;       // å°„ç¨‹å›ºå®š
+        float maxAngle = 80f;     // å‰æ–¹90åº¦ä»¥å†…ã ã‘
         float width = radius * Mathf.Tan(Mathf.Deg2Rad * (maxAngle / 2));
 
 
-        _lenderer.positionCount = 4; //’¸“_‚Ì”AI“_‚Æn“_‚ğ‚Â‚È‚°‚é‚½‚ß‚É4ŒÂ—pˆÓ
+        _lenderer.positionCount = 4; //é ‚ç‚¹ã®æ•°ã€çµ‚ç‚¹ã¨å§‹ç‚¹ã‚’ã¤ãªã’ã‚‹ãŸã‚ã«4å€‹ç”¨æ„
 
-        Vector3 bottom = new Vector3(0, 0, 0);//¶‰º
-        Vector3 leftTop = new Vector3(-width, radius, 0);//¶ã
-        Vector3 rightTop = new Vector3(width, radius, 0);//‰Eã
+        Vector3 bottom = new Vector3(0, 0, 0);//å·¦ä¸‹
+        Vector3 leftTop = new Vector3(-width, radius, 0);//å·¦ä¸Š
+        Vector3 rightTop = new Vector3(width, radius, 0);//å³ä¸Š
 
         bottom = rotation * bottom + transform.position;
         leftTop = rotation * leftTop + transform.position;
@@ -203,7 +203,7 @@ public class ShootShape : MonoBehaviour
         _lenderer.SetPosition(0, bottom);
         _lenderer.SetPosition(1, leftTop);
         _lenderer.SetPosition(2, rightTop);
-        _lenderer.SetPosition(3, bottom); // –ß‚é
+        _lenderer.SetPosition(3, bottom); // æˆ»ã‚‹
 
         Vector3 localBottom = rotation * Vector3.zero;
         Vector3 localLeftTop = rotation * new Vector3(-width / 2, radius / 2, 0);

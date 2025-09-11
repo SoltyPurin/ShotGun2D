@@ -244,6 +244,7 @@ public class InputPlayerShot : MonoBehaviour
                     CriticalMethod();
                     //チャージするメソッド
                     Charge();
+                    _shootRange.StartCharge();
                 }
                 //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
                 else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
