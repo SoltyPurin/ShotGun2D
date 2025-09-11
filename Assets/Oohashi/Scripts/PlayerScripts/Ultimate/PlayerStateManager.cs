@@ -20,10 +20,10 @@ public class PlayerStateManager : MonoBehaviour
     {
         get { return _playerState; }
     }
-    private void Update()
-    {
-        Debug.Log(_playerState);
-    }
+    //private void Update()
+    //{
+    //    Debug.Log(_playerState);
+    //}
 
     /// <summary>
     /// ウルトのステートに切り替え

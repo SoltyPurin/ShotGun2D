@@ -83,7 +83,8 @@ public class SoulMeter : MonoBehaviour
     /// </summary>
     public void ActiveVStock()
     {
-        if(_initActiveVstockIndex < 2)
+        Debug.Log("ActiveVStock Called with index: " + _initActiveVstockIndex);
+        if (_initActiveVstockIndex < 2)
         {
             _vstockList[_initActiveVstockIndex].color = _activeColor;
             _vstockList[_initActiveVstockIndex].sprite = _assignSoulImage;
