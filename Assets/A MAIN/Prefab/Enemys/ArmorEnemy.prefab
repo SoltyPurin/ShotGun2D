@@ -216,6 +216,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyMove: {fileID: 2664016255502827421}
+  _critStiffnessTime: 0.3
+  _ultStiffnessTime: 0.5
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
@@ -426,6 +428,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sprite: {fileID: 7410509498445707768}
+  _stateManagement: {fileID: 0}
+  _machPunch: {fileID: 0}
 --- !u!114 &4192971796535414226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -684,6 +688,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 441a935efd2433d4da2f529a0bdf32f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rushLineObj: {fileID: 0}
   _armorMove: {fileID: 2664016255502827421}
   _armorRotation: {fileID: 817009997125686460}
   _innerMaterial: {fileID: 2100000, guid: ff1f02531a639eb44a3c6c4d13112a6e, type: 2}
