@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class InputChangeState : MonoBehaviour
 {
+    #region Serializeの変数
     [SerializeField, Header("モードチェンジエフェクトのオブジェクト")]
     private GameObject _toNormal = default;
     [SerializeField]
@@ -29,6 +30,10 @@ public class InputChangeState : MonoBehaviour
     private SoulKeep _soulKeep = default;
     [SerializeField,Header("プレイヤーのステート取得")] 
     private PlayerStateManager _stateManager = default;
+
+    #endregion
+
+    #region 内部変数
     //ウルトを使用可能か
     private bool _canUseUltimate = false; 
     //ウルトのボタン
@@ -44,7 +49,8 @@ public class InputChangeState : MonoBehaviour
 
     private float _leftTriggerValue = default;
 
-    private bool _isInputUlt = false;
+    private InputPause _pause = default;
+    #endregion
 
     private void Start()
     {
@@ -58,10 +64,16 @@ public class InputChangeState : MonoBehaviour
         {
             _canUltAura.SetActive(false);
         }
+
+        _pause = GetComponent<InputPause>();
     }
 
     private void Update()
     {
+        if (_pause.IsPauseing)
+        {
+            return;
+        }
         //Vストックが1個以上の時にウルト使用可能
         if (_soulKeep.VStock >= 1)
         {
@@ -91,27 +103,9 @@ public class InputChangeState : MonoBehaviour
             return;
         }
         _leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
-
-        if ((Input.GetButtonDown(USE_ULTIMATE_BUTTON)))
-        {
-            switch (_isInputUlt)
-            {
-                case true:
-                    _isInputUlt = false;
-                    break;
-
-                case false:
-                    _isInputUlt = true;
-                    break;
-            }
-        }
-    }
-
-    private void FixedUpdate()
-    {
         bool isLeftTriggerInput = _leftTriggerValue >= 0.9f;
         //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行
-        if ((_isInputUlt|| isLeftTriggerInput) && !_isLeftTriggerPressed)
+        if (((Input.GetButtonDown(USE_ULTIMATE_BUTTON)) || isLeftTriggerInput) && !_isLeftTriggerPressed)
         {
             _isLeftTriggerPressed = true;
             //ウルトがまだアクティブではなくかつウルトをまだ使ってないとき
@@ -136,6 +130,7 @@ public class InputChangeState : MonoBehaviour
         }
 
     }
+
     /// <summary>
     /// ノーマルのアニメーションに切り替え、ウルトのオーラを非アクティブにするなど
     /// </summary>
