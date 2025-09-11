@@ -11,6 +11,8 @@ public class PlayerTrenble : MonoBehaviour
     private int _vibrato = 50;
     [SerializeField, Header("揺れる方向のバラツキ")]
     private float _randomness = 90;
+    //[SerializeField, Header("揺らすオブジェクト")]
+    //private GameObject _player = default;
     public void DamageTrenble()
     {
         transform.DOShakePosition(duration: _durationTime,        

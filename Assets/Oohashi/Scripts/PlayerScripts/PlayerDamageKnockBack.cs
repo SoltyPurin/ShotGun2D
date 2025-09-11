@@ -229,7 +229,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除
         _isInvincible = false;
-        _collider.isTrigger = false;
+        this.gameObject.layer = 8;
         _playerSpriteObj.SetActive(true);
 
     }
@@ -268,7 +268,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         }
         //無敵判定のフラグをON
         _isInvincible = true;
-        _collider.isTrigger = true;
+        this.gameObject.layer = 10;  
         //ダメージの演出コルーチン呼び出し
         StartCoroutine(DamagePerformance());
         //所有コイン減算メソッド呼び出し

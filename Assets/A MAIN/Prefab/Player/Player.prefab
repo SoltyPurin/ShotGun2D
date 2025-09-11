@@ -2498,9 +2498,10 @@ MonoBehaviour:
   _soulMeter: {fileID: 0}
   _collider: {fileID: 4522636124778168893}
   _damageVignette: {fileID: 0}
-  _invincibleTime: 1
+  _invincibleTime: 1.5
   _playerAnim: {fileID: 1116806034787418871}
   _dropCoinObject: {fileID: 2331047327620445287, guid: f248a7ece401fb34087ad94c0a2e1b68, type: 3}
+  _playerSpriteObj: {fileID: 3217341497461414544}
   _scoreCircle: {fileID: 0}
 --- !u!114 &8742357024178393398
 MonoBehaviour:
@@ -2548,6 +2549,7 @@ MonoBehaviour:
   _playerAiming: {fileID: 5217797160776847579}
   _stateManager: {fileID: 5182742445779134991}
   _maxRange: 15
+  _minRange: 7
   _minAngle: 25
   _maxAngle: 90
   _swingWidth: 15
@@ -3043,9 +3045,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 980f9e2aa7a679c4b80db0c3d3a54bb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _durationTime: 0.2
-  _trenblePower: 2
-  _vibrato: 50
+  _durationTime: 0.1
+  _trenblePower: 0.4
+  _vibrato: 30
   _randomness: 90
 --- !u!1 &7941919494106184781
 GameObject:
