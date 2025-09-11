@@ -54,7 +54,11 @@ public class PlayerHoleFall : EntityFall
     /// </summary>
     public override void Fall()
     {
-        Debug.Log("—Ž‰º");
+        if(_playerStateManager.PlayerState == PlayerState.Movie)
+        {
+            return;
+        }
+
         _rigidbody2D.simulated = false;
         _seManager.PlayDropSound();
         _knockBack.Fall();

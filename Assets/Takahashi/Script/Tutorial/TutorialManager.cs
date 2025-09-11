@@ -6,11 +6,13 @@ class TutorialPhases
     [SerializeField] private TutorialPhase1 _phase1 = default;
     [SerializeField] private TutorialPhase2 _phase2 = default;
     [SerializeField] private TutorialPhase3 _phase3 = default;
+    [SerializeField] private EndMovieManager _endMovieManager = default;
 
     //参照用プロパティ
     public TutorialPhase1 Phase1 => _phase1;
     public TutorialPhase2 Phase2 => _phase2;
     public TutorialPhase3 Phase3 => _phase3;
+    public EndMovieManager EndMovieManager => _endMovieManager;
 }
 
 public class TutorialManager : MonoBehaviour
@@ -20,15 +22,36 @@ public class TutorialManager : MonoBehaviour
         Phase1,
         Phase2,
         Phase3,
-        End,
+        MovieTransition,
+        Movie,
+        TutorialEnd,
     }
     private TutorialState _state = TutorialState.Phase1;
+
+    [SerializeField, Header("チュートリアルのフェーズ")]
+    private TutorialPhases Phases;
 
     [SerializeField, Header("終了用デコイ")]
     private GameObject _tutorialDecoy = default;
 
-    [SerializeField, Header("チュートリアルのフェーズ")]
-    private TutorialPhases Phases;
+    [SerializeField, Header("遷移用フェードイメージ")]
+    private Animator _fadeAnimator = default;
+
+    [SerializeField, Header("ムービー遷移にかかる時間")]
+    private float _transitionTime = 4;
+
+
+    private PlayerRespawn _playerRespawn = default;
+    private PlayerStateManager _playerStateManager = default;
+    private float _timer = 0.0f;
+
+    private void Start()
+    {
+        _playerRespawn = GameObject.Find("RespawnPoint").GetComponent<PlayerRespawn>();
+        _playerStateManager = GameObject.FindWithTag("Player").GetComponent<PlayerStateManager>();
+
+        _timer = 0.0f;
+    }
 
     void FixedUpdate()
     {
@@ -36,37 +59,75 @@ public class TutorialManager : MonoBehaviour
         {
             case TutorialState.Phase1:
 
-                if (Phases.Phase1.EndPhase())
-                {
-                    Phases.Phase2.StartPhase();
-                    _state = TutorialState.Phase2;
-                }
+                EndPhase1();
 
                 break;
 
             case TutorialState.Phase2:
 
-                if (Phases.Phase2.EndPhase())
-                {
-                    Phases.Phase2.HideCanvas();
-                    Phases.Phase3.PhaseStart();
-                    _state = TutorialState.Phase3;
-                }
+                EndPhase2();
 
                 break;
 
             case TutorialState.Phase3:
 
-                if (Phases.Phase3.EndPhase())
-                {
-                    Destroy(_tutorialDecoy);
-                    _state = TutorialState.End;
-                }
+                EndPhase3();
 
                 break;
 
-            case TutorialState.End:
+            case TutorialState.MovieTransition:
+
+                MovieTransitionTimer();
+
+                break;
+
+            case TutorialState.Movie:
                 break;
         }
+    }
+
+    private void EndPhase1()
+    {
+        if (Phases.Phase1.EndPhase())
+        {
+            Phases.Phase2.StartPhase();
+            _playerRespawn.CountUp();
+            _state = TutorialState.Phase2;
+        }
+    }
+
+    private void EndPhase2()
+    {
+        if (Phases.Phase2.EndPhase())
+        {
+            Phases.Phase2.HideCanvas();
+            Phases.Phase3.PhaseStart();
+            _playerRespawn.CountUp();
+            _state = TutorialState.Phase3;
+        }
+    }
+
+    private void EndPhase3()
+    {
+        if (Phases.Phase3.EndPhase())
+        {
+            _fadeAnimator.SetTrigger("Fade");
+            _state = TutorialState.MovieTransition;
+        }
+    }
+
+    private void MovieTransitionTimer()
+    {
+        if(_timer >= _transitionTime)
+        {
+            _timer = 0;
+            _playerStateManager.MovieState();
+            Phases.EndMovieManager.StartMovie();
+            _fadeAnimator.SetTrigger("Hide");
+            _state = TutorialState.Movie;
+            return;
+        }
+
+        _timer += Time.deltaTime;
     }
 }
