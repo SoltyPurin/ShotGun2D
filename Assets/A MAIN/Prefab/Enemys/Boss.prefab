@@ -89,8 +89,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3995cd80fffe6174db12683e7132e211, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _agent: {fileID: 642626608985822722}
   _secondEffect: {fileID: 0}
+  _agent: {fileID: 642626608985822722}
   _stateManagement: {fileID: 1443986990884562278}
   _bossHP: {fileID: 5664278761013691538}
   _bossSprite: {fileID: 9041773520295559204}
@@ -138,10 +138,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bombEnemy: {fileID: 904257301046165795, guid: e4c5c90b2c3320a4187e69aa43f61a23, type: 3}
+  _spawnPoint: {fileID: 0}
   _enemyList:
   - {fileID: 6475060805928063372, guid: 937520ba7fa6acb45bb35c6833671480, type: 3}
   - {fileID: 7256754549358920131, guid: ff4a2ca87682717429a58049636dc4bc, type: 3}
-  _spawnPoint: {fileID: 0}
   _enemyPopPos: 5
   _enemyPopTime: 20
 --- !u!114 &1951691338035842005
@@ -1187,20 +1187,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d550fb4c1b144af4b8d30f156d5c6e11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _returnSpeed: 10
-  _fadeSpeed: 0.5
   _bossGrow: {fileID: 4144498754955738162, guid: 9f5ba881e93b18346b534fec72e453fd, type: 3}
   _grows:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  _effect: {fileID: 5627342651441952626}
   _growsColors:
   - {r: 0, g: 0, b: 1, a: 0.8}
   - {r: 0, g: 1, b: 0.06, a: 0.8}
   - {r: 1, g: 1, b: 0, a: 0.8}
   - {r: 1, g: 0, b: 0, a: 0.8}
-  _effect: {fileID: 5627342651441952626}
+  _returnSpeed: 10
+  _fadeSpeed: 0.5
 --- !u!1 &5799600748158442091
 GameObject:
   m_ObjectHideFlags: 0
