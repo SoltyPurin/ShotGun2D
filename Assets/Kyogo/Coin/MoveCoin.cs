@@ -75,7 +75,15 @@ public class MoveCoin : MonoBehaviour
         yield return new WaitForSeconds(_colliderActiveTime);
         BoxCollider2D boxCollider2D = GetComponent<BoxCollider2D>();
         boxCollider2D.enabled = true;
-        _soulCollectRange.EnableCollider();
+        if(_soulCollectRange != null)
+        {
+            _soulCollectRange.EnableCollider();
+        }
+    }
+
+    public void ChangeWaitTimeMethod(float time)
+    {
+        _blinkingStartTime = time;
     }
 
     private void FixedUpdate()
@@ -87,7 +95,6 @@ public class MoveCoin : MonoBehaviour
         }
 
         _initAliveTime += Time.fixedDeltaTime;
-
         if(_firstMoveSpeed >=0)
         {
             transform.position += (Vector3)_moveDirection * _firstMoveSpeed * Time.fixedDeltaTime;
@@ -97,11 +104,20 @@ public class MoveCoin : MonoBehaviour
 
         }
 
-
         if(_initAliveTime >= _blinkingStartTime)
         {
-            _isActive = !_isActive;
-            _spriteRenderer.enabled = _isActive;
+            CoinControl control = GetComponent<CoinControl>();
+            if(control != null)
+            {
+                Debug.Log("待機メソッド実行");
+                control.WaitMethod(0);
+                _canMove = false;   
+            }
+            else
+            {
+                _isActive = !_isActive;
+                _spriteRenderer.enabled = _isActive;
+            }
         }
 
         if(_initAliveTime >= _destroyTime)
