@@ -11,11 +11,12 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
     private ArmorMove _armorMove = default;
 
     [SerializeField, Header("復帰ポイント登録")]
-    private Transform _returnPointTransform = default;
+    private GameObject _returnPointTransform = default;
 
     //---アニメーターのトリガー---//
     private readonly string FALLTRIGGER = "Fall";
     private readonly string RETURNFALL = "IsFall";
+    private readonly string RETURNPOINT = "Return";
 
     /// <summary>
     /// 落下処理を行う
@@ -43,8 +44,10 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
     /// <returns></returns>
     public IEnumerator HoleFallMethod()
     {
+        Animator retAnim = _returnPointTransform.GetComponent<Animator>();
+        retAnim.SetTrigger(RETURNPOINT);
         yield return new WaitForSeconds(2f);
-        this.transform.position = _returnPointTransform.position;
+        this.transform.position = _returnPointTransform.transform.position;
         if(_returnAnim != null)
         {
             _returnAnim.SetTrigger(RETURNFALL);
