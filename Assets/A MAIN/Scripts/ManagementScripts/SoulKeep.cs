@@ -68,15 +68,14 @@ public class SoulKeep : MonoBehaviour
                 _vStock = Mathf.Clamp(_vStock, 0, VSTOCK_LIMIT);
                 _initPossesionSoul = 0;
                 _soulMeter.ResetMeter();
-                _soulMeter.ActiveVStock();
             }
             else
             {
                 _initPossesionSoul = 0;
-                _soulMeter.ActiveVStock();
             }
+            _soulMeter.ActiveVStock(_vStock);
         }
-        if(_vStock <= VSTOCK_LIMIT)
+        if (_vStock <= VSTOCK_LIMIT)
         {
             _isVStockMax = false;
         }
@@ -85,8 +84,6 @@ public class SoulKeep : MonoBehaviour
             _isVStockMax = true;
         }
 
-        //取得ソウルをカウンターに表示
-        _soulMeter.SetCount(_initPossesionSoul);
     }
 
     public void AdditionCoin()
@@ -98,6 +95,9 @@ public class SoulKeep : MonoBehaviour
             _soulMeter.AddMeter(_initPossesionSoul);
             _playerAnimation.SoulGet();
             _soulCountUI.SoulPlus();
+            //取得ソウルをカウンターに表示
+            _soulMeter.SetCount(_initPossesionSoul);
+
         }
     }
 
