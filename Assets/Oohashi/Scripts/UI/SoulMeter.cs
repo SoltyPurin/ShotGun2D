@@ -81,9 +81,11 @@ public class SoulMeter : MonoBehaviour
     /// <summary>
     /// vストックを光らせる、もし2つ光ってたら瓶の中身をマックスにする
     /// </summary>
-    public void ActiveVStock()
+    /// <param name="value">その時のソウルの数</param>
+    public void ActiveVStock(int value)
     {
-        if(_initActiveVstockIndex < 2)
+        Debug.Log("ActiveVStock Called with index: " + _initActiveVstockIndex);
+        if (_initActiveVstockIndex < 2)
         {
             _vstockList[_initActiveVstockIndex].color = _activeColor;
             _vstockList[_initActiveVstockIndex].sprite = _assignSoulImage;
