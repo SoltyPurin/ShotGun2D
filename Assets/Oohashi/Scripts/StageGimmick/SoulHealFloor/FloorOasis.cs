@@ -15,6 +15,8 @@ public class FloorOasis : MonoBehaviour
     private GameObject _soulFloorObject = default;
     private GameObject[] _floorObjectList;
 
+    private bool _isTaked = false;
+
     private int _initObservationIndex = 0;
 
     private void Start()
@@ -31,26 +33,30 @@ public class FloorOasis : MonoBehaviour
     private void FixedUpdate()
     {
         _initWaitTime += Time.fixedDeltaTime;
-        if (_floorObjectList[_initObservationIndex] == null || _initWaitTime > _destroyTime)
+        if (_floorObjectList[_initObservationIndex] == null && !_isTaked)
+        {
+            _initWaitTime = 0;
+            _isTaked = true;
+        }
+        if (_initWaitTime > _destroyTime)
         {
             if(_floorObjectList[_initObservationIndex] == null)
             {
                 _floorObjectList[_initObservationIndex] = Instantiate(_soulFloorObject, _floorSpawnPos[_initObservationIndex], Quaternion.identity);
                 _floorObjectList[_initObservationIndex].SetActive(false);
-                _initObservationIndex++;
-                _initWaitTime = 0;
             }
             else
             {
                 _floorObjectList[_initObservationIndex].SetActive(false);
-                _initObservationIndex++;
-                _initWaitTime = 0;
             }
-            if(_initObservationIndex >= _floorObjectList.Length)
+            _initObservationIndex++;
+            if (_initObservationIndex >= _floorObjectList.Length)
             {
                 _initObservationIndex = 0;
             }
+            _initWaitTime = 0;
             _floorObjectList[_initObservationIndex].SetActive(true) ;
+            _isTaked = false;
         }
     }
 }
