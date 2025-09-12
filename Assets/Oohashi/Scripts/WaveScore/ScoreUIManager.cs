@@ -52,7 +52,7 @@ public class ScoreUIManager : MonoBehaviour
         int nowWave = _waveManager.WaveIndex + 1;
 
         _scoreText[0].text = CalcRank(time);
-        _scoreText[1].text = CalcRank(damage);
+        _scoreText[1].text = damage.ToString();
         _totalScoreText.text = total;
         _waveText.text = "Wave " + nowWave;
 
