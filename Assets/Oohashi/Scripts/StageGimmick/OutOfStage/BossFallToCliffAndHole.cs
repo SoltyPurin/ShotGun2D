@@ -10,6 +10,9 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
     [SerializeField, Header("盾持ちのスクリプト登録")]
     private ArmorMove _armorMove = default;
 
+    [SerializeField, Header("Sprite矯正スクリプト")]
+    private KakudoKyousei _kyousei = default;
+
     [SerializeField, Header("復帰ポイント登録")]
     private GameObject _returnPointTransform = default;
 
@@ -48,13 +51,17 @@ public class BossFallToCliffAndHole : EnemyFallToCliff
         retAnim.SetTrigger(RETURNPOINT);
         yield return new WaitForSeconds(2f);
         this.transform.position = _returnPointTransform.transform.position;
-        if(_returnAnim != null)
+        if (_returnAnim != null)
         {
             _returnAnim.SetTrigger(RETURNFALL);
         }
         _bombEffect.BombEffect(this.transform.position);
 
         this.transform.rotation = Quaternion.identity;
+        if (_kyousei != null)
+        {
+            _kyousei.RotateReset();
+        }
     }
 
 }

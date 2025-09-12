@@ -100,7 +100,6 @@ public class ScoreData : MonoBehaviour
 
     public void SetScore(int timeScore, int hitCount)
     {
-        /* + hitCount*/
         _total = timeScore;
 
         if(_total >= _sRankValue)

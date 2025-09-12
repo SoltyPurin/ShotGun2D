@@ -246,6 +246,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6361302089303774153}
+  - component: {fileID: 9172076485827309382}
   m_Layer: 0
   m_Name: SpawonPoint2
   m_TagString: Untagged
@@ -268,6 +269,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8152309791283570667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &9172076485827309382
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5634909893717476962}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b99ec3ed1cdb1e34db4436cd17be0243, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6102883301449073883
 GameObject:
   m_ObjectHideFlags: 0
@@ -673,10 +696,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8152309791283570667}
     m_Modifications:
-    - target: {fileID: 109573404895567064, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Name
-      value: Naguru (green)
-      objectReference: {fileID: 0}
     - target: {fileID: 205394124563913785, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_Events.m_Events.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -697,50 +716,10 @@ PrefabInstance:
       propertyPath: _spawnPoint
       value: 
       objectReference: {fileID: 5634909893717476962}
-    - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2391287697565244524, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_SortingOrder
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2697460654164385791, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: _fadeSpeed
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2895131530285816727, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Name
-      value: Naguru
-      objectReference: {fileID: 0}
     - target: {fileID: 2991768862254151718, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: _returnPointTransform
       value: 
-      objectReference: {fileID: 6361302089303774153}
-    - target: {fileID: 3199999428261063307, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3199999428261063307, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3199999428261063307, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.g
-      value: 0.86
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 5634909893717476962}
     - target: {fileID: 3260744371818818653, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: -960
@@ -781,34 +760,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3960319717856455695, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Name
-      value: Naguru(Red)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4056370698919535610, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4056370698919535610, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4056370698919535610, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5104403370349209676, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5104403370349209676, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.b
-      value: 0.06
-      objectReference: {fileID: 0}
-    - target: {fileID: 5104403370349209676, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Color.r
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5385514659766852675, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: _secondEffect
       value: 
@@ -817,15 +768,8 @@ PrefabInstance:
       propertyPath: _deathTimeline
       value: 
       objectReference: {fileID: 6175782679088351054}
-    - target: {fileID: 5922316894164728611, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-      propertyPath: m_Name
-      value: Naguru (Yellow)
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 109573404895567064, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-    - {fileID: 3960319717856455695, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
-    - {fileID: 5922316894164728611, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
