@@ -16,6 +16,8 @@ public class SecondFormStart : MonoBehaviour
     private BossHP _bossHP = default;
     [SerializeField]
     private SpriteRenderer _bossSprite = default;
+    [SerializeField]
+    private BossAnimeManager _animeManager = default;
 
     //---int,floatÇ»Ç«ÇÃêîíl---------------------------------
     private Color _secondColor = new Color(1, 0.47f, 0.47f);
@@ -26,6 +28,7 @@ public class SecondFormStart : MonoBehaviour
     {
         _bossSprite.color = _secondColor;
         _bossHP._isInvincible = true;
+        _animeManager.ResetAllTriggers();
         _stateManagement.enabled = false;
         _secondEffect.SetActive(true);
         _agent._moveSpeed = _secondSpeed;

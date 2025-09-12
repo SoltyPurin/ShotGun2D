@@ -178,7 +178,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8152309791283570667
 Transform:
   m_ObjectHideFlags: 0
@@ -346,8 +346,12 @@ PlayableDirector:
     value: {fileID: 8143090411703897085}
   - key: {fileID: 8365887883027647998, guid: 2a4de00ca180a9741b54b0e61a293997, type: 2}
     value: {fileID: 0}
-  - key: {fileID: 2828881991153450437, guid: 2a4de00ca180a9741b54b0e61a293997, type: 2}
-    value: {fileID: 4986493174013320663}
+  - key: {fileID: 4644570063561786669, guid: 2a4de00ca180a9741b54b0e61a293997, type: 2}
+    value: {fileID: 8002365348053778657}
+  - key: {fileID: -8834502256739108235, guid: 2a4de00ca180a9741b54b0e61a293997, type: 2}
+    value: {fileID: 8329990941689300068}
+  - key: {fileID: 1813969536968977563, guid: 2a4de00ca180a9741b54b0e61a293997, type: 2}
+    value: {fileID: 3642071370799162004}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &6175782679088351054
@@ -712,6 +716,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 1331667530610737987, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331667530610737987, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.g
+      value: 0.13604958
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331667530610737987, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1673868314979653122, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: _spawnPoint
       value: 
@@ -760,6 +776,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5385504464020250953, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.b
+      value: 0.010341718
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385504464020250953, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.g
+      value: 0.010341718
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385504464020250953, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+      propertyPath: m_Color.r
+      value: 0.7830189
+      objectReference: {fileID: 0}
     - target: {fileID: 5385514659766852675, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
       propertyPath: _secondEffect
       value: 
@@ -798,9 +826,9 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 252299414667683109, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 2882977664639353821}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &4986493174013320663 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 7868336063055371786, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+--- !u!1 &3642071370799162004 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1912156772893483337, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 2882977664639353821}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &5001206428601687616 stripped
@@ -824,9 +852,19 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5558175604267504444, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 2882977664639353821}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8002365348053778657 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5119598869106311996, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+  m_PrefabInstance: {fileID: 2882977664639353821}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &8082629803749611461 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6352644014609388568, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
+  m_PrefabInstance: {fileID: 2882977664639353821}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8329990941689300068 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6600155313467951033, guid: cbec9f209e2bef64ebf14b13e17878fd, type: 3}
   m_PrefabInstance: {fileID: 2882977664639353821}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &8529991474038801596 stripped

@@ -226,6 +226,10 @@ public class BossStateManagement : EnemyMove
                     //アクション後の後隙時間リセット
                     _actionCoolTimer = 0;
                     _hasDecidedNextAction = false;
+                    transform.rotation = new Quaternion(transform.rotation.x,
+                        transform.rotation.y,
+                        0,
+                        1);
                     _currentState = BossState.Stop;
                 }
 

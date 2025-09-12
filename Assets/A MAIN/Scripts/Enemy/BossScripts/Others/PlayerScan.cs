@@ -31,7 +31,6 @@ public class PlayerScan : MonoBehaviour
             _createSW = false;
             this.enabled = false;
             _cameraMove._isMovie = true;
-            //_playerStateManager.MovieState();
         }
     }
 
