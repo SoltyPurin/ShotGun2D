@@ -183,7 +183,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();
 
-        _soulMeter.ResetMeter();
         _damageVignette.Damage();
         _hpSprite.ReduceHP();
 
@@ -204,13 +203,15 @@ public class PlayerDamageKnockBack : MonoBehaviour
         {
             // ストックペナルティとして10個ドロップ
             dropCoinCount = 10;
+            _soulKeep.ReduceVStock();
+
         }
         else
         {
             // 通常ドロップ
             dropCoinCount = soul;
-
-
+            // コインを減らす
+            _soulKeep.ReduceCoin();
         }
         // コインをドロップ
         for (int i = 0; i < dropCoinCount; i++)
@@ -223,8 +224,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
                 moveCoin.MoveStart();
             }
         }
-        // コインを減らす
-        _soulKeep.ReduceCoin();
 
         yield return new WaitForSecondsRealtime(_invincibleTime);
         //無敵解除

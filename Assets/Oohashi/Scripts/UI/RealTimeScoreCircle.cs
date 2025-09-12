@@ -19,7 +19,7 @@ public class RealTimeScoreCircle : MonoBehaviour
     public float _finishDelay = 1.0f;
     [SerializeField, Header("ランク表示のテキスト")]
     private Text _rankText = default;
-    [SerializeField,Header("時間生成のスクリプト")]
+    [SerializeField, Header("時間生成のスクリプト")]
     private EnemyCountAndCreateTime _createTime = default;
 
     private float _decSpeed = 1;
@@ -41,9 +41,9 @@ public class RealTimeScoreCircle : MonoBehaviour
 
     private float _initTimeRank = 3;
 
-    private float _penalty = 0; 
+    private float _penalty = 0;
 
-    public void SetValue(float sRankRatio, float aRankRatio, int difficulty,float penalty)
+    public void SetValue(float sRankRatio, float aRankRatio, int difficulty, float penalty)
     {
         _rankText.text = "S";
         _sRankTime = sRankRatio;
@@ -56,7 +56,7 @@ public class RealTimeScoreCircle : MonoBehaviour
         StartTimer();
     }
 
-    public void TakeDamage(float time,float sRatio,float aRatio)
+    public void TakeDamage(float time, float sRatio, float aRatio)
     {
         //float targetVal = 0;
         //switch (_rankState)
@@ -146,7 +146,7 @@ public class RealTimeScoreCircle : MonoBehaviour
     public void UpdateRankByScore(int timeRank, int damageRank)
     {
         int totalScore = timeRank + damageRank;
-        Debug.Log("時間のランクは" + timeRank+"、被弾のランクは" + damageRank);
+        Debug.Log("時間のランクは" + timeRank + "、被弾のランクは" + damageRank);
         if (totalScore >= 3)
         {
             _rankText.text = "S";
@@ -172,4 +172,13 @@ public class RealTimeScoreCircle : MonoBehaviour
         progress = false;
     }
 
+    public void Trenble()
+    {
+        transform.DOShakePosition(duration: 1,
+        strength: 50,
+        vibrato: 50,
+        randomness: 90,
+        snapping: false,
+        fadeOut: true);
+    }
 }
