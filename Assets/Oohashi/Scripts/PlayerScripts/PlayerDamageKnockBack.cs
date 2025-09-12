@@ -71,6 +71,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private RealTimeScoreCircle _scoreCircle = default;
 
     private PlayerTrenble _trenble = default;
+
+    private PlayerKnockBack _knockBack = default;
     #endregion
 
     #region 定数
@@ -93,6 +95,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //タグで探して登録
         _seManager = GameObject.FindWithTag(SEMANAGERTAGNAME).GetComponent<SEManager>();
         _hpSprite = GameObject.FindWithTag(HPSPRITETAGNAME).GetComponent<HPSprite>();
+        _knockBack = GetComponent<PlayerKnockBack>();
         GameObject score = GameObject.FindWithTag(SCOREDATA);
         _trenble = GetComponent<PlayerTrenble>();
         if(score != null)
@@ -179,6 +182,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
     public IEnumerator DamagePerformance()
     {
         _damageCount++;
+        _knockBack.TakeDamage();
         // 金を落とす音とダメージ音を再生
         _seManager.PlayMoneyDropSound();
         _seManager.PlayEnemyDamageSound();

@@ -15,24 +15,48 @@ public class KonamiKommando : MonoBehaviour
     private String pass;
     private String command;
 
-    private float _prevVer;
+    private enum StageState
+    {
+        Hard,
+        Normal,
+    }
+
+    private StageState _state = StageState.Normal;
 
     private GetAxisDown _axisDown = default;
 
     [SerializeField,Header("とりあえずリセット")]
     private GameReseter _reset = default;
 
+    [SerializeField, Header("ハードモードの画像")]
+    private GameObject _hardObjcet = default;
+
+    [SerializeField, Header("ハードステージに行く音")]
+    private AudioClip _hardStageSE = default;
+
+    [SerializeField,Header("通常時に戻る音")]
+    private AudioClip _returnNormalSE =default;
+
+    private AudioSource _audio = default;
+
+    private Animator _animator = default;
+
+    private bool _canunlockHard= true;
+
 
     void Start()
     {
         _axisDown = GetComponent<GetAxisDown>();
+        _audio = GetComponent<AudioSource>();
+        _animator = GetComponent<Animator>();
+        _hardObjcet.SetActive(false);
         pass = "UUDDLRLRXY";
     }
 
     void Update()
     {
         _inputGraceTimer -= Time.deltaTime;
-        if (_inputGraceTimer < 0)
+        if (_inputGraceTimer <= 0)
         {
             _isTyping = false;
             command = "";
@@ -78,16 +102,34 @@ public class KonamiKommando : MonoBehaviour
             }
         }
 
-        if (command == "UUDDLRLRXY")
+        if (command == "UUDDLRLRXY" && _canunlockHard)
         {
             Debug.Log("入力成功");
+            _canunlockHard = false;
+            _animator.SetTrigger("Flash");
+            _audio.PlayOneShot(_hardStageSE);
             _moveScene.KonamiCommand();
+            command = "";
+        }
+        else if(command == "UUDDLRLRXY" && !_canunlockHard)
+        {
+            Debug.Log("通常に戻る");
+            _canunlockHard = true;
+            _animator.SetTrigger("Flash");
+            _audio.PlayOneShot(_returnNormalSE);
+            _moveScene.ReturnKonami();
+            command = "";
         }
         else
         {
             Debug.Log("入力失敗");
         }
         Debug.Log(command);
+    }
+
+    public void ShowTheHard()
+    {
+        _hardObjcet.SetActive(!_hardObjcet.activeInHierarchy);
     }
 
 }

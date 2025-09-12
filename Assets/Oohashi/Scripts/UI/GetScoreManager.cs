@@ -33,23 +33,15 @@ public class GetScoreManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
 
-        //if(_this == null)
-        //{
-        //    _this = new GetScoreManager();
-        //    SceneManager.sceneLoaded += OnSceneLoaded;
-        //    DontDestroyOnLoad(this);
-        //}
-        //else
-        //{
-        //    Destroy(this.gameObject);
-        //}
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (this == null || gameObject == null) return; // •ÛŒ¯
         bool isDestroySceneName = scene.name == "TutorialScene" || scene.name == "Title";
         if (isDestroySceneName && gameObject != null)
         {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
             Destroy(this.gameObject);
         }
 
