@@ -33,10 +33,11 @@ public class Wave : MonoBehaviour
     /// <summary>
     /// ウェーブの種類
     /// </summary>
-    public enum WaveType
+    public enum WaveEnemyType
     {
         Normal,
         Boss,
+        MediumBoss,
     }
 
     /// <summary>
@@ -64,7 +65,7 @@ public class Wave : MonoBehaviour
     #region 【各種変数】
 
     [Header("ウェーブの属性")]
-    public WaveType _waveType = WaveType.Normal;
+    public WaveEnemyType _waveType = WaveEnemyType.Normal;
 
     [SerializeField, Header("ギミックの格納場所")]
     private List<GimmickData> _gimmickList;

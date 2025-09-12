@@ -121,7 +121,7 @@ public class WaveTransition : MonoBehaviour
     /// ウェーブ遷移開始用メソッド
     /// </summary>
     /// <param name="type">次のウェーブの属性を代入、値によって遷移の仕方が変わる。</param>
-    public void StartTransition(Wave.WaveType type)
+    public void StartTransition(Wave.WaveEnemyType type)
     {
         if (_tutorial)
         {
@@ -131,12 +131,16 @@ public class WaveTransition : MonoBehaviour
 
         switch(type)
         {
-            case Wave.WaveType.Normal:
+            case Wave.WaveEnemyType.Normal:
                 _nowState = State.TransitionToNormal;
                 break;
 
-            case Wave.WaveType.Boss:
+            case Wave.WaveEnemyType.Boss:
                 _nowState = State.TransitionToBoss;
+                break;
+
+            case Wave.WaveEnemyType.MediumBoss:
+                _nowState = State.TransitionToNormal;
                 break;
         }
     }
