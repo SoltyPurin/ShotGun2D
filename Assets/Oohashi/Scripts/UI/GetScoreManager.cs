@@ -47,7 +47,8 @@ public class GetScoreManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == "TutorialScene" && gameObject != null)
+        bool isDestroySceneName = scene.name == "TutorialScene" || scene.name == "Title";
+        if (isDestroySceneName && gameObject != null)
         {
             Destroy(this.gameObject);
         }
