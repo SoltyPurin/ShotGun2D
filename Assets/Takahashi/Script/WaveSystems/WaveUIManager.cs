@@ -71,7 +71,7 @@ public class WaveUIManager : MonoBehaviour
         if(_enemyCountText != null)
         {
             _firstEnemyCount = count;
-            _enemyCountText.text = count.ToString() + "/" + count.ToString();
+            _enemyCountText.text = "ƒmƒRƒŠ : " +count.ToString();
         }
     }
 
@@ -79,7 +79,7 @@ public class WaveUIManager : MonoBehaviour
     {
         if(_enemyCountText != null)
         {
-            _enemyCountText.text = count.ToString() + "/" + _firstEnemyCount.ToString();
+            _enemyCountText.text = "ƒmƒRƒŠ : " + count.ToString();
         }
     }
 
