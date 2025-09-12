@@ -1,4 +1,4 @@
-  using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -67,7 +67,7 @@ public class BGMControl_Ver2 : MonoBehaviour
         audioSource.volume = _bgmVolume;
 
         //初期化
-        lpFilter.cutoffFrequency = 22000f; // 初期値
+        lpFilter.cutoffFrequency = 22000f;
     }
 
     void Update()
@@ -75,7 +75,10 @@ public class BGMControl_Ver2 : MonoBehaviour
         //ハイカットかける用タイマー
         if (HiCut_InTime_TimerSwitch)
         {
-            HiCut_InTime_Timer += Time.deltaTime;//時間を測る
+            //っタイマーに今の経過時間を加算する
+            HiCut_InTime_Timer += Time.deltaTime;
+
+            //
             lpFilter.cutoffFrequency = Mathf.Lerp(HiCut_StartFrequency, HiCut_TargetFrequency, HiCut_InTime_Timer / HiCut_InTime);
 
             if (HiCut_InTime_Timer > HiCut_InTime)
@@ -169,39 +172,4 @@ public class BGMControl_Ver2 : MonoBehaviour
     {
         HiCutOn(Input_HiCut_TargetFrequency, Input_HiCut_InTime);
     }
-
-    //テスト用呼び出し関数 必要なくなったら消す
-    // public void ButtonTest_HiCutOn()
-    // {
-    //     HiCutOn(100f, 3f);
-    // }
-    // public void ButtonTest_HiCutOff()
-    // {
-    //     HiCutOff(22000f, 3f);
-    // }
-
-    // public void ButtonTest_FadeOn()
-    // {
-    //     BGMFade_In(3f, 1f); // 3秒で音量1.0に
-    // }
-    // public void ButtonTest_FadeOff()
-    // {
-    //     BGMFade_Out(3f, 0f); // 3秒で音量0に
-    // }
 }
-
-/*
-BGMスクリプト開発要件
-
-ウェーブ終了時の待機時間はハイカットしてほしい。こもるような感じ。
-ボス戦突入時にメソッドでクロスフェードが実行できるようにしてほしい。
-
-関数を呼び出す形でそれぞれ実行。
-フェードイン・アウトはクロスフェードも行うので、同時に実行もできる状態にしなければならない
-
-フェードイン・アウト
-直線で変化
-
-ハイカット
-直線で変化
-*/
