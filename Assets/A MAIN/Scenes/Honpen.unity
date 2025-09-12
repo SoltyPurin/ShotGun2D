@@ -4127,7 +4127,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1175026820}
   - {fileID: 292777506}
   - {fileID: 1449552550}
   - {fileID: 152487898}
@@ -4137,6 +4136,7 @@ Transform:
   - {fileID: 953352203}
   - {fileID: 1166562914}
   - {fileID: 8902293328927993480}
+  - {fileID: 1175026820}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &4810081327109016394
@@ -4848,6 +4848,14 @@ PrefabInstance:
       propertyPath: _totalScoreText
       value: 
       objectReference: {fileID: 200886556}
+    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _itemText.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _scoreText.Array.size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: '_itemText.Array.data[0]'
       value: 
