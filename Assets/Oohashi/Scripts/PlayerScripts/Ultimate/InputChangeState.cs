@@ -97,8 +97,9 @@ public class InputChangeState : MonoBehaviour
             _ultimateActive = false;
             _canUltAura.SetActive(false);
             ToNormalAnimation();
+            _stateManager.NormalState();
         }
-        if(Gamepad.current == null)
+        if (Gamepad.current == null)
         {
             return;
         }

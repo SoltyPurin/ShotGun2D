@@ -117,7 +117,9 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     {
         _initWaveTime += _damageDecValue;
 
-        _realTimeCircle.TakeDamage(_initWaveTime,_timeSRankRatio,_timeARankRatio);
+        _realTimeCircle.Trenble();
+
+
 
         //_realTimeCircle.AddPenaltyTime(_damageDecValue);
     }
