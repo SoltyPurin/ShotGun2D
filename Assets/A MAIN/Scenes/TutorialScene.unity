@@ -10401,6 +10401,7 @@ MonoBehaviour:
     m_Signals:
     - {fileID: 11400000, guid: 150b27eb89373ae4ba04c8dc92865639, type: 2}
     - {fileID: 11400000, guid: e03ca29ac3284034b800dc885ff49198, type: 2}
+    - {fileID: 11400000, guid: 8e86034205e65a741bf144e8db2c61b5, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -10442,6 +10443,20 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1187793733}
+          m_TargetAssemblyTypeName: TutorialEndingManager, Assembly-CSharp
+          m_MethodName: SceneTransitionSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &1187793733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10454,6 +10469,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b306a54e25feec4fae69fa26fbe7c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _audioSource: {fileID: 1752705133}
+  _audioClip: {fileID: 8300000, guid: 854f34b024e236849a52c186a9907212, type: 3}
 --- !u!4 &1229792915 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8336686506918295792, guid: 45fee4fdbec43194e895aeb01b0820be, type: 3}
@@ -21361,6 +21378,11 @@ MonoBehaviour:
 --- !u!4 &1752705132 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7431850164153855450, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
+  m_PrefabInstance: {fileID: 1188273486068784933}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1752705133 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 8701373894868034980, guid: 5465abb5690b9ac45bc3ff0e07dfa7df, type: 3}
   m_PrefabInstance: {fileID: 1188273486068784933}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1758245245 stripped
