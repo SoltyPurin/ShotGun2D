@@ -157,10 +157,14 @@ public class BombProtocol : MonoBehaviour
             {
                 //プレイヤーに接触したときのダメージ判定を呼び出す
                 _takeDamage.PlayerCollision();
-                Vector3 direction = (_collision.transform.position - this.transform.position).normalized;
-                PlayerDamageKnockBack knockback = _collision.gameObject.GetComponent<PlayerDamageKnockBack>();
-                //吹き飛ばしのメソッド呼び出し
-                knockback.SetDirection(direction, _bombPower, this.gameObject);
+                if(_collision != null)
+                {
+                    Vector3 direction = (_collision.transform.position - this.transform.position).normalized;
+                    PlayerDamageKnockBack knockback = _collision.gameObject.GetComponent<PlayerDamageKnockBack>();
+                    //吹き飛ばしのメソッド呼び出し
+                    knockback.SetDirection(direction, _bombPower, this.gameObject);
+
+                }
 
             }
             else

@@ -176,7 +176,7 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         //    _damageRank = BRANK;
         //}
 
-        _scoreData.SetScore(_timeRank, _playerDamage.DamageCount);
+        _scoreData.SetScore(_timeRank, _playerDamage.DamageCount,_initWaveTime);
         _playerDamage.ResetDamageCount();
 
 
