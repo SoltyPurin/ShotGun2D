@@ -18,7 +18,7 @@ public class ScoreUIManager : MonoBehaviour
     private GameObject _scorePrefab = default;
 
     [SerializeField,Header("項目用テキスト")]
-    private Text[] _itemText = new Text[3];
+    private Text[] _itemText = new Text[2];
 
     [SerializeField, Header("スコア用テキスト、上からタイム、緋弾、コンボ")]
     private Text[] _scoreText = new Text[3];
@@ -45,6 +45,7 @@ public class ScoreUIManager : MonoBehaviour
     /// <param name="total">合計のランク</param>
     public void PopText(int time,int damage,string total)
     {
+        Debug.Log(total);
         if(_itemText == null)
         {
             return;

@@ -187,7 +187,7 @@ public class WaveManager : MonoBehaviour
         int waveCount = index + 1;
 
         //ボスウェーブだった場合、BOSSと表示しBGMを変える。
-        if (_waveList[index]._waveType == Wave.WaveType.Boss)
+        if (_waveList[index]._waveType == Wave.WaveEnemyType.Boss)
         {
             _isBossWave = true;
             _uiManager.TextChange("BOSS", 0);
@@ -206,7 +206,6 @@ public class WaveManager : MonoBehaviour
                     {
                         _bgmControll.BGM_UnPause();
                     }
-
                     //ウェーブ開始時テキストがあるなら、それを表示。無いなら現在のウェーブ数を表示。
                     if (_waveList[index].WaveStartText != "")
                     {
