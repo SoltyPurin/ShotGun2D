@@ -6,6 +6,8 @@ public class CollisionDetect : MonoBehaviour
 {
     private readonly string PLAYER_TAG = "Player";
     private ReleaseSoul _releaseSoul = default;
+    [SerializeField, Header("エフェクト")]
+    private GameObject _effect = default;
 
     private void Start()
     {
@@ -16,6 +18,8 @@ public class CollisionDetect : MonoBehaviour
         GameObject obj = collision.gameObject;
         if (obj.CompareTag(PLAYER_TAG))
         {
+            GameObject effect = Instantiate(_effect);
+            effect.transform.position = transform.position;
             _releaseSoul.ReleaseProtocol();
         }
     }

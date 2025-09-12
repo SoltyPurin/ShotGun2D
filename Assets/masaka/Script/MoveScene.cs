@@ -19,4 +19,9 @@ public class MoveScene : MonoBehaviour
         _nextScene = "HPHonpen";
     }
 
+    public void ReturnKonami()
+    {
+        _nextScene = "TutorialScene";
+    }
+
 }
