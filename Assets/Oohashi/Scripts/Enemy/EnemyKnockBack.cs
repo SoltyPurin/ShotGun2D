@@ -28,7 +28,7 @@ public class EnemyKnockBack : MonoBehaviour
     protected float _forceMultiplier = 5;
     [SerializeField, Header("Œ¸‘¬‚·‚é’l")]
     protected float _decelerationValue = 0.5f;
-    [SerializeField, Header("•Ç‚É‚Ô‚Â‚©‚Á‚½‚ÉŒ»İ‚Ì‚«”ò‚Ñ‚©‚çœZ‚·‚éŠ„‡")]
+    //•Ç‚É‚Ô‚Â‚©‚Á‚½‚Æ‚«‚ÉŒ¸‘¬‚³‚¹‚éŠ„‡
     private float _divisionRatio = 0.8f;
     //‚«”ò‚Ô•ûŒü
     protected Vector2 _blowAwayDirection = default;
@@ -167,7 +167,8 @@ public class EnemyKnockBack : MonoBehaviour
         if (canDIvisionForce)
         {
             Debug.Log("•Ç‚ÉÚG");
-            _force *= _divisionRatio;
+            float ratio = 1 - _divisionRatio;
+            _force *= ratio;
             _force = Mathf.Clamp(_force, 0, _force);
         }
     }
