@@ -3,6 +3,12 @@ using UnityEngine;
 public class SoulKeep : MonoBehaviour
 {
     [SerializeField] private SoulMeter _soulMeter;
+    [SerializeField, Header("効果音")]
+    private PlayerSEControlScript _seScript = default;
+    [SerializeField, Header("プレイヤーアニメ管理")]
+    private PlayerAnimation _playerAnimation = default;
+    [SerializeField, Header("プラスカウントを表示するスクリプト")]
+    private SoulCountUI _soulCountUI = default;
 
     private int _vStock = 0;
     public int VStock
@@ -37,6 +43,8 @@ public class SoulKeep : MonoBehaviour
     public void AdditionCoin()
     {
         _useFullSoul++;
+        _playerAnimation.SoulGet();
+        _seScript.PlayGetSoulSE();
         while (_useFullSoul >= USEULTIMATE_NEEDSOUL && _vStock < 3)
         {
             _useFullSoul -= USEULTIMATE_NEEDSOUL;
@@ -56,7 +64,7 @@ public class SoulKeep : MonoBehaviour
         {
             _soulMeter.SetCount(_useFullSoul);
             _soulMeter.AddMeter(_useFullSoul);
-
+            _soulCountUI.SoulPlus();
         }
 
         UpdateVStockUI();
@@ -110,19 +118,15 @@ public class SoulKeep : MonoBehaviour
     }
     //[SerializeField] private PlayerStateManager _stateManager = default;
     //[SerializeField] private InputChangeState _changeState = default;
-    //[SerializeField, Header("効果音")]
-    //private PlayerSEControlScript _seScript = default;
+
     //[SerializeField, Header("VStockの所持上限")]
     //private const int VSTOCK_LIMIT = 3;
 
     //[SerializeField,Header("ソウルのメーターを表示するスクリプト")]
     //private SoulMeter _soulMeter = default;
 
-    //[SerializeField,Header("プラスカウントを表示するスクリプト")]
-    //private SoulCountUI _soulCountUI = default;
 
-    //[SerializeField, Header("プレイヤーアニメ管理")]
-    //private PlayerAnimation _playerAnimation = default;
+
 
     ////vストックが3つあるかどうかを判断する
     //private bool _isVStockMax = false;
@@ -193,10 +197,10 @@ public class SoulKeep : MonoBehaviour
     //    if (!_isVStockMax)
     //    {
     //        _initPossesionSoul++;
-    //        _seScript.PlayGetSoulSE();
+
     //        _soulMeter.AddMeter(_initPossesionSoul);
-    //        _playerAnimation.SoulGet();
-    //        _soulCountUI.SoulPlus();
+
+
     //        //取得ソウルをカウンターに表示
     //        _soulMeter.SetCount(_initPossesionSoul);
 

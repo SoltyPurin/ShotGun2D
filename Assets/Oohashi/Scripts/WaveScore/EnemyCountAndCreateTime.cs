@@ -26,6 +26,9 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField, Header("ボスを倒すのに想定される時間")]
     private float _bossExpectedTime = 50;
 
+    [SerializeField,Header("中ボスを倒すのに想定される時間")]
+    private float _mediumBossExpectedTime = 30;
+
     [SerializeField, Header("想定時間の何割以内にクリアすればSランクか")]
     private float _bossTimeSRankRatio = 0.3f;
 
@@ -78,18 +81,25 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     private int _damageRank = 0;
 
 
-    public void EnemyCount(int count,int difficulty, Wave.WaveType type)
+    public void EnemyCount(int count,int difficulty, Wave.WaveEnemyType type)
     {
+        Debug.Log(type);
         switch (type)
         {
-            case Wave.WaveType.Normal:
+            case Wave.WaveEnemyType.Normal:
                 _baseTime = count * _expectedClearTime;
                 _sRankTime = _baseTime * _timeSRankRatio;
                 _aRankTime = _baseTime * _timeARankRatio;
                 break;
 
-            case Wave.WaveType.Boss:
+            case Wave.WaveEnemyType.Boss:
                 _baseTime = count *_bossExpectedTime;
+                _sRankTime = _baseTime * _bossTimeSRankRatio;
+                _aRankTime = _baseTime * _bossTimeARankRatio;
+                break;
+
+            case Wave.WaveEnemyType.MediumBoss:
+                _baseTime = count * _mediumBossExpectedTime;
                 _sRankTime = _baseTime * _bossTimeSRankRatio;
                 _aRankTime = _baseTime * _bossTimeARankRatio;
                 break;
