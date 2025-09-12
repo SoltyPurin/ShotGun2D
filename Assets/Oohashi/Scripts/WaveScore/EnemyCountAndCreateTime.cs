@@ -150,26 +150,25 @@ public class EnemyCountAndCreateTime : MonoBehaviour
             _timeRank = BRANK;
         }
 
-        if(_playerDamage.DamageCount <= _baseRankDamage)
-        {
-            if(_playerDamage.DamageCount == _baseRankDamage)
-            {
-                _damageRank = ARANK;
-            }
-            else
-            {
-                _damageRank = SRANK;
-            }
-        }
-        else
-        {
-            _damageRank = BRANK;
-        }
+        //if(_playerDamage.DamageCount <= _baseRankDamage)
+        //{
+        //    if(_playerDamage.DamageCount == _baseRankDamage)
+        //    {
+        //        _damageRank = ARANK;
+        //    }
+        //    else
+        //    {
+        //        _damageRank = SRANK;
+        //    }
+        //}
+        //else
+        //{
+        //    _damageRank = BRANK;
+        //}
 
+        _scoreData.SetScore(_timeRank, _playerDamage.DamageCount);
+        _playerDamage.ResetDamageCount();
 
-            _playerDamage.ResetDamageCount();
-
-        _scoreData.SetScore(_timeRank, _damageRank);
 
         _initWaveTime = 0;
     }

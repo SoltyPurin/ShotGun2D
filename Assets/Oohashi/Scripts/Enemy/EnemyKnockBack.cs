@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 
 public class EnemyKnockBack : MonoBehaviour
 {
+    #region 変数
     [SerializeField,Header("敵の移動スクリプト")]
     protected EnemyMove _enemyMove = default;
     [SerializeField, Header("クリティカルの硬直時間")]
@@ -27,8 +28,14 @@ public class EnemyKnockBack : MonoBehaviour
     protected float _forceMultiplier = 5;
     [SerializeField, Header("減速する値")]
     protected float _decelerationValue = 0.5f;
+    [SerializeField, Header("壁にぶつかった時に現在の吹き飛びから除算する割合")]
+    private float _divisionRatio = 0.8f;
     //吹き飛ぶ方向
     protected Vector2 _blowAwayDirection = default;
+    #endregion
+    #region 定数
+    private readonly string WALLTAG = "Wall";
+    #endregion
 
     private void Start()
     {
@@ -152,5 +159,16 @@ public class EnemyKnockBack : MonoBehaviour
         //実際に吹き飛ばす
         transform.position += (Vector3)_blowAwayDirection * _force * Time.fixedDeltaTime;
 
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        bool canDIvisionForce = collision.gameObject.CompareTag(WALLTAG) && _force >= 0;
+        if (canDIvisionForce)
+        {
+            Debug.Log("壁に接触");
+            _force *= _divisionRatio;
+            _force = Mathf.Clamp(_force, 0, _force);
+        }
     }
 }
