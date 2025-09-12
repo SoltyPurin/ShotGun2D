@@ -55,6 +55,11 @@ public class PlayerKnockBack : MonoBehaviour
         _force = 0;
     }
 
+    public void TakeDamage()
+    {
+        _force = 0;
+    }
+
 
     private void FixedUpdate()
     {

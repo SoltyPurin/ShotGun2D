@@ -81,8 +81,11 @@ public class ScoreData : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if(scene.name == "TutorialScene" && gameObject != null)
+        if (this == null || gameObject == null) return; // •ÛŒ¯
+        bool destroyScene = scene.name == "TutorialScene" || scene.name == "Title";
+        if (destroyScene && gameObject != null)
         {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
             Destroy(this.gameObject);
         }
     }

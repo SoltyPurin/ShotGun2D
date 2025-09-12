@@ -29,16 +29,16 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     [SerializeField,Header("中ボスを倒すのに想定される時間")]
     private float _mediumBossExpectedTime = 30;
 
-    [SerializeField, Header("想定時間の何割以内にクリアすればSランクか")]
+    [SerializeField, Header("ボス戦の時は想定時間の何割以内にクリアすればSランクか")]
     private float _bossTimeSRankRatio = 0.3f;
 
-    [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
+    [SerializeField, Header("ボス戦の時は想定時間の何割以内にクリアすればAランクか")]
     private float _bossTimeARankRatio = 0.6f;
 
-    [SerializeField, Header("ボス戦の時は何割以内にクリアすればSランクか")]
+    [SerializeField, Header("何割以内にクリアすればSランクか")]
     private float _timeSRankRatio = 0.6f;
 
-    [SerializeField, Header("想定時間の何割以内にクリアすればAランクか")]
+    [SerializeField, Header("何割以内にクリアすればAランクか")]
     private float _timeARankRatio = 0.9f;
 
     [SerializeField, Header("一回の被弾で減らす最低値")]
@@ -104,6 +104,8 @@ public class EnemyCountAndCreateTime : MonoBehaviour
                 _aRankTime = _baseTime * _bossTimeARankRatio;
                 break;
         }
+
+        Debug.Log("今回のSランクの時間は" + _sRankTime);
 
         _damageDecValue = _oneDamageDecExTime * difficulty;
         
