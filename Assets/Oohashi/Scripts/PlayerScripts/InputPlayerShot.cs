@@ -150,7 +150,7 @@ public class InputPlayerShot : MonoBehaviour
         switch (_stateManager.PlayerState)
         {
             case PlayerState.Normal:
-                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime && _shootState == ShootState.CanShoot;
+                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime /*&& _shootState == ShootState.CanShoot*/;
                 break;
 
             case PlayerState.Ultimate:
@@ -216,10 +216,6 @@ public class InputPlayerShot : MonoBehaviour
 
     private void FixedUpdate()
     {
-        //if (_stateManager.PlayerState != PlayerState.Normal)
-        //{
-        //    return; // ウルト中など、チャージを扱わないときは何もしない
-        //}
         //チャージ時間が0以上でチャージ中でない場合
         if (_chargeTime > 0 && !_isCharge)
         {
@@ -238,6 +234,11 @@ public class InputPlayerShot : MonoBehaviour
                 //撃つボタンを押しており、チャージ減算中でなく、ステートが射撃可能な時に撃つ
                 if (_isPushShootButton && !_canDecChargeValue)
                 {
+                    if (_shootState == ShootState.OverHeat)
+                    {
+                        _seScript.PlayDryFire();
+                        return;
+                    }
                     //当たり判定の計算メソッドを実行
                     _shootRange.CalcChargeAngle(_chargeTime);
                     //クリティカル判定のメソッド

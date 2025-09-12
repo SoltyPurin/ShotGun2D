@@ -98,7 +98,7 @@ public class ScoreData : MonoBehaviour
         _enemyCountAndCreateTime.TakeDamage();
     }
 
-    public void SetScore(int timeScore, int hitCount)
+    public void SetScore(int timeScore, int hitCount,float clearTime)
     {
         _total = timeScore;
 
@@ -117,7 +117,7 @@ public class ScoreData : MonoBehaviour
 
         _scoreList[_initListIndex] = _total;
 
-        _scoreUIManager.PopText(timeScore, hitCount, _scoreCharList[_initListIndex]);
+        _scoreUIManager.PopText(clearTime, hitCount, _scoreCharList[_initListIndex]);
 
 
         _initListIndex++;

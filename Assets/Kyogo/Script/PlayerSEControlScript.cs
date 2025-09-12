@@ -277,7 +277,12 @@ public class PlayerSEControlScript : MonoBehaviour
 
     public void PlayDryFire()
     {
+        if (!_canPlaySE)
+        {
+            return;
+        }
         audioSource.PlayOneShot(_dryFire);
+        CallSECoolTime();
     }
 
 }

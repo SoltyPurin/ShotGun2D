@@ -40,10 +40,10 @@ public class ScoreUIManager : MonoBehaviour
     /// <summary>
     /// ウェーブごとのスコア表示する
     /// </summary>
-    /// <param name="time">時間のランク</param>
+    /// <param name="time">時間</param>
     /// <param name="damage">緋弾のランク</param>
     /// <param name="total">合計のランク</param>
-    public void PopText(int time,int damage,string total)
+    public void PopText(float time,int damage,string total)
     {
         Debug.Log(total);
         if(_itemText == null)
@@ -52,7 +52,7 @@ public class ScoreUIManager : MonoBehaviour
         }
         int nowWave = _waveManager.WaveIndex + 1;
 
-        _scoreText[0].text = CalcRank(time);
+        _scoreText[0].text = time.ToString("F1");
         _scoreText[1].text = damage.ToString();
         _totalScoreText.text = total;
         _waveText.text = "Wave " + nowWave;

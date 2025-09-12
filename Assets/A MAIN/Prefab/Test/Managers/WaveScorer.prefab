@@ -49,8 +49,8 @@ MonoBehaviour:
   _ui: {fileID: 4929678778323893266}
   _scoreUIManager: {fileID: 4929678778323893266}
   _waveManager: {fileID: 0}
-  _sRankValue: 5
-  _aRankValue: 3
+  _sRankValue: 3
+  _aRankValue: 2
 --- !u!114 &2945730754455849690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,11 +65,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerDamage: {fileID: 0}
   _comboCounter: {fileID: 0}
-  _expectedClearTime: 5
+  _realTimeCircle: {fileID: 0}
+  _expectedClearTime: 2
   _damageMultiplication: 0.3
   _scoreData: {fileID: 4648398844901905776}
-  _comboSMultiplier: 0.7
-  _comboAMultiplier: 0.4
+  _bossExpectedTime: 80
+  _mediumBossExpectedTime: 60
+  _bossTimeSRankRatio: 0.3
+  _bossTimeARankRatio: 0.6
+  _timeSRankRatio: 0.8
+  _timeARankRatio: 1
+  _oneDamageDecExTime: 1
 --- !u!114 &4929678778323893266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,9 +94,7 @@ MonoBehaviour:
   _itemText:
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
   _scoreText:
-  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   _waveText: {fileID: 0}
