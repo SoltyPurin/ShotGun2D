@@ -5,22 +5,20 @@ using UnityEngine.InputSystem;
 class Phase3UIs
 {
     #region [変数]
-    [SerializeField, Header("メインキャンバス")]
+    [Header("キャンバス")]
+    [SerializeField, Tooltip("メインキャンバス")]
     private GameObject _mainCanvas = default;
-
-    [SerializeField, Header("キャンバス")]
+    [SerializeField, Tooltip("キャンバス")]
     private GameObject _phase3Canvas = default;
-
-    [SerializeField, Header("キャンバスのアニメーター")]
+    [SerializeField, Tooltip("メインキャンバスのアニメーター")]
     private Animator _canvasAnimator = default;
 
-    [SerializeField, Header("次へのボックス")]
+    [Header("UI")]
+    [SerializeField, Tooltip("次へのボックス")]
     private GameObject _nextBox = default;
-
-    [SerializeField, Header("テキスト")]
+    [SerializeField, Tooltip("テキスト")]
     private GameObject _text = default;
-
-    [SerializeField, Header("次のテキスト")]
+    [SerializeField, Tooltip("次のテキスト")]
     private GameObject _nextText = default;
     #endregion
 
@@ -45,6 +43,7 @@ public class TutorialPhase3 : TutorialCountUpper
     }
     private Phase3State _state = Phase3State.Wait;
 
+    #region 【変数】
     [SerializeField, Header("UI（キャンバスなど）")]
     private Phase3UIs UIs;
 
@@ -57,12 +56,14 @@ public class TutorialPhase3 : TutorialCountUpper
     [SerializeField, Header("敵の数")]
     private int _enemyCount = 0;
 
+    //各種private変数
     private bool _isNext = false;
     private float _timer = 0.0f;
     private int _counter = 0;
     private Gamepad _gamePad;
     private SoulKeep _soulKeep = default;
     private InputPause _inputPause = default;
+    #endregion
 
     private void Start()
     {
@@ -74,13 +75,19 @@ public class TutorialPhase3 : TutorialCountUpper
 
         _gamePad = Gamepad.current;
 
+        //プレイヤーから各種スクリプトを取得
         _soulKeep = GameObject.FindWithTag("Player").GetComponent<SoulKeep>();
         _inputPause = GameObject.FindWithTag("Player").GetComponent<InputPause>();
 
+        //各種変数を初期化
         _timer = 0;
         _counter = _enemyCount;
     }
 
+    /// <summary>
+    /// 毎フレーム実行されるメソッド
+    /// ※Updateなのは途中でTimeScaleを0にするため
+    /// </summary>
     private void Update()
     {
         if(_gamePad == null)
@@ -93,8 +100,10 @@ public class TutorialPhase3 : TutorialCountUpper
         {
             case Phase3State.First:
 
+                //チュートリアル表示から次に移行可能までの時間待つ
                 BoxActiveTimer();
 
+                //次に移行可能かつ、Ａボタンが押された時、次のチュートリアルに移行する。
                 if (_isNext 
                         && Gamepad.current.aButton.wasPressedThisFrame
                         && !_inputPause.IsPauseing)
@@ -111,8 +120,10 @@ public class TutorialPhase3 : TutorialCountUpper
 
             case Phase3State.Second:
 
+                //チュートリアル表示から次に移行可能までの時間待つ
                 BoxActiveTimer();
 
+                //次に移行可能かつ、Ａボタンが押された時、タイムスケールを元に戻し移動可能にする。
                 if (_isNext 
                         && Gamepad.current.aButton.wasPressedThisFrame
                         && !_inputPause.IsPauseing)
@@ -137,6 +148,11 @@ public class TutorialPhase3 : TutorialCountUpper
         }
     }
 
+    //------------【メソッド】------------
+
+    /// <summary>
+    /// フェーズを開始するためのメソッド
+    /// </summary>
     public void PhaseStart()
     {
         _state = Phase3State.First;
@@ -145,9 +161,13 @@ public class TutorialPhase3 : TutorialCountUpper
         Time.timeScale = 0;
     }
 
+    /// <summary>
+    /// チュートリアルテキスト表示から次に移行するまでの待機時間を管理するメソッド
+    /// </summary>
     private void BoxActiveTimer()
     {
-        if(_timer >= _waitTime)
+        //もし指定の秒数経ったら、次に移行可能にしてリターンする。
+        if (_timer >= _waitTime)
         {
             _isNext = true;
             UIs.NextBox.SetActive(true);
@@ -155,19 +175,30 @@ public class TutorialPhase3 : TutorialCountUpper
             return;
         }
 
+        //タイマーにタイムスケールの影響を受けないDeltaTimeを加算
         _timer += Time.unscaledDeltaTime;
     }
 
+    /// <summary>
+    /// フェーズ内の全ての敵を倒させるチュートリアル用メソッド
+    /// 敵側から呼び出す。
+    /// </summary>
     public override void CountDown()
     {
+        //カウンターの値をマイナスする。
         _counter--;
 
-        if(_counter <= 0)
+        //もし敵が0以下になったら、次に移行可能にする。
+        if (_counter <= 0)
         {
             Destroy(_phase3Decoy);
         }
     }
 
+    /// <summary>
+    /// フェーズを終了させられるかどうかを管理するメソッド
+    /// </summary>
+    /// <returns>フェーズ終了可能ならtrue</returns>
     public bool EndPhase()
     {
         if (_phase3Decoy != null)
