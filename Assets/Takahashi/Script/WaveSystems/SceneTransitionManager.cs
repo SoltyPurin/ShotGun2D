@@ -80,13 +80,8 @@ public class SceneTransitionManager : MonoBehaviour
     /// ウェーブ終了からフェードアウトまでの管理用のメソッド
     /// </summary>
     private void GameFadeOut()
-    {
-        //_timerが_transitionTime以上になったらフェードアウトさせる。
-        if(_timer <= 0)
-        {
-            _waveUIManager.PopText("VICTORY", 0);
-        }
-        else if(_timer >= _transitionTime)
+    {        
+        if(_timer >= _transitionTime)
         {
             _timer = 0;
             _waveUIManager.FadeOutImage();
