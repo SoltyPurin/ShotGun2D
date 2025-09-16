@@ -1444,11 +1444,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!198 &641901604 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 796055186562218901, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
-  m_PrefabInstance: {fileID: 611984097398000449}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &648241563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2090,11 +2085,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a39080a726e1bfd43b182cff42000580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &1090694017 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6517128157782983793, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
-  m_PrefabInstance: {fileID: 611984097398000449}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1108759917
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3299,6 +3289,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 1011540413503994021, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2352968690986587214, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 104
@@ -4477,8 +4471,12 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 4612131248773404343}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 796055186562218901, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+      propertyPath: stopAction
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2863237539367109888, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
       propertyPath: m_SortingOrder
       value: 10
@@ -4488,9 +4486,17 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6147555179690524133, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+      propertyPath: _bombEffectObject
+      value: 
+      objectReference: {fileID: 417761080263594737, guid: 7800b8f6b712bfe49bd663eeb3ebe1e4, type: 3}
+    - target: {fileID: 6147555179690524133, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+      propertyPath: _breakStoneObject
+      value: 
+      objectReference: {fileID: 87874846776674240, guid: 2e8d2ff9149fc6343a1d1405d80eb1ee, type: 3}
+    - target: {fileID: 6147555179690524133, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
       propertyPath: _breakStoneParticle
       value: 
-      objectReference: {fileID: 641901604}
+      objectReference: {fileID: 0}
     - target: {fileID: 6517128157782983793, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4536,7 +4542,9 @@ PrefabInstance:
       value: EffectManager
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9013170369017829130, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
+    - {fileID: 3603691758159452517, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
@@ -4646,6 +4654,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2969615152042973698, guid: d0437c38af9af3c409b8c1b4d761048c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4020506202378283136, guid: d0437c38af9af3c409b8c1b4d761048c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5476,7 +5488,6 @@ Transform:
   - {fileID: 1449552550}
   - {fileID: 152487898}
   - {fileID: 1592384700}
-  - {fileID: 1090694017}
   - {fileID: 1125447068}
   - {fileID: 953352203}
   - {fileID: 1166562914}
@@ -6377,3 +6388,4 @@ SceneRoots:
   - {fileID: 1108759917}
   - {fileID: 648241563}
   - {fileID: 1954252459}
+  - {fileID: 611984097398000449}
