@@ -79,6 +79,7 @@ public class ArmorMove : EnemyMove
     }
     private void FixedUpdate()
     {
+        //Debug.Log("現在の盾のステートは" + _initState);
         switch (_initState)
         {
             case ArmorState.Stop:
@@ -154,6 +155,7 @@ public class ArmorMove : EnemyMove
         //突撃ステートに変更、後退時間及び後退速度を変更
         _initState = ArmorState.Rush;
         _initBackTime = 0;
+        _initRushTime = 0;
         _backSpeed = _originBackSpeed;
 
     }

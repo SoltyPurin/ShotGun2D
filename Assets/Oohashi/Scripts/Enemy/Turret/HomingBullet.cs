@@ -18,7 +18,6 @@ public class HomingBullet : EnemyShotBullet
     #region ïœêî
     private GameObject _playerObject = default;
     private Vector2 _firstDirection = default;
-    private Vector2 _currentDirection = default;
     private float _initAliveTime = 0;
     private bool _canMoveToPlayer = false; 
     #endregion
@@ -32,7 +31,7 @@ public class HomingBullet : EnemyShotBullet
     {
         _playerObject = playerObj;
         _firstDirection = bulletDirection;
-        _currentDirection = bulletDirection;
+        _direction = bulletDirection;
         float angle = Mathf.Atan2(bulletDirection.y, bulletDirection.x) * Mathf.Rad2Deg;
         _bulletSprite.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         StartCoroutine(WaitMoveToPlayer());
@@ -68,9 +67,9 @@ public class HomingBullet : EnemyShotBullet
         Vector3 playerObj = _playerObject.transform.position;
         Vector3 targetDir = (playerObj - this.transform.position).normalized;
         float t = _smooth * Time.fixedDeltaTime;
-        _currentDirection = Vector3.Slerp(_currentDirection, targetDir,t).normalized;
+        _direction = Vector3.Slerp(_direction, targetDir,t).normalized;
         Debug.Log("ì›Ç≠âÒì]");
-        MoveProtocol(_currentDirection);
+        MoveProtocol(_direction);
     }
     /// <summary>
     /// à⁄ìÆÇÃÉÅÉ\ÉbÉh

@@ -81,7 +81,7 @@ public class KeepDistanceMove : EnemyMove
                     //方向を計算
                     _direction = (_playerObject.transform.position - transform.position).normalized;
                     //銃弾に方向を渡す
-                    scriptOfBullet.DirectionSetting(_direction);
+                    scriptOfBullet.DirectionSetting(this.gameObject, _direction);
                     //音を再生
                     _seManager.PlayEnemyShotSound();
                     //停止時間をリセット
