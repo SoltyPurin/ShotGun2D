@@ -38,8 +38,6 @@ public class EnedMovieScript : MonoBehaviour
 
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
         _cameraMove._isEnd = true;
-
-        
     }
 
     public void PopEndReset()

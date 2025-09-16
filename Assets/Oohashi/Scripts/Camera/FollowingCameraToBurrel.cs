@@ -19,6 +19,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
     internal bool _isBossWave = false;
     internal bool _isEnd = false;
     internal bool _isMovie = false;
+    internal bool _isEndMovie = false;
     #endregion
     private void Start()
     {
@@ -32,7 +33,18 @@ public class FollowingCameraToBurrel : MonoBehaviour
             return;
         }
 
-        if (_isMovie)
+        if (_isEndMovie)
+        {
+            if (_boss == null)
+            {
+                return;
+            }
+            Vector3 targetPosition = _boss.transform.position;
+            targetPosition.z = transform.position.z;
+
+            transform.position = targetPosition;
+        }
+        else if (_isMovie)
         {
             _boss = GameObject.FindGameObjectWithTag("BossSprite");
 
@@ -40,6 +52,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
             {
                 return;
             }
+
             Vector3 targetPosition = _boss.transform.position;
             targetPosition.z = transform.position.z;
 
