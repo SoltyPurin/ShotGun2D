@@ -17,6 +17,12 @@ public class WaveTransitionAnim : MonoBehaviour
     [SerializeField, Header("アニメ再生するプレイヤーのオブジェクト")]
     private GameObject _jumpPlayerObj = default;
 
+    [SerializeField, Header("マップのオブジェクト")]
+    private GameObject _mapObj = default;
+
+    [SerializeField, Header("駒のオブジェクト")]
+    private GameObject _piece = default;
+
     [SerializeField, Header("暗闇のイメージ")]
     private GameObject _blackImage = default;
 
@@ -91,6 +97,8 @@ public class WaveTransitionAnim : MonoBehaviour
     private void DeActiveBalls()
     {
         _waveImages.SetActive(false);
+        _piece.SetActive(false);
+        _mapObj.SetActive(false);
         _plyerAnim.ResetTrigger("Jump");
         _jumpPlayerObj.SetActive(false);
         _blackImage.SetActive(false);
@@ -117,6 +125,8 @@ public class WaveTransitionAnim : MonoBehaviour
         _waveImages.SetActive(true);
         _jumpPlayerObj.SetActive(true);
         _blackImage.SetActive(true);
+        _mapObj.SetActive(true);
+        _piece.SetActive(true);
         try
         {
             yield return null;
