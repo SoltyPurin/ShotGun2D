@@ -153,7 +153,6 @@ public class WaveTransition : MonoBehaviour
         if (_intervalTimer <= 0.0f)
         {
             _fadeAnimator.SetTrigger("In");
-            _waveUIManager.PopText("WAVE CLEAR", 0);
             _scoreManager.TextAlpha(true);
             _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
         }
@@ -176,7 +175,6 @@ public class WaveTransition : MonoBehaviour
         if (_intervalTimer <= 0.0f)
         {
             _fadeAnimator.SetTrigger("In");
-            _waveUIManager.PopText("WAVE CLEAR", 0);
             _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
             _scoreManager.TextAlpha(true);
         }
@@ -213,7 +211,6 @@ public class WaveTransition : MonoBehaviour
         if(_intervalTimer <= 0.0f)
         {
             _fadeAnimator.SetTrigger("Max");
-            _waveUIManager.HiddenText(0);
             _isWaveChangeMoment = true;
             _playerMove.IsFadeing = true;
             _respawn.CountUp();
