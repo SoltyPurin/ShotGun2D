@@ -14,20 +14,14 @@ public class WaveTransitionAnim : MonoBehaviour
     [SerializeField, Header("アニメーター")]
     private Animator _animator = default;
 
-    [SerializeField, Header("アニメ再生するプレイヤーのオブジェクト")]
-    private GameObject _jumpPlayerObj = default;
+    [SerializeField, Header("マップのオブジェクト")]
+    private GameObject _mapObj = default;
+
+    [SerializeField, Header("垂れ幕")]
+    private GameObject _blackLine = default;
 
     [SerializeField, Header("暗闇のイメージ")]
     private GameObject _blackImage = default;
-
-    [SerializeField, Header("プレイヤーのジャンプのアニメーター")]
-    private Animator _plyerAnim = default;
-
-    [SerializeField,Header("複製した白玉を入れるリスト")]
-    private List<GameObject> _ballLists = new List<GameObject>();
-
-    [SerializeField, Header("ウェーブイメージのオブジェクト")]
-    private GameObject _waveImages = default;
 
     [SerializeField, Header("カメラ")]
     private GameObject _camera = default;
@@ -61,11 +55,6 @@ public class WaveTransitionAnim : MonoBehaviour
     private readonly string SIXTH = "Sixth";
     #endregion
 
-    private void Start()
-    {
-        _jumpPlayerObj.SetActive(false);
-    }
-
     private void FixedUpdate()
     {
         //this.transform.position = Vector2.zero;
@@ -90,10 +79,9 @@ public class WaveTransitionAnim : MonoBehaviour
     /// </summary>
     private void DeActiveBalls()
     {
-        _waveImages.SetActive(false);
-        _plyerAnim.ResetTrigger("Jump");
-        _jumpPlayerObj.SetActive(false);
+        _mapObj.SetActive(false);
         _blackImage.SetActive(false);
+        _blackLine.SetActive(false);
     }
 
     private void TransitionAnim(int newIndex)
@@ -113,10 +101,11 @@ public class WaveTransitionAnim : MonoBehaviour
         _isTransitionRunning = true;
 
         yield return new WaitForSeconds(0.5f);
-        
-        _waveImages.SetActive(true);
-        _jumpPlayerObj.SetActive(true);
+
         _blackImage.SetActive(true);
+        _mapObj.SetActive(true);
+        _blackLine.SetActive(true);
+
         try
         {
             yield return null;

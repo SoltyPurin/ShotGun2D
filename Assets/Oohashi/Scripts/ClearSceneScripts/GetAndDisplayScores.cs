@@ -54,6 +54,8 @@ public class GetAndDisplayScores : MonoBehaviour
 
     private int _totalScore = 0;
 
+    private string[] _testList = { "a", "b", "c", "d", "e", "f" };
+
     /// <summary>
     /// 1ゲームの合計スコアを計算、それと各ウェーブのスコアを表示するスクリプトに生成命令を出す
     /// </summary>
@@ -62,11 +64,21 @@ public class GetAndDisplayScores : MonoBehaviour
         _sRankRatio *= 0.1f;
         _aRankRatio *= 0.1f;
         GameObject scoreObject = GameObject.FindWithTag(SCOREDATA);
-        _scoreData = scoreObject.GetComponent<ScoreData>();
-        _scoreSize = _scoreData.ScoreList.Length;
-        _sRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _sRankRatio);
-        _aRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _aRankRatio);
-        _nextScores.CreateWaves(_scoreSize, _scoreData.ScoreCharList);
+        if(scoreObject != null)
+        {
+            _scoreData = scoreObject.GetComponent<ScoreData>();
+            _scoreSize = _scoreData.ScoreList.Length;
+            _sRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _sRankRatio);
+            _aRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _aRankRatio);
+            _nextScores.CreateWaves(_scoreSize, _scoreData.ScoreCharList);
+        }
+        else
+        {
+            _scoreSize = _testList.Length;
+            _sRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _sRankRatio);
+            _aRankValue = (int)Mathf.Floor(_scoreSize * _maxPoint * _aRankRatio);
+            _nextScores.CreateWaves(6, _testList);
+        }
         _scoreCircle = GetComponent<ScoreCircle>();
         for (int i =0; i < _scoreSize; i++)
         {

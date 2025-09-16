@@ -138,7 +138,6 @@ public class TutorialManager : MonoBehaviour
         if (Phases.Phase3.EndPhase())
         {
             _fadeAnimator.SetTrigger("Fade");
-            _playerStateManager.MovieState();
             _state = TutorialState.MovieTransition;
         }
     }
