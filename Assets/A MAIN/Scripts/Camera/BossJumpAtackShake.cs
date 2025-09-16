@@ -30,12 +30,24 @@ public class BossJumpAtackShake : MonoBehaviour
         this.transform.position = initPos;
     }
 
+    internal void Shake()
+    {
+        StartCoroutine(ShakeCoroutine());
+    }
+
     internal void ShakeStart()
     {
         _beShake = true;
     }
     internal void ShakeEnd()
     {
+        _beShake = false;
+    }
+
+    private IEnumerator ShakeCoroutine()
+    {
+        _beShake = true;
+        yield return new WaitForSeconds(2.0f);
         _beShake = false;
     }
 }

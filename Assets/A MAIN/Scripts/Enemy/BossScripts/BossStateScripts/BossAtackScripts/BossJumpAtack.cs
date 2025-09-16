@@ -22,6 +22,7 @@ public class BossJumpAtack : BossColliderTriggerSW
 
     protected float[] _shockLangeList = { 0, 45, 90, 135, 180, -45, -90, -135 };
     protected Vector2 _jumpAtackWaveDirection;
+
     #endregion
 
     private void Start()
@@ -29,14 +30,16 @@ public class BossJumpAtack : BossColliderTriggerSW
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         _mainCameraShake = _mainCamera.GetComponent<BossJumpAtackShake>();
     }
+
     public void JumpAtackToPlayer()
     {
         _bossCollider.isTrigger = true;
     }
 
-    public void JumpLand()//着地時の当たり判定発生
+    //着地時の当たり判定発生
+    public void JumpLand()
     {
-        _mainCameraShake.ShakeStart();
+        _mainCameraShake.Shake();
         _jumpAtackArea.SetActive(true);
         _dustFromJumpAttack.SetActive(true);
         Vector3 shockHolePos = new Vector3(transform.position.x, transform.position.y - 2, 0);
@@ -61,7 +64,6 @@ public class BossJumpAtack : BossColliderTriggerSW
     public void JumpAttackEnd()
     {
         _jumpAtackArea.SetActive(false);
-        _mainCameraShake.ShakeEnd();
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
     public void MoveToJumpAtackPosition()
@@ -83,10 +85,6 @@ public class BossJumpAtack : BossColliderTriggerSW
 
         // 制限を掛けた位置に更新
         transform.position = targetPosition + offset;
-        //Vector3 targetPosition = new Vector3(_stateManagement.Player.transform.position.x,
-        //    _stateManagement.Player.transform.position.y,
-        //    transform.position.z);
-        //transform.position = Vector3.Lerp(transform.position, targetPosition, 0.1f);
 
     }
     public void AimStart()

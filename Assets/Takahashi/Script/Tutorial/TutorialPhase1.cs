@@ -1,7 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 一番目のチュートリアルを管理するスクリプト
+/// </summary>
 public class TutorialPhase1 : MonoBehaviour
 {
     [SerializeField, Header("デコイ")]
@@ -10,6 +11,10 @@ public class TutorialPhase1 : MonoBehaviour
     [SerializeField, Header("キャンバスのアニメーター")]
     private Animator _phase1canvasAnim = default;
 
+    /// <summary>
+    /// フェーズを終了させられるかどうかを管理するメソッド
+    /// </summary>
+    /// <returns>フェーズ終了可能ならtrue</returns>
     public bool EndPhase()
     {
         if(_phase1Decoy != null)

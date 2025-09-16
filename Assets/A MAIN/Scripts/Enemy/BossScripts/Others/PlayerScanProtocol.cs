@@ -4,8 +4,6 @@ public class PlayerScanProtocol : MonoBehaviour
 {
     [SerializeField]
     private BossWaveCreate _waveCreate;
-    private GameObject _player = default;
-    private PlayerStateManager _playerStateManager = default;
 
     private GameObject _camera = default;
     private FollowingCameraToBurrel _cameraMove = default;
@@ -18,8 +16,6 @@ public class PlayerScanProtocol : MonoBehaviour
         _camera = GameObject.FindGameObjectWithTag("MainCamera");
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
 
-        _player = GameObject.FindGameObjectWithTag("Player");
-        _playerStateManager = _player.GetComponent<PlayerStateManager>();
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
@@ -29,7 +25,7 @@ public class PlayerScanProtocol : MonoBehaviour
             _createSW = false;
             this.enabled = false;
             _cameraMove._isMovie = true;
-            //_playerStateManager.MovieState();
         }
     }
+
 }

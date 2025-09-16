@@ -12,9 +12,12 @@ public class BossMachPunch : MonoBehaviour
     [SerializeField]
     private GameObject _dustSprite = default;
     [SerializeField]
+    private GameObject _kaisin = default;
+    [SerializeField]
     private BossStateManagement _stateManagement = default;
     [SerializeField]
     private NavMesh2DAgent _agent = default;
+
 
     //---int,floatなどの数値---------------------------------
     [SerializeField, Header("パンチの速度の減衰率")]
@@ -64,5 +67,6 @@ public class BossMachPunch : MonoBehaviour
     {
         _isTargeting = false;
         _punchSpeed = _initialPunchSpeed;
+        _kaisin.SetActive(true) ;
     }
 }
