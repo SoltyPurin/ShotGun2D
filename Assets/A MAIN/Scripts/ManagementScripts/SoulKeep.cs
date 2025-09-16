@@ -33,7 +33,6 @@ public class SoulKeep : MonoBehaviour
         {
             AdditionCoin();
         }
-        Debug.Log(_vStock);
     }
 
 

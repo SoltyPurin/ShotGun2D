@@ -28,7 +28,7 @@ public class EnemyShotBullet : MonoBehaviour
     /// ƒvƒŒƒCƒ„[‚Ì‚¢‚é•ûŒü‚É”ò‚Î‚·‚½‚ß‚É‰ñ“]‚³‚¹‚é
     /// </summary>
     /// <param name="bulletDirection"></param>
-    public void DirectionSetting(Vector2 bulletDirection)
+    public virtual void DirectionSetting(GameObject playerObj,Vector2 bulletDirection)
     {
         _direction = bulletDirection;
         float angle = Mathf.Atan2(bulletDirection.y, bulletDirection.x) * Mathf.Rad2Deg;

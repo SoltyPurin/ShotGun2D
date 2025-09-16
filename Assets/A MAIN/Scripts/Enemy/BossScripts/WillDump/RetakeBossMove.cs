@@ -173,7 +173,7 @@ public class RetakeBossMove : EnemyMove
             _direction = (_playerObject.transform.position - transform.position).normalized;
             Vector2 rotatedDir = Quaternion.AngleAxis(_langeList[i], Vector3.forward) * _direction;
             EnemyShotBullet shotBullet = Instantiate(_bulletObject[i], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-            shotBullet.DirectionSetting(rotatedDir);
+            shotBullet.DirectionSetting(this.gameObject,rotatedDir);
         }
         _shotCoolTimer = 0;
     }
