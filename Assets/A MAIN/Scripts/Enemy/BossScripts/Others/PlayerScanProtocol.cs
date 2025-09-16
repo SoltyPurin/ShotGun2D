@@ -6,6 +6,7 @@ public class PlayerScanProtocol : MonoBehaviour
     private BossWaveCreate _waveCreate;
 
     private GameObject _camera = default;
+
     private FollowingCameraToBurrel _cameraMove = default;
 
     private bool _createSW = true;
