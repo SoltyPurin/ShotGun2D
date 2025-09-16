@@ -90,4 +90,5 @@ public class ControllerVibelation : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         _gamepad.SetMotorSpeeds(0, 0);
     }
+
 }

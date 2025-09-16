@@ -252,7 +252,7 @@ public class BossMove : EnemyMove
                 _direction = (_playerObject.transform.position - transform.position).normalized;
                 Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _direction;
                 EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-                shotBullet.DirectionSetting(rotatedDir);
+                shotBullet.DirectionSetting(this.gameObject, rotatedDir);
             }
         }
         else if (_currentState == BossState.SpecialMove)
@@ -281,7 +281,7 @@ public class BossMove : EnemyMove
             _direction = (_playerObject.transform.position - transform.position).normalized;
             Vector2 rotatedDir = Quaternion.AngleAxis(_langeList[i], Vector3.forward) * _direction;
             EnemyShotBullet shotBullet = Instantiate(_bulletObject[i], transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-            shotBullet.DirectionSetting(rotatedDir);
+            shotBullet.DirectionSetting(this.gameObject, rotatedDir);
         }
 
         _shotCoolTimer = 0;
@@ -329,7 +329,7 @@ public class BossMove : EnemyMove
         shotBullet.transform.localScale = new Vector3(8, 8, 1);
         SpriteRenderer renderer = shotBullet.GetComponent<SpriteRenderer>();
         renderer.color = Color.red; // ê‘Ç…Ç∑ÇÈ
-        shotBullet.DirectionSetting(_direction);
+        shotBullet.DirectionSetting(this.gameObject, _direction);
 
     }
 

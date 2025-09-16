@@ -54,7 +54,7 @@ public class BossJumpAtack : BossColliderTriggerSW
                 Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _jumpAtackWaveDirection;
                 EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
                 shotBullet.transform.localScale = new Vector3(3, 3, 1);
-                shotBullet.DirectionSetting(rotatedDir);
+                shotBullet.DirectionSetting(this.gameObject,rotatedDir);
             }
         }
         

@@ -120,7 +120,6 @@ public class BossHP : EnemyTakeDamage
     {
         _damageAnimator.SetTrigger("Damage");
         _hitFlash.DoFlash();
-        //_bossAnimator.SetTrigger("IsHit");
         if (!_isInvincible)
         {
             _hPGageAnimeCon.HitGageAnime();
@@ -239,6 +238,7 @@ public class BossHP : EnemyTakeDamage
         DeactivateBoss();
         _collider.isTrigger = true;
         _deathTimeline.SetActive(true);
+        _bossAnimator.enabled = false;
         _shadow.SetActive(false);
     }
 }

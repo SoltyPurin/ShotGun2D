@@ -11,7 +11,6 @@ public class BossPopEndReset : MonoBehaviour
     [SerializeField, Header("É{ÉXÇÃHPä«óù")]
     private BossHP _bossHP = default;
 
-    private FollowingCameraToBurrel _cameraMove = default;
     private GameObject _camera = default;
 
     #endregion
@@ -19,13 +18,5 @@ public class BossPopEndReset : MonoBehaviour
     private void Start()
     {
         _camera = GameObject.FindGameObjectWithTag("MainCamera");
-        _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
-    }
-
-    public void PopEndReset()
-    {
-        _bossHP._isInvincible = false;
-        _stateManagement.enabled = true;
-        _cameraMove._isMovie = false;
     }
 }
