@@ -16,7 +16,6 @@ public class PlayerScanProtocol : MonoBehaviour
     {
         _camera = GameObject.FindGameObjectWithTag("MainCamera");
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
-
     }
     private void OnTriggerExit2D(Collider2D collision)
     {

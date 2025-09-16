@@ -231,6 +231,7 @@ public class BossHP : EnemyTakeDamage
     private void DeactivateBoss()
     {
         _stateManagement.enabled = false;
+        _bossAnimator.enabled = false;
     }
 
     private void DeadBossProcess()
@@ -238,7 +239,6 @@ public class BossHP : EnemyTakeDamage
         DeactivateBoss();
         _collider.isTrigger = true;
         _deathTimeline.SetActive(true);
-        _bossAnimator.enabled = false;
         _shadow.SetActive(false);
     }
 }

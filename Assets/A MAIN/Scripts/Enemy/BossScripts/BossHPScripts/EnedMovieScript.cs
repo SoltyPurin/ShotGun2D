@@ -10,8 +10,8 @@ public class EnedMovieScript : MonoBehaviour
     private GameObject _camera = default;
 
     private GameObject[] _enemyObjects = default;
+    private GameObject[] _bombObjects = default;
 
-    private Animator _cameraAnimator = default;
     [SerializeField, Header("ボスのState管理")]
     private BossStateManagement _stateManagement = default;
     [SerializeField, Header("ボスのHP管理")]
@@ -19,7 +19,7 @@ public class EnedMovieScript : MonoBehaviour
     private BossJumpAtackShake _shake = default;
     private FollowingCameraToBurrel _cameraMove = default;
     private SoulKeep _coinKeep = default;
-    private PlayerStateManager _playerStateManager = default;
+    private PlayerMove _playerMove = default;
 
     //---string------------------------------------------------
     private readonly string PLAYERTAGNAME = "Player";
@@ -30,15 +30,16 @@ public class EnedMovieScript : MonoBehaviour
     {
         _player = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _player.GetComponent<SoulKeep>();
-
+        _playerMove = _player.GetComponent<PlayerMove>();
+        _playerMove.enabled = false;
 
         _camera = GameObject.FindWithTag("MainCamera");
-        _cameraAnimator=_camera.GetComponent<Animator>();
-        _cameraAnimator.SetTrigger("BossPop");
         _shake = _camera.GetComponent<BossJumpAtackShake>();
 
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
         _cameraMove._isEnd = true;
+
+        
     }
 
     public void PopEndReset()
@@ -46,6 +47,7 @@ public class EnedMovieScript : MonoBehaviour
         _bossHP._isInvincible = false;
         _stateManagement.enabled = true;
         _cameraMove._isMovie = false;
+        _playerMove.enabled = true;
     }
 
     public void MovieEnd()
@@ -54,6 +56,12 @@ public class EnedMovieScript : MonoBehaviour
         _coinKeep.AdditionCoin();
         _enemyObjects = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject enemy in _enemyObjects)
+        {
+            GameObject.Destroy(enemy);
+        }
+
+        _bombObjects = GameObject.FindGameObjectsWithTag("bomb");
+        foreach (GameObject enemy in _bombObjects)
         {
             GameObject.Destroy(enemy);
         }
