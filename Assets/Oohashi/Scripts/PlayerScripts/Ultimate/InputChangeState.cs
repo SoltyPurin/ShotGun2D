@@ -108,6 +108,11 @@ public class InputChangeState : MonoBehaviour
         //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行
         if (((Input.GetButtonDown(USE_ULTIMATE_BUTTON)) || isLeftTriggerInput) && !_isLeftTriggerPressed)
         {
+            if(_stateManager.PlayerState == PlayerState.Movie)
+            {
+                return;
+            }
+
             _isLeftTriggerPressed = true;
             //ウルトがまだアクティブではなくかつウルトをまだ使ってないとき
             if (!_ultimateActive && _canUseUltimate)
