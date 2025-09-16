@@ -25,7 +25,14 @@ public class CreateWavesTexts : MonoBehaviour
             textPos.y -= _verticalOffset * i;
             waveText.transform.position = textPos;
             Text text = waveText.GetComponent<Text>();
-            text.text += "Wave " + i + ": " + scoreData[i - 1];
+            if(scoreData[i-1] != null)
+            {
+                text.text += "Wave " + i + ": " + scoreData[i - 1];
+            }
+            else
+            {
+                text.text += "Wave " + i + ": test";
+            }
             _wavesObjects.Add(waveText);
             _wavesObjects[i - 1].SetActive(false);
         }
