@@ -64,6 +64,6 @@ public class BossAtackAnimeEnd : BossColliderTriggerSW
         SpriteRenderer shotRenderer = shotBullet.GetComponent<SpriteRenderer>();
         shotRenderer.sprite = _bulletSprite;
 
-        shotBullet.DirectionSetting(rotatedDir);
+        shotBullet.DirectionSetting(this.gameObjectrotatedDir);
     }
 }

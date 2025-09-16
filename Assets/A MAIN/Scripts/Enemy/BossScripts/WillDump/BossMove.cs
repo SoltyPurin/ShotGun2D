@@ -252,7 +252,7 @@ public class BossMove : EnemyMove
                 _direction = (_playerObject.transform.position - transform.position).normalized;
                 Vector2 rotatedDir = Quaternion.AngleAxis(_shockLangeList[i], Vector3.forward) * _direction;
                 EnemyShotBullet shotBullet = Instantiate(_shockWave, transform.position, Quaternion.identity).GetComponent<EnemyShotBullet>();
-                shotBullet.DirectionSetting(rotatedDir);
+                shotBullet.DirectionSetting(this.gameObject, rotatedDir);
             }
         }
         else if (_currentState == BossState.SpecialMove)
