@@ -231,7 +231,7 @@ public class BossHP : EnemyTakeDamage
     private void DeactivateBoss()
     {
         _stateManagement.enabled = false;
-        _bossAnimator.enabled = false;
+        //_bossAnimator.enabled = false;
     }
 
     private void DeadBossProcess()
