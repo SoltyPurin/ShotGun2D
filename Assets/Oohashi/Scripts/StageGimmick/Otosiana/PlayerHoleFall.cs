@@ -42,7 +42,7 @@ public class PlayerHoleFall : EntityFall
     private IEnumerator MoveToRespawnPoint()
     {
         transform.SetParent(null);
-        yield return new WaitForSeconds(1.8f);
+        yield return new WaitForSeconds(2.2f);
         _rigidbody2D.simulated = true;
         _damageKnockBack.ResetForce();
         _respawn.Respawn();

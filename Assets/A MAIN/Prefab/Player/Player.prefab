@@ -1713,7 +1713,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 8
+  m_SortingOrder: 6
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 0.34117648}
   m_FlipX: 0
@@ -1788,7 +1788,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 7
   m_TargetDisplay: 0
 --- !u!114 &5011746356036769895
 MonoBehaviour:
@@ -2130,6 +2130,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6434221699236034232}
   - component: {fileID: 3304694676900582420}
+  - component: {fileID: 4893126866097763418}
   m_Layer: 8
   m_Name: Burrel
   m_TagString: Untagged
@@ -2170,6 +2171,28 @@ MonoBehaviour:
   _shotGun: {fileID: 8655539475921127093}
   _playerAiming: {fileID: 5217797160776847579}
   _playerSprite: {fileID: 2244750610809991708}
+--- !u!95 &4893126866097763418
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6933217705799788426}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7309068921978670138
 GameObject:
   m_ObjectHideFlags: 0
@@ -2476,6 +2499,7 @@ MonoBehaviour:
   _playerObject: {fileID: 7818330625537861996}
   _playerMove: {fileID: 3076492085969260531}
   _playerState: {fileID: 5182742445779134991}
+  _animation: {fileID: 1116806034787418871}
 --- !u!114 &3434075954694551364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2501,7 +2525,8 @@ MonoBehaviour:
   _invincibleTime: 1.5
   _playerAnim: {fileID: 1116806034787418871}
   _dropCoinObject: {fileID: 2331047327620445287, guid: f248a7ece401fb34087ad94c0a2e1b68, type: 3}
-  _playerSpriteObj: {fileID: 3217341497461414544}
+  _frontPlayerSprite: {fileID: 924683203893201400}
+  _backPlayerSprite: {fileID: 9137419643439796164}
   _scoreCircle: {fileID: 0}
 --- !u!114 &8742357024178393398
 MonoBehaviour:
