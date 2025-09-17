@@ -21,6 +21,9 @@ public class BossHP : EnemyTakeDamage
     [SerializeField, Header("BossのState管理のスクリプト")]
     private BossStateManagement _stateManagement = default;
 
+    [SerializeField, Header("BossのAnime管理のスクリプト")]
+    private BossAnimeManager _animeManager = default;
+
     [SerializeField, Header("ボスの攻撃用アニメーション")]
     private Animator _bossAnimator = default;
 
@@ -231,6 +234,8 @@ public class BossHP : EnemyTakeDamage
     private void DeactivateBoss()
     {
         _stateManagement.enabled = false;
+        _animeManager.ResetAllTriggers();
+        _bossAnimator.SetBool("isDead", true);
     }
 
     private void DeadBossProcess()
@@ -238,7 +243,6 @@ public class BossHP : EnemyTakeDamage
         DeactivateBoss();
         _collider.isTrigger = true;
         _deathTimeline.SetActive(true);
-        _bossAnimator.enabled = false;
         _shadow.SetActive(false);
     }
 }

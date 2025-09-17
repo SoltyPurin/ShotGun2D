@@ -52,6 +52,7 @@ public class BossMachPunch : MonoBehaviour
     {
         _lockRotate = false;
         _punchArea.SetActive(false);
+        _kaisin.SetActive(false);
         _stateManagement._currentState = BossStateManagement.BossState.Cooldown;
     }
 
@@ -67,6 +68,9 @@ public class BossMachPunch : MonoBehaviour
     {
         _isTargeting = false;
         _punchSpeed = _initialPunchSpeed;
-        _kaisin.SetActive(true) ;
+        if (!_kaisin)
+        {
+            _kaisin.SetActive(true);
+        }
     }
 }
