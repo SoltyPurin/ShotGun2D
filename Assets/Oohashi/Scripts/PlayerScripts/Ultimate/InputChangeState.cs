@@ -65,7 +65,7 @@ public class InputChangeState : MonoBehaviour
             _canUltAura.SetActive(false);
         }
 
-        _pause = GetComponent<InputPause>();
+        _pause = GameObject.Find("PauseVision").GetComponent<InputPause>();
     }
 
     private void Update()

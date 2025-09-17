@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -41,8 +42,14 @@ public class PlayerDamageKnockBack : MonoBehaviour
     [SerializeField, Header("ダメージを食らったときに落とすコイン")]
     private GameObject _dropCoinObject = default;
 
-    [SerializeField,Header("プレイヤーの見た目をそのまま管理しているオブジェクト")]
-    private GameObject _playerSpriteObj = default;
+    [SerializeField,Header("表の見た目")]
+    private SpriteRenderer _frontPlayerSprite = default;
+
+    [SerializeField,Header("裏の見た目")]
+    private SpriteRenderer _backPlayerSprite = default;
+
+    [SerializeField,Header("スプライトの表裏を管理するスクリプト")]
+    private SpriteDirection _spriteDirection = default;
 
     //被弾回数
     private int _damageCount = 0;
@@ -57,6 +64,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
     {
         get { return _isInvincible; }
     }
+
+    private bool _isShowingSprite = true;
+
     private float _originForce = default;//吹き飛ぶ力を保存する
 
     private bool _isKnockBacking = false; //ノックバック中かを確認する
@@ -233,7 +243,16 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //無敵解除
         _isInvincible = false;
         this.gameObject.layer = 8;
-        _playerSpriteObj.SetActive(true);
+        switch (_spriteDirection.IsFront)
+        {
+            case true:
+                _frontPlayerSprite.enabled = true;
+                break;
+
+            case false:
+                _backPlayerSprite.enabled = true;
+                break;  
+        }
 
     }
     /// <summary>
@@ -334,6 +353,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ノックバック中だったら処理
         if (_isKnockBacking)
         {
+            Debug.Log(_frontPlayerSprite.enabled);
             _playerAnim.KnockBack();
             //吹き飛び方向に移動させる
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
@@ -344,6 +364,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
             //吹き飛びが0以下になったら実行
             if (_force <= 0)
             {
+                Debug.Log("吹き飛び終了");
                 _playerAnim.Wait();
                 //力を最初のやつにリセット
                 _force = _originForce;
@@ -374,7 +395,17 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
         if (_isInvincible)
         {
-            _playerSpriteObj.SetActive(!_playerSpriteObj.activeSelf);
+            _isShowingSprite = !_isShowingSprite;
+            switch (_spriteDirection.IsFront)
+            {
+                case true:
+                    _frontPlayerSprite.enabled = _isShowingSprite;
+                    break;
+
+                case false:
+                    _backPlayerSprite.enabled = _isShowingSprite;
+                    break;
+            }
         }
     }
 }

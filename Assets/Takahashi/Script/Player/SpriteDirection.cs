@@ -34,6 +34,12 @@ public class SpriteDirection : MonoBehaviour
     private Vector3 _rotation = Vector3.zero;
     private Vector3 _rotationRe = Vector3.zero;
 
+    private bool _isFront = true;
+    public bool IsFront
+    {
+        get { return _isFront; }
+    }
+
     
     void Start()
     {
@@ -59,10 +65,12 @@ public class SpriteDirection : MonoBehaviour
 
         if (isFront)
         {
+            _isFront = true;
             TurnFront();
         }
         else
         {
+            _isFront = false;
             TurnBack();
         }
 

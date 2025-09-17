@@ -22,6 +22,10 @@ public class PlayerHoleFall : EntityFall
     [SerializeField, Header("リスポーンのスクリプト")]
     private PlayerRespawn _respawn = default;
 
+    [Header("アニメーター")]
+    [SerializeField, Tooltip("フェードのアニメーター（PlayerUI内にある）")]
+    private Animator _fadeAnimator = default;
+
     private PlayerDamageKnockBack _damage = default;
 
     //---アニメーターのトリガー---//
@@ -42,8 +46,9 @@ public class PlayerHoleFall : EntityFall
     private IEnumerator MoveToRespawnPoint()
     {
         transform.SetParent(null);
-        yield return new WaitForSeconds(1.8f);
+        yield return new WaitForSeconds(2.2f);
         _rigidbody2D.simulated = true;
+        _fadeAnimator.SetTrigger("FadeIn");
         _damageKnockBack.ResetForce();
         _respawn.Respawn();
         _playerStateManager.NormalState();
@@ -60,6 +65,7 @@ public class PlayerHoleFall : EntityFall
         }
 
         _rigidbody2D.simulated = false;
+        _fadeAnimator.SetTrigger("FadeOut");
         _seManager.PlayDropSound();
         _knockBack.Fall();
         _damageKnockBack.Fall();
