@@ -16,14 +16,14 @@ public class CoinUI : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_coinScript.UseFullSoul >= NEEDUSEULTIMATECOIN)
-        {
-            _canUltImage.SetActive(true);
-        }
-        else
-        {
-            _canUltImage.SetActive(false);
-        }
+    //    if (_coinScript.UseFullSoul >= NEEDUSEULTIMATECOIN)
+    //    {
+    //        _canUltImage.SetActive(true);
+    //    }
+    //    else
+    //    {
+    //        _canUltImage.SetActive(false);
+    //    }
     }
 
 }
