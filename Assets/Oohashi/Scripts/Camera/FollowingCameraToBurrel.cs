@@ -12,6 +12,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
     [SerializeField] private float _zoomFactor = 0.5f;
     [SerializeField] private float _maxSize = 20.0f;
     [SerializeField] private float _minSize = 10.0f;
+    [SerializeField] private float _movieSize = 8.0f;
     private float _zoomSpeed = 10.0f;
     private PlayerStateManager _playerState = default;
 
@@ -39,10 +40,14 @@ public class FollowingCameraToBurrel : MonoBehaviour
             {
                 return;
             }
+            _camera.orthographicSize = _movieSize;
+
             Vector3 targetPosition = _boss.transform.position;
             targetPosition.z = transform.position.z;
 
-            transform.position = targetPosition;
+            transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
+
+            //transform.position = targetPosition;
         }
         else if (_isMovie)
         {
