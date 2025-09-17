@@ -42,8 +42,13 @@ public class AromorContactStone : EnemyContactStone
     public override void ContactStoneMethod(GameObject collision)
     {
         base.ContactStoneMethod(collision);
+        //岩が砕けた時のエフェクト
+        _playTheBombEffect.BreakEffect(transform.position);
+
+        //岩を砕く
+        Destroy(collision.gameObject);
         //突撃中だった場合処理を行う
-        if(_armorMove.InitState == ArmorState.Rush)
+        if (_armorMove.InitState == ArmorState.Rush)
         {
             //通常アーマーの処理
             if (_armorTakeDamage != null)
@@ -56,14 +61,10 @@ public class AromorContactStone : EnemyContactStone
             }
             //岩にぶつかったときのメソッド
             _armorMove.ContactWithSomethingDuring();
-            //岩が砕けた時のエフェクト
-            _playTheBombEffect.BreakEffect(transform.position);
             //轢殺音再生
             _seManager.PlayRoadKill();
             //コンボ数にプラスする
             _counter.ComboPlus();
-            //轢殺
-            Destroy(collision.gameObject);
         }
     }
 }
