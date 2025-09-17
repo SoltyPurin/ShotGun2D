@@ -39,6 +39,10 @@ public class EnemyContactStone : MonoBehaviour
     public virtual void ContactStoneMethod(GameObject collision)
     {
         SetKnockBackStone stoneKnockBack = collision.GetComponent<SetKnockBackStone>();
+        if(stoneKnockBack == null)
+        {
+            return;
+        }
         //Šâ‚ª‚«”ò‚Ñó‘Ô‚Å‚ ‚ê‚ÎÀs
         if (stoneKnockBack.State == StoneState.KnockBack)
         {
