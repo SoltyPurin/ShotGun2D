@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -46,6 +47,9 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     [SerializeField,Header("裏の見た目")]
     private SpriteRenderer _backPlayerSprite = default;
+
+    [SerializeField,Header("スプライトの表裏を管理するスクリプト")]
+    private SpriteDirection _spriteDirection = default;
 
     //被弾回数
     private int _damageCount = 0;
@@ -239,8 +243,16 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //無敵解除
         _isInvincible = false;
         this.gameObject.layer = 8;
-        _frontPlayerSprite.enabled = true;
-        _backPlayerSprite.enabled = true;
+        switch (_spriteDirection.IsFront)
+        {
+            case true:
+                _frontPlayerSprite.enabled = true;
+                break;
+
+            case false:
+                _backPlayerSprite.enabled = true;
+                break;  
+        }
 
     }
     /// <summary>
@@ -384,8 +396,16 @@ public class PlayerDamageKnockBack : MonoBehaviour
         if (_isInvincible)
         {
             _isShowingSprite = !_isShowingSprite;
-            _frontPlayerSprite.enabled = _isShowingSprite;
-            _backPlayerSprite.enabled = _isShowingSprite;
+            switch (_spriteDirection.IsFront)
+            {
+                case true:
+                    _frontPlayerSprite.enabled = _isShowingSprite;
+                    break;
+
+                case false:
+                    _backPlayerSprite.enabled = _isShowingSprite;
+                    break;
+            }
         }
     }
 }

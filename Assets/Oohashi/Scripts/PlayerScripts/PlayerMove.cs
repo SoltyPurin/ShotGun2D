@@ -55,6 +55,8 @@ public class PlayerMove : MonoBehaviour
         set { _isFadeing = value; }
     }
 
+    private bool _canPlayWait = true;
+
     private void Start()
     {
         if(Gamepad.current == null)//コントローラーがない場合はリターン
@@ -142,10 +144,15 @@ public class PlayerMove : MonoBehaviour
         {
             _playerKnockBack.IsInputLeftStick = true;
             _playerAnimation.Run(Mathf.Max(Mathf.Abs(input.x), Mathf.Abs(input.y)));
+            _canPlayWait = true;
         }
         else
         {
-            _playerAnimation.Wait();
+            if(_canPlayWait)
+            {
+                _playerAnimation.Wait();
+                _canPlayWait = false;
+            }
         }
     }
 
