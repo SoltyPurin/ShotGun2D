@@ -88,7 +88,7 @@ public class TutorialPhase2 : TutorialCountUpper
         _counter = _enemyCount;
 
         //ポーズ画面移行用スクリプト取得
-        _inputPause = GameObject.FindWithTag("Player").GetComponent<InputPause>();
+        _inputPause = GameObject.Find("PauseVision").GetComponent<InputPause>();
     }
 
     /// <summary>

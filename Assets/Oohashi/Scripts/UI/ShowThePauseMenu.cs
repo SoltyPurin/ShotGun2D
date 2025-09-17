@@ -20,8 +20,7 @@ public class ShowThePauseMenu : MonoBehaviour
     private void Start()
     {
         _pauseObject.SetActive(false);
-        GameObject player = GameObject.FindWithTag(PLAYER_TAG);
-        _input = player.GetComponent<InputPause>();
+        _input = GetComponent<InputPause>();
     }
     void Update()
     {

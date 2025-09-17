@@ -77,7 +77,7 @@ public class TutorialPhase3 : TutorialCountUpper
 
         //プレイヤーから各種スクリプトを取得
         _soulKeep = GameObject.FindWithTag("Player").GetComponent<SoulKeep>();
-        _inputPause = GameObject.FindWithTag("Player").GetComponent<InputPause>();
+        _inputPause = GameObject.Find("PauseVision").GetComponent<InputPause>();
 
         //各種変数を初期化
         _timer = 0;

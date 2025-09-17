@@ -92,30 +92,41 @@ public class WaveTransition : MonoBehaviour
         _canWaveDestroy = false;
     }
 
+    /// <summary>
+    /// 一定秒数ごとに呼ばれる処理
+    /// </summary>
     private void FixedUpdate()
     {
+        //Switchを使い、各ウェーブの種類に応じて処理を変更
         switch (_nowState)
         {
+            //待機状態
             case State.Wait:
                 break;
 
+            //通常遷移
             case State.TransitionToNormal:
                 NormalTransition();
                 break;
 
+            //ボス戦遷移
             case State.TransitionToBoss:
                 BossTransition();
                 break;
 
+            //チュートリアル遷移
             case State.TransitionToTutorial:
                 TutorialTransition();
                 break;
 
+            //フェードアウト処理
             case State.FadeOut:
                 FadeOutStage();
                 break;
         }
     }
+
+    //------------【メソッド】------------
 
     /// <summary>
     /// ウェーブ遷移開始用メソッド
@@ -123,22 +134,28 @@ public class WaveTransition : MonoBehaviour
     /// <param name="type">次のウェーブの属性を代入、値によって遷移の仕方が変わる。</param>
     public void StartTransition(Wave.WaveEnemyType type)
     {
+        //チュートリアルなら特に何もせずリターン
         if (_tutorial)
         {
             _nowState = State.TransitionToTutorial;
             return;
         }
 
+        //代入された値に応じて、switchで遷移方法を変更
         switch(type)
         {
+            //次が通常ウェーブだった場合通常遷移を実行
             case Wave.WaveEnemyType.Normal:
                 _nowState = State.TransitionToNormal;
                 break;
 
+
+            //次がボスウェーブだった場合ボス戦遷移を実行
             case Wave.WaveEnemyType.Boss:
                 _nowState = State.TransitionToBoss;
                 break;
 
+            //次が中ボスウェーブだった場合中ボス戦遷移を実行
             case Wave.WaveEnemyType.MediumBoss:
                 _nowState = State.TransitionToNormal;
                 break;
@@ -150,15 +167,18 @@ public class WaveTransition : MonoBehaviour
     /// </summary>
     private void NormalTransition()
     {
+        //最初に実行される処理
         if (_intervalTimer <= 0.0f)
         {
+            //画面を暗くし、音楽のHighをカットする。
             _fadeAnimator.SetTrigger("In");
             _scoreManager.TextAlpha(true);
             _bgmControll.HiCutOn(CUT_ON_VALUE, CUT_ON_TIME);
         }
+        //タイマーが一定の値以上になったら実行
         else if(_intervalTimer >= _transitionInterval)
         {
-            _bgmControll.HiCutOff(MAX_VALUE, CUT_OFF_TIME);
+            //ステートを変更する。
             _intervalTimer = 0;
             _nowState = State.FadeOut;
             return;
@@ -172,14 +192,18 @@ public class WaveTransition : MonoBehaviour
     /// </summary>
     private void BossTransition()
     {
+        //最初に実行される処理
         if (_intervalTimer <= 0.0f)
         {
+            //画面を暗くし、音楽をフェードアウトさせる。
             _fadeAnimator.SetTrigger("In");
             _bgmControll.BGMFade_Out(FADE_OUT_TIME, 0);
             _scoreManager.TextAlpha(true);
         }
+        //タイマーが一定の値以上になったら実行
         else if (_intervalTimer >= _bossTransitionInterval)
         {
+            //音楽をストップさせ、AudioSourceの値を元に戻す。その後ステートを変更
             _bgmControll.BGM_Stop();
             _bgmControll.BGMFade_In(0.01f, _bgmControll._bgmVolume);
             _intervalTimer = 0;
@@ -190,10 +214,15 @@ public class WaveTransition : MonoBehaviour
         _intervalTimer += Time.deltaTime;
     }
 
+    /// <summary>
+    /// チュートリアル遷移用メソッド
+    /// </summary>
     private void TutorialTransition()
     {
+        //タイマーが一定の値以上になったら実行
         if( _intervalTimer >= _tutorialTransitionInterval)
         {
+            //リスポーン地点を更新し、ステートを変更
             _respawn.CountUp();
             _intervalTimer = 0;
             _nowState = State.Wait;
@@ -222,6 +251,7 @@ public class WaveTransition : MonoBehaviour
             _scoreManager.TextAlpha(false);
             _isWaveChangeMoment = false;
             _playerMove.IsFadeing = false;
+            _bgmControll.HiCutOff(MAX_VALUE, CUT_OFF_TIME);
             _intervalTimer = 0;
             _nowState = State.Wait;
             return;
