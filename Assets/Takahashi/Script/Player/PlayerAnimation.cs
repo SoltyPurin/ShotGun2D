@@ -56,6 +56,7 @@ public class PlayerAnimation : MonoBehaviour
     /// </summary>
     public void KnockBack()
     {
+        Debug.Log("‚«”ò‚Ñ");
         _frontAnim.SetBool("KnockBack", true);
         _backAnim.SetBool("KnockBack", true);
     }

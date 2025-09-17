@@ -13,6 +13,9 @@ public class PlayerKnockBack : MonoBehaviour
     [SerializeField, Header("ステートを特定するスクリプト")]
     private PlayerStateManager _playerState = default;
 
+    [SerializeField,Header("プレイヤーのアニメーション再生スクリプト")]
+    private PlayerAnimation _animation = default;
+
     private Rigidbody2D _rigidBody = default;
 
     private bool _isKnockBacking = false; //ノックバック中か
@@ -86,9 +89,11 @@ public class PlayerKnockBack : MonoBehaviour
                 if (_force >= 0)
                 {
                     _force -= 0.5f;
+                    _animation.KnockBack();
                 }
                 else
                 {
+                    _animation.Wait();
                     _isKnockBacking = false;
                 }
 
@@ -98,9 +103,11 @@ public class PlayerKnockBack : MonoBehaviour
                 if (_force >= 0)
                 {
                     _force -= 0.2f;
+                    _animation.KnockBack();
                 }
                 else
                 {
+                    _animation.Wait();
                     _isKnockBacking = false;
                 }
                 break;
