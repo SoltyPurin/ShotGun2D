@@ -17,11 +17,11 @@ public class PlayTheBombEffect : MonoBehaviour
     public void BombEffect(Vector2 bombPosition)
     {
         GameObject bomb = Instantiate(_bombEffectObject,(Vector3)bombPosition, Quaternion.identity);
-        ParticleSystem bombP = bomb.GetComponent<ParticleSystem>();
-        if ((bombP != null))
-        {
-            bombP.Play();
-        }
+        //ParticleSystem bombP = bomb.GetComponent<ParticleSystem>();
+        //if ((bombP != null))
+        //{
+        //    bombP.Play();
+        //}
         StartCoroutine(DestroyEffect(bomb));
     }
 
