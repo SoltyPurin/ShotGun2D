@@ -11,8 +11,7 @@ public class PauseButton : MonoBehaviour
 
     private void Start()
     {
-        GameObject player = GameObject.FindWithTag(PLAYER_TAG);
-        _input = player.GetComponent<InputPause>();
+        _input = GetComponent<InputPause>();
     }
     public void Resume()
     {
