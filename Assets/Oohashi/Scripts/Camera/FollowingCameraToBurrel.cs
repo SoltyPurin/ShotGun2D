@@ -40,14 +40,13 @@ public class FollowingCameraToBurrel : MonoBehaviour
             {
                 return;
             }
-            _camera.orthographicSize = _movieSize;
+
+            _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, _movieSize, Time.deltaTime * _zoomSpeed);
 
             Vector3 targetPosition = _boss.transform.position;
             targetPosition.z = transform.position.z;
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
-
-            //transform.position = targetPosition;
         }
         else if (_isMovie)
         {

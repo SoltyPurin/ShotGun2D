@@ -8,6 +8,8 @@ public class EnedMovieScript : MonoBehaviour
     private GameObject _boss = default;
     private GameObject _player = default;
     private GameObject _camera = default;
+    private GameObject _mainCanvas = default;
+    private GameObject _mainGage = default;
 
     private GameObject[] _enemyObjects = default;
     private GameObject[] _bombObjects = default;
@@ -32,6 +34,8 @@ public class EnedMovieScript : MonoBehaviour
         _coinKeep = _player.GetComponent<SoulKeep>();
         _playerMove = _player.GetComponent<PlayerMove>();
         _playerMove.enabled = false;
+
+        _mainCanvas = GameObject.FindGameObjectWithTag("MainCanvas");
 
         _camera = GameObject.FindWithTag("MainCamera");
         _shake = _camera.GetComponent<BossJumpAtackShake>();
@@ -78,5 +82,22 @@ public class EnedMovieScript : MonoBehaviour
     public void FinShake()
     {
         _shake.ShakeEnd();
+    }
+
+    public void CanvasSetfalse()
+    {
+        _mainCanvas.SetActive(false);
+    }
+
+    public void CanvasSettrue() 
+    {
+        _mainCanvas.SetActive(true);
+    }
+
+    public void CanvasSetFalseAndGage()
+    {
+        _mainGage = GameObject.FindGameObjectWithTag("MainGage");
+        _mainCanvas.SetActive(false);
+        _mainGage.SetActive(false);
     }
 }
