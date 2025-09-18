@@ -55,6 +55,9 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField, Header("クリティカルショットの猶予時間")]
     private float _criticalGraceTime = 0.1f;
 
+    [SerializeField, Header("ウルト状態遷移のスクリプト")]
+    private InputChangeState _inputChengeState = default;
+
     //瞬間　心重ねて
     private bool _canCriticalShoot = false;
 
@@ -122,6 +125,9 @@ public class InputPlayerShot : MonoBehaviour
     {
         _isAlive = false;
     }
+
+    //ウルト射撃後またチャージアニメを表示する時に使用するもの
+    private bool _showUltCharge = false;
 
 
     private void Update()
@@ -282,6 +288,14 @@ public class InputPlayerShot : MonoBehaviour
                 break;
 
             case PlayerState.Ultimate:
+
+                //ウルト使用可能かつウルトチャージエフェクトが非表示なら表示させる。
+                if(!_hasShotUltimate && !_showUltCharge)
+                {
+                    _inputChengeState.ShowUltCharge(true);
+                    _showUltCharge = true;
+                }
+
                 //ウルトの当たり判定を表示
                 _shootShape.UltShape(_playerAiming.Direction);
                 //撃つ判定を検知
@@ -296,6 +310,10 @@ public class InputPlayerShot : MonoBehaviour
                     _muzzleFlashAnimation.PlayTheUltFlash();
                     //銃弾のプールにアクティブ化する
                     _bulletPool.ActiveUltBullet(_playerAiming.Direction, this.transform.position);
+
+                    //ウルトチャージエフェクトを非表示
+                    _inputChengeState.ShowUltCharge(false);
+                    _showUltCharge = false;
                 }
 
                 break;

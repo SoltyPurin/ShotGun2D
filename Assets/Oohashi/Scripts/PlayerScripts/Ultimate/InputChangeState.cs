@@ -23,6 +23,12 @@ public class InputChangeState : MonoBehaviour
     [SerializeField, Header("ウルトフラッシュ")]
     private Animator _flashAnimator = default;
 
+    [Header("ウルトチャージ")]
+    [SerializeField, Tooltip("チャージのエフェクト")]
+    private GameObject _ultCharge = default;
+    [SerializeField, Tooltip("チャージエフェクト出現のエフェクト")]
+    private Animator _showUltChargeEffect = default;
+
     [SerializeField, Header("効果音")]
     private PlayerSEControlScript _seScript = default;
 
@@ -74,6 +80,7 @@ public class InputChangeState : MonoBehaviour
         {
             return;
         }
+
         //Vストックが1個以上の時にウルト使用可能
         if (_soulKeep.VStock >= 1)
         {
@@ -147,6 +154,11 @@ public class InputChangeState : MonoBehaviour
         _toNormal.transform.position = this.transform.position;
         _toNormalAnim.SetTrigger("Change");
         _ultAura.SetActive(false);
+
+        if(_ultCharge.activeInHierarchy)
+        {
+            ShowUltCharge(false);
+        }
     }
 
     /// <summary>
@@ -159,5 +171,16 @@ public class InputChangeState : MonoBehaviour
         _toUltAnim.SetTrigger("Change");
         _ultAura.SetActive(true);
         _canUltAura.SetActive(false);
+
+        if (!_ultCharge.activeInHierarchy)
+        {
+            ShowUltCharge(true);
+        }
+    }
+
+    public void ShowUltCharge(bool ultBool)
+    {
+        _ultCharge.SetActive(ultBool);
+        _showUltChargeEffect.SetTrigger("Trigger");
     }
 }
