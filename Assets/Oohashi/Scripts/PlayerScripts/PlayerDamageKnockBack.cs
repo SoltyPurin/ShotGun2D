@@ -293,8 +293,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
         this.gameObject.layer = 10;  
         //ダメージの演出コルーチン呼び出し
         StartCoroutine(DamagePerformance());
-        //所有コイン減算メソッド呼び出し
-        _soulKeep.ReduceCoin();
+
         //ノックバック中でなければ処理
         if (!_isKnockBacking)
         {
@@ -353,7 +352,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
         //ノックバック中だったら処理
         if (_isKnockBacking)
         {
-            Debug.Log(_frontPlayerSprite.enabled);
             _playerAnim.KnockBack();
             //吹き飛び方向に移動させる
             transform.position += (Vector3)_contactNormal * _force * Time.fixedDeltaTime;
@@ -364,7 +362,6 @@ public class PlayerDamageKnockBack : MonoBehaviour
             //吹き飛びが0以下になったら実行
             if (_force <= 0)
             {
-                Debug.Log("吹き飛び終了");
                 _playerAnim.Wait();
                 //力を最初のやつにリセット
                 _force = _originForce;

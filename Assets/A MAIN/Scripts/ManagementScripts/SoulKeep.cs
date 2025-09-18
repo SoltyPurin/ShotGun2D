@@ -27,6 +27,8 @@ public class SoulKeep : MonoBehaviour
         get { return USEULTIMATE_NEEDSOUL; }
     }
 
+    private bool _isVstockMax = false;
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
@@ -41,7 +43,11 @@ public class SoulKeep : MonoBehaviour
 
     public void AdditionCoin()
     {
-        _useFullSoul++;
+        if (!_isVstockMax)
+        {
+            _useFullSoul++;
+        }
+        Debug.Log(_useFullSoul);
         _playerAnimation.SoulGet();
         _seScript.PlayGetSoulSE();
         while (_useFullSoul >= USEULTIMATE_NEEDSOUL && _vStock < 3)
@@ -57,6 +63,8 @@ public class SoulKeep : MonoBehaviour
         {
             Debug.Log("Å‘å");
             _soulMeter.SetCount(10);
+            _useFullSoul = 0;
+            _isVstockMax = true;
             return;
         }
         else
@@ -64,22 +72,16 @@ public class SoulKeep : MonoBehaviour
             _soulMeter.SetCount(_useFullSoul);
             _soulMeter.AddMeter(_useFullSoul);
             _soulCountUI.SoulPlus();
+            _isVstockMax = false;
         }
 
         UpdateVStockUI();
-        //_useFullSoul++;
-        //_soulMeter.SetCount(_useFullSoul);
-        //CheckVStock();
-        //UpdateVStockUI();
     }
 
 
     public void ReduceCoin()
     {
-        if (_useFullSoul <= 0)
-        {
-            return;
-        }
+        Debug.Log("”í’e");
         _useFullSoul = 0;
         _soulMeter.SetCount(_useFullSoul);
         _soulMeter.ResetMeter() ;
@@ -88,9 +90,15 @@ public class SoulKeep : MonoBehaviour
 
     public void ReduceVStock()
     {
-        if(_vStock <= 0)
+        if (_vStock <= 0)
         {
             return;
+        }
+        if (_isVstockMax)
+        {
+            _soulMeter.SetCount(_useFullSoul);
+            _soulMeter.ResetMeter();
+            _isVstockMax = false;
         }
         _vStock--;
         UpdateVStockUI();
