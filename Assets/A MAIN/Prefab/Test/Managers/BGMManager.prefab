@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 387023429181345185}
   m_Layer: 0
   m_Name: BGMManager
-  m_TagString: Untagged
+  m_TagString: BGMManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47,11 +47,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bgmPlayList:
-  - {fileID: 8300000, guid: ae56915cab7592446a4e053595c7d5b5, type: 3}
-  - {fileID: 8300000, guid: b701bc6a21358c44c97a5c2918f27483, type: 3}
-  - {fileID: 8300000, guid: b2713cae24db419499a3f8a0b7a8b890, type: 3}
+  - {fileID: 8300000, guid: 99f848359abf9e646a1de9ad75d8b84f, type: 3}
+  - {fileID: 8300000, guid: 5a49f8f19478a9e4aa95f72fb4f6e4dc, type: 3}
+  - {fileID: 8300000, guid: a4c19260d4040a0489299988ef754d07, type: 3}
   audioSource: {fileID: 4956105205862746963}
-  _bgmVolume: 0.1
+  _bgmVolume: 0.2
 --- !u!82 &4956105205862746963
 AudioSource:
   m_ObjectHideFlags: 0
@@ -61,7 +61,7 @@ AudioSource:
   m_GameObject: {fileID: 2940275824941180147}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -6133033456712238821, guid: ec828f60d44aba348964cd42b8408008, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.2

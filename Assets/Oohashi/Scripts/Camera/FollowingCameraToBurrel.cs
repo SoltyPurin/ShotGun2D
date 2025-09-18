@@ -40,7 +40,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
             {
                 return;
             }
-
+            //カメラのズームを変える
             _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, _movieSize, Time.deltaTime * _zoomSpeed);
 
             Vector3 targetPosition = _boss.transform.position;
@@ -63,7 +63,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
             transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
 
         }
-        else if (_isBossWave && !_isMovie)
+        else if (_isBossWave && !_isMovie)//中ボスはこれ参考にしてね
         {
 
             if (_boss == null)
@@ -71,10 +71,13 @@ public class FollowingCameraToBurrel : MonoBehaviour
                 _boss = GameObject.FindGameObjectWithTag("BossSprite");
             }
 
+            //カメラの中心をPlayerとBossの真ん中に固定
             Vector3 targetPosition = (_player.transform.position + _boss.transform.position) / 2f;
             targetPosition.z = transform.position.z;
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
+
+            //Playerとの距離によってカメラのズームを変える
             float distance = Vector3.Distance(_player.transform.position, _boss.transform.position);
             float targetSize = Mathf.Clamp(distance * _zoomFactor, _minSize, _maxSize);
             _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, targetSize, Time.deltaTime * _zoomSpeed);
