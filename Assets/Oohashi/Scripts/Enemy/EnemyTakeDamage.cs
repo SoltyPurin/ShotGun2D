@@ -46,7 +46,7 @@ public class EnemyTakeDamage : MonoBehaviour
         get { return _isDead; }
     }
 
-    private void Start()
+    public virtual void Start()
     {
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<SoulKeep>();

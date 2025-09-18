@@ -30,7 +30,7 @@ public class PlayerScan : MonoBehaviour
             _waveCreate._waveSW = true;
             _createSW = false;
             this.enabled = false;
-            _cameraMove._isMovie = true;
+            _cameraMove.IsMovie = true;
         }
     }
 

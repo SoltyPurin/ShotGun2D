@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class MediumArmorTakeDamage : ArmorTakeDamage
 {
+    #region Serialize変数
     [SerializeField, Header("岩で喰らうダメージ")]
     private float _stoneTakeDamage = 700;
     [SerializeField, Header("ウルトで喰らうダメージ")]
@@ -13,12 +14,27 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
     private float _fallTakeDamage = 700;
     [SerializeField, Header("ステージに戻るスクリプト")]
     private BossFallToCliffAndHole _bossFall = default;
+    #endregion
+
+    #region 定数
 
     private readonly string DAMAGEEFFECTTRIGERNAME = "Damage";
     private readonly string FALLCOROUTINENAME = "HoleFallMethod";
+    #endregion
+
+    #region 変数
 
     private Vector2 _returnPosition = new Vector2(0, 10);
 
+    private MidiumCameraSW _cameraSW = default;
+
+    #endregion
+
+    public override void Start()
+    {
+        base.Start();
+        _cameraSW = GetComponent<MidiumCameraSW>(); 
+    }
     /// <summary>
     /// 中ボスはウルト死なないので処理が別
     /// </summary>
@@ -26,7 +42,6 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
     /// <param name="state">プレイヤーのステート</param>
     public override void SetTakeDamege(float chargeTime, PlayerState state)
     {
-        Debug.Log("ダメージ食らった");
         //プレイヤーのステートがウルトだったらダメージをウルトダメージに切り替える
         //これはガード不可能
         if (state == PlayerState.Ultimate)
@@ -110,6 +125,12 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
         //復活地点に戻す
         this.transform.position = _returnPosition;
 
+    }
+
+    public override IEnumerator DeathProtocol(float chargeTime)
+    {
+        _cameraSW.SwitchOff();
+        return base.DeathProtocol(chargeTime);
     }
 
 }

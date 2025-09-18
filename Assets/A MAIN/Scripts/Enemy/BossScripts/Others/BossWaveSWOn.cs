@@ -14,6 +14,6 @@ public class BossWaveSWOn : MonoBehaviour
     {
         _camera = GameObject.FindGameObjectWithTag("MainCamera");
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
-        _cameraMove._isBossWave = true;
+        _cameraMove.IsBossWave = true;
     }
 }

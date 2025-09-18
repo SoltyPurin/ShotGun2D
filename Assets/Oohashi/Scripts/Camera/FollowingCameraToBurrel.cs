@@ -7,6 +7,7 @@ public class FollowingCameraToBurrel : MonoBehaviour
     [SerializeField] private GameObject _burrel = default;
     [SerializeField] private GameObject _player = default;
     private GameObject _boss = default;
+    private GameObject _midiumBoss = default;
     [SerializeField] private float _followSpeed = 2;
     [SerializeField] private float _bossFollowSpeed = 20.0f;
     [SerializeField] private float _zoomFactor = 0.5f;
@@ -17,10 +18,32 @@ public class FollowingCameraToBurrel : MonoBehaviour
     private PlayerStateManager _playerState = default;
 
     private Camera _camera;
-    internal bool _isBossWave = false;
-    internal bool _isEnd = false;
-    internal bool _isMovie = false;
-    internal bool _isEndMovie = false;
+    private bool _isBossWave = false;
+    public bool IsBossWave
+    {
+        set { _isBossWave = value; }
+    }
+    private bool _isEnd = false;
+    public bool IsEnd
+    {
+        set { _isEnd = value; }
+    }
+    private bool _isMovie = false;
+    public bool IsMovie
+    {
+        set { _isMovie = value; }
+    }
+    private bool _isEndMovie = false;
+    public bool IsEndMovie
+    {
+        set { _isEndMovie = value; }
+    }
+
+    private bool _isMidiumBoss = false;
+    public bool IsMidiumBoss
+    {
+        set { _isMidiumBoss= value; }
+    }
     #endregion
     private void Start()
     {
@@ -79,6 +102,23 @@ public class FollowingCameraToBurrel : MonoBehaviour
 
             //Playerとの距離によってカメラのズームを変える
             float distance = Vector3.Distance(_player.transform.position, _boss.transform.position);
+            float targetSize = Mathf.Clamp(distance * _zoomFactor, _minSize, _maxSize);
+            _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, targetSize, Time.deltaTime * _zoomSpeed);
+        }
+        else if (_isMidiumBoss)
+        {
+            if (_midiumBoss == null)
+            {
+                _midiumBoss = GameObject.FindWithTag("MediumArmor");
+            }
+            //カメラの中心をPlayerとBossの真ん中に固定
+            Vector3 targetPosition = (_player.transform.position + _midiumBoss.transform.position) / 2f;
+            targetPosition.z = transform.position.z;
+
+            transform.position = Vector3.Lerp(transform.position, targetPosition, _bossFollowSpeed * Time.fixedDeltaTime);
+
+            //Playerとの距離によってカメラのズームを変える
+            float distance = Vector3.Distance(_player.transform.position, _midiumBoss.transform.position);
             float targetSize = Mathf.Clamp(distance * _zoomFactor, _minSize, _maxSize);
             _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, targetSize, Time.deltaTime * _zoomSpeed);
         }

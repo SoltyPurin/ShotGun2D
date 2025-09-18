@@ -11,7 +11,7 @@ public class BossEndMovieManager : MonoBehaviour
     {
         _camera = GameObject.FindWithTag("MainCamera");
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
-        _cameraMove._isEndMovie = true;
+        _cameraMove.IsEndMovie = true;
     }
 
 }
