@@ -56,36 +56,6 @@ public class RealTimeScoreCircle : MonoBehaviour
         StartTimer();
     }
 
-    public void TakeDamage(float time, float sRatio, float aRatio)
-    {
-        //float targetVal = 0;
-        //switch (_rankState)
-        //{
-        //    case RankState.S:
-        //        targetVal = 1 * sRatio;
-        //        break;
-
-        //    case RankState.A:
-        //        targetVal = 1 * aRatio;
-        //        break;
-
-        //    default:
-        //        break;
-        //}
-
-        //_progressRing.fillAmount -= targetVal;
-    }
-
-    //public void AddPenaltyTime(float penaltySeconds)
-    //{
-    //    float penaltyRatio = penaltySeconds / _decSpeed;
-    //    _progressRing.fillAmount = Mathf.Max(0f, _progressRing.fillAmount - penaltyRatio);
-
-    //    if (0f >=_progressRing.fillAmount)
-    //    {
-    //        HandleRankTransition();
-    //    }
-    //}
 
     private void FixedUpdate()
     {

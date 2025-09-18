@@ -340,6 +340,7 @@ public class Wave : MonoBehaviour
         if(_counter != null)
         {
             _counter.TimerStop();
+            _counter.Calculator();
         }
 
         return _waveEnd;

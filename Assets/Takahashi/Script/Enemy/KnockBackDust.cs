@@ -18,7 +18,7 @@ public class KnockBackDust : MonoBehaviour
 
     private float _counter = default;
 
-    private void FixedUpdate()
+    public virtual void FixedUpdate()
     {
         //敵の状態によってエフェクトの再生を切り替える
         switch (_enemyMove.EnemyState)
@@ -42,7 +42,7 @@ public class KnockBackDust : MonoBehaviour
     /// <summary>
     /// エフェクトを再生するメソッド
     /// </summary>
-    private void PlayEffect()
+    public void PlayEffect()
     {
         if(_counter >= _dustFormationPeriod)
         {

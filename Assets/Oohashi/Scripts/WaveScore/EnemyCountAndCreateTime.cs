@@ -47,9 +47,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //一回の被弾でタイムから減らす値
     private float _damageDecValue = 0;
 
-    //そのウェーブの被弾回数の基準
-    private float _baseRankDamage = 0;
-
     //今回のウェーブの想定最大時間を代入
     private float _baseTime = 0;
 
@@ -89,36 +86,38 @@ public class EnemyCountAndCreateTime : MonoBehaviour
                 _baseTime = count * _expectedClearTime;
                 _sRankTime = _baseTime * _timeSRankRatio;
                 _aRankTime = _baseTime * _timeARankRatio;
+                StartCoroutine(TimerFlagStart(false));
                 break;
 
             case Wave.WaveEnemyType.Boss:
                 _baseTime = count *_bossExpectedTime;
                 _sRankTime = _baseTime * _bossTimeSRankRatio;
                 _aRankTime = _baseTime * _bossTimeARankRatio;
+                StartCoroutine(TimerFlagStart(true));
                 break;
 
             case Wave.WaveEnemyType.MediumBoss:
                 _baseTime = count * _mediumBossExpectedTime;
                 _sRankTime = _baseTime * _bossTimeSRankRatio;
                 _aRankTime = _baseTime * _bossTimeARankRatio;
+                StartCoroutine(TimerFlagStart(false));
                 break;
         }
 
         _damageDecValue = _oneDamageDecExTime * difficulty;
         
 
-        _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
-
         _realTimeCircle.SetValue(_sRankTime, _aRankTime,difficulty,_damageDecValue);
 
-        StartCoroutine(TimerFlagStart());
     }
 
-    private IEnumerator TimerFlagStart()
+    private IEnumerator TimerFlagStart(bool isBossWave)
     {
         yield return new WaitForSeconds(1);
-
-        _canCountTimer = true;
+        if (!isBossWave)
+        {
+            _canCountTimer = true;
+        }
 
     }
 
@@ -128,9 +127,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _realTimeCircle.Trenble();
 
-
-
-        //_realTimeCircle.AddPenaltyTime(_damageDecValue);
     }
 
 
@@ -140,13 +136,24 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         {
             _initWaveTime += Time.fixedDeltaTime;
         }
+        Debug.Log("現在タイマー計測は" +_canCountTimer);
+    }
+
+    public void TimerStart()
+    {
+        Debug.Log("時間計測再開");
+        _canCountTimer = true;
     }
 
     public void TimerStop()
     {
+        Debug.Log("時間止めるよ");
         _canCountTimer = false;
+    }
 
-        if(_initWaveTime <= _sRankTime)
+    public void Calculator()
+    {
+        if (_initWaveTime <= _sRankTime)
         {
             _timeRank = SRANK;
         }
@@ -159,27 +166,12 @@ public class EnemyCountAndCreateTime : MonoBehaviour
             _timeRank = BRANK;
         }
 
-        //if(_playerDamage.DamageCount <= _baseRankDamage)
-        //{
-        //    if(_playerDamage.DamageCount == _baseRankDamage)
-        //    {
-        //        _damageRank = ARANK;
-        //    }
-        //    else
-        //    {
-        //        _damageRank = SRANK;
-        //    }
-        //}
-        //else
-        //{
-        //    _damageRank = BRANK;
-        //}
-
-        _scoreData.SetScore(_timeRank, _playerDamage.DamageCount,_initWaveTime);
+        _scoreData.SetScore(_timeRank, _playerDamage.DamageCount, _initWaveTime);
         _playerDamage.ResetDamageCount();
 
 
         _initWaveTime = 0;
+
     }
 
 }

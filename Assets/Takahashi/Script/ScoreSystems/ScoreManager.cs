@@ -26,6 +26,8 @@ public class ScoreManager : MonoBehaviour
     private float _oldSecond = 0;
     private float _timer = 0;
 
+    private bool _canRunning = true;
+
     [SerializeField, Header("タイム計測する？")]
     private bool _timerActive = true;
 
@@ -74,6 +76,10 @@ public class ScoreManager : MonoBehaviour
     /// </summary>
     private void TimerChange()
     {
+        if (!_canRunning)
+        {
+            return;
+        }
         //ウェーブ遷移中でない、もしくはウェーブが終わっていない間は時間を計測しテキストを変更
         if (_waveManager.NowTransitionState == WaveManager.TransitionState.Wave && !_waveManager.ListEnd)
         {

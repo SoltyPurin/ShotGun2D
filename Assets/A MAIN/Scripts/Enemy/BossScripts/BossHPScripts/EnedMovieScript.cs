@@ -41,20 +41,20 @@ public class EnedMovieScript : MonoBehaviour
         _shake = _camera.GetComponent<BossJumpAtackShake>();
 
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
-        _cameraMove._isEnd = true;
+        _cameraMove.IsEnd = true;
     }
 
     public void PopEndReset()
     {
         _bossHP._isInvincible = false;
         _stateManagement.enabled = true;
-        _cameraMove._isMovie = false;
+        _cameraMove.IsMovie = false;
         _playerMove.enabled = true;
     }
 
     public void EnemyDelete()
     {
-        _cameraMove._isBossWave = false;
+        _cameraMove.IsBossWave = false;
         _coinKeep.AdditionCoin();
 
         _enemyObjects = GameObject.FindGameObjectsWithTag("Enemy");
