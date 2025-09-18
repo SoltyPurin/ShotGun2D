@@ -146,7 +146,6 @@ public class RealTimeScoreCircle : MonoBehaviour
     public void UpdateRankByScore(int timeRank, int damageRank)
     {
         int totalScore = timeRank + damageRank;
-        Debug.Log("ŽžŠÔ‚Ìƒ‰ƒ“ƒN‚Í" + timeRank + "A”í’e‚Ìƒ‰ƒ“ƒN‚Í" + damageRank);
         if (totalScore >= 3)
         {
             _rankText.text = "S";

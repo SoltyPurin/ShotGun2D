@@ -83,7 +83,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     public void EnemyCount(int count,int difficulty, Wave.WaveEnemyType type)
     {
-        Debug.Log(type);
         switch (type)
         {
             case Wave.WaveEnemyType.Normal:
@@ -104,8 +103,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
                 _aRankTime = _baseTime * _bossTimeARankRatio;
                 break;
         }
-
-        Debug.Log("¡‰ñ‚ÌSƒ‰ƒ“ƒN‚ÌŠÔ‚Í" + _sRankTime);
 
         _damageDecValue = _oneDamageDecExTime * difficulty;
         
