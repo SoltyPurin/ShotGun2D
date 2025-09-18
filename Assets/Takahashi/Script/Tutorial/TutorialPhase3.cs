@@ -58,6 +58,7 @@ public class TutorialPhase3 : TutorialCountUpper
 
     //各種private変数
     private bool _isNext = false;
+    private bool _endTutorial = false;
     private float _timer = 0.0f;
     private int _counter = 0;
     private Gamepad _gamePad;
@@ -81,6 +82,8 @@ public class TutorialPhase3 : TutorialCountUpper
 
         //各種変数を初期化
         _timer = 0;
+        _isNext = false;
+        _endTutorial = false;
         _counter = _enemyCount;
     }
 
@@ -139,7 +142,7 @@ public class TutorialPhase3 : TutorialCountUpper
 
             case Phase3State.Active:
 
-                if(_soulKeep.VStock <= 0)
+                if(_soulKeep.VStock <= 0 && !_endTutorial)
                 {
                     _soulKeep.AdditionCoin();
                 }
@@ -191,6 +194,7 @@ public class TutorialPhase3 : TutorialCountUpper
         //もし敵が0以下になったら、次に移行可能にする。
         if (_counter <= 0)
         {
+            _endTutorial = true;
             Destroy(_phase3Decoy);
         }
     }

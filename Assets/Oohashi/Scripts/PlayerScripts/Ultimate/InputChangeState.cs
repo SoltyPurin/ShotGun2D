@@ -70,7 +70,7 @@ public class InputChangeState : MonoBehaviour
 
     private void Update()
     {
-        if (_pause.IsPauseing)
+        if (_pause.IsPauseing || _stateManager.PlayerState == PlayerState.Movie)
         {
             return;
         }
