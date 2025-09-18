@@ -192,7 +192,6 @@ public class WaveManager : MonoBehaviour
             _isBossWave = true;
             _uiManager.TextChange("BOSS", 0);
             _uiManager.HiddenText(0);
-            _bgmControll.BGM_Start(1);
         }
         else
         //普通のウェーブだった場合、現在ウェーブ数を表示する。
