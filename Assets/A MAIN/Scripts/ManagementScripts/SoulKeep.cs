@@ -47,7 +47,6 @@ public class SoulKeep : MonoBehaviour
         {
             _useFullSoul++;
         }
-        Debug.Log(_useFullSoul);
         _playerAnimation.SoulGet();
         _seScript.PlayGetSoulSE();
         while (_useFullSoul >= USEULTIMATE_NEEDSOUL && _vStock < 3)
