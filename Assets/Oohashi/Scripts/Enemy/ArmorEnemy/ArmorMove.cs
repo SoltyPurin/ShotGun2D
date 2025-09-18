@@ -79,7 +79,6 @@ public class ArmorMove : EnemyMove
     }
     private void FixedUpdate()
     {
-        //Debug.Log("現在の盾のステートは" + _initState);
         switch (_initState)
         {
             case ArmorState.Stop:

@@ -47,9 +47,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //一回の被弾でタイムから減らす値
     private float _damageDecValue = 0;
 
-    //そのウェーブの被弾回数の基準
-    private float _baseRankDamage = 0;
-
     //今回のウェーブの想定最大時間を代入
     private float _baseTime = 0;
 
@@ -106,8 +103,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
         _damageDecValue = _oneDamageDecExTime * difficulty;
         
-
-        _baseRankDamage = Mathf.Ceil(count * _damageMultiplication);
 
         _realTimeCircle.SetValue(_sRankTime, _aRankTime,difficulty,_damageDecValue);
 
