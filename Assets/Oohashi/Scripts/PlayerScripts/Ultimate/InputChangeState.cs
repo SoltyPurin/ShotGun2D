@@ -105,10 +105,11 @@ public class InputChangeState : MonoBehaviour
         }
         _leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
         bool isLeftTriggerInput = _leftTriggerValue >= 0.9f;
+
         //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行
         if (((Input.GetButtonDown(USE_ULTIMATE_BUTTON)) || isLeftTriggerInput) && !_isLeftTriggerPressed)
         {
-            if(_stateManager.PlayerState == PlayerState.Movie)
+            if (_stateManager.PlayerState == PlayerState.Movie)
             {
                 return;
             }

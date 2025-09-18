@@ -27,6 +27,9 @@ public class TitleButtonManager : MonoBehaviour
     [SerializeField, Header("スポットライトのアニメーター")]
     private Animator _spotLightAnim = default;
 
+    [SerializeField, Header("キャンバスのグループ")]
+    private CanvasGroup _canvasGroup = default;
+
     [SerializeField, Header("タイムライン")]
     private PlayableDirector _playableDirector = default;
 
@@ -42,6 +45,8 @@ public class TitleButtonManager : MonoBehaviour
 
     public void GameStartMovie()
     {
+        _canvasGroup.interactable = false;
+        _canvasGroup.blocksRaycasts = false;
         _playableDirector.Play();
         _bgmControll.BGMFade_Out(1, 0);
     }
