@@ -21,6 +21,15 @@ public class PlayerTrenble : MonoBehaviour
         randomness: _randomness,           
         snapping: false,
         fadeOut: true);
+    }
 
+    public void RushTrenble()
+    {
+        transform.DOShakePosition(duration: 0.5f,
+            strength: 3,
+            vibrato: 90,
+            randomness: 90,
+            snapping: false,
+            fadeOut: true);
     }
 }

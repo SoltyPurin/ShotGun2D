@@ -11,13 +11,9 @@ public class ScoreData : MonoBehaviour
     private static ScoreData _scoreData = default;
 
     private int _total = 0;
-    [SerializeField, Header("uiのマネージャー")]
-    private ScoreUIManager _ui = default;
 
-    [SerializeField, Header("スコアのUI")]
     private ScoreUIManager _scoreUIManager = default;
 
-    [SerializeField,Header("ウェーブマネージャー")]
     private WaveManager _waveManager = default;
 
     private EnemyCountAndCreateTime _enemyCountAndCreateTime = default;
@@ -56,6 +52,9 @@ public class ScoreData : MonoBehaviour
         get { return _damageTakenCount;}
     }
     #endregion
+    #region 定数
+    private readonly string WAVEMANAGER = "WaveManager";
+    #endregion
 
     #region シングルトン化
     private void Awake()
@@ -71,24 +70,29 @@ public class ScoreData : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    #endregion
-    private void Start()
-    {
-        _scoreList = new int[_waveManager.WaveList.Count];
-        _scoreCharList = new string[_waveManager.WaveList.Count];
-        _enemyCountAndCreateTime = GetComponent<EnemyCountAndCreateTime>(); 
-    }
-
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (this == null || gameObject == null) return; // 保険
-        bool destroyScene = scene.name == "TutorialScene" || scene.name == "Title";
+        bool destroyScene = scene.name == "TutorialScene" || scene.name == "Title" || scene.name == "Cushion";
         if (destroyScene && gameObject != null)
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
             Destroy(this.gameObject);
         }
     }
+
+
+    #endregion
+
+    private void Start()
+    {
+        _enemyCountAndCreateTime = GetComponent<EnemyCountAndCreateTime>();
+        _scoreUIManager = FindFirstObjectByType<ScoreUIManager>();
+        _waveManager = GameObject.FindWithTag(WAVEMANAGER).GetComponent<WaveManager>();
+        _scoreList = new int[_waveManager.WaveList.Count];
+        _scoreCharList = new string[_waveManager.WaveList.Count];
+    }
+
 
     public void SaveMaxCombo(int maxCombo)
     {

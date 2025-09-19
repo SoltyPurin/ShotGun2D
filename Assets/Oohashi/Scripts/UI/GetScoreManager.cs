@@ -6,7 +6,7 @@ public class GetScoreManager : MonoBehaviour
     [SerializeField, Header("Žæ“¾Œn")]
     private ScoreManager _scoreManager = default;
 
-    private GetScoreManager _this = default;
+    private static GetScoreManager _this = default;
 
     private int _minuteScore = 0;
 
@@ -21,11 +21,13 @@ public class GetScoreManager : MonoBehaviour
         get { return _secondScore; }
     }
 
+    #region ƒVƒ“ƒOƒ‹ƒgƒ“‰»
     private void Awake()
     {
         if (_this != null && _this != this)
         {
             Destroy(gameObject);
+            //gameObject.SetActive(false);
             return;
         }
 
@@ -38,7 +40,7 @@ public class GetScoreManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (this == null || gameObject == null) return; // •ÛŒ¯
-        bool isDestroySceneName = scene.name == "TutorialScene" || scene.name == "Title";
+        bool isDestroySceneName = scene.name == "TutorialScene" || scene.name == "Title" || scene.name == "Cushion";
         if (isDestroySceneName && gameObject != null)
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
@@ -46,7 +48,7 @@ public class GetScoreManager : MonoBehaviour
         }
 
     }
-
+    #endregion
 
     private void Start()
     {

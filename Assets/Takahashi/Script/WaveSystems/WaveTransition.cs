@@ -23,8 +23,6 @@ public class WaveTransition : MonoBehaviour
     [SerializeField, Header("スクリプト取得系")]
     private WaveUIManager _waveUIManager = default;
     [SerializeField]
-    private ScoreUIManager _scoreUIManager = default;
-    [SerializeField]
     private BGMControl_Ver2 _bgmControll = default;
     [SerializeField]
     private ScoreManager _scoreManager = default;
@@ -44,6 +42,9 @@ public class WaveTransition : MonoBehaviour
     private float _tutorialTransitionInterval = 2.0f;
     [SerializeField, Tooltip("フェードアウトからフェードインまでの時間")]
     private float _fadeOutInterval = 3.0f;
+
+    private ScoreUIManager _scoreUIManager = default;
+
 
     //ウェーブ遷移時ステージ外に落ちないようにするためのもの、trueなら落ちない。
     private bool _isWaveChangeMoment = false;
@@ -80,6 +81,8 @@ public class WaveTransition : MonoBehaviour
     private const float CUT_OFF_TIME = 3.0f;
     private const float FADE_OUT_TIME = 3.0f;
     private const float MAX_VALUE = 22000f;
+
+    private readonly string WAVESCORE = "WaveScore";
     #endregion
 
     private void Start()
@@ -90,6 +93,16 @@ public class WaveTransition : MonoBehaviour
         //各種boolの初期化
         _respawnCheck = false;
         _canWaveDestroy = false;
+
+        GameObject uiObj = GameObject.FindWithTag(WAVESCORE);
+        if(uiObj != null)
+        {
+            _scoreUIManager = FindFirstObjectByType<ScoreUIManager>();
+        }
+        else
+        {
+            Debug.Log("スコアuiマネージャーが取得できてない");
+        }
     }
 
     /// <summary>
