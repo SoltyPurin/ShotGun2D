@@ -42,7 +42,13 @@ public class BossStateManagement : EnemyMove
 
 
     //どの攻撃をするか決めるランダム値
-    private float _randamRange = 0;
+    private int _randamRange = 0;
+    [SerializeField, Header("ジャンプ攻撃の出現率（重み）")]
+    private int _jumpWeight = 3;
+    [SerializeField, Header("パンチ攻撃の出現率（重み）")]
+    private int _punchWeight = 7;
+
+
     private int _jumpAttackCnt = 0;
     private int _punchCnt = 0;
 
@@ -136,7 +142,7 @@ public class BossStateManagement : EnemyMove
                     else if (_enemyToPlayerDistance <= _jumpAtackDistance)
                     {
 
-                        if (_randamRange < 0.5f)
+                        if (_randamRange <= _jumpWeight)
                         {
                             _punchCnt = 0;
                             _jumpAttackCnt++;
@@ -239,17 +245,19 @@ public class BossStateManagement : EnemyMove
 
     private void RandamAtackLange()
     {
-        if (_jumpAttackCnt >= 2)
+        int total = _jumpWeight + _punchWeight;
+
+        if (_jumpAttackCnt >= 1)
         {
-            _randamRange = 0.5f;
+            _randamRange = _punchWeight;
         }
-        else if (_punchCnt >= 2)
+        else if (_punchCnt >= 1)
         {
-            _randamRange = 0.4f;
+            _randamRange = _jumpWeight;
         }
         else
         {
-            _randamRange = Random.value;
+            _randamRange = Random.Range(0, total);
         }
     }
 }
