@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class KonamiKommando : MonoBehaviour
 {
+    //‘Ì—Í3‚Ì“G‚Ì”3”{ˆÚ“®‘¬“x3”{‚ÅMasterMƒ‚[ƒh
     private bool _isTyping;
     [SerializeField, Header("“ü—Í—P—\ŠÔ")]
     private float _graceTime = 3;
@@ -104,7 +105,6 @@ public class KonamiKommando : MonoBehaviour
 
         if (command == "UUDDLRLRXY" && _canunlockHard)
         {
-            Debug.Log("“ü—Í¬Œ÷");
             _canunlockHard = false;
             _animator.SetTrigger("Flash");
             _audio.PlayOneShot(_hardStageSE);
@@ -113,18 +113,12 @@ public class KonamiKommando : MonoBehaviour
         }
         else if(command == "UUDDLRLRXY" && !_canunlockHard)
         {
-            Debug.Log("’Êí‚É–ß‚é");
             _canunlockHard = true;
             _animator.SetTrigger("Flash");
             _audio.PlayOneShot(_returnNormalSE);
             _moveScene.ReturnKonami();
             command = "";
         }
-        else
-        {
-            Debug.Log("“ü—Í¸”s");
-        }
-        Debug.Log(command);
     }
 
     public void ShowTheHard()

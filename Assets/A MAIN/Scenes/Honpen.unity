@@ -2163,17 +2163,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1081967854 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 124990275916671499, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
-  m_PrefabInstance: {fileID: 1560828028}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a39080a726e1bfd43b182cff42000580, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1090694017 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6517128157782983793, guid: e6b5c1afdee60eb49b30aba5b2f7e579, type: 3}
@@ -5948,7 +5937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea6e05e5f8d42d348bf52150cbfc67d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6469740776292521852 stripped
+--- !u!114 &6469740776292521856 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3434075954694551364, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
   m_PrefabInstance: {fileID: 6469740776292521825}
@@ -6146,77 +6135,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _comboCounter
+      propertyPath: _scoreData
       value: 
-      objectReference: {fileID: 1081967854}
+      objectReference: {fileID: 846886155}
     - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: _playerDamage
       value: 
-      objectReference: {fileID: 6469740776292521852}
+      objectReference: {fileID: 6469740776292521856}
     - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: _realTimeCircle
       value: 
       objectReference: {fileID: 432753344}
-    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _timeARankRatio
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _timeSRankRatio
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _bossExpectedTime
-      value: 80
-      objectReference: {fileID: 0}
-    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _expectedClearTime
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _bossTimeARankRatio
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _bossTimeSRankRatio
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4648398844901905776, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _waveManager
-      value: 
-      objectReference: {fileID: 340755583}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _waveText
-      value: 
-      objectReference: {fileID: 1112404807}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _scorePrefab
-      value: 
-      objectReference: {fileID: 1560828030}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _waveManager
-      value: 
-      objectReference: {fileID: 340755583}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: _totalScoreText
-      value: 
-      objectReference: {fileID: 200886556}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: '_itemText.Array.data[0]'
-      value: 
-      objectReference: {fileID: 664031746}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: '_itemText.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1366293564}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: '_scoreText.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1409814927}
-    - target: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-      propertyPath: '_scoreText.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1636970278}
     - target: {fileID: 7664692419977884460, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: m_Name
       value: WaveScorer
@@ -6261,8 +6190,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

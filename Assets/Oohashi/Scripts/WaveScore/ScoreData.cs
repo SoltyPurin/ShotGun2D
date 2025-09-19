@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 public class ScoreData : MonoBehaviour
 {
     #region •Ï”
-    private static ScoreData _scoreData = default;
+    public static ScoreData _scoreData = default;
 
     private int _total = 0;
 

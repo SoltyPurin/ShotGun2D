@@ -6,7 +6,7 @@ public class GetScoreManager : MonoBehaviour
     [SerializeField, Header("Žæ“¾Œn")]
     private ScoreManager _scoreManager = default;
 
-    private static GetScoreManager _this = default;
+    public static GetScoreManager _this = default;
 
     private int _minuteScore = 0;
 

@@ -33,15 +33,20 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     [SerializeField, Header("一回の被弾で減らす最低値")]
     private float _oneDamageDecExTime = 3;
+
+    [SerializeField, Header("スコアデータを取得するスクリプト")]
+    private ScoreData _scoreData = default;
+
+    [SerializeField, Header("プレイヤーの被弾スクリプト")]
+    private PlayerDamageKnockBack _playerDamage = default;
+
+    [SerializeField, Header("サークルを描くスクリプト")]
+    private RealTimeScoreCircle _realTimeCircle = default;
+
     #endregion
 
     #region 変数
 
-    private ScoreData _scoreData = default;
-
-    private PlayerDamageKnockBack _playerDamage = default;
-
-    private RealTimeScoreCircle _realTimeCircle = default;
 
     //一回の被弾でタイムから減らす値
     private float _damageDecValue = 0;
@@ -83,12 +88,29 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     private readonly string RANK_GAGE = "RankGage";
     #endregion
 
-    private void Start()
-    {
-        _realTimeCircle = GameObject.Find(RANK_GAGE).GetComponent<RealTimeScoreCircle>();
-        _playerDamage = GameObject.FindWithTag(PLAYER_TAG).GetComponent<PlayerDamageKnockBack>();
-        _scoreData = GetComponent<ScoreData>(); 
-    }
+    //private void Start()
+    //{
+    //    _scoreData = ScoreData._scoreData;
+    //    if (_scoreData == null)
+    //    {
+    //        Debug.LogError("スコアデータ取得失敗（ビルド時）！");
+    //    }
+    //    _realTimeCircle = GameObject.Find(RANK_GAGE).GetComponent<RealTimeScoreCircle>();
+    //    _playerDamage = GameObject.FindWithTag(PLAYER_TAG).GetComponent<PlayerDamageKnockBack>();
+    //    _scoreData = GetComponent<ScoreData>(); 
+    //    if(_realTimeCircle == null)
+    //    {
+    //        Debug.Log("サークルが取得できてません！");
+    //    }
+    //    if(_playerDamage == null)
+    //    {
+    //        Debug.Log("プレイヤーの被弾スクリプトが取得できてません！");
+    //    }
+    //    if(_scoreData == null)
+    //    {
+    //        Debug.Log("スコアデータを取得できてません！");
+    //    }
+    //}
 
     public void EnemyCount(int count,int difficulty, Wave.WaveEnemyType type)
     {
@@ -148,18 +170,15 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         {
             _initWaveTime += Time.fixedDeltaTime;
         }
-        Debug.Log("現在タイマー計測は" +_canCountTimer);
     }
 
     public void TimerStart()
     {
-        Debug.Log("時間計測再開");
         _canCountTimer = true;
     }
 
     public void TimerStop()
     {
-        Debug.Log("時間止めるよ");
         _canCountTimer = false;
     }
 

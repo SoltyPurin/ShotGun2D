@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 8105230410120482650}
   - component: {fileID: 4648398844901905776}
   - component: {fileID: 2945730754455849690}
-  - component: {fileID: 4929678778323893266}
   m_Layer: 0
   m_Name: WaveScorer
   m_TagString: WaveScore
@@ -46,9 +45,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f045deb2dead1724495bfe1f77334e39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _ui: {fileID: 4929678778323893266}
-  _scoreUIManager: {fileID: 4929678778323893266}
-  _waveManager: {fileID: 0}
   _sRankValue: 3
   _aRankValue: 2
 --- !u!114 &2945730754455849690
@@ -63,38 +59,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e67ee5c0482de48b398a5f36d2bc31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerDamage: {fileID: 0}
-  _comboCounter: {fileID: 0}
-  _realTimeCircle: {fileID: 0}
-  _expectedClearTime: 2
+  _expectedClearTime: 5
   _damageMultiplication: 0.3
-  _scoreData: {fileID: 4648398844901905776}
   _bossExpectedTime: 80
   _mediumBossExpectedTime: 60
-  _bossTimeSRankRatio: 0.3
-  _bossTimeARankRatio: 0.6
-  _timeSRankRatio: 0.8
-  _timeARankRatio: 1
+  _bossTimeSRankRatio: 0.8
+  _bossTimeARankRatio: 1
+  _timeSRankRatio: 0.3
+  _timeARankRatio: 0.6
   _oneDamageDecExTime: 1
---- !u!114 &4929678778323893266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7664692419977884460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cfb1fa8362d8db42a7d48ee3ef0f3e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _waveManager: {fileID: 0}
-  _totalScoreText: {fileID: 0}
-  _scorePrefab: {fileID: 0}
-  _itemText:
-  - {fileID: 0}
-  - {fileID: 0}
-  _scoreText:
-  - {fileID: 0}
-  - {fileID: 0}
-  _waveText: {fileID: 0}
