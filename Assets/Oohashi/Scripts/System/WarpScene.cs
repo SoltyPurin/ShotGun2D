@@ -13,7 +13,7 @@ public class WarpScene : MonoBehaviour
 
     private IEnumerator DestroyThisScene()
     {
-        yield return null;
+        yield return new WaitForSecondsRealtime(0.5f);
         SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
     }
 
