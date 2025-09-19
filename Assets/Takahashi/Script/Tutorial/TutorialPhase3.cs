@@ -16,6 +16,8 @@ class Phase3UIs
     [Header("UI")]
     [SerializeField, Tooltip("次へのボックス")]
     private GameObject _nextBox = default;
+    [SerializeField, Tooltip("条件によって出現するボックス")]
+    private GameObject _prevBox = default;
     [SerializeField, Tooltip("テキスト")]
     private GameObject _text = default;
     [SerializeField, Tooltip("次のテキスト")]
@@ -27,6 +29,7 @@ class Phase3UIs
     public GameObject Phase3Canvas => _phase3Canvas;
     public Animator CanvasAnimator => _canvasAnimator;
     public GameObject NextBox => _nextBox;
+    public GameObject PreviousBox => _prevBox;
     public GameObject Text => _text;
     public GameObject NextText => _nextText;
     #endregion
@@ -37,8 +40,10 @@ public class TutorialPhase3 : TutorialCountUpper
     private enum Phase3State
     {
         Wait,
+        WaitForSoulMax,
         First,
         Second,
+        Third,
         Active,
     }
     private Phase3State _state = Phase3State.Wait;
@@ -58,12 +63,15 @@ public class TutorialPhase3 : TutorialCountUpper
 
     //各種private変数
     private bool _isNext = false;
+    private bool _prevText = false;
     private bool _endTutorial = false;
     private float _timer = 0.0f;
     private int _counter = 0;
     private Gamepad _gamePad;
+    private PlayerStateManager _playerStateManager = default;
     private SoulKeep _soulKeep = default;
     private InputPause _inputPause = default;
+    private readonly string USE_ULTIMATE_BUTTON = "Ultimate";
     #endregion
 
     private void Start()
@@ -76,8 +84,11 @@ public class TutorialPhase3 : TutorialCountUpper
 
         _gamePad = Gamepad.current;
 
+        GameObject player = GameObject.FindWithTag("Player");
+
         //プレイヤーから各種スクリプトを取得
-        _soulKeep = GameObject.FindWithTag("Player").GetComponent<SoulKeep>();
+        _soulKeep = player.GetComponent<SoulKeep>();
+        _playerStateManager = player.GetComponent<PlayerStateManager>();
         _inputPause = GameObject.Find("PauseVision").GetComponent<InputPause>();
 
         //各種変数を初期化
@@ -101,6 +112,22 @@ public class TutorialPhase3 : TutorialCountUpper
 
         switch (_state)
         {
+            case Phase3State.WaitForSoulMax:
+
+                SoulKeeper();
+
+                if (_soulKeep.VStock >= 1 && _playerStateManager.PlayerState != PlayerState.Fall)
+                {
+                    _state = Phase3State.First;
+
+                    UIs.Phase3Canvas.SetActive(true);
+                    _inputPause.CanChangeTimeScale = false;
+
+                    Time.timeScale = 0;
+                }
+
+                break;
+
             case Phase3State.First:
 
                 //チュートリアル表示から次に移行可能までの時間待つ
@@ -108,13 +135,27 @@ public class TutorialPhase3 : TutorialCountUpper
 
                 //次に移行可能かつ、Ａボタンが押された時、次のチュートリアルに移行する。
                 if (_isNext 
-                        && Gamepad.current.aButton.wasPressedThisFrame
+                        && PushtoLorA()
                         && !_inputPause.IsPauseing)
                 {
-                    UIs.NextBox.SetActive(false);
-                    _isNext = false;
+                    if (!_prevText)
+                    {
+                        UIs.NextBox.SetActive(false);
+                    }
+                    else
+                    {
+                        UIs.PreviousBox.SetActive(false);
+                    }
+
                     UIs.Text.SetActive(false);
                     UIs.NextText.SetActive(true);
+
+                    _isNext = false;
+
+                    if (_playerStateManager.PlayerState != PlayerState.Ultimate)
+                    {
+                        _prevText = true;
+                    }
 
                     _state = Phase3State.Second;
                 }
@@ -128,24 +169,28 @@ public class TutorialPhase3 : TutorialCountUpper
 
                 //次に移行可能かつ、Ａボタンが押された時、タイムスケールを元に戻し移動可能にする。
                 if (_isNext 
-                        && Gamepad.current.aButton.wasPressedThisFrame
+                        && PushtoLorA()
                         && !_inputPause.IsPauseing)
                 {
                     UIs.Phase3Canvas.SetActive(false);
                     UIs.MainCanvas.SetActive(true);
+
                     Time.timeScale = 1;
                     _inputPause.CanChangeTimeScale = true;
+
                     _state = Phase3State.Active;
                 }
 
                 break;
 
+            //Lボタンを押していない者用
+            case Phase3State.Third:
+
+                break;
+
             case Phase3State.Active:
 
-                if(_soulKeep.VStock <= 0 && !_endTutorial)
-                {
-                    _soulKeep.AdditionCoin();
-                }
+                SoulKeeper();
 
                 break;
         }
@@ -158,10 +203,7 @@ public class TutorialPhase3 : TutorialCountUpper
     /// </summary>
     public void PhaseStart()
     {
-        _state = Phase3State.First;
-        UIs.Phase3Canvas.SetActive(true);
-        _inputPause.CanChangeTimeScale = false;
-        Time.timeScale = 0;
+        _state = Phase3State.WaitForSoulMax;
     }
 
     /// <summary>
@@ -173,13 +215,30 @@ public class TutorialPhase3 : TutorialCountUpper
         if (_timer >= _waitTime)
         {
             _isNext = true;
-            UIs.NextBox.SetActive(true);
+
+            if (!_prevText)
+            {
+                UIs.NextBox.SetActive(true);
+            }
+            else
+            {
+                UIs.PreviousBox.SetActive(true);
+            }
+
             _timer = 0;
             return;
         }
 
         //タイマーにタイムスケールの影響を受けないDeltaTimeを加算
         _timer += Time.unscaledDeltaTime;
+    }
+
+    private void SoulKeeper()
+    {
+        if (_soulKeep.VStock <= 1 && !_endTutorial)
+        {
+            _soulKeep.AdditionCoin();
+        }
     }
 
     /// <summary>
@@ -197,6 +256,20 @@ public class TutorialPhase3 : TutorialCountUpper
             _endTutorial = true;
             Destroy(_phase3Decoy);
         }
+    }
+
+    private bool PushtoLorA()
+    {
+        if(!_prevText && Gamepad.current.aButton.wasPressedThisFrame)
+        {
+            return true;
+        }
+        else if (_prevText && Input.GetButtonDown(USE_ULTIMATE_BUTTON))
+        {
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>

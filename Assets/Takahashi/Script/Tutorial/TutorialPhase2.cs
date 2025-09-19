@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -37,6 +38,7 @@ public class TutorialPhase2 : TutorialCountUpper
     private enum Phase3State
     {
         Wait,
+        WaitForPlayer,
         First,
         Second,
         Active,
@@ -66,8 +68,10 @@ public class TutorialPhase2 : TutorialCountUpper
     private float _timer = 0.0f;
     private int _counter = 0;
     private bool _canNext = false;
+    private bool _waitPlayer = false;
     private Gamepad _gamePad = default;
     private InputPause _inputPause = default;
+    private PlayerStateManager _playerStateManager = default;
     #endregion
 
     /// <summary>
@@ -89,6 +93,7 @@ public class TutorialPhase2 : TutorialCountUpper
 
         //ポーズ画面移行用スクリプト取得
         _inputPause = GameObject.Find("PauseVision").GetComponent<InputPause>();
+        _playerStateManager = GameObject.FindWithTag("Player").GetComponent<PlayerStateManager>();
     }
 
     /// <summary>
@@ -99,6 +104,27 @@ public class TutorialPhase2 : TutorialCountUpper
     {
         switch (_state)
         {
+            case Phase3State.WaitForPlayer:
+
+                if(_playerStateManager.PlayerState == PlayerState.Fall)
+                {
+                    Debug.Log("うおw");
+                    _waitPlayer = true;
+                    return;
+                }
+
+                //プレイヤーの状態がFall以外なら、壁を破壊し、矢印を表示、そしてチュートリアルを表示する。
+                if (_waitPlayer)
+                {
+                    StartCoroutine("WaitPlayer");
+                }
+                else if (!_waitPlayer)
+                {
+                    StartTutorialText();
+                }
+
+                break;
+
             case Phase3State.First:
 
                 //チュートリアル表示から次に移行可能までの時間待つ
@@ -159,23 +185,11 @@ public class TutorialPhase2 : TutorialCountUpper
         //カウンターの値をマイナスする。
         _counter--;
 
-        //もし敵が0以下になったら、壁を破壊し、矢印を表示、そしてチュートリアルを表示する。
+        //もし敵が0以下になったら以下を実行
         if(_counter <= 0)
         {
-            //各種UIと設置物の配置を変更
-            _wall.SetActive(false);
-            _phase2Arrow.SetActive(true);
-            _phase2UIs.Phase2Canvas.SetActive(false);
-            _phase2UIs.NoticeCanvas.SetActive(true);
-
             //チュートリアルのステートを変更
-            _state = Phase3State.First;
-
-            //チュートリアル中ポーズ画面を押しても時間が変化しないようにする。
-            _inputPause.CanChangeTimeScale = false;
-
-            //タイムスケールを0にする。
-            Time.timeScale = 0;
+            _state = Phase3State.WaitForPlayer;
         }
     }
 
@@ -203,6 +217,33 @@ public class TutorialPhase2 : TutorialCountUpper
     public void HideCanvas()
     {
         _phase2UIs.Phase2Canvas.SetActive(false);
+    }
+
+    /// <summary>
+    /// プレイヤーが落ちた後、暗転が解除されるのを待つ用コルーチン
+    /// </summary>
+    private IEnumerator WaitPlayer()
+    {
+        yield return new WaitForSeconds(1);
+
+        StartTutorialText();
+    }
+
+    private void StartTutorialText()
+    {
+        //各種UIと設置物の配置を変更
+        _wall.SetActive(false);
+        _phase2Arrow.SetActive(true);
+        _phase2UIs.Phase2Canvas.SetActive(false);
+        _phase2UIs.NoticeCanvas.SetActive(true);
+
+        //チュートリアル中ポーズ画面を押しても時間が変化しないようにする。
+        _inputPause.CanChangeTimeScale = false;
+
+        //タイムスケールを0にする。
+        Time.timeScale = 0;
+
+        _state = Phase3State.First;
     }
 
     /// <summary>
