@@ -18,6 +18,10 @@ public class SoulMeter : MonoBehaviour
     [SerializeField, Header("ソウル取得時のエフェクト")]
     private Animator _getSoulEffect = default;
 
+    [Header("ソウルMAX時のUIとエフェクト")]
+    [SerializeField] private GameObject _soulMaxUI = default;
+    [SerializeField] private GameObject _soulMaxEffect = default;
+
 
     private int _maxCeil = 0;
     private const int SOUL_MAX_VALUE = 9;
@@ -59,6 +63,7 @@ public class SoulMeter : MonoBehaviour
             _vstockFlash[i].SetActive(isActive);
         }
 
+        ShowSoulMax(vstock);
 
         _bottleMax.SetActive(vstock >= _vstockList.Count);
     }
@@ -95,6 +100,20 @@ public class SoulMeter : MonoBehaviour
         soulPos.y = _soulFirstPos;
         _soulRect.localPosition = soulPos;
         _maxCeil = _soulFirstPos;
+    }
+
+    private void ShowSoulMax(int vstock)
+    {
+        if (vstock > 0)
+        {
+            _soulMaxUI.SetActive(true);
+            _soulMaxEffect.SetActive(true);
+        }
+        else
+        {
+            _soulMaxUI.SetActive(false);
+            _soulMaxEffect.SetActive(false);
+        }
     }
 
 

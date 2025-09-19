@@ -24,6 +24,12 @@ public class TitleButtonManager : MonoBehaviour
     [SerializeField,Header("最初の画面で最初に選択されるボタン")]
     private GameObject _firstTitleSelectButton = default;
 
+    [SerializeField,Header("本当にゲームを終了するか選択するボタン")]
+    private GameObject _reallyExitButtons = default;
+
+    [SerializeField,Header("ゲーム終了をNoというボタン")]
+    private GameObject _noExitButton = default;
+
     [SerializeField, Header("スポットライトのアニメーター")]
     private Animator _spotLightAnim = default;
 
@@ -59,15 +65,23 @@ public class TitleButtonManager : MonoBehaviour
         _spotLightAnim.SetTrigger("Option");
     }
 
+    public void ReallyExitOpen()
+    {
+        _firstButtons.SetActive(false);
+        _reallyExitButtons.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(_noExitButton);
+    }
+
     public void FirstExitButton()
     {
         Application.Quit();
     }
 
-    public void OptionExitButton()
+    public void ReturnFirstMenu()
     {
         _firstButtons.SetActive(true);
         _optionButtons.SetActive(false);
+        _reallyExitButtons.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_firstTitleSelectButton);
         _spotLightAnim.SetTrigger("Main");
     }
