@@ -13,6 +13,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
 
     [SerializeField, Header("盾持ちに突撃されたときの吹き飛び")]
     private float _armorRushForce = 5;
+    [SerializeField, Header("盾持ちに突撃された時のヒットストップ")]
+    private float _armorHitStopTime = 0.2f;
 
     [SerializeField, Header("ボスのミラーバレットが当たったときの吹き飛び")]
     private float _bossMirrorBulletForce = 3;
@@ -158,10 +160,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
             {
                 //ぶつかってきた方向を代入
                 _contactNormal = collision.contacts[0].normal;
-                //吹き飛ぶ方向のメソッド呼び出し
-                SetDirection(_contactNormal, _armorRushForce, collision.gameObject);
-                //ダメージのレバブルを設定
-                _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+                StartCoroutine(HitStop(collision,_contactNormal));
             }
             else
             {
@@ -183,6 +182,17 @@ public class PlayerDamageKnockBack : MonoBehaviour
             //ダメージのレバブルを設定
             _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
         }
+    }
+
+    private IEnumerator HitStop(Collision2D collision,Vector3 direction)
+    {
+        _trenble.RushTrenble();
+        yield return new WaitForSecondsRealtime(_armorHitStopTime);
+        //吹き飛ぶ方向のメソッド呼び出し
+        SetDirection(direction, _armorRushForce, collision.gameObject);
+        //ダメージのレバブルを設定
+        _viblration.ViblartionSettingLeftAndRight((Vector2)collision.gameObject.transform.position);
+
     }
 
     /// <summary>

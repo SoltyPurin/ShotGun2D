@@ -18,6 +18,12 @@ public class PauseButton : MonoBehaviour
         _input.Resume();
     }
 
+    public void ReStart()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     public void ReturnTitle()
     {
         SceneManager.LoadScene("Title");
