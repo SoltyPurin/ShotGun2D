@@ -19,27 +19,31 @@ public class SEManager : MonoBehaviour
     private AudioClip _enemyDamageSE = default;//ダメージ音
     [SerializeField,Header("死亡音")]
     private AudioClip _enemyDeathSE = default;//死亡音
-    [SerializeField]
+    [SerializeField,Header("ボスが死ぬ音")]
     private AudioClip _bossDeathSE = default;//死亡音
-    [SerializeField]
+    [SerializeField,Header("ガード音")]
     private AudioClip _guardSE = default;//ガード音
-    [SerializeField]
+    [SerializeField,Header("爆発音")]
     private AudioClip _bombSE = default;//爆発音
     [SerializeField, Header("射撃音")]
     private AudioClip _enemyShotSE = default;//敵の射撃音
     [SerializeField, Header("その他")]
     private AudioClip _dropSE = default;//敵の落下音
-    [SerializeField]
+    [SerializeField,Header("アーマーの突進音")]
+    private AudioClip _armorRushSE = default;
+    [SerializeField, Header("アーマーの後退音")]
+    private AudioClip _armorBackSE = default;
+    [SerializeField,Header("轢殺音")]
     private AudioClip _roadkillSE = default; //岩に轢かれた音
-    [SerializeField]
+    [SerializeField,Header("コインが落ちる音")]
     private AudioClip _moneyDropSE = default;//コインが落ちる音
     [SerializeField, Header("ソウル床を踏んだ時の音")]
     private AudioClip _stepOnSoulFloor = default;
     [SerializeField, Header("システム音")]
     private AudioClip _enterSE = default;//クリック・決定音
-    [SerializeField]
+    [SerializeField,Header("カーソル移動の音")]
     private AudioClip _cursorMoveSE = default;//カーソル移動
-    [SerializeField]
+    [SerializeField,Header("キャンセルの音")]
     private AudioClip _cancelSE = default;//キャンセル
 
 
@@ -105,6 +109,16 @@ public class SEManager : MonoBehaviour
     public void PlayStepOnSoulFloor()
     {
         _audioSource.PlayOneShot(_stepOnSoulFloor);
+    }
+
+    public void ShieldBackSE()
+    {
+        if (!_canPlaySE)
+        {
+            return;
+        }
+        CallSECoolTime();
+        _audioSource.PlayOneShot(_armorBackSE);
     }
 
     //射撃音--------------------------------------------------------------------------------

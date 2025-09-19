@@ -67,6 +67,8 @@ public class ArmorMove : EnemyMove
     [SerializeField, Header("Œã‘ÞŒã‚Ì—­‚ß")]
     private float _reservoirTime = 0.5f;
 
+    private SEManager _seManager = default;
+
 
 
     //Œã‘ÞŠJŽn‚µ‚Ä‚Ç‚ê‚­‚ç‚¢Œo‰ß‚µ‚½‚©
@@ -75,6 +77,8 @@ public class ArmorMove : EnemyMove
     public override void Start()
     {
         base.Start();
+        GameObject seManagerObject = GameObject.FindWithTag("SEManager");
+        _seManager = seManagerObject.GetComponent<SEManager>();
         _originBackSpeed = _backSpeed;
     }
     private void FixedUpdate()
@@ -122,6 +126,7 @@ public class ArmorMove : EnemyMove
                     _initBackTime += Time.fixedDeltaTime;
                     _backSpeed -= _decSpeed;
                     _backSpeed = Mathf.Clamp(_backSpeed, 0, _originBackSpeed);
+                    _seManager.ShieldBackSE();
                 }
                 break;
 
