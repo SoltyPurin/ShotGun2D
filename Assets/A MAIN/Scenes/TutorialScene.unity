@@ -486,6 +486,11 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!82 &134680235 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 9040901478823789323, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
+  m_PrefabInstance: {fileID: 1826182051}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &154911326 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 898903595927095799, guid: 5455b6ac99efa224380592080afd58de, type: 3}
@@ -10065,6 +10070,10 @@ PlayableDirector:
     value: {fileID: 1786771643}
   - key: {fileID: 4830033864796736553, guid: dbf07e47a0afa9348811b1389af26be3, type: 2}
     value: {fileID: 1822585325}
+  - key: {fileID: 5624495434995143454, guid: dbf07e47a0afa9348811b1389af26be3, type: 2}
+    value: {fileID: 1826182052}
+  - key: {fileID: 8957015169777695728, guid: dbf07e47a0afa9348811b1389af26be3, type: 2}
+    value: {fileID: 1187793732}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &1187793730
@@ -10199,6 +10208,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e03ca29ac3284034b800dc885ff49198, type: 2}
     - {fileID: 11400000, guid: 8e86034205e65a741bf144e8db2c61b5, type: 2}
     - {fileID: 11400000, guid: 1103c67934a02fd40a929af736218719, type: 2}
+    - {fileID: 11400000, guid: 7b87bf2b3a3e7ec418386b0c075d4f9e, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -10268,6 +10278,20 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1187793733}
+          m_TargetAssemblyTypeName: TutorialEndingManager, Assembly-CSharp
+          m_MethodName: StopChargeAudio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &1187793733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10282,6 +10306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _audioSource: {fileID: 1752705133}
   _audioSourceAmbience: {fileID: 1908047981}
+  _chargeAudioSource: {fileID: 134680235}
   _audioClip: {fileID: 8300000, guid: 854f34b024e236849a52c186a9907212, type: 3}
   _landingAudio: {fileID: 8300000, guid: d44dfa4929a326d4384890ad65b34435, type: 3}
 --- !u!4 &1229792915 stripped
@@ -24883,6 +24908,8 @@ PlayableDirector:
     value: {fileID: 6245229358952129901}
   - key: {fileID: -4296029194935223220, guid: aa0ca13f031515746b298a13a5e0d1b1, type: 2}
     value: {fileID: 1878751333}
+  - key: {fileID: 7451695081934987903, guid: aa0ca13f031515746b298a13a5e0d1b1, type: 2}
+    value: {fileID: 1187793732}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &1011540413304650357 stripped

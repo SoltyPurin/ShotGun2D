@@ -13,6 +13,8 @@ public class TutorialEndingManager : MonoBehaviour
     private AudioSource _audioSource = default;
     [SerializeField, Tooltip("リバーブ&ディレイをかけたSource")]
     private AudioSource _audioSourceAmbience = default;
+    [SerializeField, Tooltip("チャージ音に使われるオーディオソース")]
+    private AudioSource _chargeAudioSource = default;
 
     [Header("オーディオクリップ")]
     [SerializeField, Tooltip("シーン遷移の音")]
@@ -52,5 +54,12 @@ public class TutorialEndingManager : MonoBehaviour
     public void ChangeScene()
     {
         SceneManager.LoadScene("Honpen");
+    }
+
+    public void StopChargeAudio()
+    {
+        Debug.Log("うんちんちん");
+        _chargeAudioSource.loop = false;
+        _chargeAudioSource.Stop();
     }
 }
