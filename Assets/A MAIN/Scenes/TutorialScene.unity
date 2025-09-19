@@ -8854,17 +8854,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
---- !u!114 &857753403 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-  m_PrefabInstance: {fileID: 857753402}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cfb1fa8362d8db42a7d48ee3ef0f3e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &867546776
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21266,6 +21255,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+--- !u!95 &1717640265 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6678030203970344922, guid: eb697a877257c5c468e362d6fa3d84c2, type: 3}
+  m_PrefabInstance: {fileID: 1717640264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1746055148
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25010,12 +25004,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _waveUIManager: {fileID: 1258617959}
-  _scoreUIManager: {fileID: 857753403}
   _bgmControll: {fileID: 225954066}
   _scoreManager: {fileID: 1014978908}
   _respawn: {fileID: 1597484487}
   _playerMove: {fileID: 1826182056}
-  _fadeAnimator: {fileID: 0}
+  _fadeAnimator: {fileID: 1717640265}
   _transitionInterval: 5
   _bossTransitionInterval: 5
   _tutorialTransitionInterval: 0.1

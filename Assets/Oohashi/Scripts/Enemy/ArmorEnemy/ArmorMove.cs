@@ -67,6 +67,8 @@ public class ArmorMove : EnemyMove
     [SerializeField, Header("後退後の溜め")]
     private float _reservoirTime = 0.5f;
 
+    private SEManager _seManager = default;
+
 
 
     //後退開始してどれくらい経過したか
@@ -75,6 +77,8 @@ public class ArmorMove : EnemyMove
     public override void Start()
     {
         base.Start();
+        GameObject seManagerObject = GameObject.FindWithTag("SEManager");
+        _seManager = seManagerObject.GetComponent<SEManager>();
         _originBackSpeed = _backSpeed;
     }
     private void FixedUpdate()
@@ -102,6 +106,7 @@ public class ArmorMove : EnemyMove
                 if(_initWaitTime>= _waitLimitTime)
                 {
                     _initState = ArmorState.Back;
+                    _seManager.ShieldBackSE();
                     _initWaitTime = 0;
                 }
                 break;
@@ -168,6 +173,8 @@ public class ArmorMove : EnemyMove
         transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
         //突撃時間計測
         _initRushTime += Time.fixedDeltaTime;
+        //効果音再生
+        _seManager.ShieldRushSE();
         //指定時間分突撃したら停止
         if(_initRushTime>= _rushTime)
         {

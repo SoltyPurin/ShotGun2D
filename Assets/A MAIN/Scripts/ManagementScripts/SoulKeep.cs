@@ -112,7 +112,6 @@ public class SoulKeep : MonoBehaviour
             _soulMeter.ResetMeter();                                                                                                                                                                                                    
         }
         _vStock--;
-        _useFullSoul = Mathf.Max(0, _useFullSoul - 5);
         _soulMeter.SetCount(_useFullSoul);
         UpdateVStockUI();
     }

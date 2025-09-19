@@ -1,3 +1,4 @@
+using DG.Tweening.Core.Easing;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +8,9 @@ public class PauseButton : MonoBehaviour
 {
     private InputPause _input = default;
 
-    private readonly string PLAYER_TAG = "Player";
+    public static string SceneName = "Title";
+
+    private readonly string CUSHION_SCENE = "Cushion";
 
     private void Start()
     {
@@ -16,6 +19,13 @@ public class PauseButton : MonoBehaviour
     public void Resume()
     {
         _input.Resume();
+    }
+
+    public void ReStart()
+    {
+        Time.timeScale = 1.0f;
+        SceneName = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene(CUSHION_SCENE);
     }
 
     public void ReturnTitle()

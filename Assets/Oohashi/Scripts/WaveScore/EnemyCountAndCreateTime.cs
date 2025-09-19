@@ -5,23 +5,13 @@ using UnityEngine;
 
 public class EnemyCountAndCreateTime : MonoBehaviour
 {
-    [SerializeField, Header("プレイヤーの被弾スクリプト")]
-    private PlayerDamageKnockBack _playerDamage = default;
-
-    [SerializeField, Header("コンボカウンター")]
-    private ComboCounter _comboCounter = default;
-
-    [SerializeField, Header("リアルタイムでスコアを表示するスクリプト")]
-    private RealTimeScoreCircle _realTimeCircle = default;
+    #region Serialize変数群
 
     [SerializeField, Header("敵一体倒すのに想定される最大時間")]
     private float _expectedClearTime = 10;
 
     [SerializeField, Header("被弾スコアを出す際に敵の数に掛ける数字")]
     private float _damageMultiplication = 0.3f;
-
-    [SerializeField, Header("スコアデータ")]
-    private ScoreData _scoreData = default;
 
     [SerializeField, Header("ボスを倒すのに想定される時間")]
     private float _bossExpectedTime = 50;
@@ -43,6 +33,15 @@ public class EnemyCountAndCreateTime : MonoBehaviour
 
     [SerializeField, Header("一回の被弾で減らす最低値")]
     private float _oneDamageDecExTime = 3;
+    #endregion
+
+    #region 変数
+
+    private ScoreData _scoreData = default;
+
+    private PlayerDamageKnockBack _playerDamage = default;
+
+    private RealTimeScoreCircle _realTimeCircle = default;
 
     //一回の被弾でタイムから減らす値
     private float _damageDecValue = 0;
@@ -56,13 +55,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //今回のウェーブのAランク時間を代入
     private float _aRankTime = 0;
 
-    //そのウェーブの現在の経過時間
-    private float _initWaveTime = 0;
-    public float InitWaveTime
-    {
-        get { return _initWaveTime; }
-    }
-
     private bool _canCountTimer = false;
 
     private const int SRANK = 3;
@@ -74,9 +66,29 @@ public class EnemyCountAndCreateTime : MonoBehaviour
     //時間のランクを入れる
     private int _timeRank = 0;
 
-    //被弾のランクを入れる
-    private int _damageRank = 0;
+    #endregion
 
+    #region ゲッター変数
+    //そのウェーブの現在の経過時間
+    private float _initWaveTime = 0;
+    public float InitWaveTime
+    {
+        get { return _initWaveTime; }
+    }
+
+    #endregion
+
+    #region 定数
+    private readonly string PLAYER_TAG = "Player";
+    private readonly string RANK_GAGE = "RankGage";
+    #endregion
+
+    private void Start()
+    {
+        _realTimeCircle = GameObject.Find(RANK_GAGE).GetComponent<RealTimeScoreCircle>();
+        _playerDamage = GameObject.FindWithTag(PLAYER_TAG).GetComponent<PlayerDamageKnockBack>();
+        _scoreData = GetComponent<ScoreData>(); 
+    }
 
     public void EnemyCount(int count,int difficulty, Wave.WaveEnemyType type)
     {
