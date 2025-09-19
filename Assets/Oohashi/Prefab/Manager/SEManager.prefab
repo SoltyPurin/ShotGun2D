@@ -48,7 +48,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2070275301819873927, guid: ec828f60d44aba348964cd42b8408008, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.3
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -155,10 +155,12 @@ MonoBehaviour:
   _guardSE: {fileID: 8300000, guid: 8d8a6da0e079d7d40918c3056bede065, type: 3}
   _bombSE: {fileID: 8300000, guid: 9c2b975c6769db349b3080e75de73fd1, type: 3}
   _enemyShotSE: {fileID: 8300000, guid: d57ef425776be58408580fd0a61233ab, type: 3}
-  _dropSE: {fileID: 8300000, guid: 84bd77e6eb756414b97be18b09d7ba79, type: 3}
+  _dropSE: {fileID: 8300000, guid: 89bd77074a5579648b35468379bf11ac, type: 3}
+  _armorRushSE: {fileID: 8300000, guid: 64600a3ac1c256349abdc1d1b37ce485, type: 3}
+  _armorBackSE: {fileID: 8300000, guid: 1089d2dfaa94e394e85e93ba613c9d85, type: 3}
   _roadkillSE: {fileID: 8300000, guid: ae446816df80802408f8a522833517d0, type: 3}
   _moneyDropSE: {fileID: 8300000, guid: a44a8f93ded28614db45e7c7eefa6c6f, type: 3}
-  _stepOnSoulFloor: {fileID: 0}
+  _stepOnSoulFloor: {fileID: 8300000, guid: a44a8f93ded28614db45e7c7eefa6c6f, type: 3}
   _enterSE: {fileID: 8300000, guid: 0be336e65e5b45940a3c9eafbcdce1fc, type: 3}
   _cursorMoveSE: {fileID: 8300000, guid: aff320048143b3d43bd464c048a92b83, type: 3}
   _cancelSE: {fileID: 8300000, guid: 9df1abde3be44474da937932f97c08b9, type: 3}
@@ -270,7 +272,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2070275301819873927, guid: ec828f60d44aba348964cd42b8408008, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 0.8
   Loop: 0
   Mute: 0

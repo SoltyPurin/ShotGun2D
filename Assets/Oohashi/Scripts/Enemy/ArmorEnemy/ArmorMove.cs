@@ -106,6 +106,7 @@ public class ArmorMove : EnemyMove
                 if(_initWaitTime>= _waitLimitTime)
                 {
                     _initState = ArmorState.Back;
+                    _seManager.ShieldBackSE();
                     _initWaitTime = 0;
                 }
                 break;
@@ -126,7 +127,6 @@ public class ArmorMove : EnemyMove
                     _initBackTime += Time.fixedDeltaTime;
                     _backSpeed -= _decSpeed;
                     _backSpeed = Mathf.Clamp(_backSpeed, 0, _originBackSpeed);
-                    _seManager.ShieldBackSE();
                 }
                 break;
 
@@ -173,6 +173,8 @@ public class ArmorMove : EnemyMove
         transform.position += (Vector3)_direction * _moveSpeed * Time.fixedDeltaTime;
         //“ËŒ‚ŽžŠÔŒv‘ª
         _initRushTime += Time.fixedDeltaTime;
+        //Œø‰Ê‰¹Ä¶
+        _seManager.ShieldRushSE();
         //Žw’èŽžŠÔ•ª“ËŒ‚‚µ‚½‚ç’âŽ~
         if(_initRushTime>= _rushTime)
         {

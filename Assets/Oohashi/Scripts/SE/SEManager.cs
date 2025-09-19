@@ -113,14 +113,18 @@ public class SEManager : MonoBehaviour
 
     public void ShieldBackSE()
     {
+        _audioSource.PlayOneShot(_armorBackSE);
+    }
+
+    public void ShieldRushSE()
+    {
         if (!_canPlaySE)
         {
             return;
         }
         CallSECoolTime();
-        _audioSource.PlayOneShot(_armorBackSE);
+        _audioSource.PlayOneShot(_armorRushSE);
     }
-
     //射撃音--------------------------------------------------------------------------------
     public void PlayEnemyShotSound()
     {
