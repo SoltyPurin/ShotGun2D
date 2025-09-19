@@ -29,6 +29,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
     private SoulKeep _soulKeep = default;
     [SerializeField,Header("メーターのスクリプト")]
     private SoulMeter _soulMeter = default;
+    [SerializeField, Header("ステートチェンジのスクリプト")]
+    private InputChangeState _inputChangeState = default;
 
     [SerializeField, Header("コライダー登録")]
     private CircleCollider2D _collider = default;
@@ -372,6 +374,8 @@ public class PlayerDamageKnockBack : MonoBehaviour
             //吹き飛びが0以下になったら実行
             if (_force <= 0)
             {
+                Debug.Log(_oldState);
+
                 _playerAnim.Wait();
                 //力を最初のやつにリセット
                 _force = _originForce;
@@ -381,10 +385,11 @@ public class PlayerDamageKnockBack : MonoBehaviour
                 if (_oldState == PlayerState.Ultimate)
                 {
                     //所有してるコインがウルトの必要枚数を下回ってるかどうか確認
-                    if (_soulKeep.UseFullSoul < _soulKeep.NeedUseUltimateCoin)
+                    if (_soulKeep.VStock <= 0)
                     {
                         //ステートをノーマルに変更
                         _playerState.NormalState();
+                        _inputChangeState.ToNormalAnimation();
                     }
                     else
                     {
@@ -396,6 +401,7 @@ public class PlayerDamageKnockBack : MonoBehaviour
                 {
                     //前のステートがウルト以外だったらステートをノーマル継続
                     _playerState.NormalState();
+                    _inputChangeState.ToNormalAnimation();
                 }
             }
         }

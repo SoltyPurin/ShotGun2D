@@ -148,7 +148,6 @@ public class EnemyCountAndCreateTime : MonoBehaviour
         {
             _initWaveTime += Time.fixedDeltaTime;
         }
-        Debug.Log("現在タイマー計測は" +_canCountTimer);
     }
 
     public void TimerStart()

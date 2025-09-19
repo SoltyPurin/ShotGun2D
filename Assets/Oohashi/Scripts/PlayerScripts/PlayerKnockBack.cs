@@ -28,6 +28,9 @@ public class PlayerKnockBack : MonoBehaviour
 
     private bool _isInputLeftStick = false; //左スティックを入力してるかどうか
 
+    //定数
+    private readonly float KNOCKBACK_FORCE = 7.0f;
+
 
     public bool IsInputLeftStick
     {
@@ -83,13 +86,18 @@ public class PlayerKnockBack : MonoBehaviour
         //見てる方向と反対方向に力を加える
         transform.position += _minusDiretion * _force * Time.fixedDeltaTime;
         _playerMove.SaveDirection = _minusDiretion * _force;
+
+        if(_force >= KNOCKBACK_FORCE)
+        {
+            _animation.KnockBack();
+        }
+
         switch (_isInputLeftStick)
         {
             case true:
                 if (_force >= 0)
                 {
                     _force -= 0.5f;
-                    _animation.KnockBack();
                 }
                 else
                 {
@@ -103,7 +111,6 @@ public class PlayerKnockBack : MonoBehaviour
                 if (_force >= 0)
                 {
                     _force -= 0.2f;
-                    _animation.KnockBack();
                 }
                 else
                 {

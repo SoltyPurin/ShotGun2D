@@ -21,6 +21,8 @@ public class PlayerHoleFall : EntityFall
     private SEManager _seManager = default;
     [SerializeField, Header("リスポーンのスクリプト")]
     private PlayerRespawn _respawn = default;
+    [SerializeField, Header("ステートチェンジ用スクリプト")]
+    private InputChangeState _inputChangeState = default;
 
     [Header("アニメーター")]
     [SerializeField, Tooltip("フェードのアニメーター（PlayerUI内にある）")]
@@ -52,6 +54,7 @@ public class PlayerHoleFall : EntityFall
         _damageKnockBack.ResetForce();
         _respawn.Respawn();
         _playerStateManager.NormalState();
+        _inputChangeState.ToNormalAnimation();
     }
 
     /// <summary>

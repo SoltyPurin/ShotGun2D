@@ -69,6 +69,7 @@ public class TutorialPhase2 : TutorialCountUpper
     private int _counter = 0;
     private bool _canNext = false;
     private bool _waitPlayer = false;
+    private bool _waitCoroutine = false;
     private Gamepad _gamePad = default;
     private InputPause _inputPause = default;
     private PlayerStateManager _playerStateManager = default;
@@ -108,13 +109,12 @@ public class TutorialPhase2 : TutorialCountUpper
 
                 if(_playerStateManager.PlayerState == PlayerState.Fall)
                 {
-                    Debug.Log("うおw");
                     _waitPlayer = true;
                     return;
                 }
 
                 //プレイヤーの状態がFall以外なら、壁を破壊し、矢印を表示、そしてチュートリアルを表示する。
-                if (_waitPlayer)
+                if (_waitPlayer && !_waitCoroutine)
                 {
                     StartCoroutine("WaitPlayer");
                 }
@@ -224,6 +224,8 @@ public class TutorialPhase2 : TutorialCountUpper
     /// </summary>
     private IEnumerator WaitPlayer()
     {
+        _waitCoroutine = true;
+
         yield return new WaitForSeconds(1);
 
         StartTutorialText();
