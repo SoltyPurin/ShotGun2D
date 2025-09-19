@@ -1850,17 +1850,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f045deb2dead1724495bfe1f77334e39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &846886156 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-  m_PrefabInstance: {fileID: 8593243852339664807}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cfb1fa8362d8db42a7d48ee3ef0f3e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &856460218
 GameObject:
   m_ObjectHideFlags: 0
@@ -5184,6 +5173,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4594957696161856865}
+    - targetCorrespondingSourceObject: {fileID: 8955623146422157152, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4594957696161856866}
   m_SourcePrefab: {fileID: 100100000, guid: f6cc869eb23d4ca4aa507de903e09185, type: 3}
 --- !u!95 &2854139368256601659
 Animator:
@@ -5512,7 +5504,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _waveUIManager: {fileID: 1175026819}
-  _scoreUIManager: {fileID: 846886156}
   _bgmControll: {fileID: 1449552547}
   _scoreManager: {fileID: 1592384699}
   _respawn: {fileID: 1125572587}
@@ -5522,6 +5513,27 @@ MonoBehaviour:
   _bossTransitionInterval: 4
   _tutorialTransitionInterval: 2
   _fadeOutInterval: 3
+--- !u!114 &4594957696161856866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1175026818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cfb1fa8362d8db42a7d48ee3ef0f3e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _totalScoreText: {fileID: 200886556}
+  _scorePrefab: {fileID: 1560828030}
+  _itemText:
+  - {fileID: 664031746}
+  - {fileID: 1366293564}
+  _scoreText:
+  - {fileID: 1409814927}
+  - {fileID: 1636970278}
+  _waveText: {fileID: 1112404807}
 --- !u!4 &4612131248773404343
 Transform:
   m_ObjectHideFlags: 0
@@ -5826,10 +5838,6 @@ PrefabInstance:
       propertyPath: _damageVignette
       value: 
       objectReference: {fileID: 1933737706}
-    - target: {fileID: 3434075954694551364, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
-      propertyPath: _armorHitStopTime
-      value: 0.3
-      objectReference: {fileID: 0}
     - target: {fileID: 5148643399998201332, guid: 9ea8b252ebf2bee4c9ead9d0ddb0f5df, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.7
@@ -6253,7 +6261,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

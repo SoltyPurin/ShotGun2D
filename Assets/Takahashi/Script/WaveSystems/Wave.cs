@@ -148,7 +148,7 @@ public class Wave : MonoBehaviour
             _nowState = Transition.Gimmick;
         }
 
-        _waveManager = GameObject.FindWithTag(WAVE_MANAGER).GetComponent<WaveManager>();
+        _waveManager = FindFirstObjectByType<WaveManager>();
         _prevEnemyCount = EnemyCount();
         _initEnemyCount = EnemyCount();
     }

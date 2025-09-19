@@ -8,7 +8,6 @@ using UnityEngine.UI;
 
 public class ScoreUIManager : MonoBehaviour
 {
-    [SerializeField, Header("ウェーブマネージャー")]
     private WaveManager _waveManager = default;
 
     [SerializeField,Header("合計スコア表示テキスト")]
@@ -29,12 +28,17 @@ public class ScoreUIManager : MonoBehaviour
     //タイムライン
     private PlayableDirector _scoreTimeLine = default;
 
+    private readonly string WAVEMANAGER = "WaveManager";
+
 
     private void Start()
     {
         _scoreTimeLine = _scorePrefab.GetComponent<PlayableDirector>();
 
         _scorePrefab.SetActive(false);
+
+        GameObject waveObj = GameObject.FindWithTag(WAVEMANAGER);
+        _waveManager = waveObj.GetComponent<WaveManager>();
     }
 
     /// <summary>
