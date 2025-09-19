@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 /// <summary>
 /// ボスの行動管理用のスクリプト
@@ -19,7 +20,9 @@ public class BossStateManagement : EnemyMove
 
     /*その他の参照*/
     [SerializeField, Header("ボスの攻撃用アニメーション")]
-    private Animator _bossAnimator;
+    private Animator _bossAnimator = default;
+    private AnimatorStateInfo _stateInfo = default;
+
     public GameObject Player
     {
         get { return _playerObject; }
@@ -119,6 +122,13 @@ public class BossStateManagement : EnemyMove
         {
             _changed = true;
             _changeSecondForm.ToBESecondForm();
+            _currentState = BossState.Stop;
+            _hasDecidedNextAction = false;
+        }
+
+        if (_playerObject == null)
+        {
+            _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         }
     }
 
@@ -168,7 +178,6 @@ public class BossStateManagement : EnemyMove
             //接近
             case BossState.Approach:
                 Moving();
-
                 if (_enemyToPlayerDistance <= _jumpAtackDistance)
                 {
 
@@ -260,4 +269,17 @@ public class BossStateManagement : EnemyMove
             _randamRange = Random.Range(0, total);
         }
     }
+
+    private void CheckBug(string anime)
+    {
+        // 0 は Base Layer（レイヤー番号）
+        _stateInfo = _bossAnimator.GetCurrentAnimatorStateInfo(0);
+        if (!_stateInfo.IsName(anime))
+        {
+            // StateはJumpAttackなのに、Animatorが違うアニメを流してる
+            //_currentState = BossState.Stop; // 初期化
+            Debug.LogError("Ok");
+        }
+    }
+
 }
