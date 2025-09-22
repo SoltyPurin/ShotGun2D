@@ -28,6 +28,8 @@ public class WaveTransitionAnim : MonoBehaviour
 
     [SerializeField,Header("プレイヤーのステート管理")]
     private PlayerStateManager _stateManager = default;
+    [SerializeField]
+    private InputChangeState _inputChangeState = default;
 
     //一回のウェーブ遷移で一回だけコルーチンを走らせる
     private bool _isTransitionRunning = false;
@@ -152,5 +154,6 @@ public class WaveTransitionAnim : MonoBehaviour
     {
         yield return new WaitForSeconds(2.5f);
         _stateManager.NormalState();
+        _inputChangeState.ToNormalAnimation();
     }
 }
