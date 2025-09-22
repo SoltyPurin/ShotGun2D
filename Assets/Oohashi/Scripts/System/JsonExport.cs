@@ -1,12 +1,13 @@
 using System.IO;
 using UnityEngine;
 
+
 public class JsonExport : MonoBehaviour
 {
-    private bool _canWrite = true;
+    public static bool CanWrite = true;
     void Awake()
     {
-        if (_canWrite)
+        if ((CanWrite))
         {
             WriteProtocol();
         }
@@ -14,20 +15,18 @@ public class JsonExport : MonoBehaviour
 
     private void WriteProtocol()
     {
-        string folderPath = Path.Combine(Application.streamingAssetsPath, "EnemyConfigs");
+        string folderPath = Path.Combine(Application.persistentDataPath, "EnemyConfigs");
 
-        // フォルダがなければ作成
         if (!Directory.Exists(folderPath))
         {
             Directory.CreateDirectory(folderPath);
         }
 
         ALLEnemyJson allJson = new ALLEnemyJson();
+        string jsonPath = Path.Combine(folderPath, "ALLEnemy.json");
 
-        // JSON書き出し
-        File.WriteAllText(Path.Combine(folderPath, "ALLEnemy.json"), JsonUtility.ToJson(allJson, true));
-
-        _canWrite = false;
-        Debug.Log("すべてのJSONを書き出したよ！");
+        File.WriteAllText(jsonPath, JsonUtility.ToJson(allJson, true));
+        Debug.Log($"すべてのJSONを書き出したよ！ path: {jsonPath}");
+        CanWrite = false;
     }
 }
