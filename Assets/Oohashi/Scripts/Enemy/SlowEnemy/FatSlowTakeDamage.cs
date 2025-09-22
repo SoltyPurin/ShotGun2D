@@ -4,4 +4,15 @@ using UnityEngine;
 
 public class FatSlowTakeDamage : EnemyTakeDamage
 {
+    public override void Start()
+    {
+        base.Start();
+        _enemyHP = JsonSaver.Instance.EnemyJson.FatHP;
+        if (_hpUI != null)
+        {
+            //Å‰‚ÉHP•\¦‚Ìƒo[‚ÉÅ‘åhp‚ğİ’è
+            _hpUI.Initialize(_enemyHP);
+        }
+
+    }
 }

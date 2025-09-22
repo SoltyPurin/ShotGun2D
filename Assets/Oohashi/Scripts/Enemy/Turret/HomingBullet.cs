@@ -10,8 +10,6 @@ public class HomingBullet : EnemyShotBullet
     private float _waitTime = 2f;
     [SerializeField,Header("銃弾のスプライト")]
     private GameObject _bulletSprite = default;
-    [SerializeField, Header("どれだけ鈍く動かすか")]
-    private float _smooth = 0.4f;
     [SerializeField, Header("何秒経過したら消えるか")]
     private float _destroyTime = 5;
     #endregion
@@ -19,9 +17,14 @@ public class HomingBullet : EnemyShotBullet
     private GameObject _playerObject = default;
     private Vector2 _firstDirection = default;
     private float _initAliveTime = 0;
-    private bool _canMoveToPlayer = false; 
+    private bool _canMoveToPlayer = false;
+    private float _smooth = 0.4f;
     #endregion
 
+    private void Start()
+    {
+        _smooth = JsonSaver.Instance.EnemyJson.BurretSmooth;
+    }
     /// <summary>
     /// プレイヤーのオブジェクトと方向を設定する
     /// </summary>

@@ -28,8 +28,8 @@ public class KeepDistanceMove : EnemyMove
 
 
     private float _stoppingTime = 0.0f; //停止してる時間
-    [Header("次に撃つまでの時間")]
-    [SerializeField] private float _timeUntilNextShot = 2.0f;
+    //次に撃つまでの時間
+    private float _timeUntilNextShot = 2.0f;
 
     [Header("銃弾のオブジェクト")]
     [SerializeField] private GameObject _bulletObject = default;
@@ -43,6 +43,7 @@ public class KeepDistanceMove : EnemyMove
 
         GameObject seManagerObject = GameObject.FindWithTag("SEManager");
         _seManager = seManagerObject.GetComponent<SEManager>();
+        _timeUntilNextShot = JsonSaver.Instance.EnemyJson.TimeUntilNextShot;
     } 
     public override void Moving()
     {

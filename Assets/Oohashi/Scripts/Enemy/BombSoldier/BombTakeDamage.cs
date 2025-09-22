@@ -9,6 +9,19 @@ public class BombTakeDamage : EnemyTakeDamage
     //爆発したかどうかのフラグ
     private bool _hasExploted = false;
 
+    public override void Start()
+    {
+        base.Start();
+        _enemyHP = JsonSaver.Instance.EnemyJson.BombHP;
+        if (_hpUI != null)
+        {
+            //最初にHP表示のバーに最大hpを設定
+            _hpUI.Initialize(_enemyHP);
+        }
+        Debug.Log(this.gameObject.tag + "のHPは" + _enemyHP);
+
+    }
+
     /// <summary>
     /// 爆発のダメージを設定
     /// </summary>
