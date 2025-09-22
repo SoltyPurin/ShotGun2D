@@ -72,6 +72,7 @@ public class TutorialPhase3 : TutorialCountUpper
     private SoulKeep _soulKeep = default;
     private InputPause _inputPause = default;
     private readonly string USE_ULTIMATE_BUTTON = "Ultimate";
+    private readonly float LEFT_TRIGGER_INPUT_VALUE = 0.9f;
     #endregion
 
     private void Start()
@@ -260,11 +261,14 @@ public class TutorialPhase3 : TutorialCountUpper
 
     private bool PushtoLorA()
     {
-        if(!_prevText && Gamepad.current.aButton.wasPressedThisFrame)
+        float leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
+        bool isLeftTriggerInput = leftTriggerValue >= LEFT_TRIGGER_INPUT_VALUE;
+
+        if (!_prevText && Gamepad.current.aButton.wasPressedThisFrame)
         {
             return true;
         }
-        else if (_prevText && Input.GetButtonDown(USE_ULTIMATE_BUTTON))
+        else if (_prevText && Input.GetButtonDown(USE_ULTIMATE_BUTTON) || isLeftTriggerInput)
         {
             return true;
         }

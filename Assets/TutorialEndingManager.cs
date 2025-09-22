@@ -58,7 +58,6 @@ public class TutorialEndingManager : MonoBehaviour
 
     public void StopChargeAudio()
     {
-        Debug.Log("‚¤‚ñ‚¿‚ñ‚¿‚ñ");
         _chargeAudioSource.loop = false;
         _chargeAudioSource.Stop();
     }

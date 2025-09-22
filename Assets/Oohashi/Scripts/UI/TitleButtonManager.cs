@@ -30,6 +30,12 @@ public class TitleButtonManager : MonoBehaviour
     [SerializeField,Header("ゲーム終了をNoというボタン")]
     private GameObject _noExitButton = default;
 
+    [SerializeField,Header("ハードモードのオプションボタン群")]
+    private GameObject _hardOptions = default;
+
+    [SerializeField,Header("ハードオプションで最初に選択されるボタン")]
+    private GameObject _hardFirstSelectButton =default;
+
     [SerializeField, Header("スポットライトのアニメーター")]
     private Animator _spotLightAnim = default;
 
@@ -65,6 +71,13 @@ public class TitleButtonManager : MonoBehaviour
         _spotLightAnim.SetTrigger("Option");
     }
 
+    public void OpenHardOption()
+    {
+        _firstButtons.SetActive(false);
+        _hardOptions.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(_hardFirstSelectButton);
+    }
+
     public void ReallyExitOpen()
     {
         _firstButtons.SetActive(false);
@@ -82,6 +95,7 @@ public class TitleButtonManager : MonoBehaviour
         _firstButtons.SetActive(true);
         _optionButtons.SetActive(false);
         _reallyExitButtons.SetActive(false);
+        _hardOptions.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_firstTitleSelectButton);
         _spotLightAnim.SetTrigger("Main");
     }

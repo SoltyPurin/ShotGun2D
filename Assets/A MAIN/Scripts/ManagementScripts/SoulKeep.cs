@@ -29,13 +29,13 @@ public class SoulKeep : MonoBehaviour
 
     private bool _isVstockMax = false;
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            AdditionCoin();
-        }
-    }
+    //private void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.R))
+    //    {
+    //        AdditionCoin();
+    //    }
+    //}
 
 
 
