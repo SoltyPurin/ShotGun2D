@@ -30,6 +30,8 @@ public class PauseButton : MonoBehaviour
 
     public void ReturnTitle()
     {
-        SceneManager.LoadScene("Title");
+        SceneName = "Title";
+        SceneManager.LoadScene(CUSHION_SCENE);
+
     }
 }

@@ -38,6 +38,8 @@ public class KonamiKommando : MonoBehaviour
     [SerializeField,Header("�ʏ펞�ɖ߂鉹")]
     private AudioClip _returnNormalSE =default;
 
+    private EXOptionViewer _exOptionObj = default;
+
     private AudioSource _audio = default;
 
     private Animator _animator = default;
@@ -50,6 +52,7 @@ public class KonamiKommando : MonoBehaviour
         _axisDown = GetComponent<GetAxisDown>();
         _audio = GetComponent<AudioSource>();
         _animator = GetComponent<Animator>();
+        _exOptionObj = GetComponent<EXOptionViewer>();
         _hardObjcet.SetActive(false);
         pass = "UUDDLRLRXY";
     }
@@ -108,6 +111,7 @@ public class KonamiKommando : MonoBehaviour
             _canunlockHard = false;
             _animator.SetTrigger("Flash");
             _audio.PlayOneShot(_hardStageSE);
+            _exOptionObj.OnlineEXOption();
             _moveScene.KonamiCommand();
             command = "";
         }
@@ -116,6 +120,7 @@ public class KonamiKommando : MonoBehaviour
             _canunlockHard = true;
             _animator.SetTrigger("Flash");
             _audio.PlayOneShot(_returnNormalSE);
+            _exOptionObj.OFFLineEXOption();
             _moveScene.ReturnKonami();
             command = "";
         }
