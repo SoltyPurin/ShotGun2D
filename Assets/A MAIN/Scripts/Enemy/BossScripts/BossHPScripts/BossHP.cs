@@ -79,13 +79,6 @@ public class BossHP : EnemyTakeDamage
 
         Scene currentScene = SceneManager.GetActiveScene();
 
-        _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
-
-        _coinKeep = _playerObject.GetComponent<SoulKeep>();
-
-        GameObject seManager = GameObject.FindWithTag("SEManager");
-        _playTheSEManager = seManager.GetComponent<SEManager>();
-
         _enemyHP = JsonSaver.Instance.EnemyJson.BossHP;
         _firstHP = _enemyHP;
         _halfFirstHP = _firstHP / 2;
