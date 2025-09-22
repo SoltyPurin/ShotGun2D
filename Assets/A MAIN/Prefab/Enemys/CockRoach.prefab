@@ -271,7 +271,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1492867991441486744}
   - component: {fileID: 6609869331133131880}
-  - component: {fileID: 2040394349023934675}
+  - component: {fileID: 5037754486355706168}
   - component: {fileID: 8985418835486967215}
   - component: {fileID: 4996883208768088244}
   - component: {fileID: 3888335493632561743}
@@ -327,7 +327,7 @@ MonoBehaviour:
   _moveSpeed: 5
   _keepDistance: 0
   _inertiaStrangth: 4
---- !u!114 &2040394349023934675
+--- !u!114 &5037754486355706168
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -336,7 +336,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6051647038802059879}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aded7758251f6ff4ab6ac2b4e07538c7, type: 3}
+  m_Script: {fileID: 11500000, guid: afcfab83acd035c4e92043ca6176abb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyHP: 200
@@ -478,7 +478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyKnockBack: {fileID: 8985418835486967215}
-  _takeDamage: {fileID: 2040394349023934675}
+  _takeDamage: {fileID: 5037754486355706168}
 --- !u!114 &7764130131698300351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -515,7 +515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 3888335493632561743}
-  _enemyTakeDamage: {fileID: 0}
+  _enemyTakeDamage: {fileID: 5037754486355706168}
 --- !u!114 &931617744319414066
 MonoBehaviour:
   m_ObjectHideFlags: 0
