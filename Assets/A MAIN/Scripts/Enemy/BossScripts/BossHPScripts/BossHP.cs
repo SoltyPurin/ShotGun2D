@@ -72,8 +72,9 @@ public class BossHP : EnemyTakeDamage
 
     #endregion
 
-    private void Start()
+    public override void Start()
     {
+        base.Start();
         _deathExplosion = GameObject.FindWithTag("ExplosionManager").GetComponent<PlayBossDeadExplosion>();
 
         Scene currentScene = SceneManager.GetActiveScene();
@@ -85,6 +86,7 @@ public class BossHP : EnemyTakeDamage
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
 
+        _enemyHP = JsonSaver.Instance.EnemyJson.BossHP;
         _firstHP = _enemyHP;
         _halfFirstHP = _firstHP / 2;
     }

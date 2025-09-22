@@ -1860,17 +1860,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f045deb2dead1724495bfe1f77334e39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &846886156 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4929678778323893266, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
-  m_PrefabInstance: {fileID: 8593243852339664807}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cfb1fa8362d8db42a7d48ee3ef0f3e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &856460218
 GameObject:
   m_ObjectHideFlags: 0
@@ -2174,7 +2163,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1541749721331983349, guid: d71b8788e68312d4987f43f9b63f6916, type: 3}
       propertyPath: ScaleTime
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2748431655231799418, guid: d71b8788e68312d4987f43f9b63f6916, type: 3}
       propertyPath: m_Name
@@ -5559,7 +5548,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _waveUIManager: {fileID: 1175026819}
-  _scoreUIManager: {fileID: 846886156}
   _bgmControll: {fileID: 1449552547}
   _scoreManager: {fileID: 1592384699}
   _respawn: {fileID: 1125572587}
@@ -6220,6 +6208,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
+      propertyPath: _scoreData
+      value: 
+      objectReference: {fileID: 846886155}
     - target: {fileID: 2945730754455849690, guid: 99dd01a87949a0547b4d143e33d38a6c, type: 3}
       propertyPath: _comboCounter
       value: 

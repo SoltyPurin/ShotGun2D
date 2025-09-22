@@ -24,10 +24,10 @@ public class DebugSpeed : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(!_isTurbo)
-        {
-            return;
-        }
+        //if(!_isTurbo)
+        //{
+        //    return;
+        //}
         if(Time.timeScale <= ScaleTime)
         {
             Time.timeScale = ScaleTime;

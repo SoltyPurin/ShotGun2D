@@ -4,6 +4,18 @@ using UnityEngine;
 
 public class CockRoachTakeDamage : EnemyTakeDamage
 {
+    public override void Start()
+    {
+        base.Start();
+        _enemyHP = JsonSaver.Instance.EnemyJson.CockRoachHP;
+        if (_hpUI != null)
+        {
+            //最初にHP表示のバーに最大hpを設定
+            _hpUI.Initialize(_enemyHP);
+        }
+        Debug.Log(this.gameObject.tag + "のHPは" + _enemyHP);
+
+    }
     public override IEnumerator DeathProtocol(float chargeTime)
     {
         //ゴキブリは倒してもコインが増えない

@@ -20,10 +20,8 @@ public class BossMachPunch : MonoBehaviour
 
 
     //---int,floatなどの数値---------------------------------
-    [SerializeField, Header("パンチの速度の減衰率")]
-    private float _attenuationRate = 0.95f;
-    [SerializeField]
-    private float _punchSpeed = 30;
+    private float _attenuationRate;
+    private float _punchSpeed;
     private float _initialPunchSpeed = 0;
 
     private Vector3 _directionToPlayerNormalized = default;
@@ -34,6 +32,11 @@ public class BossMachPunch : MonoBehaviour
 
 
     #endregion
+    private void Start()
+    {
+        _punchSpeed = JsonSaver.Instance.EnemyJson.PunchSpeed;
+        _attenuationRate = JsonSaver.Instance.EnemyJson.AttenuationRate;
+    }
 
     public void MachPunch()
     {

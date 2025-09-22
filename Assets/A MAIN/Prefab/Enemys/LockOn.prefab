@@ -217,7 +217,7 @@ GameObject:
   - component: {fileID: 1203712252126980731}
   - component: {fileID: 6268448899009020845}
   - component: {fileID: 7896783381490843358}
-  - component: {fileID: 2821682838624853172}
+  - component: {fileID: 2888480740247798293}
   - component: {fileID: 6078562185235508865}
   - component: {fileID: 8562347351637564063}
   - component: {fileID: 2173504733802726376}
@@ -297,7 +297,7 @@ MonoBehaviour:
   _minForce: 20
   _forceMultiplier: 5
   _decelerationValue: 0.5
---- !u!114 &2821682838624853172
+--- !u!114 &2888480740247798293
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -306,10 +306,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6475060805928063372}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aded7758251f6ff4ab6ac2b4e07538c7, type: 3}
+  m_Script: {fileID: 11500000, guid: df7fb730a0101be4dabaf0d5e98fa8cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyHP: 1500
   _damageMultiplier: 500
   _minDamage: 200
   _explosionMultiplier: 1000
@@ -430,7 +429,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyKnockBack: {fileID: 7896783381490843358}
-  _takeDamage: {fileID: 2821682838624853172}
+  _takeDamage: {fileID: 2888480740247798293}
 --- !u!114 &2563539108696474514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467,7 +466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 6078562185235508865}
-  _enemyTakeDamage: {fileID: 2821682838624853172}
+  _enemyTakeDamage: {fileID: 2888480740247798293}
 --- !u!114 &3755577388421811161
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5,8 +5,8 @@ public class DebugBoss : MonoBehaviour
     [SerializeField]
     private BossStateManagement BossStateManagement;
 
-    private void FixedUpdate()
-    {
-        //Debug.LogError(BossStateManagement.CurrentState);
-    }
+    //private void FixedUpdate()
+    //{
+    //    //Debug.LogError(BossStateManagement.CurrentState);
+    //}
 }
