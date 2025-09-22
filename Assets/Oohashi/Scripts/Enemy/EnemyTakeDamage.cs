@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class EnemyTakeDamage : MonoBehaviour
 {
-    [SerializeField, Header("敵のHP")]
     protected int _enemyHP = 1000;
     public int EnemyHP
     {
@@ -53,11 +52,6 @@ public class EnemyTakeDamage : MonoBehaviour
         GameObject seManager = GameObject.FindWithTag("SEManager");
         _playTheSEManager = seManager.GetComponent<SEManager>();
         _coinControl = GetComponent<PlayerCoinDrop>();
-        if (_hpUI != null)
-        {
-            //最初にHP表示のバーに最大hpを設定
-            _hpUI.Initialize(_enemyHP);
-        }
     }
     /// <summary>
     /// ダメージを喰らったときのメソッド、ウルトと通常で挙動が変わる

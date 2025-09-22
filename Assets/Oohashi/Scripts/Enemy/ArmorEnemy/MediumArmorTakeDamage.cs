@@ -33,7 +33,15 @@ public class MediumArmorTakeDamage : ArmorTakeDamage
     public override void Start()
     {
         base.Start();
-        _cameraSW = GetComponent<MidiumCameraSW>(); 
+        _cameraSW = GetComponent<MidiumCameraSW>();
+        _enemyHP = JsonSaver.Instance.EnemyJson.ArmorHP;
+        if (_hpUI != null)
+        {
+            //最初にHP表示のバーに最大hpを設定
+            _hpUI.Initialize(_enemyHP);
+        }
+        Debug.Log(this.gameObject.tag + "のHPは" + _enemyHP);
+
     }
     /// <summary>
     /// 中ボスはウルト死なないので処理が別
