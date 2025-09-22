@@ -19,6 +19,8 @@ public class HardOption : MonoBehaviour
         _saveHardOptionSetting = GameObject.Find("SaveHardOptionSetting").GetComponent<SaveHardOptionSetting>();
         _heartValueText.text = _heartValue.ToString();
         _turboModeText.text = _isTurboOn.ToString();
+        _saveHardOptionSetting.UpdateHeartValue(_heartValue);
+        _saveHardOptionSetting.UpdateTurboMode(_turboModeText);
     }
     public void HeartAddition()
     {
