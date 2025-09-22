@@ -21,6 +21,7 @@ public class SecondFormStart : MonoBehaviour
 
     //---int,float‚È‚Ç‚Ì”’l---------------------------------
     private Color _secondColor = new Color(1, 0.47f, 0.47f);
+    [SerializeField]
     private float _secondSpeed = 15.0f;
 
     #endregion

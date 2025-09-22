@@ -21,7 +21,6 @@ public class BossStateManagement : EnemyMove
     /*その他の参照*/
     [SerializeField, Header("ボスの攻撃用アニメーション")]
     private Animator _bossAnimator = default;
-    private AnimatorStateInfo _stateInfo = default;
 
     public GameObject Player
     {
@@ -61,7 +60,7 @@ public class BossStateManagement : EnemyMove
     private int _canAttackTimes = 0;
 
 
-
+    //---stringなどの文字列---------------------------------
 
 
     //---bool------------------------------------------------
@@ -157,16 +156,14 @@ public class BossStateManagement : EnemyMove
                     {
                         RandamAtackLange();
 
-                        if (_randamRange <= _jumpWeight)
+                        if (_randamRange < _jumpWeight)
                         {
-                            PunchCountReset();
                             _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayJumpAtack();
                             _currentState = BossState.JumpAtack;
                         }
                         else
                         {
-                            JumpAttackCountReset();
                             _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayMachPunch();
                             _currentState = BossState.Punch;
@@ -184,14 +181,12 @@ public class BossStateManagement : EnemyMove
 
                     if (_randamRange <= _jumpWeight)
                     {
-                        PunchCountReset();
                         _bossAtackAnimeManager.StopWalk();
                         _bossAtackAnimeManager.PlayJumpAtack();
                         _currentState = BossState.JumpAtack;
                     }
                     else
                     {
-                        JumpAttackCountReset();
                         _bossAtackAnimeManager.StopWalk();
                         _bossAtackAnimeManager.PlayMachPunch();
                         _currentState = BossState.Punch;
@@ -257,19 +252,20 @@ public class BossStateManagement : EnemyMove
 
     private void RandamAtackLange()
     {
-        if (_enemyToPlayerDistance >= _jumpAttackDistance)
-        {
-            _jumpWeight = 6;
-            _punchWeight = 4;
-        }
-        else
-        {
-            _jumpWeight = 4;
-            _punchWeight = 6;
-        }
+        //if (_enemyToPlayerDistance >= _jumpAttackDistance)
+        //{
+        //    _jumpWeight = 7;
+        //    _punchWeight = 3;
+        //}
+        //else
+        //{
+        //    _jumpWeight = 3;
+        //    _punchWeight = 7;
+        //}
 
         int total = _jumpWeight + _punchWeight;
 
+        _randamRange = Random.Range(0, total);
         if (_jumpAttackCnt >= _canAttackTimes)
         {
             _randamRange = _punchWeight;
@@ -282,20 +278,9 @@ public class BossStateManagement : EnemyMove
         {
             _randamRange = Random.Range(0, total);
         }
+
+        Debug.LogError("攻撃値" + _randamRange);
     }
 
-    private void PunchCountReset()
-    {
-        _punchCnt = 0;
-        _jumpAttackCnt++;
-        Debug.LogError("ジャンプ回数" + _jumpAttackCnt);
-    }
-
-    private void JumpAttackCountReset()
-    {
-        _jumpAttackCnt = 0;
-        _punchCnt++;
-        Debug.LogError("パンチ回数" + _punchCnt);
-    }
 
 }
