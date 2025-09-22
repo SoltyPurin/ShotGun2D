@@ -10,6 +10,8 @@ public class PlayerAiming : MonoBehaviour
     private Gamepad _gamePad;
     [Header("プレイヤーのオブジェクト取得")]
     [SerializeField] private GameObject _playerObject = default;
+    [SerializeField, Header("Lerpの補正値")]
+    private float _correctionValue = 1f;
     //方向を代入する変数
     private Vector3 _direction = default;
 
@@ -69,12 +71,13 @@ public class PlayerAiming : MonoBehaviour
     {
         if (_rightStickInput.sqrMagnitude > 0.04f) // ゼロチェック（小さい揺れ無視）
         {
+            Quaternion pRotate = _playerObject.transform.rotation;
             //右スティックのベクトルを角度に変換する
             float angle = Mathf.Atan2(_rightStickInput.y, _rightStickInput.x) * Mathf.Rad2Deg;
             //オイラー角をクオータニオンに変換する
             Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
             //Lerpで線形補正を行い滑らかに回転させる
-            _playerObject.transform.rotation = Quaternion.Lerp(_playerObject.transform.rotation, targetRotation, 0.2f);
+            _playerObject.transform.rotation = Quaternion.Lerp(pRotate, targetRotation, _correctionValue);
             //方向変数に右スティックの入力値を正規化して代入
             _direction = new Vector3(_rightStickInput.x, _rightStickInput.y, 0).normalized;
             //前の見てる方向に現在の見てる方向を代入するs
