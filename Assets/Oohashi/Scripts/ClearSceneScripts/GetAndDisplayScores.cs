@@ -15,6 +15,9 @@ public class GetAndDisplayScores : MonoBehaviour
     [SerializeField,Header("Bランクのイラスト")]
     private GameObject _bRankImage = default;
 
+    [SerializeField, Header("＋のテキスト")]
+    private GameObject _plusText = default;
+
     [SerializeField, Header("最初に表示するスコア")]
     private GameObject _firstScores = default;
     //sランクを取るのに必要な点数、ウェーブ数から求める
@@ -89,6 +92,11 @@ public class GetAndDisplayScores : MonoBehaviour
         {
             _totalScoreShowText.text = "S";
             _sRankImage.SetActive(true);
+
+            if(_totalScore >= _maxScore)
+            {
+                _plusText.SetActive(true);
+            }
         }
         else if( _totalScore >= _aRankValue)
         {
