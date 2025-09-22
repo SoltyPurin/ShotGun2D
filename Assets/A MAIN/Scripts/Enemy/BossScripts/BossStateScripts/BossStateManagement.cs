@@ -197,6 +197,10 @@ public class BossStateManagement : EnemyMove
 
             //‰“‹——£UŒ‚
             case BossState.Punch:
+
+                _jumpWeight = 7;
+                _punchWeight = 3;
+
                 if (_isPunch)
                 {
                     _machPunch.PunchToPlayer();
@@ -205,6 +209,10 @@ public class BossStateManagement : EnemyMove
 
             //‹ß‹——£UŒ‚
             case BossState.JumpAtack:
+
+                _jumpWeight = 3;
+                _punchWeight = 7;
+
                 if (!_aimFall)
                     _jumpAtack.MoveToJumpAtackPosition();
                 if (!_hasTriggeredFall)
@@ -252,34 +260,8 @@ public class BossStateManagement : EnemyMove
 
     private void RandamAtackLange()
     {
-        //if (_enemyToPlayerDistance >= _jumpAttackDistance)
-        //{
-        //    _jumpWeight = 7;
-        //    _punchWeight = 3;
-        //}
-        //else
-        //{
-        //    _jumpWeight = 3;
-        //    _punchWeight = 7;
-        //}
-
         int total = _jumpWeight + _punchWeight;
-
         _randamRange = Random.Range(0, total);
-        if (_jumpAttackCnt >= _canAttackTimes)
-        {
-            _randamRange = _punchWeight;
-        }
-        else if (_punchCnt >= _canAttackTimes)
-        {
-            _randamRange = _jumpWeight;
-        }
-        else
-        {
-            _randamRange = Random.Range(0, total);
-        }
-
-        Debug.LogError("UŒ‚’l" + _randamRange);
     }
 
 
