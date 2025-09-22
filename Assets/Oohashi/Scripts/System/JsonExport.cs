@@ -3,9 +3,13 @@ using UnityEngine;
 
 public class JsonExport : MonoBehaviour
 {
+    private bool _canWrite = true;
     void Awake()
     {
-        WriteProtocol();
+        if (_canWrite)
+        {
+            WriteProtocol();
+        }
     }
 
     private void WriteProtocol()
@@ -23,6 +27,7 @@ public class JsonExport : MonoBehaviour
         // JSON‘‚«o‚µ
         File.WriteAllText(Path.Combine(folderPath, "ALLEnemy.json"), JsonUtility.ToJson(allJson, true));
 
+        _canWrite = false;
         Debug.Log("‚·‚×‚Ä‚ÌJSON‚ğ‘‚«o‚µ‚½‚æI");
     }
 }
