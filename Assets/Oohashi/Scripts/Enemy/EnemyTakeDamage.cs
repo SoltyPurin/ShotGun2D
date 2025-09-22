@@ -47,6 +47,7 @@ public class EnemyTakeDamage : MonoBehaviour
 
     public virtual void Start()
     {
+        JsonSaver.Instance.LoadAllConfigs();
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _coinKeep = _playerObject.GetComponent<SoulKeep>();
         GameObject seManager = GameObject.FindWithTag("SEManager");

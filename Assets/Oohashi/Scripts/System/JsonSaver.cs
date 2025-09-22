@@ -13,6 +13,7 @@ public class JsonSaver : MonoBehaviour
     #region シングルトン化
     private void Awake()
     {
+        LoadAllConfigs();
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -21,20 +22,30 @@ public class JsonSaver : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        LoadAllConfigs();
     }
     #endregion
 
 
     public void LoadAllConfigs()
     {
-        string path = Path.Combine(Application.streamingAssetsPath, "EnemyConfigs/ALLEnemy.json");
+        string jsonPath = Path.Combine(Application.persistentDataPath, "EnemyConfigs", "ALLEnemy.json");
 
-        if (File.Exists(path))
+        if (!File.Exists(jsonPath))
         {
-            Debug.Log("json読み込みしたよ！");
-            string json = File.ReadAllText(path);
-            _enemyJsons = JsonUtility.FromJson<ALLEnemyJson>(json);
+            Debug.LogError("JSONファイルが見つかりません");
+            _enemyJsons = new ALLEnemyJson(); // 空で初期化してクラッシュ防止
+            return;
         }
+
+        string json = File.ReadAllText(jsonPath);
+        _enemyJsons = JsonUtility.FromJson<ALLEnemyJson>(json);
+
+        if (_enemyJsons == null)
+        {
+            Debug.LogError("JSONの読み込みに失敗しました。空のデータを初期化します。");
+            _enemyJsons = new ALLEnemyJson();
+        }
+
+        Debug.Log("json読み込み成功！");
     }
 }
