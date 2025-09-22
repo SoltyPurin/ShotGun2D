@@ -19,8 +19,8 @@ public class SummonEnemy : MonoBehaviour
     //---int,floatなどの数値---------------------------------
     [SerializeField, Header("敵のポップ位置間隔")]
     private float _enemyPopPos = 7;
-    [SerializeField, Header("敵のポップ時間間隔")]
-    private float _enemyPopTime = 10;
+
+    private float _enemyPopTime;
 
     //タイマー
     private float _popTimer = 0;
@@ -31,6 +31,7 @@ public class SummonEnemy : MonoBehaviour
 
     private void Start()
     {
+
         _popTimer = _enemyPopTime - 5;
 
         _spawnPositions = new Vector3[]
@@ -47,6 +48,7 @@ public class SummonEnemy : MonoBehaviour
     _spawnPoint.transform.position.y - _enemyPopPos,
     _spawnPoint.transform.position.z)
 };
+        _enemyPopTime = JsonSaver.Instance.EnemyJson.EnemyPopTime;
 
     }
 
