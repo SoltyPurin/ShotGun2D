@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHP : MonoBehaviour
 {
-    [SerializeField, Header("ãÚÇÁÇ§É_ÉÅÅ[ÉW")]
     private int _hpValue = 5;
 
     private GameObject _playerObject = default;
@@ -20,6 +19,7 @@ public class PlayerHP : MonoBehaviour
         _playerObject = GameObject.FindWithTag("Player");
         _playerMove = _playerObject.GetComponent<PlayerMove>();
         _inputShot = _playerObject.GetComponent<InputPlayerShot>();
+        _hpValue = SaveHardOptionSetting._heartValue;
     }
     public void TakeDamage()
     {

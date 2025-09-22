@@ -32,4 +32,12 @@ public class TriggerChoiceAnim : MonoBehaviour
     {
         _parentAnimator.SetTrigger("3");
     }
+
+    /// <summary>
+    /// EXオプションが選択されたときのメソッド
+    /// </summary>
+    public void TriggerToChoice4()
+    {
+        _parentAnimator.SetTrigger("4");
+    }
 }
