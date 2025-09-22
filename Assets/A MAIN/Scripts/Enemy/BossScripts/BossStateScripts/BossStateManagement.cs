@@ -36,8 +36,11 @@ public class BossStateManagement : EnemyMove
     protected float _needApproachDistance = 7;
     [SerializeField, Header("各アクション後の隙")]
     protected float _actionCoolTime = 1.0f;
+    [SerializeField, Header("ボスが攻撃を行う距離")]
+    protected float _attackDistance = 7;
     [SerializeField, Header("ボスがJumpAtackを行う距離")]
-    protected float _jumpAtackDistance = 7;
+    protected float _jumpAttackDistance = 7;
+
 
     internal float _enemyToPlayerDistance = 0;
 
@@ -54,6 +57,8 @@ public class BossStateManagement : EnemyMove
 
     private int _jumpAttackCnt = 0;
     private int _punchCnt = 0;
+    [SerializeField]
+    private int _canAttackTimes = 0;
 
 
 
@@ -141,7 +146,6 @@ public class BossStateManagement : EnemyMove
             case BossState.Stop:
                 if (!_hasDecidedNextAction)
                 {
-                    RandamAtackLange();
 
                     if (_enemyToPlayerDistance > _needApproachDistance)
                     {
@@ -149,23 +153,20 @@ public class BossStateManagement : EnemyMove
                         _bossAtackAnimeManager.PlayWalk();
                         _currentState = BossState.Approach;
                     }
-                    else if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                    else if (_enemyToPlayerDistance <= _needApproachDistance)
                     {
+                        RandamAtackLange();
 
                         if (_randamRange <= _jumpWeight)
                         {
-                            _punchCnt = 0;
-                            _jumpAttackCnt++;
-
+                            PunchCountReset();
                             _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayJumpAtack();
                             _currentState = BossState.JumpAtack;
                         }
                         else
                         {
-                            _jumpAttackCnt = 0;
-                            _punchCnt++;
-
+                            JumpAttackCountReset();
                             _hasDecidedNextAction = true;
                             _bossAtackAnimeManager.PlayMachPunch();
                             _currentState = BossState.Punch;
@@ -178,17 +179,19 @@ public class BossStateManagement : EnemyMove
             //接近
             case BossState.Approach:
                 Moving();
-                if (_enemyToPlayerDistance <= _jumpAtackDistance)
+                if (_enemyToPlayerDistance <= _needApproachDistance)
                 {
 
-                    if (_randamRange < 0.5f)
+                    if (_randamRange <= _jumpWeight)
                     {
+                        PunchCountReset();
                         _bossAtackAnimeManager.StopWalk();
                         _bossAtackAnimeManager.PlayJumpAtack();
                         _currentState = BossState.JumpAtack;
                     }
                     else
                     {
+                        JumpAttackCountReset();
                         _bossAtackAnimeManager.StopWalk();
                         _bossAtackAnimeManager.PlayMachPunch();
                         _currentState = BossState.Punch;
@@ -254,13 +257,24 @@ public class BossStateManagement : EnemyMove
 
     private void RandamAtackLange()
     {
+        if (_enemyToPlayerDistance >= _jumpAttackDistance)
+        {
+            _jumpWeight = 6;
+            _punchWeight = 4;
+        }
+        else
+        {
+            _jumpWeight = 4;
+            _punchWeight = 6;
+        }
+
         int total = _jumpWeight + _punchWeight;
 
-        if (_jumpAttackCnt >= 1)
+        if (_jumpAttackCnt >= _canAttackTimes)
         {
             _randamRange = _punchWeight;
         }
-        else if (_punchCnt >= 1)
+        else if (_punchCnt >= _canAttackTimes)
         {
             _randamRange = _jumpWeight;
         }
@@ -270,16 +284,18 @@ public class BossStateManagement : EnemyMove
         }
     }
 
-    private void CheckBug(string anime)
+    private void PunchCountReset()
     {
-        // 0 は Base Layer（レイヤー番号）
-        _stateInfo = _bossAnimator.GetCurrentAnimatorStateInfo(0);
-        if (!_stateInfo.IsName(anime))
-        {
-            // StateはJumpAttackなのに、Animatorが違うアニメを流してる
-            //_currentState = BossState.Stop; // 初期化
-            Debug.LogError("Ok");
-        }
+        _punchCnt = 0;
+        _jumpAttackCnt++;
+        Debug.LogError("ジャンプ回数" + _jumpAttackCnt);
+    }
+
+    private void JumpAttackCountReset()
+    {
+        _jumpAttackCnt = 0;
+        _punchCnt++;
+        Debug.LogError("パンチ回数" + _punchCnt);
     }
 
 }
