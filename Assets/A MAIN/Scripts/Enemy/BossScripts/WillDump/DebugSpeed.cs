@@ -11,4 +11,12 @@ public class DebugSpeed : MonoBehaviour
         Time.timeScale = ScaleTime;
     }
 
+    private void FixedUpdate()
+    {
+        if(Time.timeScale < ScaleTime)
+        {
+            Time.timeScale = ScaleTime;
+        }
+    }
+
 }

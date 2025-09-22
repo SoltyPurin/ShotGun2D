@@ -20,7 +20,7 @@ public class SaveHardOptionSetting : MonoBehaviour
     #endregion
 
     public static int _heartValue = 5;
-    private static bool _isTurboOn = false;
+    public static bool _isTurboOn = false;
 
     public void UpdateHeartValue(int heart)
     {
