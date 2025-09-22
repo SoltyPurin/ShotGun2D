@@ -253,6 +253,11 @@ public class WaveManager : MonoBehaviour
         //ウェーブ終了可能なら次のウェーブへ
         if (_cloneList[_cloneIndex].IsEnd())
         {
+            GameObject[] eBullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
+            foreach (GameObject eBullet in eBullets)
+            {
+                Destroy(eBullet);
+            }
             _uiManager.SetEnemyCounter(0);
             NextWave();
         }
