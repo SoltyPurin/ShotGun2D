@@ -23,6 +23,8 @@ public class EnedMovieScript : MonoBehaviour
     private SoulKeep _coinKeep = default;
     private PlayerMove _playerMove = default;
 
+    private Animator _canvasAnime = default;
+
     //---string------------------------------------------------
     private readonly string PLAYERTAGNAME = "Player";
 
@@ -36,12 +38,14 @@ public class EnedMovieScript : MonoBehaviour
         _playerMove.enabled = false;
 
         _mainCanvas = GameObject.FindGameObjectWithTag("MainCanvas");
+        _canvasAnime = _mainCanvas.GetComponent<Animator>();
 
         _camera = GameObject.FindWithTag("MainCamera");
         _shake = _camera.GetComponent<BossJumpAtackShake>();
 
         _cameraMove = _camera.GetComponent<FollowingCameraToBurrel>();
         _cameraMove.IsEnd = true;
+
     }
 
     public void PopEndReset()
@@ -86,18 +90,23 @@ public class EnedMovieScript : MonoBehaviour
 
     public void CanvasSetfalse()
     {
-        _mainCanvas.SetActive(false);
+        _canvasAnime.SetTrigger("Hide");
+        //_mainCanvas.SetActive(false);
     }
 
-    public void CanvasSettrue() 
+    public void CanvasSettrue()
     {
-        _mainCanvas.SetActive(true);
+        _canvasAnime.SetTrigger("Show");
+        //_mainCanvas.SetActive(true);
     }
 
     public void CanvasSetFalseAndGage()
     {
+
+        _canvasAnime.SetTrigger("Hide");
         _mainGage = GameObject.FindGameObjectWithTag("MainGage");
-        _mainCanvas.SetActive(false);
         _mainGage.SetActive(false);
+
+        //_mainCanvas.SetActive(false);
     }
 }

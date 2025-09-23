@@ -67,9 +67,6 @@ public class BossHP : EnemyTakeDamage
     private bool _isAnimeGot = false;
     private bool canDieState = false;
 
-    //---string------------------------------------------------
-    private readonly string PLAYERTAGNAME = "Player";
-
     #endregion
 
     public override void Start()
@@ -221,7 +218,6 @@ public class BossHP : EnemyTakeDamage
         Destroy(this.gameObject);
 
     }
-
 
     public override void ContactStoneMethod()
     {
