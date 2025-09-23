@@ -8,15 +8,15 @@ public class JsonReadText : MonoBehaviour
     private Text _jsonText = default;
     [SerializeField, Header("Jsonのテキストを消すまでの時間")]
     private float _deleteTextTime = 3;
-    private void Start()
-    {
-    }
 
     public void ShowReadJson()
     {
         _jsonText = GetComponent<Text>();
-        _jsonText.text = "Json読み込み完了！";
-        StartCoroutine(DisableJasonReadText()); 
+        if(_jsonText != null)
+        {
+            _jsonText.text = "Json読み込み完了！";
+            StartCoroutine(DisableJasonReadText());
+        }
     }
 
     private IEnumerator DisableJasonReadText()

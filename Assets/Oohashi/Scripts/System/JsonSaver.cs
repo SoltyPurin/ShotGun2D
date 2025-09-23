@@ -45,9 +45,13 @@ public class JsonSaver : MonoBehaviour
             Debug.LogError("JSONの読み込みに失敗しました。空のデータを初期化します。");
             _enemyJsons = new ALLEnemyJson();
         }
-        JsonReadText showText = GameObject.Find("JsonText").GetComponent<JsonReadText>();
+        GameObject textObj = GameObject.Find("JsonText");
+        if(textObj != null)
+        {
+            JsonReadText showText = textObj.GetComponent<JsonReadText>();
+            showText.ShowReadJson();
+            Debug.Log("json読み込み成功！");
 
-        showText.ShowReadJson();
-        Debug.Log("json読み込み成功！");
+        }
     }
 }
