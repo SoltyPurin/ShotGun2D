@@ -67,6 +67,7 @@ public class BossMachPunch : MonoBehaviour
             transform.position += _directionToPlayerNormalized * _punchSpeed * Time.deltaTime;
         }
     }
+
     public void EndTargeting()
     {
         _isTargeting = false;
