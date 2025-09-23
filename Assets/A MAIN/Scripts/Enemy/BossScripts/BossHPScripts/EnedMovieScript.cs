@@ -90,20 +90,23 @@ public class EnedMovieScript : MonoBehaviour
 
     public void CanvasSetfalse()
     {
-        _mainCanvas.SetActive(false);
+        _canvasAnime.SetTrigger("Hide");
+        //_mainCanvas.SetActive(false);
     }
 
     public void CanvasSettrue()
     {
-        _mainCanvas.SetActive(true);
+        _canvasAnime.SetTrigger("Show");
+        //_mainCanvas.SetActive(true);
     }
 
     public void CanvasSetFalseAndGage()
     {
 
-        //_canvasAnime.SetTrigger("Hide");
+        _canvasAnime.SetTrigger("Hide");
         _mainGage = GameObject.FindGameObjectWithTag("MainGage");
-        _mainCanvas.SetActive(false);
         _mainGage.SetActive(false);
+
+        //_mainCanvas.SetActive(false);
     }
 }
