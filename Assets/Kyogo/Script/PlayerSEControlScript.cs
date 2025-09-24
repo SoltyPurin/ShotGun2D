@@ -1,69 +1,39 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
-
 /// <summary>
 /// プレイヤーのSEをコントロールするスクリプト
 /// </summary>
 public class PlayerSEControlScript : MonoBehaviour
 {
-    [SerializeField, Header("効果音のクールタイム")]
-    private float _seCoolTime = 0.1f;
     private bool _canPlaySE = true;
-    [SerializeField, Header("オブジェクト")]
-    private GameObject playerObj;
+    [SerializeField, Header("効果音のクールタイム")] private float _seCoolTime = 0.1f;
+    [SerializeField, Header("オブジェクト")]private GameObject playerObj;
+    [SerializeField, Header("通常攻撃効果音")]private AudioClip chargeSE;
+    [SerializeField]private AudioClip shotSE_Small;
+    [SerializeField]private AudioClip shotSE_Medium;
+    [SerializeField]private AudioClip shotSE_Large;
+    [SerializeField,Header("チャージマックス音")]private AudioClip chargeSE_MaxCharge;
+    [SerializeField, Header("最大チャージ待機音")]private AudioClip shotSE_WaitWithMaxCharge;
+    [SerializeField, Header("必殺技効果音")]private AudioClip shotSE_SpecialAttack;
+    [SerializeField, Header("オーバーヒートの音")]private AudioClip _overHeatSE = default;
+    [SerializeField, Header("オーバーヒート時の空撃ちの音")]private AudioClip _dryFire = default;
+    [SerializeField, Header("ウルト使用可能の時の音")]private AudioClip _canUseUltSE = default;
+    [SerializeField, Header("ソウルを入手した時の音")]private AudioClip _getSoulSE = default;
+    [SerializeField]private AudioClip ChangeSE_SpecialAttack_ON;
+    [SerializeField]private AudioClip ChangeSE_SpecialAttack_OFF;
+    [SerializeField, Header("その他効果音")]private AudioClip[] Walk_SE;
+    [SerializeField]private AudioClip DamageSE;
+    [SerializeField]private AudioClip SlideSE;
 
-    [SerializeField, Header("通常攻撃効果音")]
-    private AudioClip chargeSE;
-    [SerializeField]
-    private AudioClip shotSE_Small;
-    [SerializeField]
-    private AudioClip shotSE_Medium;
-    [SerializeField]
-    private AudioClip shotSE_Large;
-    [SerializeField,Header("チャージマックス音")]
-    private AudioClip chargeSE_MaxCharge;
-    [SerializeField, Header("最大チャージ待機音")]
-    private AudioClip shotSE_WaitWithMaxCharge;
-    [SerializeField, Header("必殺技効果音")]
-    private AudioClip shotSE_SpecialAttack;
-    [SerializeField, Header("オーバーヒートの音")]
-    private AudioClip _overHeatSE = default;
-    [SerializeField, Header("オーバーヒート時の空撃ちの音")]
-    private AudioClip _dryFire = default;
-    [SerializeField, Header("ウルト使用可能の時の音")]
-    private AudioClip _canUseUltSE = default;
-    [SerializeField, Header("ソウルを入手した時の音")]
-    private AudioClip _getSoulSE = default;
-
-
-    [SerializeField]
-    private AudioClip ChangeSE_SpecialAttack_ON;
-    [SerializeField]
-    private AudioClip ChangeSE_SpecialAttack_OFF;
-    [SerializeField, Header("その他効果音")]
-    private AudioClip[] Walk_SE;
-    [SerializeField]
-    private AudioClip DamageSE;
-    [SerializeField]
-    private AudioClip SlideSE;
-
-    [SerializeField, Header("オーディオミキサー")]
-    private AudioMixer _mixer = default;
-    [SerializeField, Header("audioSource")]
-    private AudioSource audioSource;
-    [SerializeField,Tooltip("ショットの射撃音再生用オーディオソース")]
-    private AudioSource audioSource2;
-    [SerializeField]
-    private AudioSource audioSource_Walk;
-    [SerializeField, Header("最大チャージの待機音出力先")]
-    private AudioSource audioSource_ChargeWait;
-    [SerializeField, Header("発射音区分下限値")]//SmallはMedium以下の全てなのでなし
-    float Shotgun_Shot_Large;
-    [SerializeField]
-    float Shotgun_Shot_Medium;
+    [SerializeField, Header("オーディオミキサー")]private AudioMixer _mixer = default;
+    [SerializeField, Header("audioSource")]private AudioSource audioSource;
+    [SerializeField,Tooltip("ショットの射撃音再生用オーディオソース")]private AudioSource audioSource2;
+    [SerializeField]private AudioSource audioSource_Walk;
+    [SerializeField, Header("最大チャージの待機音出力先")]private AudioSource audioSource_ChargeWait;
+    [SerializeField, Header("発射音区分下限値")]float Shotgun_Shot_Large;//SmallはMedium以下の全てなのでなし
+    [SerializeField]float Shotgun_Shot_Medium;
 
     private float _rightTriggerValue = default;
 
@@ -113,7 +83,6 @@ public class PlayerSEControlScript : MonoBehaviour
         _rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();//ゲームパッドのRTの押し込み具合を見ている
         bool isrightTriggerInput = _rightTriggerValue >= 0.9f;//RTが強く（90%以上)押されているのかを判定する
         _canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
-
     }
 
     private void FixedUpdate()
@@ -284,5 +253,4 @@ public class PlayerSEControlScript : MonoBehaviour
         audioSource.PlayOneShot(_dryFire);
         CallSECoolTime();
     }
-
 }

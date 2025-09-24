@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class MoveCoin : MonoBehaviour
@@ -7,38 +6,28 @@ public class MoveCoin : MonoBehaviour
     private float _xDirection = 0;
     private float _yDirection = 0;
 
-    [SerializeField, Header("プラス方向への最大移動量")]
-    private float _movePlusLimit = 10;
+    [SerializeField, Header("プラス方向への最大移動量")]private float _movePlusLimit = 10;
 
-    [SerializeField,Header("マイナス方向への最大移動量")]
-    private float _moveMinusLimit = -10;
+    [SerializeField,Header("マイナス方向への最大移動量")]private float _moveMinusLimit = -10;
 
-    [SerializeField, Header("最高初速")]
-    private float _maxMoveSpeed = 2;
+    [SerializeField, Header("最高初速")]private float _maxMoveSpeed = 2;
 
-    [SerializeField, Header("最低初速")]
-    private float _minMoveSpeed = 0.1f;
+    [SerializeField, Header("最低初速")]private float _minMoveSpeed = 0.1f;
 
     //初速
     private float _firstMoveSpeed = 0;
 
-    [SerializeField, Header("スピード減算に用いる値の最低値")]
-    private float _speedDecMinLimit = 0.1f;
+    [SerializeField, Header("スピード減算に用いる値の最低値")]private float _speedDecMinLimit = 0.1f;
 
-    [SerializeField, Header("スピード減算に用いる値の最大値")]
-    private float _speedDecMaxLimit = 1.0f;
+    [SerializeField, Header("スピード減算に用いる値の最大値")]private float _speedDecMaxLimit = 1.0f;
 
-    [SerializeField, Header("当たり判定がアクティブになるまでの時間")]
-    private float _colliderActiveTime = 0.5f;
+    [SerializeField, Header("当たり判定がアクティブになるまでの時間")]private float _colliderActiveTime = 0.5f;
 
-    [SerializeField,Header("スプライトレンダラー")]
-    private SpriteRenderer _spriteRenderer;
+    [SerializeField,Header("スプライトレンダラー")]private SpriteRenderer _spriteRenderer;
 
-    [SerializeField,Header("コインが消えるまでの時間")]
-    private float _destroyTime = 5.0f;
+    [SerializeField,Header("コインが消えるまでの時間")]private float _destroyTime = 5.0f;
 
-    [SerializeField,Header("点滅を開始するまでの時間")]
-    private float _blinkingStartTime = 3.0f;
+    [SerializeField,Header("点滅を開始するまでの時間")]private float _blinkingStartTime = 3.0f;
 
     private float _initAliveTime = 0.0f;
 

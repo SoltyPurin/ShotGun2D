@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
 public class CoinControl : MonoBehaviour
 {
     private enum CoinState
@@ -11,37 +8,27 @@ public class CoinControl : MonoBehaviour
         Move
     }
     private CoinState _coinState = CoinState.Up;
-    [SerializeField, Header("上昇値")]
-    private float _increasedValue = 0.5f;
-    [SerializeField, Header("最大上昇量")]
-    private float _maxUpValue = 2f;
-    [SerializeField, Header("飛び上がって何秒待つ？")]
-    private float _waitLimitTime = 3f;
-    [SerializeField,Header("プレイヤーに向かう速度")]
-    private float _absorbSpeed = 5;
+    [SerializeField, Header("上昇値")]private float _increasedValue = 0.5f;
+    [SerializeField, Header("最大上昇量")]private float _maxUpValue = 2f;
+    [SerializeField, Header("飛び上がって何秒待つ？")]private float _waitLimitTime = 3f;
+    [SerializeField,Header("プレイヤーに向かう速度")]private float _absorbSpeed = 5;
 
-    [SerializeField, Header("上昇値をだんだん小さくしていく値")]
-    private float _risePowerDecay = 0.8f;
+    [SerializeField, Header("上昇値をだんだん小さくしていく値")]private float _risePowerDecay = 0.8f;
 
-    [SerializeField, Header("どれくらい近づいたら消える？")]
-    private float _disappearDistance = 0.1f;
-
+    [SerializeField, Header("どれくらい近づいたら消える？")]private float _disappearDistance = 0.1f;
     private float _initIncreasedValue = 0f;
     private float _initWaitTime = 0f;
     /*
-     _playerObj プレイヤー
+    _playerObj プレイヤー
     _targetDirection 向かう方向
      */
     private GameObject _playerObj = default;
     private Vector2 _targetDirection = default;
-
     private readonly string PLAYER_TAGNAME = "Player";
-
     void Start()
     {
         _playerObj = GameObject.FindWithTag(PLAYER_TAGNAME);
     }
-
     //左右に移動させる処理
     void Update()
     {
@@ -100,5 +87,4 @@ public class CoinControl : MonoBehaviour
             Destroy(this.gameObject);
         }
     }
-
 }

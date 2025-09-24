@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class SoulGraduallyMoveToPlayer : MonoBehaviour
@@ -37,7 +35,6 @@ public class SoulGraduallyMoveToPlayer : MonoBehaviour
             Vector2 direction = (playerPos - initPos).normalized;
             transform.position += (Vector3)direction * _coinMoveSpeed * Time.fixedDeltaTime;
         }
-
     }
 
 }

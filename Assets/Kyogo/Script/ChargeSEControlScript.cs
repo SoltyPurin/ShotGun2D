@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -33,14 +31,6 @@ public class ChargeSEControlScript : MonoBehaviour
         float rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();//ゲームパッドのRTの押し込み具合を見ている
         bool isrightTriggerInput = rightTriggerValue >= 0.9f;//RTが強く（90%以上)押されているのかを判定する
         bool canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) ;//True=Charge中
-
-        // // チャージ開始時
-        // if (!charge_wait && canShooting && !_inputPlayerShot.IsDecChargeTime)
-        // {
-        //         audioSource.clip = audioClips[0];  // チャージ音
-        //         audioSource.loop = false;
-        //         audioSource.Play();
-        // }
         if (_inputPlayerShot.ChargeValue <= 0f && canShooting && !_inputPlayerShot.IsDecCharge)
         {
             audioSource.clip = audioClips[0];
@@ -48,7 +38,6 @@ public class ChargeSEControlScript : MonoBehaviour
             audioSource.Play();
         }
 
-        
         if (charge_wait && !canShooting && !_inputPlayerShot.IsDecCharge)
         {
             audioSource.Stop();
@@ -67,8 +56,6 @@ public class ChargeSEControlScript : MonoBehaviour
             {
                 audioSource.PlayOneShot(audioClips[1]);
             }
-
-
         }
         charge_wait = canShooting;
     }
