@@ -6,7 +6,6 @@ public class SlowEnemyTakeDamage : EnemyTakeDamage
         base.Start();
         JsonSaver.Instance.LoadAllConfigs(); 
         _enemyHP = JsonSaver.Instance.EnemyJson.SlowHP;
-        Debug.Log(this.gameObject.tag +"‚ÌHP‚Í"+_enemyHP);
         if (_hpUI != null)
         {
             //Å‰‚ÉHP•\¦‚Ìƒo[‚ÉÅ‘åhp‚ğİ’è

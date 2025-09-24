@@ -71,7 +71,6 @@ public class HomingBullet : EnemyShotBullet
         Vector3 targetDir = (playerObj - this.transform.position).normalized;
         float t = _smooth * Time.fixedDeltaTime;
         _direction = Vector3.Slerp(_direction, targetDir,t).normalized;
-        Debug.Log("“Ý‚­‰ñ“]");
         MoveProtocol(_direction);
     }
     /// <summary>

@@ -26,7 +26,6 @@ public class JsonExport : MonoBehaviour
         string jsonPath = Path.Combine(folderPath, "ALLEnemy.json");
 
         File.WriteAllText(jsonPath, JsonUtility.ToJson(allJson, true));
-        Debug.Log($"‚·‚×‚Ä‚ÌJSON‚ğ‘‚«o‚µ‚½‚æI path: {jsonPath}");
         CanWrite = false;
     }
 }

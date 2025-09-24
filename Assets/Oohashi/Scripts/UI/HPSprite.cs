@@ -14,27 +14,22 @@ public class HPSprite : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name != "HPHonpen")
         {
-            Debug.Log("HPの本編じゃないです");
             return;
         }
         if (_hardOption != null)
         {
-            Debug.Log("難易度ハードのオプションが見当たりません");
             _initHPValue = 5;
             for (int i = 0; i <= _initHPValue-1; i++)
             {
                 _hpSprites[i].SetActive(true);
-                Debug.Log(i + "番目のハートをアクティブ化");
             }
         }
         else
         {
-            Debug.Log(SaveHardOptionSetting._heartValue);
             _initHPValue = SaveHardOptionSetting._heartValue;
             for (int i = 0; i <= _initHPValue - 1; i++)
             {
                 _hpSprites[i].SetActive(true);
-                Debug.Log(i + "番目のハートをアクティブ化");
             }
         }
     }

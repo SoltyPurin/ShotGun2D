@@ -101,7 +101,6 @@ public class WaveTransition : MonoBehaviour
         }
         else
         {
-            Debug.Log("スコアuiマネージャーが取得できてない");
         }
     }
 

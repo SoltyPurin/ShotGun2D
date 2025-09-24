@@ -18,7 +18,6 @@ public class BombTakeDamage : EnemyTakeDamage
             //Å‰‚ÉHP•\¦‚Ìƒo[‚ÉÅ‘åhp‚ğİ’è
             _hpUI.Initialize(_enemyHP);
         }
-        Debug.Log(this.gameObject.tag + "‚ÌHP‚Í" + _enemyHP);
 
     }
 

@@ -49,7 +49,6 @@ public class ScoreUIManager : MonoBehaviour
     /// <param name="total">‡Œv‚Ìƒ‰ƒ“ƒN</param>
     public void PopText(float time,int damage,string total)
     {
-        Debug.Log(total);
         if(_itemText == null)
         {
             return;
