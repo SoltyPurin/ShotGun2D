@@ -166,7 +166,6 @@ public class EnemyKnockBack : MonoBehaviour
         bool canDIvisionForce = collision.gameObject.CompareTag(WALLTAG) && _force >= 0;
         if (canDIvisionForce)
         {
-            Debug.Log("�ǂɐڐG");
             float ratio = 1 - _divisionRatio;
             _force *= ratio;
             _force = Mathf.Clamp(_force, 0, _force);

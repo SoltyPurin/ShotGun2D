@@ -32,7 +32,6 @@ public class JsonSaver : MonoBehaviour
 
         if (!File.Exists(jsonPath))
         {
-            Debug.LogError("JSONファイルが見つかりません");
             _enemyJsons = new ALLEnemyJson(); // 空で初期化してクラッシュ防止
             return;
         }
@@ -42,7 +41,6 @@ public class JsonSaver : MonoBehaviour
 
         if (_enemyJsons == null)
         {
-            Debug.LogError("JSONの読み込みに失敗しました。空のデータを初期化します。");
             _enemyJsons = new ALLEnemyJson();
         }
         GameObject textObj = GameObject.Find("JsonText");
@@ -50,7 +48,6 @@ public class JsonSaver : MonoBehaviour
         {
             JsonReadText showText = textObj.GetComponent<JsonReadText>();
             showText.ShowReadJson();
-            Debug.Log("json読み込み成功！");
 
         }
     }

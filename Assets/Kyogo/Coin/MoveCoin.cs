@@ -109,7 +109,6 @@ public class MoveCoin : MonoBehaviour
             CoinControl control = GetComponent<CoinControl>();
             if(control != null)
             {
-                Debug.Log("待機メソッド実行");
                 control.WaitMethod(0);
                 _canMove = false;   
             }
