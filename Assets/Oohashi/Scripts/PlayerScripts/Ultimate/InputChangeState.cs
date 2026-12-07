@@ -106,15 +106,27 @@ public class InputChangeState : MonoBehaviour
             ToNormalAnimation();
             _stateManager.NormalState();
         }
-        if (Gamepad.current == null)
+        bool isLeftTriggerInput = false;
+        if (Gamepad.current != null)
         {
-            return;
+            _leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
+            isLeftTriggerInput = _leftTriggerValue >= 0.9f;
         }
-        _leftTriggerValue = Gamepad.current.leftTrigger.ReadValue();
-        bool isLeftTriggerInput = _leftTriggerValue >= 0.9f;
+        else
+        {
+            _leftTriggerValue = 0f;
+        }
+
+        // キーボードでのアルティメット切り替えキー（Eキー）
+        bool isKeyboardUltInput = false;
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            isKeyboardUltInput = true;
+        }
+
 
         //ウルトボタンが押されたときかつ左トリガーが入力した時点でまだ押されてない時に実行
-        if (((Input.GetButtonDown(USE_ULTIMATE_BUTTON)) || isLeftTriggerInput) && !_isLeftTriggerPressed)
+        if (((Input.GetButtonDown(USE_ULTIMATE_BUTTON)) || isLeftTriggerInput || isKeyboardUltInput) && !_isLeftTriggerPressed)
         {
             if (_stateManager.PlayerState == PlayerState.Movie)
             {

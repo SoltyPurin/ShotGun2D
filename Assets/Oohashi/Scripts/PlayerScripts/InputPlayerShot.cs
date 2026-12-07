@@ -52,8 +52,6 @@ public class InputPlayerShot : MonoBehaviour
     [SerializeField, Header("クリティカルショットのノックバックの値")]
     private float _criticalKnockBackValue = 1.8f;
 
-    //チャージ減算した後は最低チャージの値まで下げる
-    private bool _canDecChargeValue = false;
 
     [SerializeField, Header("クリティカルショットの猶予時間")]
     private float _criticalGraceTime = 0.1f;
@@ -64,10 +62,6 @@ public class InputPlayerShot : MonoBehaviour
     //瞬間　心重ねて
     private bool _canCriticalShoot = false;
 
-    public bool CanDecChargeValue
-    {
-        get { return _canDecChargeValue; }
-    }
 
     private float _chargeTime = 0.0f;//チャージしてる時間
     public float ChargeValue
@@ -199,7 +193,8 @@ public class InputPlayerShot : MonoBehaviour
                 case PlayerState.Normal:
                     // デバッグ連射中はその間の通常チャージ入力を抑制する
                     currentPushState = isShootPressed && !_isDecChargeTime;
-                    break;
+                IsShootButtonPressed = currentPushState;
+                break;
 
                 case PlayerState.Ultimate:
                     currentPushState = isShootPressed || isShootDown;
@@ -302,6 +297,7 @@ public class InputPlayerShot : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Debug.Log("射撃可能か" + (IsShootButtonPressed && !_isDecChargeTime));
         //チャージ時間が0以上でチャージ中でない場合
         if (_chargeTime > 0 && !_isCharge)
         {
@@ -318,7 +314,7 @@ public class InputPlayerShot : MonoBehaviour
             case PlayerState.Normal:
                 //入力はUpdateで管理する
                 //撃つボタンを押しており、チャージ減算中でなく、ステートが射撃可能な時に撃つ
-                if (IsShootButtonPressed && !_canDecChargeValue)
+                if (IsShootButtonPressed && !_isDecChargeTime)
                 {
                     if (_shootState == ShootState.OverHeat)
                     {
@@ -337,7 +333,7 @@ public class InputPlayerShot : MonoBehaviour
                 else if (!IsShootButtonPressed && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
                 {
                     _initChargeTime = 0;
-                    _canDecChargeValue = false;
+                    _isDecChargeTime = false;
                     //_initMaxChargetTime = 0;
                     //オーバーヒートの値を加算するメソッド実行
                     _overHeat.ShotCountPlus();

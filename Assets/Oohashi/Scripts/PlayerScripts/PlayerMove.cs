@@ -59,10 +59,10 @@ public class PlayerMove : MonoBehaviour
 
     private void Start()
     {
-        if(Gamepad.current == null)//コントローラーがない場合はリターン
-        {
-            return;
-        }
+        //if(Gamepad.current == null)//コントローラーがない場合はリターン
+        //{
+        //    return;
+        //}
         _gamePad = Gamepad.current;//現在のコントローラーを代入
         _originPlayerMoveSpeed = _playerMoveSpeed;
     }
@@ -83,10 +83,9 @@ public class PlayerMove : MonoBehaviour
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
         bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;
         bool isStateMovie = _playerStateManger.PlayerState == PlayerState.Movie;
-        bool cantMoveState = isStateFall || isStateKnockBack || isStateDamageKnockBack /*|| isStateMovie*/;
+        bool cantMoveState = isStateFall || isStateKnockBack || isStateDamageKnockBack || isStateMovie;
         if (cantMoveState)
         {
-            Debug.Log("なにかしらがtrueなのでリターン");
             return ; //落下中は操作不可能にするため早期リターン
         }
         if (_inputPlayerShot.IsShootButtonPressed)
@@ -100,7 +99,6 @@ public class PlayerMove : MonoBehaviour
         //フェード中は移動させない
         if(_isFadeing)
         {
-            Debug.Log("フェード中なので不動");
             return;
         }
         Move();//移動のメソッド呼び出し
@@ -114,6 +112,7 @@ public class PlayerMove : MonoBehaviour
         //    return;
         //}
         //左スティック取得
+        Debug.Log("移動");
         Vector2 input = Vector2.zero;
 
         if (_gamePad == null && Gamepad.current != null)
@@ -175,7 +174,6 @@ public class PlayerMove : MonoBehaviour
         {
             _rigidbody.linearVelocity = targetVelocity;
         }
-
         if (input.x != 0 || input.y != 0)
         {
             _playerKnockBack.IsInputLeftStick = true;

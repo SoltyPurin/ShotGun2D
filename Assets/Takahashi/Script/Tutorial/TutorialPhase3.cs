@@ -78,10 +78,10 @@ public class TutorialPhase3 : TutorialCountUpper
     private void Start()
     {
         //コントローラーがない場合はリターン
-        if (Gamepad.current == null)
-        {
-            return;
-        }
+        //if (Gamepad.current == null)
+        //{
+        //    return;
+        //}
 
         _gamePad = Gamepad.current;
 
@@ -105,11 +105,11 @@ public class TutorialPhase3 : TutorialCountUpper
     /// </summary>
     private void Update()
     {
-        if(_gamePad == null)
-        {
-            _gamePad = Gamepad.current;
-            return;
-        }
+        //if(_gamePad == null)
+        //{
+        //    _gamePad = Gamepad.current;
+        //    return;
+        //}
 
         switch (_state)
         {
@@ -135,9 +135,7 @@ public class TutorialPhase3 : TutorialCountUpper
                 BoxActiveTimer();
 
                 //次に移行可能かつ、Ａボタンが押された時、次のチュートリアルに移行する。
-                if (_isNext 
-                        && PushtoLorA()
-                        && !_inputPause.IsPauseing)
+                if (CanNextTutorial())
                 {
                     if (!_prevText)
                     {
@@ -169,9 +167,7 @@ public class TutorialPhase3 : TutorialCountUpper
                 BoxActiveTimer();
 
                 //次に移行可能かつ、Ａボタンが押された時、タイムスケールを元に戻し移動可能にする。
-                if (_isNext 
-                        && PushtoLorA()
-                        && !_inputPause.IsPauseing)
+                if (CanNextTutorial())
                 {
                     UIs.Phase3Canvas.SetActive(false);
                     UIs.MainCanvas.SetActive(true);
@@ -198,6 +194,29 @@ public class TutorialPhase3 : TutorialCountUpper
     }
 
     //------------【メソッド】------------
+
+    private bool CanNextTutorial()
+    {
+        //パッドのAが押されるかマウスクリックでtrueになる
+        bool isAnythingButtonPush = false;
+        if (Gamepad.current != null)
+        {
+            if (Gamepad.current.aButton.wasPressedThisFrame)
+            {
+                isAnythingButtonPush = true;
+            }
+        }
+        else
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                isAnythingButtonPush = true;
+            }
+        }
+        bool canNext = _isNext && isAnythingButtonPush && !_inputPause.IsPauseing;
+        return canNext;
+    }
+
 
     /// <summary>
     /// フェーズを開始するためのメソッド

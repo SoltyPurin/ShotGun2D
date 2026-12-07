@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 [System.Serializable]
 class Phase2UIs
@@ -131,9 +132,7 @@ public class TutorialPhase2 : TutorialCountUpper
                 BoxActiveTimer();
 
                 //次に移行可能かつ、Ａボタンが押された時、次のチュートリアルに移行する。
-                if (_canNext 
-                        && Gamepad.current.aButton.wasPressedThisFrame
-                        && !_inputPause.IsPauseing)
+                if (CanNextTutorial())
                 {
                     _canNext = false;
                     _phase2UIs.TextBox1.SetActive(false);
@@ -150,9 +149,7 @@ public class TutorialPhase2 : TutorialCountUpper
                 BoxActiveTimer();
 
                 //次に移行可能かつ、Ａボタンが押された時、タイムスケールを元に戻し移動可能にする。
-                if (_canNext 
-                        && Gamepad.current.aButton.wasPressedThisFrame
-                        && !_inputPause.IsPauseing)
+                if (CanNextTutorial())
                 {
                     _phase2UIs.Phase2Canvas.SetActive(true);
                     _phase2UIs.NoticeCanvas.SetActive(false);
@@ -164,6 +161,28 @@ public class TutorialPhase2 : TutorialCountUpper
 
                 break;
         }
+    }
+
+    private bool CanNextTutorial()
+    {
+        //パッドのAが押されるかマウスクリックでtrueになる
+        bool isAnythingButtonPush = false;
+        if(Gamepad.current != null)
+        {
+            if (Gamepad.current.aButton.wasPressedThisFrame)
+            {
+                isAnythingButtonPush = true;
+            }
+        }
+        else
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                isAnythingButtonPush = true;
+            }
+        }
+            bool canNext = _canNext && isAnythingButtonPush && !_inputPause.IsPauseing;
+        return canNext;
     }
 
     //------------【メソッド】------------
