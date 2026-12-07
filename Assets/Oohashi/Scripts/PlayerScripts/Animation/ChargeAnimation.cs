@@ -17,7 +17,7 @@ public class ChargeAnimation : MonoBehaviour
     private void Update()
     {
         //射撃ボタンを押していてチャージ時間が減算中でなくウルトを撃ってる状態でもなく現在チャージ中でなければtrue
-        _canPlayinganimation = _inputPlayerShot.IsPushShotButton && !_inputPlayerShot.IsDecCharge && !_inputPlayerShot.HasShotUltimate && !_isCharging;
+        _canPlayinganimation = _inputPlayerShot.IsShootButtonPressed && !_inputPlayerShot.IsDecCharge && !_inputPlayerShot.HasShotUltimate && !_isCharging;
     }
 
     private void FixedUpdate()
@@ -28,7 +28,7 @@ public class ChargeAnimation : MonoBehaviour
             _isCharging = true;
             //射撃ボタンを離したら処理
         }
-        else if (!_inputPlayerShot.IsPushShotButton)
+        else if (!_inputPlayerShot.IsShootButtonPressed)
         {
             _animator.SetTrigger("Wait");
             _isCharging = false;

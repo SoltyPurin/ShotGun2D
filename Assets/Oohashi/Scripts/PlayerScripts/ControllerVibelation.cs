@@ -26,6 +26,11 @@ public class ControllerVibelation : MonoBehaviour
     /// <param name="chargeTime">チャージ時間</param>
     public void ViblationPortocol(float chargeTime)
     {
+        if (Gamepad.current == null)
+        {
+            //パッドが接続されてなかったらリターン
+            return;
+        }
         //1以内に値を収めるため2で割る
         _vibeValue = chargeTime / 2;
         //1以内に収めた値でレバブル
@@ -48,16 +53,19 @@ public class ControllerVibelation : MonoBehaviour
     /// <returns>左右でわけてレバブル</returns>
     public IEnumerator UltVibeProtocol()
     {
-        yield return null; // 1フレームだけ待ってから
-        _gamepad.SetMotorSpeeds(1f,1f);
-        yield return new WaitForSeconds(0.1f);
-        _gamepad.SetMotorSpeeds(1, 0f);
-        yield return new WaitForSeconds(0.5f);
-        _gamepad.SetMotorSpeeds(0f, 1);
-        yield return new WaitForSeconds(0.5f);
-        _gamepad.SetMotorSpeeds(0.3f, 0.3f);
-        yield return new WaitForSeconds(0.9f);
-        _gamepad.SetMotorSpeeds(0, 0);
+        if (Gamepad.current != null)
+        {
+            yield return null; // 1フレームだけ待ってから
+            _gamepad.SetMotorSpeeds(1f, 1f);
+            yield return new WaitForSeconds(0.1f);
+            _gamepad.SetMotorSpeeds(1, 0f);
+            yield return new WaitForSeconds(0.5f);
+            _gamepad.SetMotorSpeeds(0f, 1);
+            yield return new WaitForSeconds(0.5f);
+            _gamepad.SetMotorSpeeds(0.3f, 0.3f);
+            yield return new WaitForSeconds(0.9f);
+            _gamepad.SetMotorSpeeds(0, 0);
+        }
     }
     /// <summary>
     /// コントローラーのレバブルの左右を決める
@@ -65,6 +73,12 @@ public class ControllerVibelation : MonoBehaviour
     /// <param name="collisionEnemyPos">ぶつかってきた敵のオブジェクト</param>
     public void ViblartionSettingLeftAndRight(Vector2 collisionEnemyPos)
     {
+        if (Gamepad.current == null)
+        {
+            //パッドが接続されてなかったらリターン
+            return;
+        }
+
         float enemyPosX = collisionEnemyPos.x;
         float playerPosX = transform.position.x;
         bool isEnemyPosRight = enemyPosX > playerPosX;

@@ -83,12 +83,13 @@ public class PlayerMove : MonoBehaviour
         bool isStateKnockBack = _playerStateManger.PlayerState == PlayerState.KnockBack;
         bool isStateDamageKnockBack = _playerStateManger.PlayerState == PlayerState.DamageKnockBack;
         bool isStateMovie = _playerStateManger.PlayerState == PlayerState.Movie;
-        bool cantMoveState = isStateFall || isStateKnockBack || isStateDamageKnockBack || isStateMovie;
+        bool cantMoveState = isStateFall || isStateKnockBack || isStateDamageKnockBack /*|| isStateMovie*/;
         if (cantMoveState)
         {
+            Debug.Log("なにかしらがtrueなのでリターン");
             return ; //落下中は操作不可能にするため早期リターン
         }
-        if (_inputPlayerShot.IsPushShotButton)
+        if (_inputPlayerShot.IsShootButtonPressed)
         {
             CalcMoveMultiplier(_inputPlayerShot.ChargeValue);
         }
@@ -99,6 +100,7 @@ public class PlayerMove : MonoBehaviour
         //フェード中は移動させない
         if(_isFadeing)
         {
+            Debug.Log("フェード中なので不動");
             return;
         }
         Move();//移動のメソッド呼び出し
@@ -107,12 +109,46 @@ public class PlayerMove : MonoBehaviour
 
     private void Move()
     {
-        if(_gamePad == null)
-        {
-            return;
-        }
+        //if(_gamePad == null)
+        //{
+        //    return;
+        //}
         //左スティック取得
-        Vector2 input = _gamePad.leftStick.ReadValue();
+        Vector2 input = Vector2.zero;
+
+        if (_gamePad == null && Gamepad.current != null)
+        {
+            _gamePad = Gamepad.current;
+        }
+        if (_gamePad != null)
+        {
+            input = _gamePad.leftStick.ReadValue();
+        }
+
+        // コントローラーの入力がない場合、キーボード入力を取得する
+        if (input.sqrMagnitude < 0.01f)
+        {
+            float x = 0;
+            float y = 0;
+            if (Keyboard.current != null)
+            {
+                if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) y += 1f;
+                if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) y -= 1f;
+                if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) x -= 1f;
+                if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) x += 1f;
+            }
+            else
+            {
+                x = Input.GetAxisRaw("Horizontal");
+                y = Input.GetAxisRaw("Vertical");
+            }
+            input = new Vector2(x, y);
+            // 斜め移動で速くならないように正規化する（キーボード入力のみ）
+            if (input.sqrMagnitude > 1f)
+            {
+                input.Normalize();
+            }
+        }
         //Vector3型に変換
         Vector2 moveDirection = new Vector3(input.x, input.y);
         float limit = Mathf.Clamp(_playerMoveSpeed * _chargeMoveMultiplier,
@@ -123,21 +159,21 @@ public class PlayerMove : MonoBehaviour
         Vector2 targetVelocity = moveDirection * _playerMoveSpeed * _chargeMoveMultiplier;
         if(moveDirection != Vector2.zero)
         {
-            _saveDirection = _rigidbody.velocity;
+            _saveDirection = _rigidbody.linearVelocity;
         }
 
         if (_isFloating)
         {
             float t = Time.fixedDeltaTime * _inertiaStrangth;
-            _rigidbody.velocity = Vector2.Lerp(_rigidbody.velocity, targetVelocity,t);
+            _rigidbody.linearVelocity = Vector2.Lerp(_rigidbody.linearVelocity, targetVelocity,t);
             if(moveDirection == Vector2.zero)
             {
-                _rigidbody.velocity = Vector2.Lerp(_rigidbody.velocity,_saveDirection,t);
+                _rigidbody.linearVelocity = Vector2.Lerp(_rigidbody.linearVelocity,_saveDirection,t);
             }
         }
         else
         {
-            _rigidbody.velocity = targetVelocity;
+            _rigidbody.linearVelocity = targetVelocity;
         }
 
         if (input.x != 0 || input.y != 0)

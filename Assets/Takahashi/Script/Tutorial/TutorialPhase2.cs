@@ -81,10 +81,10 @@ public class TutorialPhase2 : TutorialCountUpper
     private void Start()
     {
         //コントローラーがない場合はリターン
-        if (Gamepad.current == null)
-        {
-            return;
-        }
+        //if (Gamepad.current == null)
+        //{
+        //    return;
+        //}
 
         _gamePad = Gamepad.current;
 

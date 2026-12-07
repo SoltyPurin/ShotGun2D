@@ -1,6 +1,9 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public enum ShootState
 {
@@ -85,12 +88,7 @@ public class InputPlayerShot : MonoBehaviour
     {
         get { return _hasShotUltimate; }
     }
-    //射撃ボタンを押したかどうか
-    private bool _isPushShootButton = false; 
-    public bool IsPushShotButton
-    {
-        get { return _isPushShootButton; }
-    }
+
     //ステートを所有してる変数
     private ShootState _shootState = ShootState.CanShoot;
     public ShootState ShootState
@@ -126,48 +124,130 @@ public class InputPlayerShot : MonoBehaviour
         _isAlive = false;
     }
 
+    public bool IsShootButtonPressed { get; private set; }
     //ウルト射撃後またチャージアニメを表示する時に使用するもの
     private bool _showUltCharge = false;
+    private bool _isKeyboardShootPressed = false;
+    private bool _isKeyboardShootDown = false;
+
+    private bool _ultShootRequested = false;
+    private bool _suppressMouseFireUntilRelease = false;
+    private bool _localPushShootButton = false;
 
 
     private void Update()
     {
-        //死んでたら処理は行わない
-        if (!_isAlive)
-        {
-            return;
-        }
-        //落下中は早期リターンする
-        if (_stateManager.PlayerState == PlayerState.Fall) return;
-        //MaxChargeDec();
-        if(Gamepad.current == null)
-        {
-            return;
-        }
-            PadShot();
+        // 死んでたら処理は行わない
+        if (!_isAlive ) return;
 
-    }
+            if (Gamepad.current != null)
+            {
+                _rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
+            }
+            else
+            {
+                _rightTriggerValue = 0f;
+            }
 
-    private void PadShot()
+            // キーボード・マウスの射撃入力を取得
+            _isKeyboardShootPressed = false;
+            _isKeyboardShootDown = false;
+            bool isPointerOverUI = IsPointerOverBlockingUI();
+            if (Mouse.current != null)
+            {
+                if (Mouse.current.leftButton.wasPressedThisFrame && isPointerOverUI)
+                {
+                    _suppressMouseFireUntilRelease = true;
+                }
+                if (!Mouse.current.leftButton.isPressed)
+                {
+                    _suppressMouseFireUntilRelease = false;
+                }
+
+                // UI上のクリック開始による暴発を防止
+                if (!_suppressMouseFireUntilRelease && (_localPushShootButton || !isPointerOverUI))
+                {
+                    _isKeyboardShootPressed |= Mouse.current.leftButton.isPressed;
+                    _isKeyboardShootDown |= Mouse.current.leftButton.wasPressedThisFrame;
+                }
+            }
+            else
+            {
+                _suppressMouseFireUntilRelease = false;
+            }
+            if (Keyboard.current != null)
+            {
+                _isKeyboardShootPressed |= Keyboard.current.spaceKey.isPressed;
+                _isKeyboardShootDown |= Keyboard.current.spaceKey.wasPressedThisFrame;
+            }
+
+            // 入力判定（旧Input Managerの"Fire"にもマウス左クリックが割り当たるため、UI上クリック時は抑止する）
+            bool blockLegacyFire = _suppressMouseFireUntilRelease || (!_localPushShootButton && isPointerOverUI);
+            bool isLegacyFirePressed = !blockLegacyFire && Input.GetButton(FIREBUTTONNAME);
+            bool isLegacyFireDown = !blockLegacyFire && Input.GetButtonDown(FIREBUTTONNAME);
+
+            bool isrightTriggerInput = _rightTriggerValue >= 0.9f;
+            bool isShootPressed = isrightTriggerInput || _isKeyboardShootPressed || isLegacyFirePressed;
+            bool isShootDown = isrightTriggerInput || _isKeyboardShootDown || isLegacyFireDown;
+
+            IsShootButtonPressed = isShootPressed;
+
+            bool currentPushState = false;
+
+            switch (_stateManager.PlayerState)
+            {
+                case PlayerState.Normal:
+                    // デバッグ連射中はその間の通常チャージ入力を抑制する
+                    currentPushState = isShootPressed && !_isDecChargeTime;
+                    break;
+
+                case PlayerState.Ultimate:
+                    currentPushState = isShootPressed || isShootDown;
+                    if (currentPushState && !_hasShotUltimate)
+                    {
+                        _ultShootRequested = true;
+                    }
+                    break;
+
+                case PlayerState.DamageKnockBack:
+                case PlayerState.Fall:
+                case PlayerState.Movie:
+                    currentPushState = false;
+                    break;
+            }
+
+
+        }
+
+    private static readonly List<RaycastResult> _uiRaycastResults = new List<RaycastResult>();
+
+    private static bool IsPointerOverBlockingUI()
     {
-        //右トリガーから値を取得
-        _rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();
-        bool isrightTriggerInput = _rightTriggerValue >= 0.9f;
-        switch (_stateManager.PlayerState)
+        if (Mouse.current == null || EventSystem.current == null) return false;
+        var pointerData = new PointerEventData(EventSystem.current)
         {
-            case PlayerState.Normal:
-                _isPushShootButton = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME)) && !_isDecChargeTime /*&& _shootState == ShootState.CanShoot*/;
-                break;
+            position = Mouse.current.position.ReadValue()
+        };
+        _uiRaycastResults.Clear();
+        EventSystem.current.RaycastAll(pointerData, _uiRaycastResults);
+        for (int i = 0; i < _uiRaycastResults.Count; i++)
+        {
+            var go = _uiRaycastResults[i].gameObject;
+            if (go == null) continue;
 
-            case PlayerState.Ultimate:
-                _isPushShootButton = (isrightTriggerInput || Input.GetButtonDown(FIREBUTTONNAME));
-                break;
+            var canvas = go.GetComponentInParent<Canvas>();
+            if (canvas != null && canvas.renderMode == RenderMode.WorldSpace)
+            {
+                continue;
+            }
 
-            case PlayerState.Fall:
-                break;
+            var selectable = go.GetComponentInParent<Selectable>();
+            if (selectable != null && selectable.IsInteractable())
+            {
+                return true;
+            }
         }
-        //入力が0.9以上であれば実行判定に移す
-
+        return false;
     }
 
     private void Charge()
@@ -238,7 +318,7 @@ public class InputPlayerShot : MonoBehaviour
             case PlayerState.Normal:
                 //入力はUpdateで管理する
                 //撃つボタンを押しており、チャージ減算中でなく、ステートが射撃可能な時に撃つ
-                if (_isPushShootButton && !_canDecChargeValue)
+                if (IsShootButtonPressed && !_canDecChargeValue)
                 {
                     if (_shootState == ShootState.OverHeat)
                     {
@@ -254,7 +334,7 @@ public class InputPlayerShot : MonoBehaviour
                     _shootRange.StartCharge();
                 }
                 //撃つボタンを離して、なおかつ現在チャージ中でなく落下中でなかったら解放可能
-                else if (!_isPushShootButton && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
+                else if (!IsShootButtonPressed && _isCharge && _stateManager.PlayerState != PlayerState.Fall)
                 {
                     _initChargeTime = 0;
                     _canDecChargeValue = false;
@@ -300,7 +380,7 @@ public class InputPlayerShot : MonoBehaviour
                 _shootShape.UltShape(_playerAiming.Direction);
                 //撃つ判定を検知
                 //射撃ボタンを押してなおかつウルトを撃ってない時にウルト発射可能
-                if (_isPushShootButton && !_hasShotUltimate)
+                if (IsShootButtonPressed && !_hasShotUltimate)
                 {
                     //ウルト発射状態に切り替え
                     _hasShotUltimate = true;
