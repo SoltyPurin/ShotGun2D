@@ -207,7 +207,7 @@ public class PlayerSEControlScript : MonoBehaviour
 
         //足音の管理
         // 移動しているか確認（速度が一定以上なら移動中とみなす）
-        if (_PlayerRigidbody.velocity.magnitude > 0.1f)
+        if (_PlayerRigidbody.linearVelocity.magnitude > 0.1f)
         {
             walkingTimer += Time.deltaTime;
 

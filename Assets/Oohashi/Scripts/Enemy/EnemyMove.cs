@@ -13,35 +13,35 @@ public enum EnemyState
 
 public class EnemyMove : MonoBehaviour
 {
-    //À‘•Šm’è‚µ‚Ä‚¢‚é“GF‚ä‚Á‚­‚è‹ß‚Ã‚¢‚Ä‚­‚é“G‚Æ’e‚ğŒ‚‚Á‚Ä‚­‚é“G
-    //‚İ‚ñ‚ÈˆÚ“®‘¬“x‚Í’x‚ßA’e‚ğŒ‚‚Á‚Ä‚­‚é“G‚ÍAƒvƒŒƒCƒ„[‚Æˆê’è‚Ì‹——£Š´‚ğˆÛ‚µ‚æ‚¤‚Æ‚·‚éB
+    //ï¿½ï¿½ï¿½ï¿½ï¿½mï¿½è‚µï¿½Ä‚ï¿½ï¿½ï¿½Gï¿½Fï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß‚Ã‚ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½Gï¿½Æ’eï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½G
+    //ï¿½İ‚ï¿½ÈˆÚ“ï¿½ï¿½ï¿½ï¿½xï¿½Í’xï¿½ßAï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½Gï¿½ÍAï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½Æˆï¿½ï¿½Ì‹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ûï¿½ï¿½ï¿½ï¿½æ‚¤ï¿½Æ‚ï¿½ï¿½ï¿½B
 
-    //•Ï”‚ÍƒCƒ“ƒXƒyƒNƒ^[‚©‚ç‘‚«Š·‚¦‚é‚½‚ß‚ ‚¦‚ÄqƒIƒuƒWƒFƒNƒg‚Å‚Í‹Lq‚µ‚È‚¢
+    //ï¿½Ïï¿½ï¿½ÍƒCï¿½ï¿½ï¿½Xï¿½yï¿½Nï¿½^ï¿½[ï¿½ï¿½ï¿½ç‘ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½é‚½ï¿½ß‚ï¿½ï¿½ï¿½ï¿½Äqï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½gï¿½Å‚Í‹Lï¿½qï¿½ï¿½ï¿½È‚ï¿½
 
-    protected GameObject _playerObject = default; //ƒvƒŒƒCƒ„[‚ÌƒIƒuƒWƒFƒNƒg—p‚Ì•Ï”
-    protected  readonly string PLAYERTAGNAME = "Player";//ƒvƒŒƒCƒ„[‚Ìƒ^ƒO‚Ì–¼‘O‚Ì•Ï”
-    //ƒvƒŒƒCƒ„[À•W‚ğ“ü‚ê‚éTransform
+    protected GameObject _playerObject = default; //ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ÌƒIï¿½uï¿½Wï¿½Fï¿½Nï¿½gï¿½pï¿½Ì•Ïï¿½
+    protected  readonly string PLAYERTAGNAME = "Player";//ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½Ìƒ^ï¿½Oï¿½Ì–ï¿½ï¿½Oï¿½Ì•Ïï¿½
+    //ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Transform
     protected Transform _target = default;
-    protected NavMesh2DAgent _agent; //NavMeshAgent2D‚ğg—p‚·‚é‚½‚ß‚Ì•Ï”
+    protected NavMesh2DAgent _agent; //NavMeshAgent2Dï¿½ï¿½ï¿½gï¿½pï¿½ï¿½ï¿½é‚½ï¿½ß‚Ì•Ïï¿½
     private PlayerStateManager _playerStateManager;
-    [SerializeField, Header("‚‚¿ˆÈŠO‚Å‚Í•ÏX‚µ‚Ä‚àˆÓ–¡‚È‚¢")]
-    protected float _moveSpeed = 5;//ˆÚ“®‘¬“x
+    [SerializeField, Header("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÈŠOï¿½Å‚Í•ÏXï¿½ï¿½ï¿½Ä‚ï¿½ï¿½Ó–ï¿½ï¿½È‚ï¿½")]
+    protected float _moveSpeed = 5;//ï¿½Ú“ï¿½ï¿½ï¿½ï¿½x
     public float MoveSpeed
     {
         get { return _moveSpeed; }
     }
-    [SerializeField, Header("ƒvƒŒƒCƒ„[‚Ææ‚é‹——£AƒƒbƒNƒIƒ“ˆÈŠO‚ª•Ï‚¦‚Ä‚àˆÓ–¡‚È‚¢")]
-    protected float _keepDistance = 0;//ƒvƒŒƒCƒ„[‚Ææ‚é‹——£
-    //ˆÚ“®•s‰Â”\‚Ìƒtƒ‰ƒO
+    [SerializeField, Header("ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½Æï¿½é‹—ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½bï¿½Nï¿½Iï¿½ï¿½ï¿½ÈŠOï¿½ï¿½ï¿½Ï‚ï¿½ï¿½Ä‚ï¿½ï¿½Ó–ï¿½ï¿½È‚ï¿½")]
+    protected float _keepDistance = 0;//ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½Æï¿½é‹—ï¿½ï¿½
+    //ï¿½Ú“ï¿½ï¿½sï¿½Â”\ï¿½Ìƒtï¿½ï¿½ï¿½O
     protected bool _cantMove = false;
-    //Œ»İ‚ÌƒXƒe[ƒg
+    //ï¿½ï¿½ï¿½İ‚ÌƒXï¿½eï¿½[ï¿½g
     protected EnemyState _enemyState = EnemyState.move;
     public EnemyState EnemyState
     {
         get { return _enemyState; }
-        set { _enemyState = value; }//å‚ÉEnemyTakeDamage‚ğŒp³‚µ‚½ƒXƒNƒŠƒvƒg’B‚©‚ç‘‚«Š·‚¦‚Ä‚é
+        set { _enemyState = value; }//ï¿½ï¿½ï¿½EnemyTakeDamageï¿½ï¿½ï¿½pï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½Nï¿½ï¿½ï¿½vï¿½gï¿½Bï¿½ï¿½ï¿½ç‘ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½
     }
-    //Œü‚©‚¤•ûŒü
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     protected Vector2 _direction = default;
     public Vector2 Direction
     {
@@ -57,16 +57,16 @@ public class EnemyMove : MonoBehaviour
 
     private Vector2 _saveDirection = Vector2.zero;
 
-    [SerializeField, Header("ŠŠ‚é—Í")]
+    [SerializeField, Header("ï¿½ï¿½ï¿½ï¿½ï¿½")]
     private float _inertiaStrangth = 4;
 
     public virtual void Start()
     {
-        //ƒvƒŒƒCƒ„[‚ÌƒIƒuƒWƒFƒNƒg‚ğ’Tõ‚µ‚Ä‘ã“ü
+        //ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ÌƒIï¿½uï¿½Wï¿½Fï¿½Nï¿½gï¿½ï¿½Tï¿½ï¿½ï¿½ï¿½ï¿½Ä‘ï¿½ï¿½
         _playerObject = GameObject.FindWithTag(PLAYERTAGNAME);
         _playerStateManager = _playerObject.GetComponent<PlayerStateManager>();
         _target = _playerObject.transform;
-        _agent = GetComponent<NavMesh2DAgent>(); //agent‚ÉNavMeshAgent2D‚ğæ“¾
+        _agent = GetComponent<NavMesh2DAgent>(); //agentï¿½ï¿½NavMeshAgent2Dï¿½ï¿½ï¿½æ“¾
         _rigidBody = GetComponent<Rigidbody2D>();
     }
 
@@ -82,11 +82,11 @@ public class EnemyMove : MonoBehaviour
     private void FixedUpdate()
     {
         _cantMove = _enemyState == EnemyState.knockback || _enemyState == EnemyState.fall || _enemyState == EnemyState.Wait;
-        if (_cantMove) //ƒmƒbƒNƒoƒbƒN’†‚Ü‚½‚Í—‰º’†‚ÍˆÚ“®‚µ‚È‚¢‚æ‚¤‚É‚·‚é
+        if (_cantMove) //ï¿½mï¿½bï¿½Nï¿½oï¿½bï¿½Nï¿½ï¿½ï¿½Ü‚ï¿½ï¿½Í—ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÍˆÚ“ï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½æ‚¤ï¿½É‚ï¿½ï¿½ï¿½
         {
             return;
         }
-        Moving();//ˆÚ“®‚Ìƒƒ\ƒbƒhŒÄ‚Ño‚µ
+        Moving();//ï¿½Ú“ï¿½ï¿½Ìƒï¿½ï¿½\ï¿½bï¿½hï¿½Ä‚Ñoï¿½ï¿½
     }
 
     public virtual void Moving()
@@ -97,14 +97,14 @@ public class EnemyMove : MonoBehaviour
         }
         if(_isFloating)
         {
-            Debug.Log("‚ ‚ÁŠŠ‚éƒbI");
+            Debug.Log("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½bï¿½I");
             float t = Time.fixedDeltaTime * _inertiaStrangth;
-            _rigidBody.velocity = Vector2.Lerp(_rigidBody.velocity,_saveDirection, t);
+            _rigidBody.linearVelocity = Vector2.Lerp(_rigidBody.linearVelocity,_saveDirection, t);
 
         }
         else
         {
-            _agent.destination = _target.position; //agent‚Ì–Ú“I’n‚ğtarget‚ÌÀ•W‚É‚·‚é
+            _agent.destination = _target.position; //agentï¿½Ì–Ú“Iï¿½nï¿½ï¿½targetï¿½Ìï¿½ï¿½Wï¿½É‚ï¿½ï¿½ï¿½
             _saveDirection = (_target.position - transform.position) * _moveSpeed;
         }
 
