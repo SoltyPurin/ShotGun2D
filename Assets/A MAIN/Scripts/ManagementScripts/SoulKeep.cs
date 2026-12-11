@@ -80,7 +80,6 @@ public class SoulKeep : MonoBehaviour
 
     public void ReduceCoin()
     {
-        Debug.Log("”í’e");
         _useFullSoul = 0;
         _soulMeter.SetCount(_useFullSoul);
         _soulMeter.ResetMeter() ;

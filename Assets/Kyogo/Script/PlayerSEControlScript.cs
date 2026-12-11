@@ -95,6 +95,7 @@ public class PlayerSEControlScript : MonoBehaviour
 
     private bool _canShooting = default;
 
+
     void Start()
     {
         //Scriptを持ってきている
@@ -106,24 +107,19 @@ public class PlayerSEControlScript : MonoBehaviour
     void Update()
     {
         //ボタン管理--------------------------------------------------------------------------------
-        if(Gamepad.current == null)
-        {
-            return;
-        }
-        _rightTriggerValue = Gamepad.current.rightTrigger.ReadValue();//ゲームパッドのRTの押し込み具合を見ている
-        bool isrightTriggerInput = _rightTriggerValue >= 0.9f;//RTが強く（90%以上)押されているのかを判定する
-        _canShooting = (isrightTriggerInput || Input.GetButton(FIREBUTTONNAME));//True=Charge中
+
+        _canShooting = (_inputPlayerShot.IsShootButtonPressed || Input.GetButton(FIREBUTTONNAME));//True=Charge中
 
     }
 
     private void FixedUpdate()
     {
         //チャージ開始--------------------------------------------------------------------------------
-
         if (_canShooting && _inputPlayerShot.ChargeValue <= 0.1f
         && !_inputPlayerShot.IsDecCharge
         && _PlayerStateManager.PlayerState == PlayerState.Normal && _inputPlayerShot.ShootState == ShootState.CanShoot)
         {
+            Debug.Log("チャージ効果音再生");
             audioSource2.clip = chargeSE;
             audioSource2.loop = false;
             audioSource2.Play();
@@ -148,12 +144,13 @@ public class PlayerSEControlScript : MonoBehaviour
             {
                 audioSource.PlayOneShot(shotSE_Small);      //小サイズ発射音
             }
-            //audioSource.Stop();
+
             float pitchCorrection = 1f / _inputPlayerShot.BonusMultiplier;
             audioSource.pitch = _inputPlayerShot.BonusMultiplier;
             _mixer.SetFloat("Pitch", pitchCorrection);
         }
-        if (currentCharge >= 2 && !_isMaxPlaying)
+        bool isHoldingShoot = _inputPlayerShot.IsShootButtonPressed;
+        if (isHoldingShoot&& currentCharge >= 2 && !_isMaxPlaying)
         {
             audioSource.PlayOneShot(chargeSE_MaxCharge);
             audioSource_ChargeWait.clip = shotSE_WaitWithMaxCharge;
@@ -161,7 +158,7 @@ public class PlayerSEControlScript : MonoBehaviour
             audioSource_ChargeWait.Play();
             _isMaxPlaying = true;
         }
-        else if (currentCharge < 2 && _isMaxPlaying && !_inputPlayerShot.IsDecCharge)
+        else if (_isMaxPlaying && (!isHoldingShoot || currentCharge < 2))
         {
             audioSource_ChargeWait.Stop();
             _isMaxPlaying = false;

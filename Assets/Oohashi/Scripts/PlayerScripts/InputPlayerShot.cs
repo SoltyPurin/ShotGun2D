@@ -297,7 +297,6 @@ public class InputPlayerShot : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Debug.Log("射撃可能か" + (IsShootButtonPressed && !_isDecChargeTime));
         //チャージ時間が0以上でチャージ中でない場合
         if (_chargeTime > 0 && !_isCharge)
         {

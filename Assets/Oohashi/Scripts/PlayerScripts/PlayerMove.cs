@@ -112,7 +112,6 @@ public class PlayerMove : MonoBehaviour
         //    return;
         //}
         //左スティック取得
-        Debug.Log("移動");
         Vector2 input = Vector2.zero;
 
         if (_gamePad == null && Gamepad.current != null)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Playables;
+using UnityEngine.UI;
 
 public class TitleButtonManager : MonoBehaviour
 {
@@ -39,8 +40,17 @@ public class TitleButtonManager : MonoBehaviour
     [SerializeField, Header("スポットライトのアニメーター")]
     private Animator _spotLightAnim = default;
 
-    [SerializeField, Header("キャンバスのグループ")]
-    private CanvasGroup _canvasGroup = default;
+    [SerializeField, Header("最初表示してるキャンバスのグループ")]
+    private CanvasGroup _firstCanvasGroup = default;
+
+    [SerializeField,Header("本編かチュートリアルかを選択するキャンバスグループ")]
+    private CanvasGroup _secondCanvasGroup = default;
+
+    [SerializeField, Header("選択画面のメインゲームのボタン")]
+    private GameObject _mainGameButton = default;
+
+    [SerializeField, Header("ゲームモードを選択してくださいのボタン")]
+    private Text _chooseGameModeText = default;
 
     [SerializeField, Header("タイムライン")]
     private PlayableDirector _playableDirector = default;
@@ -55,10 +65,29 @@ public class TitleButtonManager : MonoBehaviour
         _moveScene.LoadHonpen();
     }
 
+    public void ViewChooseGameModeOption()
+    {
+        Debug.Log("選択オプション表示");
+        _firstCanvasGroup.interactable = false;
+        _firstCanvasGroup.blocksRaycasts = false;
+        _firstCanvasGroup.alpha = 0;
+
+        _chooseGameModeText.gameObject.SetActive(true);
+        _secondCanvasGroup.alpha = 1;
+        _secondCanvasGroup.interactable = true;
+        _secondCanvasGroup.blocksRaycasts = true;
+        EventSystem.current.SetSelectedGameObject(_mainGameButton);
+        Debug.Log("現在選択されてるボタンは" + EventSystem.current.currentSelectedGameObject);
+    }
     public void GameStartMovie()
     {
-        _canvasGroup.interactable = false;
-        _canvasGroup.blocksRaycasts = false;
+        _firstCanvasGroup.interactable = false;
+        _firstCanvasGroup.blocksRaycasts = false;
+
+        _chooseGameModeText.gameObject.SetActive(false);
+        _secondCanvasGroup.interactable = false;
+        _secondCanvasGroup.blocksRaycasts = false;
+        _secondCanvasGroup.alpha = 0;
         _playableDirector.Play();
         _bgmControll.BGMFade_Out(1, 0);
     }
